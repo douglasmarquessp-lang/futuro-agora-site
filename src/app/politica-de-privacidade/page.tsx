@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Política de Privacidade — FuturoAgora.tech',
   description: 'Leia a nossa Política de Privacidade para entender como o FuturoAgora.tech coleta, protege e trata os seus dados pessoais de acordo com a LGPD.',
   alternates: {
-    canonical: 'https://futuroagora.tech/politica-de-privacidade',
+    canonical: 'https://www.futuroagora.tech/politica-de-privacidade',
   },
 };
 

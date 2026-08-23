@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Política de Cookies — FuturoAgora.tech',
   description: 'Confira a nossa Política de Cookies e compreenda quais cookies utilizamos e como você pode gerenciar suas preferências no portal FuturoAgora.tech.',
   alternates: {
-    canonical: 'https://futuroagora.tech/politica-de-cookies',
+    canonical: 'https://www.futuroagora.tech/politica-de-cookies',
   },
 };
 

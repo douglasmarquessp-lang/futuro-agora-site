@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Termos de Uso — FuturoAgora.tech',
   description: 'Leia os nossos Termos de Uso e entenda as regras, direitos e deveres para navegação e utilização do conteúdo do portal FuturoAgora.tech.',
   alternates: {
-    canonical: 'https://futuroagora.tech/termos-de-uso',
+    canonical: 'https://www.futuroagora.tech/termos-de-uso',
   },
 };
 

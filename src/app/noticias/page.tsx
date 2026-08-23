@@ -1,7 +1,16 @@
 import { db } from '../../lib/db';
 import Link from 'next/link';
+import { Metadata } from 'next';
 
 export const revalidate = 10;
+
+export const metadata: Metadata = {
+  title: 'Todas as Notícias — FuturoAgora.tech',
+  description: 'Veja todas as notícias publicadas no FuturoAgora.tech sobre Inteligência Artificial, tecnologia, ciência e inovação.',
+  alternates: {
+    canonical: 'https://www.futuroagora.tech/noticias',
+  },
+};
 
 export default async function NoticiasPage() {
   const articles = await db.article.findMany({

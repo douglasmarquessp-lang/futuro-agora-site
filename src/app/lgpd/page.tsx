@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Conformidade LGPD — FuturoAgora.tech',
   description: 'Saiba como o FuturoAgora.tech atua em total conformidade com a Lei Geral de Proteção de Dados (LGPD) para garantir a segurança e controle dos seus dados.',
   alternates: {
-    canonical: 'https://futuroagora.tech/lgpd',
+    canonical: 'https://www.futuroagora.tech/lgpd',
   },
 };
 

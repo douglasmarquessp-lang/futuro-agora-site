@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Contato — FuturoAgora.tech',
   description: 'Fale com a equipe do FuturoAgora.tech. Envie suas dúvidas, sugestões de pauta, propostas comerciais ou feedback.',
   alternates: {
-    canonical: 'https://futuroagora.tech/contato',
+    canonical: 'https://www.futuroagora.tech/contato',
   },
 };
 

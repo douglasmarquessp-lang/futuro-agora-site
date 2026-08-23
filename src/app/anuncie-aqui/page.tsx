@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Anuncie Conosco — FuturoAgora.tech',
   description: 'Conecte sua marca à nossa audiência qualificada e interessada em Inteligência Artificial, inovação, ciência e tecnologia do futuro.',
   alternates: {
-    canonical: 'https://futuroagora.tech/anuncie-aqui',
+    canonical: 'https://www.futuroagora.tech/anuncie-aqui',
   },
 };
 
