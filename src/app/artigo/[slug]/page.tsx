@@ -2,13 +2,15 @@ import { db } from '../../../lib/db';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { sanitizeArticleHtml } from '../../../lib/article-html';
+import { serializeJsonLd } from '../../../lib/json-ld';
 
 export const revalidate = 10;
 
 function formatArticleContent(content: string, articleTitle: string): string {
   // 1. Processar tags <img> para garantir alt descritivo
   const imgTagRegex = /<img([^>]*)\/?>/gi;
-  let processedContent = content.replace(imgTagRegex, (fullTag, attributes) => {
+  const processedContent = content.replace(imgTagRegex, (fullTag, attributes) => {
     if (/alt\s*=\s*["'][^"']+["']/i.test(attributes)) {
       return fullTag;
     }
@@ -35,30 +37,13 @@ function formatArticleContent(content: string, articleTitle: string): string {
       altText = `Ilustração representativa do artigo: ${articleTitle}`;
     }
 
-    altText = altText.replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim();
+    altText = altText.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\s+/g, ' ').trim();
     const cleanAttributes = attributes.replace(/alt\s*=\s*["']\s*["']/gi, '').trim();
 
     return `<img ${cleanAttributes} alt="${altText}" />`;
   });
 
-  // 2. Processar links externos em <a> para abrir em nova aba com segurança
-  const aTagRegex = /<a\s+([^>]*href=["'](https?:\/\/[^"']+)["'][^>]*)>/gi;
-  processedContent = processedContent.replace(aTagRegex, (fullTag, attributes, url) => {
-    // Se o link for externo (não do próprio futuroagora.tech)
-    if (!url.includes('futuroagora.tech')) {
-      let updatedAttributes = attributes;
-      if (!/target\s*=\s*["']_blank["']/i.test(updatedAttributes)) {
-        updatedAttributes += ' target="_blank"';
-      }
-      if (!/rel\s*=\s*["'][^"']*noopener[^"']*["']/i.test(updatedAttributes)) {
-        updatedAttributes += ' rel="noopener noreferrer"';
-      }
-      return `<a ${updatedAttributes}>`;
-    }
-    return fullTag;
-  });
-
-  return processedContent;
+  return sanitizeArticleHtml(processedContent);
 }
 
 interface ArticlePageProps {
@@ -69,12 +54,13 @@ interface ArticlePageProps {
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await db.article.findUnique({
-    where: { slug },
+    where: { slug, published: true },
   }).catch(() => null);
 
   if (!article) {
     return {
       title: 'Artigo Não Encontrado — FuturoAgora.tech',
+      robots: { index: false, follow: false },
     };
   }
 
@@ -145,7 +131,7 @@ const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await db.article.findUnique({
-    where: { slug },
+    where: { slug, published: true },
   });
 
   if (!article) {
@@ -162,7 +148,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   // Incrementa visualização de forma assíncrona e segura
   await db.article.update({
-    where: { id: article.id },
+    where: { id: article.id, published: true },
     data: { views: { increment: 1 } },
   }).catch(() => {});
 
@@ -234,11 +220,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* Script JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <div style={{ marginBottom: '25px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', display: 'flex', gap: '8px', alignItems: 'center', color: 'var(--muted)', flexWrap: 'wrap', letterSpacing: '0.5px' }}>

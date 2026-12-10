@@ -1,6 +1,7 @@
 import { db } from '../lib/db';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { serializeJsonLd } from '../lib/json-ld';
 
 export const dynamic = 'force-dynamic';
 
@@ -101,11 +102,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <div className="page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
       />
       {selectedCategory ? (
         /* VISUALIZAÇÃO DE FILTRO POR CATEGORIA */
