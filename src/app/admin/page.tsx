@@ -15,7 +15,7 @@ export const metadata = {
 
 // Função auxiliar para verificar sessão segura
 async function verifySession() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const session = cookieStore.get('admin_session')?.value;
   const adminPassword = process.env.ADMIN_PASSWORD;
   return !!adminPassword && session === adminPassword;
@@ -30,7 +30,7 @@ async function loginAction(formData: FormData) {
   if (!adminPassword) return;
 
   if (password === adminPassword) {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     cookieStore.set('admin_session', adminPassword, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -47,7 +47,7 @@ async function loginAction(formData: FormData) {
 // Ação de logout administrativo
 async function logoutAction() {
   'use server';
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.delete('admin_session');
   revalidatePath('/admin');
   redirect('/admin');
@@ -130,7 +130,7 @@ async function deleteArticleAction(formData: FormData) {
   redirect('/admin');
 }
 
-export default async function AdminPage({ searchParams }: any) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const isAuthorized = await verifySession();
 
   if (!isAuthorized) {
@@ -153,7 +153,7 @@ export default async function AdminPage({ searchParams }: any) {
     orderBy: { createdAt: 'desc' },
   });
 
-  const editId = searchParams?.id;
+  const { id: editId } = await searchParams;
   let editArticle = null;
   
   if (editId) {

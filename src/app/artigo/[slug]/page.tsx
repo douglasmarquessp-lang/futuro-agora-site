@@ -62,15 +62,14 @@ function formatArticleContent(content: string, articleTitle: string): string {
 }
 
 interface ArticlePageProps {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
 // Geração dinâmica de metadados para SEO, Open Graph e Twitter Cards
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
   const article = await db.article.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
   }).catch(() => null);
 
   if (!article) {
@@ -144,8 +143,9 @@ const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
 };
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
+  const { slug } = await params;
   const article = await db.article.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
   });
 
   if (!article) {

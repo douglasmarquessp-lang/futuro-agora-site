@@ -1,8 +1,9 @@
 import { db } from '../../lib/db';
 import Link from 'next/link';
 
-export default async function PesquisaPage({ searchParams }: any) {
-  const query = searchParams?.q || '';
+export default async function PesquisaPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const { q } = await searchParams;
+  const query = typeof q === 'string' ? q : '';
   
   let articles = [];
   if (query) {

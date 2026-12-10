@@ -57,8 +57,9 @@ const websiteJsonLd = {
   },
 };
 
-export default async function HomePage({ searchParams }: any) {
-  const selectedCategory = searchParams?.cat;
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[] }> }) {
+  const { cat } = await searchParams;
+  const selectedCategory = typeof cat === 'string' ? cat : undefined;
 
   let articles = [];
 
