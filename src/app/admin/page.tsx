@@ -2,7 +2,9 @@ import { db } from '../../lib/db';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { cookies } from 'next/headers';
+import { getAdminSession, loginAdmin, logoutAdmin, requireAdminSession } from '../../lib/admin-auth';
+import { articleId, readArticleForm } from '../../lib/admin-article-form';
+import { Prisma } from '@prisma/client';
 
 // Configuração de metadados para noindex/nofollow na rota admin
 export const metadata = {
@@ -13,131 +15,83 @@ export const metadata = {
   },
 };
 
-// Função auxiliar para verificar sessão segura
-async function verifySession() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get('admin_session')?.value;
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  return !!adminPassword && session === adminPassword;
-}
-
-// Ação de login administrativo
 async function loginAction(formData: FormData) {
   'use server';
-  const password = formData.get('password') as string;
-  const adminPassword = process.env.ADMIN_PASSWORD;
-
-  if (!adminPassword) return;
-
-  if (password === adminPassword) {
-    const cookieStore = await cookies();
-    cookieStore.set('admin_session', adminPassword, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      path: '/',
-      maxAge: 60 * 60 * 2, // Expira em 2 horas
-    });
-  }
-
-  revalidatePath('/admin');
-  redirect('/admin');
+  const ok = await loginAdmin(formData.get('password'));
+  redirect(ok ? '/admin' : '/admin?erro=login');
 }
 
-// Ação de logout administrativo
 async function logoutAction() {
   'use server';
-  const cookieStore = await cookies();
-  cookieStore.delete('admin_session');
-  revalidatePath('/admin');
+  await logoutAdmin();
   redirect('/admin');
 }
 
-// Salvar artigo (Criar ou Atualizar) com os novos campos
+function refreshArticles() {
+  revalidatePath('/');
+  revalidatePath('/admin');
+  revalidatePath('/noticias');
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/artigo/[slug]', 'page');
+}
+
 async function saveArticleAction(formData: FormData) {
   'use server';
+  await requireAdminSession();
+  const id = articleId(formData);
+  if (id === null) redirect('/admin?erro=campos');
 
-  if (!(await verifySession())) {
-    throw new Error('Não autorizado');
+  const editQuery = id ? `&id=${encodeURIComponent(id)}` : '';
+  const current = id ? await db.article.findUnique({ where: { id }, select: { slug: true } }) : null;
+  if (id && !current) redirect('/admin?erro=ausente');
+  const data = readArticleForm(formData, current?.slug);
+  if (!data) redirect(`/admin?erro=campos${editQuery}`);
+
+  try {
+    if (id) await db.article.update({ where: { id }, data });
+    else await db.article.create({ data });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === 'P2002') redirect(`/admin?erro=slug${editQuery}`);
+      if (error.code === 'P2025') redirect('/admin?erro=ausente');
+    }
+    throw error;
   }
 
-  const id = formData.get('id') as string;
-  const title = formData.get('title') as string;
-  const slug = formData.get('slug') as string;
-  const excerpt = formData.get('excerpt') as string;
-  const content = formData.get('content') as string;
-  const category = formData.get('category') as string;
-  const emoji = formData.get('emoji') as string;
-  const imageUrl = formData.get('imageUrl') as string;
-  const authorName = formData.get('authorName') as string;
-  const metaDescription = formData.get('metaDescription') as string;
-  const readTime = formData.get('readTime') as string;
-  const isFeatured = formData.get('isFeatured') === 'on';
-  const isTrending = formData.get('isTrending') === 'on';
-  const published = formData.get('published') === 'on'; // True se marcado, False se desmarcado (Rascunho)
-
-  if (!title || !slug) return;
-
-  const articleData = {
-    title,
-    slug,
-    excerpt,
-    content,
-    category,
-    emoji,
-    imageUrl: imageUrl || null,
-    authorName: authorName || "Douglas Marques",
-    metaDescription: metaDescription || null,
-    published,
-    readTime,
-    isFeatured,
-    isTrending,
-  };
-
-  if (id) {
-    await db.article.update({
-      where: { id },
-      data: articleData,
-    });
-  } else {
-    await db.article.create({
-      data: articleData,
-    });
-  }
-
-  revalidatePath('/');
-  revalidatePath('/admin');
+  refreshArticles();
   redirect('/admin');
 }
 
-// Excluir artigo
 async function deleteArticleAction(formData: FormData) {
   'use server';
+  await requireAdminSession();
+  const id = articleId(formData);
+  if (!id) redirect('/admin?erro=campos');
 
-  if (!(await verifySession())) {
-    throw new Error('Não autorizado');
-  }
-
-  const id = formData.get('id') as string;
-  if (!id) return;
-
-  await db.article.delete({
-    where: { id },
-  });
-
-  revalidatePath('/');
-  revalidatePath('/admin');
+  await db.article.deleteMany({ where: { id } });
+  refreshArticles();
   redirect('/admin');
 }
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
-  const isAuthorized = await verifySession();
+const articleErrors = new Map([
+  ['campos', 'Revise os campos do artigo. O slug deve conter apenas caracteres válidos para a URL e a capa deve usar uma URL HTTP(S) ou um caminho do site.'],
+  ['slug', 'Já existe um artigo com esse slug.'],
+  ['ausente', 'O artigo selecionado não está mais disponível.'],
+]);
 
+export default async function AdminPage({ searchParams }: {
+  searchParams: Promise<{ id?: string | string[]; erro?: string | string[] }>;
+}) {
+  const isAuthorized = await getAdminSession();
+  const { id, erro } = await searchParams;
   if (!isAuthorized) {
     return (
       <div className="page" style={{ marginTop: '50px', maxWidth: '450px', margin: '100px auto', background: '#fff', padding: '40px', border: '2.5px solid var(--ink)', borderRadius: '6px' }}>
         <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginBottom: '10px', textAlign: 'center' }}>Restrito ⚡</h1>
         <p style={{ fontSize: '0.85rem', color: 'var(--muted)', textAlign: 'center', marginBottom: '25px', fontWeight: 600 }}>Área de administração segura do Futuro Agora.</p>
+        {
+          erro === 'login' && <p role="alert">Não foi possível entrar. Confira a senha ou aguarde alguns minutos para tentar novamente.</p>
+        }
         <form action={loginAction} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Senha de Acesso</label>
@@ -153,7 +107,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     orderBy: { createdAt: 'desc' },
   });
 
-  const { id: editId } = await searchParams;
+  const editId = typeof id === 'string' && id.length <= 128 && !id.includes('\0') ? id : undefined;
   let editArticle = null;
   
   if (editId) {
@@ -182,6 +136,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {editArticle ? `Editando: ${editArticle.title}` : 'Novo Artigo'}
           </h2>
           
+          {
+            typeof erro === 'string' && articleErrors.has(erro) && <p role="alert">{articleErrors.get(erro)}</p>
+          }
           <form action={saveArticleAction}>
             <input type="hidden" name="id" value={editArticle?.id || ''} />
 
