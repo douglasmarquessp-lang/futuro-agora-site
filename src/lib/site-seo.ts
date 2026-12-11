@@ -5,6 +5,7 @@ export const SITE_NAME = 'FuturoAgora.tech';
 export const SITE_TITLE = 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro';
 export const SITE_DESCRIPTION = 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.';
 export const SITE_LOGO = `${SITE_URL}/android-chrome-512x512.png`;
+export const RSS_ALTERNATE = { 'application/rss+xml': `${SITE_URL}/rss.xml` };
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export function articleUrl(slug: string) {
@@ -27,7 +28,7 @@ export function websiteMetadata(path: string, title: string, description: string
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: RSS_ALTERNATE },
     openGraph: { type: 'website', url, title, description, images, siteName: SITE_NAME, locale: 'pt_BR' },
     twitter: { card: 'summary', title, description, images },
   };

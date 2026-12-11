@@ -2,7 +2,7 @@ import './globals.css';
 import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
 import { db } from '../lib/db';
 import Link from 'next/link';
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
+import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -28,6 +28,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  alternates: { types: RSS_ALTERNATE },
 };
 
 export default async function RootLayout({
