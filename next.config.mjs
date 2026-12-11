@@ -11,6 +11,12 @@ const nextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://assets.mailerlite.com https://preview.mailerlite.io" },
       ],
+    }, {
+      source: '/admin/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    }, {
+      source: '/pesquisa/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
     }];
   },
 };

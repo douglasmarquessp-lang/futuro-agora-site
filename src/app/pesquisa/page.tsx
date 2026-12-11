@@ -1,6 +1,11 @@
 import { db } from '../../lib/db';
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'Pesquisa — FuturoAgora.tech',
+  robots: { index: false, follow: true },
+};
+
 export default async function PesquisaPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q } = await searchParams;
   const query = typeof q === 'string' ? q : '';
