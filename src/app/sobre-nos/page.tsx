@@ -60,11 +60,18 @@ export default function SobreNosPage() {
           O futuro está acontecendo agora — e você merece estar por dentro.
         </p>
 
+        <h2 id="douglas-marques" style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
+          Redação
+        </h2>
+        <p style={{ marginBottom: '20px' }}>
+          <strong>Douglas Marques</strong> é jornalista de tecnologia e editor do FuturoAgora.tech. Escreve sobre inteligência artificial, ciência e inovação.
+        </p>
+
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
           Contato e Parcerias
         </h2>
         <p style={{ marginBottom: '12px' }}>
-          Dúvidas, sugestões, críticas ou propostas de parcerias comerciais e publipostagens? Entre em contato diretamente com a nossa redação:
+          Para sugerir uma pauta, solicitar a correção de uma matéria ou conversar sobre parcerias, entre em contato com a redação:
         </p>
         <p style={{ marginBottom: '5px' }}>
           📧 E-mail: <strong>contato@futuroagora.tech</strong>

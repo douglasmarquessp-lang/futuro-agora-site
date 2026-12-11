@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { cache } from 'react';
-import { articleUrl, ORGANIZATION_ID, SITE_LOGO, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
+import { articleUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
+import { getArticlePublicationDate } from '../../../lib/article-publication';
 import { serializeJsonLd } from '../../../lib/json-ld';
 
 export const revalidate = 10;
@@ -78,6 +79,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
+  const publishedAt = await getArticlePublicationDate(article.id);
   const title = `${article.title} — FuturoAgora.tech`;
   const description = article.metaDescription || article.excerpt || '';
   const url = articleUrl(article.slug);
@@ -89,16 +91,17 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description,
     alternates: {
       canonical: url,
+      types: RSS_ALTERNATE,
     },
     openGraph: {
       title,
       description,
       url,
       type: 'article',
-      publishedTime: article.createdAt.toISOString(),
+      publishedTime: publishedAt?.toISOString(),
       siteName: SITE_NAME,
       locale: 'pt_BR',
-      authors: [article.authorName || 'Douglas Marques'],
+      authors: [article.authorName?.trim() || SITE_NAME],
       images,
     },
     twitter: {
@@ -110,6 +113,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     robots: {
       index: true,
       follow: true,
+      'max-image-preview': cover ? 'large' : 'standard',
     }
   };
 }
@@ -135,7 +139,7 @@ const AUTHOR_PROFILES = new Map<string, AuthorProfile>(Object.entries({
       twitter: "https://x.com/DouglasMarkes1",
       instagram: "https://www.instagram.com/futuroagora.tech",
     },
-    aboutUrl: "/sobre-nos"
+    aboutUrl: "/sobre-nos#douglas-marques"
   }
 }));
 
@@ -147,14 +151,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const authorName = article.authorName || 'Douglas Marques';
-  const knownAuthor = AUTHOR_PROFILES.get(authorName);
-  const author = knownAuthor || {
-    name: authorName,
-    bio: "Editor e colaborador do portal FuturoAgora.tech.",
-    socials: {},
-    aboutUrl: "/sobre-nos"
-  };
+  const publishedAt = await getArticlePublicationDate(article.id);
+  const displayDate = publishedAt ?? article.createdAt;
+  const dateLabel = publishedAt ? 'Publicado em' : 'Registrado em';
+  const dateText = displayDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const byline = article.authorName?.trim();
+  const authorName = byline || SITE_NAME;
+  const author: AuthorProfile = AUTHOR_PROFILES.get(authorName) || { name: authorName };
 
   // Incrementa visualização de forma assíncrona e segura
   await db.article.update({
@@ -180,12 +183,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     'description': article.metaDescription || article.excerpt || '',
     ...(cover ? { image: [cover] } : {}),
     'inLanguage': 'pt-BR',
-    'datePublished': article.createdAt.toISOString(),
-    'author': {
-      '@type': 'Person',
-      'name': article.authorName || 'Douglas Marques',
-      ...(knownAuthor?.aboutUrl ? { url: `${SITE_URL}${knownAuthor.aboutUrl}` } : {}),
-    },
+    ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
+    author: byline
+      ? { '@type': 'Person', name: byline, ...(author.aboutUrl ? { url: `${SITE_URL}${author.aboutUrl}` } : {}) }
+      : { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
     'publisher': {
       '@type': 'Organization',
       '@id': ORGANIZATION_ID,
@@ -258,9 +259,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           
           {/* Exibição do Autor, Data e Tempo de Leitura Otimizados */}
           <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '20px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span>Por {article.authorName || 'Douglas Marques'}</span>
+            <span>Por {authorName}</span>
             <div style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--red)' }}></div>
-            <span>{new Date(article.createdAt).toLocaleDateString('pt-BR')}</span>
+            <time dateTime={displayDate.toISOString()} title={dateLabel}>{dateText}</time>
             <div style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--red)' }}></div>
             <span>{article.readTime}</span>
           </div>
@@ -293,9 +294,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>
                   {author.name}
                 </h4>
-                <p style={{ margin: '6px 0 10px 0', fontSize: '0.82rem', color: 'var(--muted)', lineHeight: '1.5', fontFamily: 'var(--font-lora)', fontStyle: 'italic' }}>
-                  {author.bio}
-                </p>
+                {author.bio && (
+                  <p style={{ margin: '6px 0 10px 0', fontSize: '0.82rem', color: 'var(--muted)', lineHeight: '1.5', fontFamily: 'var(--font-lora)', fontStyle: 'italic' }}>
+                    {author.bio}
+                  </p>
+                )}
                 <div style={{ display: 'flex', gap: '12px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {author.aboutUrl && (
                     <Link href={author.aboutUrl} style={{ color: 'var(--red)', textDecoration: 'none' }}>
@@ -322,8 +325,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="widget" style={{ padding: '20px', background: 'var(--warm)' }}>
             <h4 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.2rem', marginBottom: '10px' }}>Dados do Artigo</h4>
             <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div>✍️ Autor: {article.authorName || 'Douglas Marques'}</div>
-              <div>📅 Publicado em: {new Date(article.createdAt).toLocaleDateString('pt-BR')}</div>
+              <div>✍️ Autor: {authorName}</div>
+              <div>📅 {dateLabel}: {dateText}</div>
               <div>👁️ Visualizações: {article.views + 1}</div>
               <div>⏱️ Tempo de leitura: {article.readTime}</div>
             </div>
