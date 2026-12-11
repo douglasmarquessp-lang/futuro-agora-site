@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Anuncie Conosco — FuturoAgora.tech',
-  description: 'Conecte sua marca à nossa audiência qualificada e interessada em Inteligência Artificial, inovação, ciência e tecnologia do futuro.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/anuncie-aqui',
-  },
-};
+export const metadata = websiteMetadata(
+  '/anuncie-aqui',
+  'Anuncie Conosco — FuturoAgora.tech',
+  'Conecte sua marca à nossa audiência qualificada e interessada em Inteligência Artificial, inovação, ciência e tecnologia do futuro.',
+);
 
 export default function AnuncieAquiPage() {
   return (

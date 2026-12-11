@@ -1,43 +1,19 @@
 import { db } from '../lib/db';
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
 
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://www.futuroagora.tech';
-
-export const metadata: Metadata = {
-  title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-  description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-  alternates: {
-    canonical: SITE_URL,
-  },
-  openGraph: {
-    title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-    description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-    url: SITE_URL,
-    siteName: 'FuturoAgora.tech',
-    type: 'website',
-    locale: 'pt_BR',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-    description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = websiteMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'FuturoAgora.tech',
+  '@id': ORGANIZATION_ID,
+  name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon-32x32.png`,
+  logo: SITE_LOGO,
   sameAs: [
     'https://x.com/DouglasMarkes1',
     'https://www.facebook.com/share/1HBmFNkcdU/',
@@ -49,13 +25,10 @@ const orgJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'FuturoAgora.tech',
+  name: SITE_NAME,
   url: SITE_URL,
-  publisher: {
-    '@type': 'Organization',
-    name: 'FuturoAgora.tech',
-    logo: `${SITE_URL}/favicon-32x32.png`,
-  },
+  inLanguage: 'pt-BR',
+  publisher: { '@id': ORGANIZATION_ID },
 };
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[] }> }) {

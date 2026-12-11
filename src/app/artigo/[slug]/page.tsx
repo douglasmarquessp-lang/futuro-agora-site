@@ -2,6 +2,8 @@ import { db } from '../../../lib/db';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { cache } from 'react';
+import { articleUrl, ORGANIZATION_ID, SITE_LOGO, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
 import { serializeJsonLd } from '../../../lib/json-ld';
 
@@ -50,12 +52,24 @@ interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
+const findPublishedArticle = cache(async (slug: string) => {
+  const find = (value: string) => db.article.findUnique({ where: { slug: value, published: true } });
+  const article = await find(slug);
+  if (article || !slug.includes('%')) return article;
+
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    return null;
+  }
+  return decoded === slug ? null : find(decoded);
+});
+
 // Geração dinâmica de metadados para SEO, Open Graph e Twitter Cards
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = await db.article.findUnique({
-    where: { slug, published: true },
-  }).catch(() => null);
+  const article = await findPublishedArticle(slug);
 
   if (!article) {
     return {
@@ -66,8 +80,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   const title = `${article.title} — FuturoAgora.tech`;
   const description = article.metaDescription || article.excerpt || '';
-  const url = `https://www.futuroagora.tech/artigo/${article.slug}`;
-  const imageUrl = article.imageUrl || 'https://www.futuroagora.tech/favicon-32x32.png';
+  const url = articleUrl(article.slug);
+  const cover = socialImage(article.imageUrl);
+  const images = [{ url: cover || SITE_LOGO, alt: cover ? article.title : SITE_NAME }];
 
   return {
     title,
@@ -81,20 +96,16 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       url,
       type: 'article',
       publishedTime: article.createdAt.toISOString(),
-      modifiedTime: article.updatedAt.toISOString(),
+      siteName: SITE_NAME,
+      locale: 'pt_BR',
       authors: [article.authorName || 'Douglas Marques'],
-      images: [
-        {
-          url: imageUrl,
-          alt: article.title,
-        }
-      ],
+      images,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: cover ? 'summary_large_image' : 'summary',
       title,
       description,
-      images: [imageUrl],
+      images,
     },
     robots: {
       index: true,
@@ -115,7 +126,7 @@ interface AuthorProfile {
   aboutUrl?: string;
 }
 
-const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
+const AUTHOR_PROFILES = new Map<string, AuthorProfile>(Object.entries({
   "Douglas Marques": {
     name: "Douglas Marques",
     avatarUrl: "", // Preparado para preenchimento de URL de foto posterior pelo administrador
@@ -126,20 +137,19 @@ const AUTHOR_PROFILES: Record<string, AuthorProfile> = {
     },
     aboutUrl: "/sobre-nos"
   }
-};
+}));
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = await db.article.findUnique({
-    where: { slug, published: true },
-  });
+  const article = await findPublishedArticle(slug);
 
   if (!article) {
     notFound();
   }
 
   const authorName = article.authorName || 'Douglas Marques';
-  const author = AUTHOR_PROFILES[authorName] || {
+  const knownAuthor = AUTHOR_PROFILES.get(authorName);
+  const author = knownAuthor || {
     name: authorName,
     bio: "Editor e colaborador do portal FuturoAgora.tech.",
     socials: {},
@@ -159,33 +169,35 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   });
 
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
-  const articleUrl = `https://www.futuroagora.tech/artigo/${article.slug}`;
-  const categoryUrl = `https://www.futuroagora.tech/?cat=${encodeURIComponent(article.category)}`;
+  const canonicalUrl = articleUrl(article.slug);
+  const cover = socialImage(article.imageUrl);
+  const categoryUrl = `${SITE_URL}/?cat=${encodeURIComponent(article.category)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     'headline': article.title,
-    'description': article.excerpt || article.metaDescription || '',
-    'image': article.imageUrl ? [article.imageUrl] : ['https://www.futuroagora.tech/favicon-32x32.png'],
+    'description': article.metaDescription || article.excerpt || '',
+    ...(cover ? { image: [cover] } : {}),
+    'inLanguage': 'pt-BR',
     'datePublished': article.createdAt.toISOString(),
-    'dateModified': article.updatedAt.toISOString(),
     'author': {
       '@type': 'Person',
       'name': article.authorName || 'Douglas Marques',
-      'url': 'https://www.futuroagora.tech/sobre-nos',
+      ...(knownAuthor?.aboutUrl ? { url: `${SITE_URL}${knownAuthor.aboutUrl}` } : {}),
     },
     'publisher': {
       '@type': 'Organization',
-      'name': 'FuturoAgora.tech',
+      '@id': ORGANIZATION_ID,
+      'name': SITE_NAME,
       'logo': {
         '@type': 'ImageObject',
-        'url': 'https://www.futuroagora.tech/favicon-32x32.png',
+        'url': SITE_LOGO,
       }
     },
     'mainEntityOfPage': {
       '@type': 'WebPage',
-      '@id': articleUrl,
+      '@id': canonicalUrl,
     }
   };
 
@@ -198,7 +210,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         '@type': 'ListItem',
         'position': 1,
         'name': 'Home',
-        'item': 'https://www.futuroagora.tech/',
+        'item': `${SITE_URL}/`,
       },
       {
         '@type': 'ListItem',
@@ -210,7 +222,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         '@type': 'ListItem',
         'position': 3,
         'name': article.title,
-        'item': articleUrl,
+        'item': canonicalUrl,
       },
     ],
   };
@@ -230,7 +242,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div style={{ marginBottom: '25px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', display: 'flex', gap: '8px', alignItems: 'center', color: 'var(--muted)', flexWrap: 'wrap', letterSpacing: '0.5px' }}>
         <Link href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Home</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
-        <Link href={`/?cat=${article.category}`} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{article.category}</Link>
+        <Link href={`/?cat=${encodeURIComponent(article.category)}`} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{article.category}</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
         <span style={{ color: 'var(--ink)' }}>Artigo</span>
       </div>
@@ -312,9 +324,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div>✍️ Autor: {article.authorName || 'Douglas Marques'}</div>
               <div>📅 Publicado em: {new Date(article.createdAt).toLocaleDateString('pt-BR')}</div>
-              {new Date(article.updatedAt).getTime() - new Date(article.createdAt).getTime() > 1000 * 60 * 60 && (
-                <div>🔄 Atualizado em: {new Date(article.updatedAt).toLocaleDateString('pt-BR')}</div>
-              )}
               <div>👁️ Visualizações: {article.views + 1}</div>
               <div>⏱️ Tempo de leitura: {article.readTime}</div>
             </div>

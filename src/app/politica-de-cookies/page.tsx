@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Política de Cookies — FuturoAgora.tech',
-  description: 'Confira a nossa Política de Cookies e compreenda quais cookies utilizamos e como você pode gerenciar suas preferências no portal FuturoAgora.tech.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/politica-de-cookies',
-  },
-};
+export const metadata = websiteMetadata(
+  '/politica-de-cookies',
+  'Política de Cookies — FuturoAgora.tech',
+  'Confira a nossa Política de Cookies e compreenda quais cookies utilizamos e como você pode gerenciar suas preferências no portal FuturoAgora.tech.',
+);
 
 export default function PoliticaCookiesPage() {
   return (

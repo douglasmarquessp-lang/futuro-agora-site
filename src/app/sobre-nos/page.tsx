@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Sobre Nós — FuturoAgora.tech',
-  description: 'Conheça a missão, os valores e a equipe por trás do FuturoAgora.tech, seu portal de Inteligência Artificial, tecnologia e ciência do amanhã.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/sobre-nos',
-  },
-};
+export const metadata = websiteMetadata(
+  '/sobre-nos',
+  'Sobre Nós — FuturoAgora.tech',
+  'Conheça a missão, os valores e a equipe por trás do FuturoAgora.tech, seu portal de Inteligência Artificial, tecnologia e ciência do amanhã.',
+);
 
 export default function SobreNosPage() {
   return (

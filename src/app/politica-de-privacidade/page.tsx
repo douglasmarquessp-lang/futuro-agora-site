@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Política de Privacidade — FuturoAgora.tech',
-  description: 'Leia a nossa Política de Privacidade para entender como o FuturoAgora.tech coleta, protege e trata os seus dados pessoais de acordo com a LGPD.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/politica-de-privacidade',
-  },
-};
+export const metadata = websiteMetadata(
+  '/politica-de-privacidade',
+  'Política de Privacidade — FuturoAgora.tech',
+  'Leia a nossa Política de Privacidade para entender como o FuturoAgora.tech coleta, protege e trata os seus dados pessoais de acordo com a LGPD.',
+);
 
 export default function PoliticaPrivacidadePage() {
   return (
