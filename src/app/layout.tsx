@@ -1,7 +1,8 @@
 import './globals.css';
 import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
-import { db } from '../lib/db';
+import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
+import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -24,8 +25,10 @@ const lora = Lora({
 });
 
 export const metadata = {
-  title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-  description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { types: RSS_ALTERNATE },
 };
 
 export default async function RootLayout({
@@ -33,11 +36,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const tickerArticles = await db.article.findMany({
-    where: { published: true },
-    take: 5,
-    orderBy: { createdAt: 'desc' },
-  }).catch(() => []);
+  const tickerArticles = await loadTickerArticles().catch(() => []);
 
   const tickerItems = tickerArticles.length > 0 
     ? tickerArticles.map(a => a.title)

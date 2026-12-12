@@ -4,21 +4,32 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma db push && next build",
+    "build": "prisma generate && next build --webpack",
     "start": "next start",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "node tests/security.test.mjs",
+    "test:admin": "node tests/admin.e2e.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",
-    "next": "^14.1.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "next": "16.5.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",
-    "@types/react": "^18.2.61",
-    "@types/react-dom": "^18.2.19",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/sanitize-html": "^2.16.0",
+    "playwright": "^1.66.0",
     "prisma": "^5.10.0",
     "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "overrides": {
+    "source-map-js": "^1.3.0"
   }
 }

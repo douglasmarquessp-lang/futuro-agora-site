@@ -1,42 +1,21 @@
-import { db } from '../lib/db';
+import { loadArticlePage, loadHomeArticles, pageNumber } from '../lib/article-list';
+import { ArticlePagination } from '../components/article-pagination';
+import { ArticleThumbnail } from '../components/article-thumbnail';
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
+import { serializeJsonLd } from '../lib/json-ld';
 
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://www.futuroagora.tech';
-
-export const metadata: Metadata = {
-  title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-  description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-  alternates: {
-    canonical: SITE_URL,
-  },
-  openGraph: {
-    title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-    description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-    url: SITE_URL,
-    siteName: 'FuturoAgora.tech',
-    type: 'website',
-    locale: 'pt_BR',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'FuturoAgora.tech — IA, Tecnologia e Ciência do Futuro',
-    description: 'Inteligência Artificial, Tecnologia e Ciência explicados de forma simples para o povo brasileiro.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = websiteMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'FuturoAgora.tech',
+  '@id': ORGANIZATION_ID,
+  name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon-32x32.png`,
+  logo: SITE_LOGO,
   sameAs: [
     'https://x.com/DouglasMarkes1',
     'https://www.facebook.com/share/1HBmFNkcdU/',
@@ -48,63 +27,35 @@ const orgJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'FuturoAgora.tech',
+  name: SITE_NAME,
   url: SITE_URL,
-  publisher: {
-    '@type': 'Organization',
-    name: 'FuturoAgora.tech',
-    logo: `${SITE_URL}/favicon-32x32.png`,
-  },
+  inLanguage: 'pt-BR',
+  publisher: { '@id': ORGANIZATION_ID },
 };
 
-export default async function HomePage({ searchParams }: any) {
-  const selectedCategory = searchParams?.cat;
-
-  let articles = [];
-
-  // Busca unificada no banco de dados para evitar erros de compilação
-  if (selectedCategory) {
-    articles = await db.article.findMany({
-      where: {
-        published: true,
-        category: {
-          contains: selectedCategory,
-          mode: 'insensitive'
-        }
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-  } else {
-    articles = await db.article.findMany({
-      where: {
-        published: true
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-  }
-
-  const featured = articles.find((a) => a.isFeatured) || articles[0];
-  const sideArticles = articles.filter((a) => a.id !== featured?.id).slice(0, 3);
-  
-  // CORREÇÃO DEFINITIVA: Ordenação automática e segura pelos mais vistos do site em tempo real
-  const trendingArticles = [...articles]
-    .sort((a, b) => (b.views || 0) - (a.views || 0))
-    .slice(0, 5);
-
-  // Limita a exibição de recentes na Home a no máximo 6
-  const remainingArticles = articles
-    .filter((a) => a.id !== featured?.id && !sideArticles.some((s) => s.id === a.id))
-    .slice(0, 6);
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[]; page?: string | string[] }> }) {
+  const { cat, page: requestedPage } = await searchParams;
+  const selectedCategory = typeof cat === 'string' ? cat : undefined;
+  const page = pageNumber(requestedPage);
+  const categoryPage = selectedCategory
+    ? await loadArticlePage({ category: { contains: selectedCategory, mode: 'insensitive' } }, page)
+    : null;
+  const { featured, recent, trending: trendingArticles } = selectedCategory
+    ? { featured: undefined, recent: [], trending: [] }
+    : await loadHomeArticles();
+  const otherArticles = recent.filter((article) => article.id !== featured?.id);
+  const sideArticles = otherArticles.slice(0, 3);
+  const remainingArticles = otherArticles.slice(3, 9);
 
   return (
     <div className="page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
       />
       {selectedCategory ? (
         /* VISUALIZAÇÃO DE FILTRO POR CATEGORIA */
@@ -113,29 +64,14 @@ export default async function HomePage({ searchParams }: any) {
             ← Ver todos os destaques (Home)
           </Link>
           <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginTop: '15px', marginBottom: '25px' }}>
-            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({articles.length})
+            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({categoryPage.total})
           </h1>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            {articles.length > 0 ? (
-              articles.map((art) => (
-                <Link key={art.id} href={`/artigo/${art.slug}`} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
-                  {art.imageUrl ? (
-                    <div 
-                      className="art-thumb" 
-                      style={{ 
-                        width: '86px', 
-                        height: '64px', 
-                        borderRadius: '4px', 
-                        backgroundImage: `url(${art.imageUrl})`, 
-                        backgroundSize: 'cover', 
-                        backgroundPosition: 'center', 
-                        flexShrink: 0 
-                      }}
-                    />
-                  ) : (
-                    <div className="art-thumb th2">{art.emoji}</div>
-                  )}
+            {categoryPage.articles.length > 0 ? (
+              categoryPage.articles.map((art) => (
+                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
+                  <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
                   <div className="art-info">
                     <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
@@ -147,6 +83,7 @@ export default async function HomePage({ searchParams }: any) {
               <p style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Nenhum artigo publicado nesta categoria no momento.</p>
             )}
           </div>
+          <ArticlePagination path="/" page={page} total={categoryPage.total} filters={{ cat: selectedCategory }} />
         </div>
       ) : (
         /* VISUALIZAÇÃO PADRÃO DA HOMEPAGE COMPLETA (SEM FILTROS) */
@@ -161,9 +98,10 @@ export default async function HomePage({ searchParams }: any) {
 
           <div className="hero-grid">
             {featured ? (
-              <Link href={`/artigo/${featured.slug}`} className="hero-main">
+              <Link href={`/artigo/${encodeURIComponent(featured.slug)}`} prefetch={false} className="hero-main">
                 {featured.imageUrl ? (
-                  <div className="hero-img" style={{ backgroundImage: `url(${featured.imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                  <div className="hero-img">
+                    <img className="hero-cover" src={featured.imageUrl} alt="" fetchPriority="high" />
                     <div className="hero-tag"><span className="live-pulse"></span>Destaque</div>
                   </div>
                 ) : (
@@ -194,7 +132,7 @@ export default async function HomePage({ searchParams }: any) {
 
             <div className="hero-side">
               {sideArticles.map((art, index) => (
-                <Link key={art.id} href={`/artigo/${art.slug}`} className="side-item">
+                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="side-item">
                   <div className="side-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${index + 2}`}</div>
                   <div className="side-cat">{art.category}</div>
                   <div className="side-title">{art.title}</div>
@@ -215,11 +153,11 @@ export default async function HomePage({ searchParams }: any) {
               </div>
               <div className="trending-box">
                 <div className="trending-hd">
-                  <h2><span className="live-pulse"></span>Mais lidas agora</h2>
+                  <h2><span className="live-pulse"></span>Em alta agora</h2>
                 </div>
                 <div className="trending-row">
                   {trendingArticles.map((art, idx) => (
-                    <Link key={art.id} href={`/artigo/${art.slug}`} className="t-card">
+                    <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="t-card">
                       <div className="t-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${idx + 1}`}</div>
                       <div className="t-cat">{art.category}</div>
                       <div className="t-title">{art.title}</div>
@@ -242,23 +180,8 @@ export default async function HomePage({ searchParams }: any) {
               <div className="col-head">Notícias Recentes <em>•</em></div>
               {remainingArticles.length > 0 ? (
                 remainingArticles.map((art) => (
-                  <Link key={art.id} href={`/artigo/${art.slug}`} className="art-row">
-                    {art.imageUrl ? (
-                      <div 
-                        className="art-thumb" 
-                        style={{ 
-                          width: '86px', 
-                          height: '64px', 
-                          borderRadius: '4px', 
-                          backgroundImage: `url(${art.imageUrl})`, 
-                          backgroundSize: 'cover', 
-                          backgroundPosition: 'center', 
-                          flexShrink: 0 
-                        }}
-                      />
-                    ) : (
-                      <div className="art-thumb th2">{art.emoji}</div>
-                    )}
+                  <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row">
+                    <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
                     
                     <div className="art-info">
                       <div className="art-cat">{art.category}</div>
@@ -279,10 +202,13 @@ export default async function HomePage({ searchParams }: any) {
                 <div className="wid-nl">
                   <h3>📬 NEWSLETTER</h3>
                   <p>Receba as principais notícias de IA e tecnologia todo dia. Grátis.</p>
-                  <form action="https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe" method="POST" target="_blank">
-                    <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" required />
+                  <form action="https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe" method="POST" target="_blank" rel="noopener">
+                    <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" aria-label="E-mail para a newsletter" aria-describedby="newsletter-privacy" required />
                     <button type="submit" className="nl-btn">Quero receber ⚡</button>
                   </form>
+                  <p id="newsletter-privacy" className="newsletter-privacy">
+                    O cadastro é feito pelo MailerLite. Você pode cancelar pelos e-mails. <Link href="/politica-de-privacidade">Política de Privacidade</Link>
+                  </p>
                 </div>
               </div>
 

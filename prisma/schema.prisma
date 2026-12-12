@@ -26,4 +26,37 @@ model Article {
   readTime        String   @default("3 min")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+  publication     ArticlePublication?
+  editorialEdit   ArticleEditorialEdit?
+
+  @@index([published, createdAt(sort: Desc), id])
+}
+
+model ArticleEditorialEdit {
+  articleId String   @id
+  editedAt   DateTime
+  article    Article  @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model ArticlePublication {
+  articleId   String    @id
+  publishedAt DateTime?
+  article     Article   @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([publishedAt])
+}
+
+model AdminSession {
+  id        String   @id @db.Uuid
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model AdminLoginAttempt {
+  key         String   @id
+  attempts    Int
+  windowEnds  DateTime
+
+  @@index([windowEnds])
 }

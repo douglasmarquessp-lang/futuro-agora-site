@@ -1,12 +1,10 @@
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Contato — FuturoAgora.tech',
-  description: 'Fale com a equipe do FuturoAgora.tech. Envie suas dúvidas, sugestões de pauta, propostas comerciais ou feedback.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/contato',
-  },
-};
+export const metadata = websiteMetadata(
+  '/contato',
+  'Contato — FuturoAgora.tech',
+  'Fale com a equipe do FuturoAgora.tech. Envie suas dúvidas, sugestões de pauta, propostas comerciais ou feedback.',
+);
 
 export default function ContatoLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

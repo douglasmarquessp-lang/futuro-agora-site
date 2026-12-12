@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Termos de Uso — FuturoAgora.tech',
-  description: 'Leia os nossos Termos de Uso e entenda as regras, direitos e deveres para navegação e utilização do conteúdo do portal FuturoAgora.tech.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/termos-de-uso',
-  },
-};
+export const metadata = websiteMetadata(
+  '/termos-de-uso',
+  'Termos de Uso — FuturoAgora.tech',
+  'Leia os nossos Termos de Uso e entenda as regras, direitos e deveres para navegação e utilização do conteúdo do portal FuturoAgora.tech.',
+);
 
 export default function TermosDeUsoPage() {
   return (

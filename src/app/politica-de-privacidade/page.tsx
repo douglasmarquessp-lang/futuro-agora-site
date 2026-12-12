@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Metadata } from 'next';
+import { websiteMetadata } from '../../lib/site-seo';
 
-export const metadata: Metadata = {
-  title: 'Política de Privacidade — FuturoAgora.tech',
-  description: 'Leia a nossa Política de Privacidade para entender como o FuturoAgora.tech coleta, protege e trata os seus dados pessoais de acordo com a LGPD.',
-  alternates: {
-    canonical: 'https://www.futuroagora.tech/politica-de-privacidade',
-  },
-};
+export const metadata = websiteMetadata(
+  '/politica-de-privacidade',
+  'Política de Privacidade — FuturoAgora.tech',
+  'Entenda quais dados são usados no FuturoAgora.tech, para que servem e como solicitar informações sobre sua privacidade.',
+);
 
 export default function PoliticaPrivacidadePage() {
   return (
@@ -20,38 +18,22 @@ export default function PoliticaPrivacidadePage() {
       </h1>
       <div style={{ lineHeight: '1.8', fontSize: '1rem', color: 'var(--ink)' }}>
         
+        <p style={{ marginBottom: '15px' }}>Última revisão: dezembro de 2026.</p>
+        <h2 style={{ fontSize: '1.2rem' }}>Dados e finalidades</h2>
+        <ul style={{ paddingLeft: '20px', marginBottom: '15px' }}>
+          <li><strong>Newsletter:</strong> quando você solicita a inscrição pelo portal, seu e-mail é enviado ao MailerLite, que recebe o cadastro e envia as mensagens. Você pode cancelar a inscrição pelo link de descadastro dos e-mails.</li>
+          <li><strong>Contato:</strong> o formulário prepara uma mensagem no seu aplicativo de e-mail. Se você enviá-la, a redação recebe as informações que você incluir para responder ao pedido. Se preferir o WhatsApp, a conversa ocorre nesse serviço.</li>
+          <li><strong>Operação do portal:</strong> a infraestrutura de hospedagem pode processar dados técnicos, como IP e informações do navegador, para atender às requisições. O portal registra um total de visualizações por matéria.</li>
+          <li><strong>Publicidade:</strong> usamos Google AdSense para exibir anúncios. O Google pode processar identificadores, cookies e informações de navegação para veiculação e medição de publicidade, conforme as configurações aplicáveis.</li>
+        </ul>
+        <h2 style={{ fontSize: '1.2rem' }}>Serviços de terceiros</h2>
         <p style={{ marginBottom: '15px' }}>
-          Última atualização: maio de 2026<br />
-          O FuturoAgora.tech respeita a sua privacidade e está comprometido em proteger seus dados pessoais de acordo com a Lei Geral de Proteção de Dados — LGPD (Lei nº 13.709/2018).<br />
-          1. Quais dados coletamos<br />
-          Podemos coletar as seguintes informações:<br />
-          Nome e e-mail quando você se cadastra em nossa newsletter<br />
-          Dados de navegação como páginas visitadas e tempo no site<br />
-          Endereço IP e tipo de navegador<br />
-          Informações fornecidas voluntariamente através de formulários de contato<br />
-          2. Como usamos seus dados<br />
-          Seus dados são utilizados para:<br />
-          Enviar nossa newsletter com as principais notícias<br />
-          Melhorar a experiência de navegação no site<br />
-          Analisar o desempenho do conteúdo publicado<br />
-          Responder suas mensagens e solicitações<br />
-          3. Cookies<br />
-          Utilizamos cookies para melhorar sua experiência. Você pode desativá-los nas configurações do seu navegador. Consulte nossa Política de Cookies para mais detalhes.<br />
-          4. Google AdSense e Analytics<br />
-          Nosso site utiliza o Google AdSense para exibição de anúncios e o Google Analytics para análise de tráfego. Essas ferramentas podem coletar dados conforme a política de privacidade do Google.<br />
-          5. Compartilhamento de dados<br />
-          Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros, exceto quando exigido por lei.<br />
-          6. Seus direitos<br />
-          De acordo com a LGPD você tem direito a:<br />
-          Acessar seus dados pessoais<br />
-          Corrigir dados incorretos<br />
-          Solicitar a exclusão dos seus dados<br />
-          Revogar o consentimento a qualquer momento<br />
-          7. Contato<br />
-          Para exercer seus direitos ou tirar dúvidas sobre privacidade entre em contato:<br />
-          📧 contato@futuroagora.tech
+          Os serviços de hospedagem, inscrição por e-mail e publicidade processam dados para as finalidades acima. Veja as políticas do <a href="https://www.mailerlite.com/legal/privacy-policy">MailerLite</a> e do <a href="https://policies.google.com/privacy?hl=pt-BR">Google</a>. Consulte a <Link href="/politica-de-cookies">Política de Cookies</Link> para conhecer os controles disponíveis.
         </p>
-        
+        <h2 style={{ fontSize: '1.2rem' }}>Direitos e contato</h2>
+        <p style={{ marginBottom: '15px' }}>
+          Para saber como solicitar informações, corrigir dados ou pedir a revogação de consentimento quando aplicável, consulte a <Link href="/lgpd">página sobre a LGPD</Link> ou escreva para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
+        </p>
       </div>
     </div>
   );
