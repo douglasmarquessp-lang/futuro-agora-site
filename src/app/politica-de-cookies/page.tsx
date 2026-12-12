@@ -20,39 +20,26 @@ export default function PoliticaCookiesPage() {
       
       <div style={{ lineHeight: '1.8', fontSize: '1rem', color: 'var(--ink)' }}>
         <p style={{ marginBottom: '15px', fontWeight: 'bold' }}>
-          Última atualização: maio de 2026
+          Última revisão: dezembro de 2026
         </p>
-        
         <p style={{ marginBottom: '15px' }}>
-          <strong>O que são cookies?</strong><br />
-          Cookies são pequenos arquivos de texto armazenados no seu dispositivo quando você visita um site. Eles ajudam o site a funcionar corretamente e a melhorar sua experiência de navegação.
+          Cookies e outras formas de armazenamento permitem a um site ou serviço reconhecer um navegador e guardar informações entre acessos.
         </p>
-        
+        <h2 style={{ fontSize: '1.2rem' }}>Cookies e serviços do portal</h2>
+        <ul style={{ paddingLeft: '20px', marginBottom: '15px' }}>
+          <li><strong>Sessão administrativa:</strong> o painel usa um cookie para manter a sessão de pessoas autorizadas.</li>
+          <li><strong>Publicidade:</strong> o portal carrega o Google AdSense. O Google pode usar cookies, identificadores e dados de navegação para exibir e medir anúncios, conforme as configurações aplicáveis.</li>
+          <li><strong>Serviços externos:</strong> ao abrir o formulário hospedado da newsletter, um link externo ou um conteúdo incorporado, o serviço correspondente pode usar suas próprias tecnologias de armazenamento.</li>
+        </ul>
+        <h2 style={{ fontSize: '1.2rem' }}>Escolhas de privacidade</h2>
         <p style={{ marginBottom: '15px' }}>
-          <strong>Quais cookies utilizamos?</strong><br />
-          • <strong>Cookies essenciais:</strong> Necessários para o funcionamento básico do site. Sem eles, algumas funcionalidades importantes podem não funcionar corretamente.<br />
-          • <strong>Cookies de desempenho:</strong> Coletados de forma anônima para entender como os visitantes interagem com o site, identificando quais páginas são mais acessadas.<br />
-          • <strong>Cookies de publicidade:</strong> Utilizados para exibir anúncios relevantes para você com base nos seus interesses e navegação anterior.<br />
-          • <strong>Cookies de redes sociais:</strong> Gerados pelos botões de compartilhamento e interações de redes sociais parceiras (como Facebook e Instagram).
+          Quando uma escolha de privacidade for apresentada, use os controles exibidos para registrá-la. O portal não interpreta a continuidade da navegação como consentimento.
         </p>
-        
         <p style={{ marginBottom: '15px' }}>
-          <strong>Como desativar os cookies?</strong><br />
-          Você pode desativar ou gerenciar os cookies diretamente nas configurações do seu navegador de preferência:<br />
-          • <strong>Chrome:</strong> Configurações → Privacidade e Segurança → Cookies<br />
-          • <strong>Firefox:</strong> Preferências → Privacidade e Segurança → Cookies<br />
-          • <strong>Safari:</strong> Preferências → Privacidade<br />
-          <em>Nota: Desativar os cookies pode afetar ou limitar algumas funcionalidades interativas do nosso portal.</em>
+          Você pode bloquear ou apagar cookies nas configurações do navegador. Para entender o uso de dados na publicidade, consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa dados de sites parceiros</a> e as <a href="https://myadcenter.google.com/">preferências de anúncios da sua Conta Google</a>.
         </p>
-        
         <p style={{ marginBottom: '15px' }}>
-          <strong>Consentimento</strong><br />
-          Ao continuar navegando no FuturoAgora.tech, você concorda com o uso de cookies conforme descrito nesta política.
-        </p>
-        
-        <p style={{ marginBottom: '15px' }}>
-          <strong>Dúvidas?</strong><br />
-          📧 contato@futuroagora.tech
+          Consulte a <Link href="/politica-de-privacidade">Política de Privacidade</Link> ou envie dúvidas para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
         </p>
       </div>
     </div>
