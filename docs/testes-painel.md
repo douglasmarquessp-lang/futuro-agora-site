@@ -15,4 +15,4 @@ npm run test:admin
 
 Para usar um Chromium já instalado, indique seu executável com `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. A suíte inicia o Next.js em uma porta local, bloqueia requisições externas e remove as matérias sintéticas ao terminar. Use um banco novo para cada execução independente, pois tentativas de login compartilham a cota do banco usado pelo teste.
 
-O roteiro cobre acesso restrito, senha inválida, cookie assinado, campos editoriais, troca de artigo em edição, rascunho privado, alteração de slug, publicação, destaque, tendências, despublicação, exclusão e revogação de sessão após logout.
+O roteiro cobre acesso restrito, senha inválida, cookie assinado, campos editoriais, troca de artigo em edição, rascunho privado, alteração de slug, publicação, destaque, tendências, despublicação, exclusão revogação de sessão após logout, bloqueio sem sessão e limite persistente de login. A regressão integrada também verifica sanitização, metadados, indexação, sitemaps, RSS e páginas públicas. Veja o [registro de validação e lançamento](validacao-lancamento.md).

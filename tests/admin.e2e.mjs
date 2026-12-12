@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { PrismaClient } from '@prisma/client';
 import { chromium } from 'playwright';
+import { checkArticleFeeds } from './seo-checks.mjs';
 
 const database = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid');
 assert.ok(['postgres:', 'postgresql:'].includes(database.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname),
@@ -35,9 +36,10 @@ const db = new PrismaClient();
 const suffix = randomUUID();
 const draftSlug = `e2e-rascunho-${suffix}`;
 const finalSlug = `e2e-ciência-${suffix}`;
+const unauthorizedSlug = `e2e-sem-sessao-${suffix}`;
 const fallbackSlug = `e2e-automático-${suffix}`;
 const draftTitle = `Rascunho de teste ${suffix}`;
-const title = `Matéria de teste ${suffix}`;
+const title = `Matéria & ciência de teste ${suffix}`;
 const fallbackTitle = `Matéria automática ${suffix}`;
 const articlePath = (slug) => `/artigo/${encodeURIComponent(slug)}`;
 let browser;
@@ -52,7 +54,7 @@ const fields = {
   'Tempo de Leitura': '7 min',
   'Meta Descrição para o Google (SEO)': 'Descrição editorial para teste',
   'Resumo / Excerpt (Exibido no site)': 'Resumo editorial de teste',
-  'Conteúdo Principal': '<h2>Pesquisa de teste</h2><p>Texto com <strong>formatação</strong>.</p>',
+  'Conteúdo Principal': '<h2>Pesquisa de teste</h2><p>Texto com <strong>formatação</strong>.</p><img src="/favicon-32x32.png" onerror=""><script>/* texto de teste */</script>',
 };
 
 try {
@@ -64,11 +66,15 @@ try {
   }
   assert.ok(ready, 'Compile a aplicação com o banco descartável antes de executar a suíte.');
 
-  await db.article.create({
+  const oldArticle = await db.article.create({
     data: {
       title: fallbackTitle, slug: fallbackSlug, excerpt: 'Resumo sintético', content: '<p>Texto</p>',
       category: 'Ciência', views: 100, published: true,
     },
+  });
+  await db.articlePublication.update({
+    where: { articleId: oldArticle.id },
+    data: { publishedAt: new Date(Date.now() - 72 * 60 * 60 * 1000) },
   });
 
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
@@ -78,7 +84,9 @@ try {
   admin.setDefaultTimeout(10_000);
   const pressLogin = async (password) => {
     await admin.getByLabel('Senha de Acesso').fill(password);
+    const response = admin.waitForResponse((result) => result.request().method() === 'POST' && result.url().startsWith(origin + '/admin'));
     await admin.getByRole('button', { name: 'Entrar no Painel' }).click();
+    await response;
   };
   const editArticle = async (articleTitle) => {
     await admin.getByText(articleTitle, { exact: true }).locator('..').getByRole('link', { name: 'Editar' }).click();
@@ -132,11 +140,29 @@ try {
   await publicPage.getByText('Por Autora de Teste', { exact: true }).waitFor();
   assert.equal(await publicPage.locator('meta[name=description]').getAttribute('content'), fields['Meta Descrição para o Google (SEO)']);
   assert.ok((await publicPage.locator('meta[property="og:image"]').getAttribute('content')).endsWith(fields['Link da Imagem de Capa (URL)']));
+  const content = publicPage.locator('.article-content');
+  assert.equal(await content.locator('strong').textContent(), 'formatação');
+  assert.equal(await content.locator('script, [onerror]').count(), 0);
+  await checkArticleFeeds({
+    page: publicPage, request: context.request, origin, path: articlePath(finalSlug), oldPath: articlePath(fallbackSlug), title,
+  });
+  console.log('OK sanitização na matéria, metadados, robots.txt, sitemap, News Sitemap e RSS');
   await publicPage.goto(origin);
   assert.equal(await publicPage.locator('.hero-title').textContent(), title);
   assert.equal(await publicPage.locator('.trending-row .t-title').first().textContent(), title);
   assert.ok((await publicPage.locator('.trending-row').textContent()).includes(fallbackTitle));
-  console.log('OK edição de slug, publicação, destaque e prioridade editorial em tendências');
+  const newsletter = publicPage.locator('form[action^="https://assets.mailerlite.com/"]');
+  assert.equal(await newsletter.getAttribute('method'), 'POST');
+  assert.equal(await newsletter.getByRole('textbox', { name: 'E-mail para a newsletter' }).getAttribute('name'), 'fields[email]');
+  assert.equal(await publicPage.locator('script[src*="adsbygoogle.js"]').count(), 1);
+  for (const path of ['/noticias', '/pesquisa?q=Mat%C3%A9ria']) {
+    assert.equal((await publicPage.goto(origin + path)).status(), 200);
+    await publicPage.getByRole('link', { name: new RegExp(suffix) }).first().waitFor();
+  }
+  for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/ads.txt']) {
+    assert.equal((await context.request.get(origin + path)).status(), 200, path);
+  }
+  console.log('OK publicação, destaque, tendências, listagens e integrações na home');
 
   await editArticle(title);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
@@ -149,16 +175,32 @@ try {
   await articleRow(title).waitFor({ state: 'detached' });
   assert.equal(await db.article.findUnique({ where: { slug: finalSlug } }), null);
 
+  const stalePage = await context.newPage();
+  await stalePage.goto(origin + '/admin');
+  for (const [label, value] of Object.entries(fields)) await stalePage.getByLabel(label, { exact: true }).fill(value);
+  await stalePage.getByLabel('Slug (URL amigável)').fill(unauthorizedSlug);
   await admin.getByRole('button', { name: /Sair/ }).click();
   await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
   await context.addCookies([session]);
   await admin.reload();
   await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
-  console.log('OK despublicação, exclusão e revogação da sessão no logout');
+  await stalePage.getByRole('button', { name: /Publicar Artigo/ }).click();
+  await stalePage.getByRole('heading', { name: /Restrito/ }).waitFor();
+  assert.equal(await db.article.findUnique({ where: { slug: unauthorizedSlug } }), null);
+  await context.clearCookies();
+  console.log('OK despublicação, exclusão, revogação e bloqueio de alterações sem sessão');
+
+  for (let attempt = 0; attempt < 8; attempt++) await pressLogin('senha-sintetica-incorreta');
+  assert.equal((await db.adminLoginAttempt.findUnique({ where: { key: 'global' } })).attempts, 10);
+  await pressLogin(adminPassword);
+  await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  assert.ok(!(await context.cookies()).some((cookie) => cookie.name === 'futuro_admin_session'));
+  assert.equal((await db.adminLoginAttempt.findUnique({ where: { key: 'global' } })).attempts, 10);
+  console.log('OK cota persistente bloqueia login depois de dez tentativas');
 } finally {
   try {
     await browser?.close();
-    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug] } } });
+    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug, unauthorizedSlug] } } });
   } finally {
     await db.$disconnect();
     next.kill();
