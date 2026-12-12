@@ -1,6 +1,6 @@
 import './globals.css';
 import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
-import { db } from '../lib/db';
+import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 
@@ -36,11 +36,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const tickerArticles = await db.article.findMany({
-    where: { published: true },
-    take: 5,
-    orderBy: { createdAt: 'desc' },
-  }).catch(() => []);
+  const tickerArticles = await loadTickerArticles().catch(() => []);
 
   const tickerItems = tickerArticles.length > 0 
     ? tickerArticles.map(a => a.title)

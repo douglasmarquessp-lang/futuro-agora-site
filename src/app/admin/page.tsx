@@ -1,9 +1,10 @@
 import { db } from '../../lib/db';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getAdminSession, loginAdmin, logoutAdmin, requireAdminSession } from '../../lib/admin-auth';
 import { articleId, readArticleForm } from '../../lib/admin-article-form';
+import { ARTICLE_LIST_TAG } from '../../lib/article-list';
 import { Prisma } from '@prisma/client';
 
 // Configuração de metadados para noindex/nofollow na rota admin
@@ -28,6 +29,7 @@ async function logoutAction() {
 }
 
 function refreshArticles() {
+  updateTag(ARTICLE_LIST_TAG);
   revalidatePath('/');
   revalidatePath('/admin');
   revalidatePath('/noticias');
@@ -104,7 +106,8 @@ export default async function AdminPage({ searchParams }: {
   }
 
   const articles = await db.article.findMany({
-    orderBy: { createdAt: 'desc' },
+    orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+    select: { id: true, category: true, title: true, published: true, views: true, shares: true },
   });
 
   const editId = typeof id === 'string' && id.length <= 128 && !id.includes('\0') ? id : undefined;

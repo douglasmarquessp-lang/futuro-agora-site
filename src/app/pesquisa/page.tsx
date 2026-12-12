@@ -1,4 +1,6 @@
-import { db } from '../../lib/db';
+import { loadArticlePage, pageNumber } from '../../lib/article-list';
+import { ArticlePagination } from '../../components/article-pagination';
+import { ArticleThumbnail } from '../../components/article-thumbnail';
 import Link from 'next/link';
 
 export const metadata = {
@@ -6,25 +8,16 @@ export const metadata = {
   robots: { index: false, follow: true },
 };
 
-export default async function PesquisaPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const { q } = await searchParams;
-  const query = typeof q === 'string' ? q : '';
-  
-  let articles = [];
-  if (query) {
-    articles = await db.article.findMany({
-      where: {
-        published: true,
-        OR: [
-          { title: { contains: query, mode: 'insensitive' } },
-          { excerpt: { contains: query, mode: 'insensitive' } },
-          { content: { contains: query, mode: 'insensitive' } },
-          { category: { contains: query, mode: 'insensitive' } }
-        ]
-      },
-      orderBy: { createdAt: 'desc' }
-    }).catch(() => []);
-  }
+export default async function PesquisaPage({ searchParams }: {
+  searchParams: Promise<{ q?: string | string[]; page?: string | string[] }>;
+}) {
+  const { q, page: requestedPage } = await searchParams;
+  const query = typeof q === 'string' ? q.trim().slice(0, 200) : '';
+  const page = pageNumber(requestedPage);
+  const contains = { contains: query, mode: 'insensitive' } as const;
+  const { articles, total } = query
+    ? await loadArticlePage({ OR: [{ title: contains }, { excerpt: contains }, { content: contains }, { category: contains }] }, page)
+    : { articles: [], total: 0 };
 
   return (
     <div className="page" style={{ marginTop: '40px', marginBottom: '40px' }}>
@@ -43,6 +36,7 @@ export default async function PesquisaPage({ searchParams }: { searchParams: Pro
           name="q" 
           placeholder="O que você está procurando?" 
           defaultValue={query}
+          maxLength={200}
           className="form-input"
           style={{ flex: 1 }}
           required
@@ -52,30 +46,15 @@ export default async function PesquisaPage({ searchParams }: { searchParams: Pro
 
       {query && (
         <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '20px' }}>
-          Resultados para: <span style={{ color: 'var(--red)' }}>"{query}"</span> ({articles.length})
+          Resultados para: <span style={{ color: 'var(--red)' }}>"{query}"</span> ({total})
         </h3>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         {articles.length > 0 ? (
-          articles.map((art: any) => (
-            <Link key={art.id} href={`/artigo/${art.slug}`} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
-              {art.imageUrl ? (
-                <div 
-                  className="art-thumb" 
-                  style={{ 
-                    width: '86px', 
-                    height: '64px', 
-                    borderRadius: '4px', 
-                    backgroundImage: `url(${art.imageUrl})`, 
-                    backgroundSize: 'cover', 
-                    backgroundPosition: 'center', 
-                    flexShrink: 0 
-                  }}
-                />
-              ) : (
-                <div className="art-thumb th2">{art.emoji}</div>
-              )}
+          articles.map((art) => (
+            <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
+              <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
               
               <div className="art-info">
                 <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>
@@ -94,6 +73,7 @@ export default async function PesquisaPage({ searchParams }: { searchParams: Pro
           <p style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Digite um termo de pesquisa acima para começar.</p>
         )}
       </div>
+      {query && <ArticlePagination path="/pesquisa" page={page} total={total} filters={{ q: query }} />}
     </div>
   );
 }

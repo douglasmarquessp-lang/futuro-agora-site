@@ -1,4 +1,6 @@
-import { db } from '../lib/db';
+import { loadArticlePage, loadHomeArticles, pageNumber } from '../lib/article-list';
+import { ArticlePagination } from '../components/article-pagination';
+import { ArticleThumbnail } from '../components/article-thumbnail';
 import Link from 'next/link';
 import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
@@ -31,45 +33,19 @@ const websiteJsonLd = {
   publisher: { '@id': ORGANIZATION_ID },
 };
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[] }> }) {
-  const { cat } = await searchParams;
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[]; page?: string | string[] }> }) {
+  const { cat, page: requestedPage } = await searchParams;
   const selectedCategory = typeof cat === 'string' ? cat : undefined;
-
-  let articles = [];
-
-  // Busca unificada no banco de dados para evitar erros de compilação
-  if (selectedCategory) {
-    articles = await db.article.findMany({
-      where: {
-        published: true,
-        category: {
-          contains: selectedCategory,
-          mode: 'insensitive'
-        }
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-  } else {
-    articles = await db.article.findMany({
-      where: {
-        published: true
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-  }
-
-  const featured = articles.find((a) => a.isFeatured) || articles[0];
-  const sideArticles = articles.filter((a) => a.id !== featured?.id).slice(0, 3);
-  
-  // CORREÇÃO DEFINITIVA: Ordenação automática e segura pelos mais vistos do site em tempo real
-  const trendingArticles = [...articles]
-    .sort((a, b) => (b.views || 0) - (a.views || 0))
-    .slice(0, 5);
-
-  // Limita a exibição de recentes na Home a no máximo 6
-  const remainingArticles = articles
-    .filter((a) => a.id !== featured?.id && !sideArticles.some((s) => s.id === a.id))
-    .slice(0, 6);
+  const page = pageNumber(requestedPage);
+  const categoryPage = selectedCategory
+    ? await loadArticlePage({ category: { contains: selectedCategory, mode: 'insensitive' } }, page)
+    : null;
+  const { featured, recent, trending: trendingArticles } = selectedCategory
+    ? { featured: undefined, recent: [], trending: [] }
+    : await loadHomeArticles();
+  const otherArticles = recent.filter((article) => article.id !== featured?.id);
+  const sideArticles = otherArticles.slice(0, 3);
+  const remainingArticles = otherArticles.slice(3, 9);
 
   return (
     <div className="page">
@@ -88,29 +64,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             ← Ver todos os destaques (Home)
           </Link>
           <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginTop: '15px', marginBottom: '25px' }}>
-            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({articles.length})
+            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({categoryPage.total})
           </h1>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            {articles.length > 0 ? (
-              articles.map((art) => (
-                <Link key={art.id} href={`/artigo/${art.slug}`} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
-                  {art.imageUrl ? (
-                    <div 
-                      className="art-thumb" 
-                      style={{ 
-                        width: '86px', 
-                        height: '64px', 
-                        borderRadius: '4px', 
-                        backgroundImage: `url(${art.imageUrl})`, 
-                        backgroundSize: 'cover', 
-                        backgroundPosition: 'center', 
-                        flexShrink: 0 
-                      }}
-                    />
-                  ) : (
-                    <div className="art-thumb th2">{art.emoji}</div>
-                  )}
+            {categoryPage.articles.length > 0 ? (
+              categoryPage.articles.map((art) => (
+                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
+                  <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
                   <div className="art-info">
                     <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
@@ -122,6 +83,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <p style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Nenhum artigo publicado nesta categoria no momento.</p>
             )}
           </div>
+          <ArticlePagination path="/" page={page} total={categoryPage.total} filters={{ cat: selectedCategory }} />
         </div>
       ) : (
         /* VISUALIZAÇÃO PADRÃO DA HOMEPAGE COMPLETA (SEM FILTROS) */
@@ -136,9 +98,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
           <div className="hero-grid">
             {featured ? (
-              <Link href={`/artigo/${featured.slug}`} className="hero-main">
+              <Link href={`/artigo/${encodeURIComponent(featured.slug)}`} prefetch={false} className="hero-main">
                 {featured.imageUrl ? (
-                  <div className="hero-img" style={{ backgroundImage: `url(${featured.imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                  <div className="hero-img">
+                    <img className="hero-cover" src={featured.imageUrl} alt="" fetchPriority="high" />
                     <div className="hero-tag"><span className="live-pulse"></span>Destaque</div>
                   </div>
                 ) : (
@@ -169,7 +132,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
             <div className="hero-side">
               {sideArticles.map((art, index) => (
-                <Link key={art.id} href={`/artigo/${art.slug}`} className="side-item">
+                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="side-item">
                   <div className="side-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${index + 2}`}</div>
                   <div className="side-cat">{art.category}</div>
                   <div className="side-title">{art.title}</div>
@@ -194,7 +157,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 </div>
                 <div className="trending-row">
                   {trendingArticles.map((art, idx) => (
-                    <Link key={art.id} href={`/artigo/${art.slug}`} className="t-card">
+                    <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="t-card">
                       <div className="t-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${idx + 1}`}</div>
                       <div className="t-cat">{art.category}</div>
                       <div className="t-title">{art.title}</div>
@@ -217,23 +180,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <div className="col-head">Notícias Recentes <em>•</em></div>
               {remainingArticles.length > 0 ? (
                 remainingArticles.map((art) => (
-                  <Link key={art.id} href={`/artigo/${art.slug}`} className="art-row">
-                    {art.imageUrl ? (
-                      <div 
-                        className="art-thumb" 
-                        style={{ 
-                          width: '86px', 
-                          height: '64px', 
-                          borderRadius: '4px', 
-                          backgroundImage: `url(${art.imageUrl})`, 
-                          backgroundSize: 'cover', 
-                          backgroundPosition: 'center', 
-                          flexShrink: 0 
-                        }}
-                      />
-                    ) : (
-                      <div className="art-thumb th2">{art.emoji}</div>
-                    )}
+                  <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row">
+                    <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
                     
                     <div className="art-info">
                       <div className="art-cat">{art.category}</div>
