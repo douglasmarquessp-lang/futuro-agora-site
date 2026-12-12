@@ -13,7 +13,7 @@ O contador faz uma atualização atômica em `views` e mantém `Article.updatedA
 
 ## Consultas e cache
 
-- A home consulta apenas o destaque, as dez matérias recentes e as cinco mais vistas. O ticker lê apenas cinco títulos. As duas consultas de apresentação são compartilhadas em cache com revalidação a cada 20 segundos e invalidadas nas operações do painel.
+- A home consulta apenas o destaque, as dez matérias recentes e até cinco matérias em alta, com prioridade editorial e ordenação por visualizações em cada grupo. O ticker lê apenas cinco títulos. As duas consultas de apresentação são compartilhadas em cache com revalidação a cada 20 segundos e invalidadas nas operações do painel.
 - Notícias, categorias e pesquisa carregam 24 cartões por página, com ordenação estável por criação e ID. Os cartões deixam de carregar o corpo dos artigos. O índice planejado atende o filtro de publicação e a ordenação recente. Use `EXPLAIN (ANALYZE, BUFFERS)` em dados representativos para revisar seletividade, custo da contagem e páginas profundas.
 - A busca preserva a correspondência por trecho no título, resumo, conteúdo e categoria. Um índice BTREE comum não acelera o padrão `ILIKE '%termo%'`. Considere `pg_trgm` ou busca textual após medir a frequência e latência das consultas. Um índice sobre `views` aumentaria o custo de cada visualização e ficou pendente de medição.
 - As miniaturas são carregadas sob demanda, com espaço reservado. A imagem do destaque recebe prioridade. As URLs de imagens mantêm a origem cadastrada pela redação. Compressão e tamanhos responsivos dependem das origens das capas.

@@ -48,7 +48,7 @@ export const loadHomeArticles = unstable_cache(async () => {
       select: { ...cardFields, excerpt: true },
     }),
     db.article.findMany({
-      where: published, orderBy: [{ views: 'desc' }, ...recentOrder], take: 5,
+      where: published, orderBy: [{ isTrending: 'desc' }, { views: 'desc' }, ...recentOrder], take: 5,
       select: { id: true, slug: true, title: true, category: true, views: true },
     }),
   ]);

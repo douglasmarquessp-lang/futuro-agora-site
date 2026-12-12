@@ -153,7 +153,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </div>
               <div className="trending-box">
                 <div className="trending-hd">
-                  <h2><span className="live-pulse"></span>Mais lidas agora</h2>
+                  <h2><span className="live-pulse"></span>Em alta agora</h2>
                 </div>
                 <div className="trending-row">
                   {trendingArticles.map((art, idx) => (

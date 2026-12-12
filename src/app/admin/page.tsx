@@ -96,8 +96,8 @@ export default async function AdminPage({ searchParams }: {
         }
         <form action={loginAction} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           <div className="form-group" style={{ marginBottom: 0 }}>
-            <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Senha de Acesso</label>
-            <input type="password" name="password" className="form-input" placeholder="Digite a chave mestre" required />
+            <label htmlFor="admin-password" style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Senha de Acesso</label>
+            <input id="admin-password" type="password" name="password" autoComplete="current-password" className="form-input" placeholder="Digite a chave mestre" required />
           </div>
           <button type="submit" className="admin-btn" style={{ width: '100%', marginTop: '10px' }}>Entrar no Painel</button>
         </form>
@@ -142,57 +142,57 @@ export default async function AdminPage({ searchParams }: {
           {
             typeof erro === 'string' && articleErrors.has(erro) && <p role="alert">{articleErrors.get(erro)}</p>
           }
-          <form action={saveArticleAction}>
+          <form key={editArticle?.id ?? 'novo'} action={saveArticleAction}>
             <input type="hidden" name="id" value={editArticle?.id || ''} />
 
             <div className="form-group">
-              <label>Título do Artigo</label>
-              <input type="text" name="title" className="form-input" defaultValue={editArticle?.title || ''} required />
+              <label htmlFor="article-title">Título do Artigo</label>
+              <input id="article-title" type="text" name="title" className="form-input" defaultValue={editArticle?.title || ''} required />
             </div>
 
             <div className="form-group">
-              <label>Slug (URL amigável)</label>
-              <input type="text" name="slug" className="form-input" placeholder="ex: google-lanca-ia" defaultValue={editArticle?.slug || ''} required />
+              <label htmlFor="article-slug">Slug (URL amigável)</label>
+              <input id="article-slug" type="text" name="slug" className="form-input" placeholder="ex: google-lanca-ia" defaultValue={editArticle?.slug || ''} required />
             </div>
 
             <div className="form-group">
-              <label>Autor do Artigo</label>
-              <input type="text" name="authorName" className="form-input" placeholder="ex: Douglas Marques" defaultValue={editArticle?.authorName || 'Douglas Marques'} />
+              <label htmlFor="article-authorName">Autor do Artigo</label>
+              <input id="article-authorName" type="text" name="authorName" className="form-input" placeholder="ex: Douglas Marques" defaultValue={editArticle?.authorName || 'Douglas Marques'} />
             </div>
 
             <div className="form-group">
-              <label>Categoria</label>
-              <input type="text" name="category" className="form-input" placeholder="ex: Inteligência Artificial" defaultValue={editArticle?.category || ''} required />
+              <label htmlFor="article-category">Categoria</label>
+              <input id="article-category" type="text" name="category" className="form-input" placeholder="ex: Inteligência Artificial" defaultValue={editArticle?.category || ''} required />
             </div>
 
             <div className="form-group">
-              <label>Emoji de Identificação</label>
-              <input type="text" name="emoji" className="form-input" placeholder="ex: 🤖" defaultValue={editArticle?.emoji || '⚡'} required />
+              <label htmlFor="article-emoji">Emoji de Identificação</label>
+              <input id="article-emoji" type="text" name="emoji" className="form-input" placeholder="ex: 🤖" defaultValue={editArticle?.emoji || '⚡'} required />
             </div>
 
             <div className="form-group">
-              <label>Link da Imagem de Capa (URL)</label>
-              <input type="text" name="imageUrl" className="form-input" placeholder="ex: https://site.com/foto.jpg" defaultValue={editArticle?.imageUrl || ''} />
+              <label htmlFor="article-imageUrl">Link da Imagem de Capa (URL)</label>
+              <input id="article-imageUrl" type="text" name="imageUrl" className="form-input" placeholder="ex: https://site.com/foto.jpg" defaultValue={editArticle?.imageUrl || ''} />
             </div>
 
             <div className="form-group">
-              <label>Tempo de Leitura</label>
-              <input type="text" name="readTime" className="form-input" placeholder="ex: 4 min" defaultValue={editArticle?.readTime || '3 min'} required />
+              <label htmlFor="article-readTime">Tempo de Leitura</label>
+              <input id="article-readTime" type="text" name="readTime" className="form-input" placeholder="ex: 4 min" defaultValue={editArticle?.readTime || '3 min'} required />
             </div>
 
             <div className="form-group">
-              <label>Meta Descrição para o Google (SEO)</label>
-              <input type="text" name="metaDescription" className="form-input" placeholder="Resumo de até 160 caracteres para o Google" defaultValue={editArticle?.metaDescription || ''} />
+              <label htmlFor="article-metaDescription">Meta Descrição para o Google (SEO)</label>
+              <input id="article-metaDescription" type="text" name="metaDescription" className="form-input" placeholder="Resumo de até 160 caracteres para o Google" defaultValue={editArticle?.metaDescription || ''} />
             </div>
 
             <div className="form-group">
-              <label>Resumo / Excerpt (Exibido no site)</label>
-              <input type="text" name="excerpt" className="form-input" defaultValue={editArticle?.excerpt || ''} required />
+              <label htmlFor="article-excerpt">Resumo / Excerpt (Exibido no site)</label>
+              <input id="article-excerpt" type="text" name="excerpt" className="form-input" defaultValue={editArticle?.excerpt || ''} required />
             </div>
 
             <div className="form-group">
-              <label>Conteúdo Principal</label>
-              <textarea name="content" className="form-input" rows={10} defaultValue={editArticle?.content || ''} required></textarea>
+              <label htmlFor="article-content">Conteúdo Principal</label>
+              <textarea id="article-content" name="content" className="form-input" rows={10} defaultValue={editArticle?.content || ''} required></textarea>
             </div>
 
             <div className="form-group" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
