@@ -7,7 +7,8 @@
     "build": "prisma generate && next build --webpack",
     "start": "next start",
     "postinstall": "prisma generate",
-    "test": "node tests/security.test.mjs"
+    "test": "node tests/security.test.mjs",
+    "test:admin": "node tests/admin.e2e.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",
@@ -20,9 +21,10 @@
     "@types/node": "^20.11.24",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/sanitize-html": "^2.16.0",
+    "playwright": "^1.66.0",
     "prisma": "^5.10.0",
-    "typescript": "^5.3.3",
-    "@types/sanitize-html": "^2.16.0"
+    "typescript": "^5.3.3"
   },
   "engines": {
     "node": ">=22.18.0"
