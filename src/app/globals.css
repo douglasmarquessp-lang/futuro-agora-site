@@ -974,6 +974,16 @@ nav {
   font-weight: 300;
 }
 
+.wid-nl .newsletter-privacy {
+  margin: 12px 0 0;
+  color: var(--paper);
+}
+
+.newsletter-privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .nl-in {
   width: 100%;
   background: rgba(245,243,239,.08);
