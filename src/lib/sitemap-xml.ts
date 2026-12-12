@@ -13,17 +13,21 @@ const indexablePaths = [
   '/lgpd',
 ];
 
-export async function sitemapResponse(loadPublishedArticles: () => Promise<{ slug: string }[]>) {
-  let articles: { slug: string }[];
+type SitemapArticle = { slug: string; lastModified?: Date | null };
+
+export async function sitemapResponse(loadPublishedArticles: () => Promise<SitemapArticle[]>) {
+  let articles: SitemapArticle[];
   try {
     articles = await loadPublishedArticles();
   } catch {
     return xmlUnavailable('Sitemap temporariamente indisponível.');
   }
 
-  const urls = [...indexablePaths.map((path) => new URL(path, SITE_URL).href), ...articles.map(({ slug }) => articleUrl(slug))];
-  // O updatedAt também muda com as visualizações. O sitemap omite lastmod
-  // até que haja uma data editorial confiável.
-  const entries = urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n');
+  const publicEntries: { url: string; lastModified?: Date | null }[] = indexablePaths.map((path) => ({ url: new URL(path, SITE_URL).href }));
+  const articleEntries = articles.map(({ slug, lastModified }) => ({ url: articleUrl(slug), lastModified }));
+  const entries = [...publicEntries, ...articleEntries].map(({ url, lastModified }) => {
+    const date = lastModified ? `<lastmod>${lastModified.toISOString()}</lastmod>` : '';
+    return `  <url><loc>${escapeXml(url)}</loc>${date}</url>`;
+  }).join('\n');
   return xmlResponse(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`);
 }

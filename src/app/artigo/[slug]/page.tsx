@@ -5,10 +5,10 @@ import { Metadata } from 'next';
 import { cache } from 'react';
 import { articleUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
-import { getArticlePublicationDate } from '../../../lib/article-publication';
+import { getArticleEditorialDates, recordArticleView } from '../../../lib/article-editorial';
 import { serializeJsonLd } from '../../../lib/json-ld';
 
-export const revalidate = 10;
+export const dynamic = 'force-dynamic';
 
 function formatArticleContent(content: string, articleTitle: string): string {
   // 1. Processar tags <img> para garantir alt descritivo
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
-  const publishedAt = await getArticlePublicationDate(article.id);
+  const { publishedAt, editedAt } = await getArticleEditorialDates(article.id);
   const title = `${article.title} — FuturoAgora.tech`;
   const description = article.metaDescription || article.excerpt || '';
   const url = articleUrl(article.slug);
@@ -99,6 +99,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       url,
       type: 'article',
       publishedTime: publishedAt?.toISOString(),
+      modifiedTime: editedAt?.toISOString(),
       siteName: SITE_NAME,
       locale: 'pt_BR',
       authors: [article.authorName?.trim() || SITE_NAME],
@@ -151,7 +152,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const publishedAt = await getArticlePublicationDate(article.id);
+  const { publishedAt, editedAt } = await getArticleEditorialDates(article.id);
   const displayDate = publishedAt ?? article.createdAt;
   const dateLabel = publishedAt ? 'Publicado em' : 'Registrado em';
   const dateText = displayDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
@@ -159,17 +160,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const authorName = byline || SITE_NAME;
   const author: AuthorProfile = AUTHOR_PROFILES.get(authorName) || { name: authorName };
 
-  // Incrementa visualização de forma assíncrona e segura
-  await db.article.update({
-    where: { id: article.id, published: true },
-    data: { views: { increment: 1 } },
-  }).catch(() => {});
-
-  const recent = await db.article.findMany({
-    where: { NOT: { id: article.id }, published: true },
-    take: 3,
-    orderBy: { createdAt: 'desc' },
-  });
+  const [views, recent] = await Promise.all([
+    recordArticleView(article.id).catch(() => undefined),
+    db.article.findMany({
+      where: { id: { not: article.id }, published: true },
+      select: { id: true, slug: true, title: true, category: true },
+      take: 3,
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+    }),
+  ]);
 
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
   const canonicalUrl = articleUrl(article.slug);
@@ -184,6 +183,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ...(cover ? { image: [cover] } : {}),
     'inLanguage': 'pt-BR',
     ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
+    ...(editedAt ? { dateModified: editedAt.toISOString() } : {}),
     author: byline
       ? { '@type': 'Person', name: byline, ...(author.aboutUrl ? { url: `${SITE_URL}${author.aboutUrl}` } : {}) }
       : { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
@@ -327,7 +327,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div>✍️ Autor: {authorName}</div>
               <div>📅 {dateLabel}: {dateText}</div>
-              <div>👁️ Visualizações: {article.views + 1}</div>
+              {editedAt && <div>🔄 Atualizado em: <time dateTime={editedAt.toISOString()}>{editedAt.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</time></div>}
+              <div>👁️ Visualizações: {views ?? article.views}</div>
               <div>⏱️ Tempo de leitura: {article.readTime}</div>
             </div>
           </div>
@@ -336,7 +337,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className="wid-head" style={{ fontFamily: 'var(--font-bebas)' }}>Artigos sugeridos</div>
             <div className="wid-body">
               {recent.map((rec) => (
-                <Link href={`/artigo/${rec.slug}`} key={rec.id} style={{ display: 'block', padding: '10px 0', borderBottom: '1px solid var(--border)', textDecoration: 'none', color: 'inherit' }}>
+                <Link href={`/artigo/${encodeURIComponent(rec.slug)}`} prefetch={false} key={rec.id} style={{ display: 'block', padding: '10px 0', borderBottom: '1px solid var(--border)', textDecoration: 'none', color: 'inherit' }}>
                   <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{rec.category}</span>
                   <p style={{ fontSize: '0.85rem', fontWeight: 700, margin: '2px 0 0 0' }}>{rec.title}</p>
                 </Link>
