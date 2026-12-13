@@ -1,5 +1,6 @@
 import { db } from '../../../lib/db';
-import { notFound } from 'next/navigation';
+import { getArticleCms, relatedArticles, resolveArticleRedirect } from '../../../lib/article-cms';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { cache } from 'react';
@@ -79,12 +80,12 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
-  const { publishedAt, editedAt } = await getArticleEditorialDates(article.id);
-  const title = `${article.title} — FuturoAgora.tech`;
+  const [{ publishedAt, editedAt }, cms] = await Promise.all([getArticleEditorialDates(article.id), getArticleCms(article.id)]);
+  const title = cms?.seoTitle || `${article.title} — FuturoAgora.tech`;
   const description = article.metaDescription || article.excerpt || '';
   const url = articleUrl(article.slug);
   const cover = socialImage(article.imageUrl);
-  const images = [{ url: cover || SITE_LOGO, alt: cover ? article.title : SITE_NAME }];
+  const images = [{ url: cover || SITE_LOGO, alt: cover ? cms?.imageAlt || article.title : SITE_NAME }];
 
   return {
     title,
@@ -149,10 +150,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = await findPublishedArticle(slug);
 
   if (!article) {
+    let target = await resolveArticleRedirect(slug);
+    if (!target && slug.includes('%')) {
+      let decoded = slug;
+      try { decoded = decodeURIComponent(slug); } catch { /* Slug legado com porcentagem literal. */ }
+      if (decoded !== slug) target = await resolveArticleRedirect(decoded);
+    }
+    if (target) permanentRedirect(articleUrl(target));
     notFound();
   }
 
-  const { publishedAt, editedAt } = await getArticleEditorialDates(article.id);
+  const [{ publishedAt, editedAt }, cms] = await Promise.all([getArticleEditorialDates(article.id), getArticleCms(article.id)]);
   const displayDate = publishedAt ?? article.createdAt;
   const dateLabel = publishedAt ? 'Publicado em' : 'Registrado em';
   const dateText = displayDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
@@ -162,12 +170,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const [views, recent] = await Promise.all([
     recordArticleView(article.id).catch(() => undefined),
-    db.article.findMany({
-      where: { id: { not: article.id }, published: true },
-      select: { id: true, slug: true, title: true, category: true },
-      take: 3,
-      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-    }),
+    relatedArticles(article, cms?.tags ?? []),
   ]);
 
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
@@ -228,6 +231,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ],
   };
 
+  const displayCover = cover && Boolean(cms?.imageAlt || cms?.caption || cms?.credit);
+
   return (
     <div className="page" style={{ marginTop: '30px' }}>
       {/* Script JSON-LD Structured Data */}
@@ -269,6 +274,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <p className="article-excerpt" style={{ fontFamily: 'var(--font-lora)', fontStyle: 'italic', color: 'var(--muted)', marginBottom: '30px', borderLeft: '3px solid var(--red)', paddingLeft: '15px' }}>
             {article.excerpt}
           </p>
+
+          {displayCover && <figure className="cms-article-cover">
+            <img src={article.imageUrl} alt={cms?.imageAlt ?? article.title} decoding="async" />
+            {(cms?.caption || cms?.credit) && <figcaption>{[cms.caption, cms.credit && `Crédito: ${cms.credit}`].filter(Boolean).join(' · ')}</figcaption>}
+          </figure>}
+          {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (
+            <Link key={tag} href={`/pesquisa?q=${encodeURIComponent(tag)}`}>{tag}</Link>
+          ))}</p>}
 
           <div
             className="article-content"
