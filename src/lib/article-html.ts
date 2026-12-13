@@ -7,7 +7,7 @@ const color = /^(?:#[\da-f]{3,8}|[a-z]+|rgba?\([\d.,%\s]+\)|var\(--[a-z-]+\))$/i
 
 export function sanitizeArticleHtml(html: string) {
   return sanitizeHtml(html, {
-    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'del', 'ins', 'mark', 'sup', 'sub', 'details', 'summary', 'iframe'],
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'del', 'ins', 'mark', 'sup', 'sub', 'details', 'summary', 'iframe', 'u'],
     allowedAttributes: {
       '*': ['class', 'style', 'lang', 'dir', 'title'],
       a: ['href', 'target', 'rel'],
@@ -36,6 +36,8 @@ export function sanitizeArticleHtml(html: string) {
     allowedIframeHostnames: ['www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'],
     allowIframeRelativeUrls: false,
     transformTags: {
+      h1: 'h2',
+      img: (tagName, attribs) => ({ tagName, attribs: { loading: 'lazy', decoding: 'async', ...attribs } }),
       a(tagName, attribs) {
         try {
           const url = new URL(attribs.href);
