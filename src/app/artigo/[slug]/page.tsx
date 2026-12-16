@@ -1,3 +1,4 @@
+import { EditorialAds } from '../../../components/editorial-ads';
 import { db } from '../../../lib/db';
 import { getArticleCms, relatedArticles, resolveArticleRedirect } from '../../../lib/article-cms';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -235,6 +236,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
+      <EditorialAds />
       {/* Script JSON-LD Structured Data */}
       <script
         type="application/ld+json"

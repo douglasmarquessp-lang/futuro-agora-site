@@ -57,7 +57,6 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>
       <body style={{ fontFamily: 'var(--font-jakarta)' }}>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9706420346764793" crossOrigin="anonymous"></script>
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
         <div className="topbar">
@@ -100,9 +99,9 @@ export default async function RootLayout({
             </ul>
 
             <div className="nav-right">
-              <Link href="/pesquisa" className="btn-srch" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+              <a href="/pesquisa" aria-label="Pesquisar" className="btn-srch" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
                 🔍
-              </Link>
+              </a>
               <a href={newsletterUrl} target="_blank" className="btn-nl" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 Newsletter
               </a>
@@ -159,19 +158,19 @@ export default async function RootLayout({
             <div className="fc">
               <div className="f-col-ttl">Site</div>
               <ul className="f-links">
-                <li><Link href="/sobre-nos">Sobre nós</Link></li>
-                <li><Link href="/contato">Contato</Link></li>
+                <li><a href="/sobre-nos">Sobre nós</a></li>
+                <li><a href="/contato">Contato</a></li>
                 <li><a href={newsletterUrl} target="_blank">Newsletter</a></li>
-                <li><Link href="/anuncie-aqui">Anuncie aqui</Link></li>
+                <li><a href="/anuncie-aqui">Anuncie aqui</a></li>
               </ul>
             </div>
             <div className="fc">
               <div className="f-col-ttl">Legal</div>
               <ul className="f-links">
-                <li><Link href="/politica-de-privacidade">Política de Privacidade</Link></li>
-                <li><Link href="/termos-de-uso">Termos de Uso</Link></li>
-                <li><Link href="/politica-de-cookies">Política de Cookies</Link></li>
-                <li><Link href="/lgpd">LGPD</Link></li>
+                <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+                <li><a href="/termos-de-uso">Termos de Uso</a></li>
+                <li><a href="/politica-de-cookies">Política de Cookies</a></li>
+                <li><a href="/lgpd">LGPD</a></li>
               </ul>
             </div>
           </div>

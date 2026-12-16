@@ -187,6 +187,9 @@ try {
   await publicPage.getByText('Por Autora de Teste', { exact: true }).waitFor();
   assert.equal(await publicPage.locator('meta[name=description]').getAttribute('content'), fields['Meta Descrição para o Google (SEO)']);
   assert.ok((await publicPage.locator('meta[property="og:image"]').getAttribute('content')).endsWith(fields['Link da Imagem de Capa (URL)']));
+  const adScript = 'script[src*="adsbygoogle.js"]';
+  assert.equal(await publicPage.locator(adScript).count(), 1);
+  assert.equal(await admin.locator(adScript).count(), 0);
   const content = publicPage.locator('.article-content');
   assert.equal(await content.locator('strong').textContent(), 'formatação');
   assert.equal(await content.locator('script, [onerror]').count(), 0);
@@ -201,13 +204,20 @@ try {
   const newsletter = publicPage.locator('form[action^="https://assets.mailerlite.com/"]');
   assert.equal(await newsletter.getAttribute('method'), 'POST');
   assert.equal(await newsletter.getByRole('textbox', { name: 'E-mail para a newsletter' }).getAttribute('name'), 'fields[email]');
-  assert.equal(await publicPage.locator('script[src*="adsbygoogle.js"]').count(), 1);
+  assert.equal(await publicPage.locator(adScript).count(), 1);
+  assert.equal(await publicPage.getByText('Mais compartilhadas', { exact: false }).count(), 0);
+  await publicPage.getByRole('link', { name: 'Pesquisar' }).click();
+  await publicPage.waitForURL('**/pesquisa');
+  assert.equal(await publicPage.locator(adScript).count(), 0);
   for (const path of ['/noticias', '/pesquisa?q=Mat%C3%A9ria']) {
     assert.equal((await publicPage.goto(origin + path)).status(), 200);
     await publicPage.getByRole('link', { name: new RegExp(suffix) }).first().waitFor();
+    assert.equal(await publicPage.locator(adScript).count(), path === '/noticias' ? 1 : 0);
   }
   for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/ads.txt']) {
-    assert.equal((await context.request.get(origin + path)).status(), 200, path);
+    const response = await context.request.get(origin + path);
+    assert.equal(response.status(), 200, path);
+    assert.doesNotMatch(await response.text(), /adsbygoogle\.js/, path);
   }
   console.log('OK publicação, destaque, tendências, listagens e integrações na home');
 

@@ -1,3 +1,4 @@
+import { EditorialAds } from '../components/editorial-ads';
 import { loadArticlePage, loadHomeArticles, pageNumber } from '../lib/article-list';
 import { ArticlePagination } from '../components/article-pagination';
 import { ArticleThumbnail } from '../components/article-thumbnail';
@@ -43,12 +44,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { featured, recent, trending: trendingArticles } = selectedCategory
     ? { featured: undefined, recent: [], trending: [] }
     : await loadHomeArticles();
+  const hasArticles = categoryPage ? categoryPage.articles.length > 0 : Boolean(featured) || recent.length > 0;
   const otherArticles = recent.filter((article) => article.id !== featured?.id);
   const sideArticles = otherArticles.slice(0, 3);
   const remainingArticles = otherArticles.slice(3, 9);
 
   return (
     <div className="page">
+      {hasArticles && <EditorialAds />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
@@ -207,28 +210,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     <button type="submit" className="nl-btn">Quero receber ⚡</button>
                   </form>
                   <p id="newsletter-privacy" className="newsletter-privacy">
-                    O cadastro é feito pelo MailerLite. Você pode cancelar pelos e-mails. <Link href="/politica-de-privacidade">Política de Privacidade</Link>
+                    O cadastro é feito pelo MailerLite. Você pode cancelar pelos e-mails. <a href="/politica-de-privacidade">Política de Privacidade</a>
                   </p>
-                </div>
-              </div>
-
-              <div className="widget">
-                <div className="wid-head" style={{ fontFamily: 'var(--font-bebas)' }}>🔥 Mais compartilhadas</div>
-                <div className="wid-body">
-                  <div className="sh-item">
-                    <div className="sh-num" style={{ fontFamily: 'var(--font-bebas)' }}>1</div>
-                    <div>
-                      <div className="sh-title">IA vai substituir sua profissão? Veja a lista completa</div>
-                      <div className="sh-cnt">📤 4.2k compartilhamentos</div>
-                    </div>
-                  </div>
-                  <div className="sh-item">
-                    <div className="sh-num" style={{ fontFamily: 'var(--font-bebas)' }}>2</div>
-                    <div>
-                      <div className="sh-title">Computação quântica explicada para leigos</div>
-                      <div className="sh-cnt">📤 3.8k compartilhamentos</div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
