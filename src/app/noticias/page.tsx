@@ -1,3 +1,4 @@
+import { EditorialAds } from '../../components/editorial-ads';
 import { ARTICLE_PAGE_SIZE, loadArticlePage, pageHref, pageNumber } from '../../lib/article-list';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
@@ -23,6 +24,7 @@ export default async function NoticiasPage({ searchParams }: NewsProps) {
 
   return (
     <div className="page" style={{ marginTop: '40px', marginBottom: '40px' }}>
+      {articles.length > 0 ? <EditorialAds /> : null}
       <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
