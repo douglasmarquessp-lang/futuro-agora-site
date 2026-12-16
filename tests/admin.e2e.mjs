@@ -40,6 +40,7 @@ const unauthorizedSlug = `e2e-sem-sessao-${suffix}`;
 const fallbackSlug = `e2e-automático-${suffix}`;
 const draftTitle = `Rascunho de teste ${suffix}`;
 const title = `Matéria & ciência de teste ${suffix}`;
+const renamedFallback = `e2e-redirecionado-${suffix}`;
 const fallbackTitle = `Matéria automática ${suffix}`;
 const articlePath = (slug) => `/artigo/${encodeURIComponent(slug)}`;
 let browser;
@@ -95,15 +96,47 @@ try {
   const articleRow = (articleTitle) => admin.getByText(articleTitle, { exact: true }).locator('..');
   const publicPage = await context.newPage();
 
+  const deniedUpload = await context.request.post(origin + '/api/admin/cms', {
+    headers: { Origin: origin }, data: { source: 'Texto', format: 'legacy' },
+  });
+  assert.equal(deniedUpload.status(), 401);
   await admin.goto(origin + '/admin');
   await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
   await pressLogin('senha-sintetica-incorreta');
   await admin.getByText('Não foi possível entrar.', { exact: false }).waitFor();
   await pressLogin(adminPassword);
   await admin.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
+  await admin.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await admin.locator('.cms-admin').evaluate((node) => node.scrollWidth <= node.clientWidth + 1));
+  await admin.setViewportSize({ width: 1280, height: 720 });
   const session = (await context.cookies()).find((cookie) => cookie.name === 'futuro_admin_session');
   assert.ok(session?.httpOnly && session.secure && session.sameSite === 'Strict');
   console.log('OK acesso restrito, senha inválida e sessão autenticada');
+
+  await admin.getByRole('button', { name: 'Importar Markdown' }).click();
+  await admin.getByRole('textbox', { name: 'Conteúdo Markdown' }).fill('## Título Markdown\n\n[Site](https://example.com)\n\n| A | B |\n|---|---|\n| 1 | 2 |');
+  await admin.getByRole('button', { name: 'Converter Markdown' }).click();
+  await admin.getByRole('textbox', { name: 'Conteúdo Principal' }).waitFor();
+  assert.match(await admin.getByRole('textbox', { name: 'Conteúdo Principal' }).inputValue(), /<table>/);
+  await admin.getByRole('button', { name: 'Prévia', exact: true }).click();
+  await admin.getByRole('heading', { name: 'Título Markdown' }).waitFor();
+  assert.equal(await admin.getByRole('link', { name: 'Site', exact: true }).getAttribute('href'), 'https://example.com');
+  await admin.getByRole('button', { name: 'Editor visual' }).click();
+  await admin.locator('.tiptap').waitFor();
+  await admin.getByRole('button', { name: 'Tabela', exact: true }).click();
+  await admin.getByRole('button', { name: 'HTML / texto' }).click();
+  const upload = admin.locator('input[type=file]').first();
+  await upload.setInputFiles({ name: 'invalido.png', mimeType: 'image/png', buffer: Buffer.from('arquivo inválido') });
+  await admin.getByText('Envie uma imagem JPEG', { exact: false }).waitFor();
+  await upload.setInputFiles('public/favicon-32x32.png');
+  await admin.getByText('Imagem disponível.', { exact: true }).waitFor();
+  const uploaded = await admin.getByLabel('Link da Imagem de Capa (URL)').inputValue();
+  assert.match(uploaded, /^\/media\/[a-f0-9]{64}$/);
+  const asset = await context.request.get(origin + uploaded);
+  assert.equal(asset.status(), 200);
+  assert.equal(asset.headers()['content-type'], 'image/webp');
+  fields['Link da Imagem de Capa (URL)'] = uploaded;
+  console.log('OK Markdown, prévia sanitizada, editor visual, validação e upload WebP');
 
   for (const [label, value] of Object.entries(fields)) await admin.getByLabel(label, { exact: true }).fill(value);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
@@ -116,7 +149,13 @@ try {
 
   await editArticle(draftTitle);
   for (const [label, value] of Object.entries(fields)) {
-    assert.equal(await admin.getByLabel(label, { exact: true }).inputValue(), value, label);
+    const stored = await admin.getByLabel(label, { exact: true }).inputValue();
+    if (label === 'Conteúdo Principal') {
+      assert.match(stored, /<strong>formatação<\/strong>/);
+      assert.doesNotMatch(stored, /<script|onerror=/);
+    } else {
+      assert.equal(stored, value, label);
+    }
   }
   assert.equal(await admin.getByRole('checkbox', { name: /Artigo em Destaque/ }).isChecked(), true);
   assert.equal(await admin.getByRole('checkbox', { name: /Incluir em Trending/ }).isChecked(), true);
@@ -130,6 +169,10 @@ try {
   console.log('OK criação de rascunho privado, campos editoriais e troca de artigo em edição');
 
   await admin.getByLabel('Título do Artigo').fill(title);
+  await admin.getByLabel('Título para a busca').fill('SEO de teste');
+  await admin.getByLabel('Texto alternativo da capa').fill('Imagem sintética');
+  await admin.getByLabel('Crédito da capa').fill('Crédito de teste');
+  await admin.getByLabel('Tags separadas por vírgula').fill('Ciência, Espaço');
   await admin.getByLabel('Slug (URL amigável)').fill(finalSlug);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).check();
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
@@ -137,6 +180,10 @@ try {
   assert.equal((await publicPage.goto(origin + articlePath(draftSlug))).status(), 404);
   assert.equal((await publicPage.goto(origin + articlePath(finalSlug))).status(), 200);
   await publicPage.getByRole('heading', { name: 'Pesquisa de teste' }).waitFor();
+  assert.equal(await publicPage.title(), 'SEO de teste');
+  assert.equal(await publicPage.getByRole('heading', { level: 1 }).count(), 1);
+  await publicPage.getByRole('img', { name: 'Imagem sintética' }).waitFor();
+  await publicPage.getByText('Crédito: Crédito de teste', { exact: true }).waitFor();
   await publicPage.getByText('Por Autora de Teste', { exact: true }).waitFor();
   assert.equal(await publicPage.locator('meta[name=description]').getAttribute('content'), fields['Meta Descrição para o Google (SEO)']);
   assert.ok((await publicPage.locator('meta[property="og:image"]').getAttribute('content')).endsWith(fields['Link da Imagem de Capa (URL)']));
@@ -171,9 +218,21 @@ try {
   assert.equal((await publicPage.goto(origin + articlePath(finalSlug))).status(), 404);
   await publicPage.goto(origin);
   assert.equal(await publicPage.locator('.trending-row .t-title').first().textContent(), fallbackTitle);
+  admin.once('dialog', (dialog) => dialog.accept());
   await articleRow(title).getByRole('button', { name: 'Excluir' }).click();
   await articleRow(title).waitFor({ state: 'detached' });
   assert.equal(await db.article.findUnique({ where: { slug: finalSlug } }), null);
+
+  await editArticle(fallbackTitle);
+  await admin.getByLabel('Slug (URL amigável)').fill(renamedFallback);
+  await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await articleRow(fallbackTitle).getByText('Publicado', { exact: true }).waitFor();
+  await admin.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
+  assert.ok(await db.articleSlugRedirect.findUnique({ where: { slug: fallbackSlug } }));
+  const redirect = await context.request.get(origin + articlePath(fallbackSlug), { maxRedirects: 0 });
+  assert.equal(redirect.status(), 308);
+  assert.ok(redirect.headers().location.endsWith(articlePath(renamedFallback)));
+  console.log('OK redirecionamento permanente após alterar slug publicado');
 
   const stalePage = await context.newPage();
   await stalePage.goto(origin + '/admin');
@@ -200,7 +259,7 @@ try {
 } finally {
   try {
     await browser?.close();
-    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug, unauthorizedSlug] } } });
+    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug, renamedFallback, unauthorizedSlug] } } });
   } finally {
     await db.$disconnect();
     next.kill();

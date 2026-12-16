@@ -1322,3 +1322,19 @@ footer {
   gap: 24px;
   margin-top: 24px;
 }
+
+.cms-tools, .cms-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.cms-tools button { padding: 7px; border: 1px solid var(--border); background: var(--warm); cursor: pointer; }
+.cms-prose { border: 1px solid var(--border); padding: 12px; margin-block: 10px; overflow-wrap: anywhere; overflow-x: auto; }
+.cms-prose .tiptap { min-height: 160px; outline-offset: 4px; }
+.cms-cover-preview { display: block; max-width: 100%; max-height: 220px; object-fit: contain; }
+.cms-upload { display: block; margin-block: 10px; }
+.cms-upload input { display: block; max-width: 100%; }
+.cms-admin > * { min-width: 0; }
+.cms-admin form > div { flex-wrap: wrap; }
+@media (max-width: 760px) { .cms-admin { display: flex; flex-direction: column; } }
+.cms-article-cover { margin-block: 20px; }
+.cms-article-cover img { display: block; width: 100%; height: auto; }
+.cms-article-cover figcaption { color: var(--muted); font-size: .8rem; }
+.cms-article-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 12px; }
+.cms-article-tags a { color: var(--red-dark); }
