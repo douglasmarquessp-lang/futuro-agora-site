@@ -10,6 +10,7 @@ import { sanitizeArticleHtml } from '../../../lib/article-html';
 import { getArticleEditorialDates, recordArticleView } from '../../../lib/article-editorial';
 import { serializeJsonLd } from '../../../lib/json-ld';
 import { categoryForName, categoryPath } from '../../../lib/categories';
+import { formatEditorialDate, formatEditorialDateTime } from '../../../lib/editorial-dates';
 
 export const dynamic = 'force-dynamic';
 
@@ -163,9 +164,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   }
 
   const [{ publishedAt, editedAt }, cms] = await Promise.all([getArticleEditorialDates(article.id), getArticleCms(article.id)]);
+  // Publicação confirmada; sem ela, a data de cadastro com rótulo próprio (nunca apresentada como publicação).
   const displayDate = publishedAt ?? article.createdAt;
-  const dateLabel = publishedAt ? 'Publicado em' : 'Registrado em';
-  const dateText = displayDate.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const dateLabel = publishedAt ? 'Publicado em' : 'Cadastrado em';
+  const dateText = publishedAt ? formatEditorialDateTime(publishedAt) : formatEditorialDate(article.createdAt);
   const byline = article.authorName?.trim();
   const authorName = byline || SITE_NAME;
   const author: AuthorProfile = AUTHOR_PROFILES.get(authorName) || { name: authorName };
@@ -273,7 +275,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '20px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             <span>Por {authorName}</span>
             <div style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--red)' }}></div>
-            <time dateTime={displayDate.toISOString()} title={dateLabel}>{dateText}</time>
+            <time dateTime={displayDate.toISOString()}>{dateLabel} {dateText}</time>
             <div style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--red)' }}></div>
             <span>{article.readTime}</span>
           </div>
@@ -347,7 +349,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div>✍️ Autor: {authorName}</div>
               <div>📅 {dateLabel}: {dateText}</div>
-              {editedAt && <div>🔄 Atualizado em: <time dateTime={editedAt.toISOString()}>{editedAt.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</time></div>}
+              {editedAt && <div>🔄 Atualizado em: <time dateTime={editedAt.toISOString()}>{formatEditorialDateTime(editedAt)}</time></div>}
               <div>👁️ Visualizações: {views ?? article.views}</div>
               <div>⏱️ Tempo de leitura: {article.readTime}</div>
             </div>

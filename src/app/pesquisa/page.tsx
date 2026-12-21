@@ -1,3 +1,4 @@
+import { ArticleDate } from '../../components/article-date';
 import { loadArticlePage, pageNumber } from '../../lib/article-list';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
@@ -62,7 +63,7 @@ export default async function PesquisaPage({ searchParams }: {
                 </span>
                 <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
                 <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-                  {new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime}
+                  <ArticleDate article={art} /> · {art.readTime}
                 </p>
               </div>
             </Link>

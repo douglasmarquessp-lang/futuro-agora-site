@@ -4,6 +4,7 @@ import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 import { CATEGORIES, categoryPath } from '../lib/categories';
+import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -51,9 +52,10 @@ export default async function RootLayout({
 
   // GERAÇÃO DE DATA AUTOMÁTICA EM TEMPO REAL
   const currentDate = new Date();
-  const formattedMonth = currentDate.toLocaleDateString('pt-BR', { month: 'long' });
+  const formattedMonth = currentDate.toLocaleDateString('pt-BR', { month: 'long', timeZone: EDITORIAL_TIME_ZONE });
   const capitalizedMonth = formattedMonth.charAt(0).toUpperCase() + formattedMonth.slice(1);
-  const dynamicDateStr = `📅 ${capitalizedMonth} de ${currentDate.getFullYear()}`;
+  const currentYear = currentDate.toLocaleDateString('pt-BR', { year: 'numeric', timeZone: EDITORIAL_TIME_ZONE });
+  const dynamicDateStr = `📅 ${capitalizedMonth} de ${currentYear}`;
 
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>

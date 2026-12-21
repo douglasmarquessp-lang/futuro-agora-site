@@ -1,3 +1,4 @@
+import { ArticleDate } from '../components/article-date';
 import { EditorialAds } from '../components/editorial-ads';
 import { loadHomeArticles, pageNumber } from '../lib/article-list';
 import { ArticleThumbnail } from '../components/article-thumbnail';
@@ -90,7 +91,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   <h1 className="hero-title" style={{ fontFamily: 'var(--font-bebas)' }}>{featured.title}</h1>
                   <p className="hero-excerpt" style={{ fontFamily: 'var(--font-lora)' }}>{featured.excerpt}</p>
                   <div className="hero-meta">
-                    <span>{new Date(featured.createdAt).toLocaleDateString('pt-BR')}</span>
+                    <span><ArticleDate article={featured} /></span>
                     <div className="dot"></div>
                     <span>{featured.readTime}</span>
                     <div className="dot"></div>
@@ -111,7 +112,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   <div className="side-cat">{art.category}</div>
                   <div className="side-title">{art.title}</div>
                   <div className="side-meta">
-                    <span>{new Date(art.createdAt).toLocaleDateString('pt-BR')}</span>
+                    <span><ArticleDate article={art} /></span>
                     <span className="read-badge">{art.readTime}</span>
                   </div>
                 </Link>
@@ -160,7 +161,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     <div className="art-info">
                       <div className="art-cat">{art.category}</div>
                       <div className="art-title">{art.title}</div>
-                      <div className="art-meta">{new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views}</div>
+                      <div className="art-meta"><ArticleDate article={art} /> · {art.readTime} · 👁 {art.views}</div>
                     </div>
                   </Link>
                 ))
