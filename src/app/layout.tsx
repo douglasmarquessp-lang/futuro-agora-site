@@ -154,7 +154,6 @@ export default async function RootLayout({
                 <li><a href="/anuncie-aqui">Anuncie aqui</a></li>
                 <li><a href="/politica-editorial">Política Editorial</a></li>
                 <li><a href="/politica-de-correcoes">Política de Correções</a></li>
-                <li><a href="/transparencia-ia">Transparência sobre IA</a></li>
               </ul>
             </div>
             <div className="fc">

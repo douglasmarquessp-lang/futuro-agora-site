@@ -56,7 +56,7 @@ export default function SobreNosPage() {
           Nossos Compromissos
         </h2>
         <p style={{ marginBottom: '25px' }}>
-          Buscamos informar com base em fontes primárias, citadas com link, e escrever de forma clara, sem jargões desnecessários. Quando erramos, corrigimos de forma visível. As regras estão na <Link href="/politica-editorial">Política Editorial</Link>, na <Link href="/politica-de-correcoes">Política de Correções</Link> e na página de <Link href="/transparencia-ia">Transparência sobre Uso de IA</Link>.
+          Buscamos informar com base em fontes primárias, citadas com link, e escrever de forma clara, sem jargões desnecessários. Quando erramos, corrigimos de forma visível. As regras estão na <Link href="/politica-editorial">Política Editorial</Link> e na <Link href="/politica-de-correcoes">Política de Correções</Link>.
         </p>
         
         <p style={{ fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '30px', borderLeft: '4px solid var(--red)', paddingLeft: '15px' }}>

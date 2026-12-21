@@ -9,7 +9,6 @@ const indexablePaths = [
   '/sobre-nos',
   '/politica-editorial',
   '/politica-de-correcoes',
-  '/transparencia-ia',
   '/contato',
   '/politica-de-privacidade',
   '/termos-de-uso',

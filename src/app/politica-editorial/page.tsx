@@ -58,7 +58,7 @@ export default function PoliticaEditorialPage() {
         <List items={[
           'Toda imagem deve ter origem, autor e licença conhecidos, e o crédito é exibido junto à imagem.',
           'Usamos material oficial de divulgação, imagens de domínio público ou com licença que permita o uso, e bancos de imagens dentro das condições de cada licença.',
-          'Imagens ilustrativas que não mostram o fato noticiado são identificadas como ilustração. Imagens geradas por inteligência artificial levam aviso explícito e nunca são usadas para representar pessoas reais ou fatos como se fossem registros.',
+          'Imagens ilustrativas que não mostram o fato noticiado são identificadas como ilustração. Imagens sintéticas, criadas por computador, trazem o aviso “Imagem ilustrativa gerada por IA” e nunca são usadas para representar pessoas reais ou acontecimentos como se fossem fotografias.',
         ]} />
       </Section>
 
@@ -68,13 +68,6 @@ export default function PoliticaEditorialPage() {
           interferem na pauta nem no conteúdo dos artigos. Conteúdo pago por uma empresa ou instituição só é publicado com o
           rótulo <strong>“Conteúdo patrocinado”</strong>, a identificação de quem patrocinou e links marcados como patrocinados.
           Veja também <Link href="/anuncie-aqui">Anuncie aqui</Link>.
-        </P>
-      </Section>
-
-      <Section title="Uso de inteligência artificial">
-        <P>
-          As regras de uso de ferramentas de IA na produção do site estão em{' '}
-          <Link href="/transparencia-ia">Transparência sobre Uso de IA</Link>.
         </P>
       </Section>
 

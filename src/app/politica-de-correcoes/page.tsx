@@ -49,7 +49,7 @@ export default function PoliticaDeCorrecoesPage() {
 
       <Section title="Veja também">
         <P>
-          <Link href="/politica-editorial">Política Editorial</Link> · <Link href="/transparencia-ia">Transparência sobre Uso de IA</Link>
+          <Link href="/politica-editorial">Política Editorial</Link>
         </P>
       </Section>
     </InstitutionalPage>
