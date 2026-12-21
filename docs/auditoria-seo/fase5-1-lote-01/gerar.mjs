@@ -37,6 +37,7 @@ const plano = {
     slug: art.slug,
     hashAntes: HASH_ANTES[art.slug],
     evidencias: art.evidencias.join(' | '),
+    fontes: art.fontes.map((fonte) => fonte.url),
     nota: art.nota,
     alteracoes: {
       title: art.title,

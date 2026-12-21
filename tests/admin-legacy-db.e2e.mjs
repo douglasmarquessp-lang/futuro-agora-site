@@ -8,6 +8,7 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { PrismaClient } from '@prisma/client';
 import { chromium } from 'playwright';
+import { applyPlan, buildReport, loadStates, PLAN_FORMAT, STATE_HASH_SQL_LEGADO, stateHash, validatePlan } from '../scripts/editorial-corrections/apply.mjs';
 
 const database = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid');
 assert.ok(['postgres:', 'postgresql:'].includes(database.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname),
@@ -115,6 +116,21 @@ try {
   await page.waitForURL(/erro=nota-indisponivel/);
   assert.equal((await db.article.findUnique({ where: { slug } })).title, saved.title);
   console.log('OK nota de correção sem a tabela é recusada e o artigo não muda');
+
+  // Mecanismo de correções no esquema de produção: o hash por SQL somente leitura coincide e o dry-run funciona;
+  // gravar é recusado enquanto as tabelas de revisão e de notas não existirem.
+  const [{ hash }] = await db.$queryRawUnsafe(`${STATE_HASH_SQL_LEGADO} WHERE a.slug = $1`, slug);
+  assert.equal(hash, stateHash((await loadStates(db, { slug })).states.get(slug).state));
+  const legacyPlan = validatePlan({ formato: PLAN_FORMAT, lote: 'legado', entradas: [{
+    slug, hashAntes: hash, evidencias: 'Evidência sintética do teste legado.', fontes: ['https://example.com/fonte'],
+    nota: 'Correção: teste do esquema legado.', alteracoes: { title: 'Título corrigido no legado' },
+  }] });
+  const legacyReport = await buildReport(db, legacyPlan);
+  assert.deepEqual(legacyReport.tables, { revisao: false, notas: false });
+  assert.equal(legacyReport.totals.aplicar, 1);
+  await assert.rejects(applyPlan(db, legacyPlan, legacyReport.hash), /exige as tabelas ArticleEditorialReview e ArticleCorrectionNote/);
+  assert.equal((await db.article.findUnique({ where: { slug } })).title, saved.title);
+  console.log('OK correções: hash SQL legado, dry-run no esquema de produção e gravação recusada sem as tabelas');
 
   // Sem JavaScript, conteúdo pago não pode ser identificado neste banco: publicação recusada.
   const noScript = await browser.newContext({ javaScriptEnabled: false });
