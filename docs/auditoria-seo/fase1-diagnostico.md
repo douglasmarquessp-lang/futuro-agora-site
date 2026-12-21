@@ -7,22 +7,23 @@ Referência: `main` no commit `98cece3`, confirmado em 21/12/2026 antes da cria�
 - Build local (`npm run build`, que executa `prisma generate && next build --webpack`, sem `prisma db push`) servido em `127.0.0.1`.
 - PostgreSQL 16 descartável no loopback. A tabela `Article` foi criada a partir do `schema.prisma`, e os cinco SQLs versionados foram aplicados em ordem.
 - 35 matérias sintéticas com prefixo `seo-audit-` (`npm run seo:seed`), cada uma representando um caso a detectar.
-- O banco de produção e o domínio `www.futuroagora.tech` não foram acessados. O verificador recusa hosts fora do loopback. Com `--allow-remote`, ele não requisita `/artigo/*`, porque cada GET incrementa `views` (`recordArticleView`).
+- O banco de produção e o domínio `www.futuroagora.tech` não foram acessados. O verificador recusa hosts fora do loopback. Com `--allow-remote`, ele não requisita `/artigo/*`, porque cada GET incrementa `views` (`recordArticleView`). A verificação vale para cada salto de redirect e reconhece variações como `/Artigo/` e `/%61rtigo/`.
 
 ## Verificador automatizado
 
 | Arquivo | Função |
 | --- | --- |
 | `tests/seo-audit-lib.mjs` | Funções puras: leitura de HTML, metadados, JSON-LD, sitemaps, RSS e validação estrutural de XML. |
-| `tests/seo-audit.mjs` | Rastreador. Parte de `robots.txt`, dos sitemaps, do RSS e de sondas de casos-limite. Segue links internos, canonicals e breadcrumbs. Não segue redirects automaticamente: registra cada salto. |
+| `tests/seo-audit.mjs` | Rastreador. Parte de `robots.txt`, dos sitemaps, do RSS e de sondas de casos-limite. Segue links internos, canonicals e breadcrumbs. Não segue redirects automaticamente: registra cada salto, classifica 301/308 como permanentes e 302/303/307 como temporários, aplica tempo-limite (padrão 15 s, `--timeout`) e registra falhas de conexão sem interromper a auditoria. |
 | `tests/seo-audit.test.mjs` | Testes do verificador em um servidor HTTP falso (feeds 503, Content-Type errado, link quebrado, soft 404, redirect 301, canonical divergente, URL não indexável no sitemap). Incluído no `npm test`. |
-| `tests/fixtures/seo-seed.mjs` | Cria e remove os dados sintéticos. Exige `DATABASE_URL` em loopback. |
+| `tests/fixtures/seo-seed.mjs` e `disposable-db.mjs` | Cria e remove os dados sintéticos. Exige `DATABASE_URL` em loopback, nome de banco descartável (`seo_e2e`, `teste`…), `SEO_SEED_CONFIRM=banco-descartavel`, ausência de configuração do Neon e banco sem matérias reais. |
 | `docs/auditoria-seo/consultas-somente-leitura.sql` | Consultas para o administrador rodar em conexão de leitura (categorias, datas ausentes, completude editorial, duplicidades, redirects). |
 
 Verificações por URL: status HTTP, cadeia e tipo de redirect, `X-Robots-Tag` e meta robots, título (ausente, múltiplo, curto, longo), meta description, canonical (ausente, múltiplo, apontando para outra URL), `og:url` versus canonical, Twitter Card, quantidade de H1, JSON-LD inválido, `NewsArticle` (headline, author, publisher, datePublished, image), `BreadcrumbList`, `max-image-preview`, imagens sem `alt` e soft 404 em listagens. Verificações globais: títulos, descrições e canonicals duplicados, links internos quebrados ou que passam por redirect, URLs do sitemap que não são 200, indexáveis e autocanônicas, URLs bloqueadas no `robots.txt`, janela de 48 horas do News Sitemap, resumos vazios e itens sem `pubDate` no RSS, Content-Type e estrutura XML dos feeds.
 
 ```sh
 export DATABASE_URL=postgresql://postgres@127.0.0.1:55432/seo_e2e   # banco descartável
+export SEO_SEED_CONFIRM=banco-descartavel
 npm run build && npm run seo:seed
 npx next start --hostname 127.0.0.1 --port 3100 &
 npm run seo:audit -- --origin http://127.0.0.1:3100 --out ./auditoria \

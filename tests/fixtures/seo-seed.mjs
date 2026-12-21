@@ -5,14 +5,13 @@
 // Todos os registros usam o prefixo de slug "seo-audit-". Nenhum conteúdo é jornalístico real.
 import assert from 'node:assert/strict';
 import { PrismaClient } from '@prisma/client';
+import { checkDisposableUrl } from './disposable-db.mjs';
 
-const database = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid');
-assert.ok(['postgres:', 'postgresql:'].includes(database.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname),
-  'Use DATABASE_URL de um PostgreSQL descartável no loopback.');
-assert.ok(!database.searchParams.has('host'), 'Use o endereço do banco descartável diretamente na URL.');
+checkDisposableUrl(process.env.DATABASE_URL, process.env.SEO_SEED_CONFIRM);
 
 export const PREFIX = 'seo-audit-';
 const hours = (value) => new Date(Date.now() - value * 3600 * 1000);
+// As categorias reproduzem grafias encontradas no inventário de produção (emoji, espaços finais).
 const paragraph = 'Texto sintético usado apenas para validar a renderização e os metadados do portal em ambiente isolado. ';
 const longContent = `<p>${paragraph.repeat(30)}</p><h2>Seção</h2><p>${paragraph.repeat(20)}</p>`;
 
@@ -22,16 +21,16 @@ export const FIXTURES = [
     slug: `${PREFIX}completo`, title: 'Matéria sintética completa sobre inteligência artificial',
     excerpt: 'Resumo sintético com extensão adequada para a listagem, para o RSS e para a descrição de busca.',
     metaDescription: 'Descrição sintética de busca com extensão suficiente para ser exibida pelo Google nos resultados de pesquisa.',
-    category: 'Inteligência Artificial', imageUrl: '/android-chrome-512x512.png', content: longContent, publishedHoursAgo: 2,
+    category: '🤖Inteligência Artificial', imageUrl: '/android-chrome-512x512.png', content: longContent, publishedHoursAgo: 2,
     cms: { imageAlt: 'Ícone do portal', credit: 'Acervo sintético', tags: ['IA', 'Teste'] },
   },
   {
     slug: `${PREFIX}resumo-curto`, title: 'Matéria sintética com resumo curto', excerpt: 'Curto.', metaDescription: null,
-    category: 'Tecnologia', content: '<p>Texto breve.</p>', publishedHoursAgo: 5,
+    category: '💻Tecnologia ', content: '<p>Texto breve.</p>', publishedHoursAgo: 5,
   },
   {
     slug: `${PREFIX}titulo-duplicado`, title: 'Matéria sintética com resumo curto', excerpt: 'Resumo sintético de uma matéria cujo título repete outra matéria publicada no portal.',
-    category: 'tecnologia ', content: longContent, publishedHoursAgo: 6,
+    category: '💻 Tecnologia ', content: longContent, publishedHoursAgo: 6,
   },
   {
     slug: `${PREFIX}sem-data`, title: 'Matéria sintética do acervo sem data confirmada',
@@ -41,34 +40,44 @@ export const FIXTURES = [
   {
     slug: `${PREFIX}antiga`, title: 'Matéria sintética publicada há três dias',
     excerpt: 'Resumo sintético de uma matéria fora da janela de 48 horas do sitemap de notícias do Google.',
-    category: 'Ciência e Espaço', content: longContent, publishedHoursAgo: 72,
+    category: '🌌Ciência e Espaço ', content: longContent, publishedHoursAgo: 72,
   },
   {
     slug: `${PREFIX}rascunho`, title: 'Rascunho sintético que não deve ser público',
-    excerpt: 'Resumo de rascunho.', category: 'Games', content: longContent, published: false,
+    excerpt: 'Resumo de rascunho.', category: '🎮Games', content: longContent, published: false,
   },
   {
     slug: `${PREFIX}slug-novo`, title: 'Matéria sintética com slug alterado',
     excerpt: 'Resumo sintético de matéria cujo endereço antigo deve redirecionar permanentemente para o novo.',
-    category: 'Inovação', content: longContent, publishedHoursAgo: 30, oldSlug: `${PREFIX}slug-antigo`,
+    category: '💡Inovação ', content: longContent, publishedHoursAgo: 30, oldSlug: `${PREFIX}slug-antigo`,
   },
   {
-    slug: `${PREFIX}resumo-vazio`, title: 'IA', excerpt: '', metaDescription: '', category: 'IA', content: '<p>Oi.</p>', publishedHoursAgo: 10,
+    slug: `${PREFIX}resumo-vazio`, title: 'IA', excerpt: '', metaDescription: '', category: 'Inteligência Artificial', content: '<p>Oi.</p>', publishedHoursAgo: 10,
   },
   {
     slug: `${PREFIX}imagem-sem-alt`, title: 'Matéria sintética com imagem sem texto alternativo no corpo',
     excerpt: 'Resumo sintético de matéria com imagem incorporada ao conteúdo sem descrição alternativa.',
-    category: 'Brasil', imageUrl: '/favicon-32x32.png', content: `${longContent}<img src="/apple-touch-icon.png">`, publishedHoursAgo: 12,
+    category: '🇧🇷Brasil ', imageUrl: '/favicon-32x32.png', content: `${longContent}<img src="/apple-touch-icon.png">`, publishedHoursAgo: 12,
+  },
+  {
+    slug: `${PREFIX}categoria-legada`, title: 'Matéria sintética com categoria fora da lista padronizada',
+    excerpt: 'Resumo sintético de matéria antiga cuja categoria não corresponde a nenhuma categoria permanente.',
+    category: 'Categoria Legada', content: longContent, publishedHoursAgo: 200,
   },
   ...Array.from({ length: 26 }, (_, index) => ({
     slug: `${PREFIX}paginacao-${String(index + 1).padStart(2, '0')}`, title: `Matéria sintética de paginação número ${index + 1}`,
     excerpt: `Resumo sintético número ${index + 1} usado para gerar páginas adicionais na listagem de tecnologia.`,
-    category: 'Tecnologia', content: longContent, publishedHoursAgo: 100 + index,
+    category: '💻Tecnologia ', content: longContent, publishedHoursAgo: 100 + index,
   })),
 ];
 
 const db = new PrismaClient();
 try {
+  // O banco não pode ser do Neon nem conter matérias que não sejam sintéticas.
+  const [{ neon }] = await db.$queryRaw`SELECT current_setting('neon.tenant_id', true) AS neon`;
+  assert.ok(!neon, 'Banco do Neon detectado. O script só roda em PostgreSQL local descartável.');
+  const foreign = await db.article.count({ where: { NOT: { slug: { startsWith: PREFIX } } } });
+  assert.equal(foreign, 0, `O banco contém ${foreign} matérias que não são sintéticas. Use um banco vazio.`);
   await db.article.deleteMany({ where: { slug: { startsWith: PREFIX } } });
   if (!process.argv.includes('--clean')) {
     for (const fixture of FIXTURES) {
