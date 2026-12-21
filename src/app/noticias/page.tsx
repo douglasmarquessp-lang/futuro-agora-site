@@ -1,24 +1,34 @@
+import { ArticleDate } from '../../components/article-date';
 import { EditorialAds } from '../../components/editorial-ads';
-import { ARTICLE_PAGE_SIZE, loadArticlePage, pageHref, pageNumber } from '../../lib/article-list';
+import { ARTICLE_PAGE_SIZE, loadArticlePage, pageHref, pageParam } from '../../lib/article-list';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { websiteMetadata } from '../../lib/site-seo';
 
 type NewsProps = { searchParams: Promise<{ page?: string | string[] }> };
 
+// Mesmas regras das categorias: ?page=1 vai para a URL limpa; valores inválidos respondem 404.
+async function requestedPage(searchParams: NewsProps['searchParams']) {
+  const page = pageParam((await searchParams).page);
+  if (page === 'canonical') permanentRedirect('/noticias');
+  if (page === 'invalid') notFound();
+  return page;
+}
+
 export async function generateMetadata({ searchParams }: NewsProps) {
-  const page = pageNumber((await searchParams).page);
+  const page = await requestedPage(searchParams);
+  const description = 'Veja todas as notícias publicadas no FuturoAgora.tech sobre Inteligência Artificial, tecnologia, ciência e inovação.';
   return websiteMetadata(
     pageHref('/noticias', page),
     page === 1 ? 'Todas as Notícias — FuturoAgora.tech' : `Notícias — Página ${page} | FuturoAgora.tech`,
-    'Veja todas as notícias publicadas no FuturoAgora.tech sobre Inteligência Artificial, tecnologia, ciência e inovação.',
+    page === 1 ? description : `${description} Página ${page}.`,
   );
 }
 
 export default async function NoticiasPage({ searchParams }: NewsProps) {
-  const page = pageNumber((await searchParams).page);
+  const page = await requestedPage(searchParams);
   const { articles, total } = await loadArticlePage({}, page);
   if (page > 1 && (page - 1) * ARTICLE_PAGE_SIZE >= total) notFound();
 
@@ -42,7 +52,7 @@ export default async function NoticiasPage({ searchParams }: NewsProps) {
               <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
               <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
               <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-                {new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views} views
+                <ArticleDate article={art} /> · {art.readTime} · 👁 {art.views} views
               </p>
             </div>
           </Link>

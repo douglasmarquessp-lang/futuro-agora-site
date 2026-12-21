@@ -1,3 +1,4 @@
+import { ArticleDate } from '../../../components/article-date';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -5,7 +6,7 @@ import { cache } from 'react';
 import { ArticlePagination } from '../../../components/article-pagination';
 import { ArticleThumbnail } from '../../../components/article-thumbnail';
 import { EditorialAds } from '../../../components/editorial-ads';
-import { ARTICLE_PAGE_SIZE, loadArticlePage } from '../../../lib/article-list';
+import { ARTICLE_PAGE_SIZE, loadArticlePage, pageParam } from '../../../lib/article-list';
 import { categoryBySlug, categoryPath } from '../../../lib/categories';
 import { storedValuesForCategory } from '../../../lib/category-data';
 import { serializeJsonLd } from '../../../lib/json-ld';
@@ -20,19 +21,17 @@ type CategoryProps = {
 
 // Valida slug e página: slug desconhecido ou página inválida/fora do intervalo resultam em 404.
 const loadCategoryPage = cache(async (slug: string, requestedPage: string | string[] | undefined) => {
+  const parsed = pageParam(requestedPage);
+  if (parsed === 'invalid') notFound();
   const category = categoryBySlug(slug);
   if (!category) {
+    // Slug com maiúsculas: redireciona para o slug canônico preservando a página.
     const lower = categoryBySlug(slug.toLowerCase());
-    if (lower) permanentRedirect(categoryPath(lower.slug));
+    if (lower) permanentRedirect(categoryPath(lower.slug, parsed === 'canonical' ? 1 : parsed));
     notFound();
   }
-
-  let page = 1;
-  if (requestedPage !== undefined) {
-    if (typeof requestedPage !== 'string' || !/^[1-9][0-9]{0,5}$/.test(requestedPage)) notFound();
-    page = Number(requestedPage);
-    if (page === 1) permanentRedirect(categoryPath(category.slug));
-  }
+  if (parsed === 'canonical') permanentRedirect(categoryPath(category.slug));
+  const page = parsed;
 
   const values = await storedValuesForCategory(category.slug);
   const { articles, total } = values.length
@@ -110,7 +109,7 @@ export default async function CategoryPage(props: CategoryProps) {
             <div className="art-info">
               <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h2>
-              <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views}</p>
+              <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}><ArticleDate article={art} /> · {art.readTime} · 👁 {art.views}</p>
             </div>
           </Link>
         )) : (
