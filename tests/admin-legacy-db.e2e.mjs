@@ -1,5 +1,5 @@
 // Painel e artigo com o banco no esquema atual de produção, sem a tabela ArticleEditorialReview
-// nem ArticleDateAudit (SQL 20261222 e 20261223 não aplicados). Use um PostgreSQL descartável no loopback criado sem esse arquivo.
+// nem ArticleDateAudit e ArticleCorrectionAudit (SQL 20261222 a 20261224 não aplicados). Use um PostgreSQL descartável no loopback criado sem esse arquivo.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -18,9 +18,10 @@ assert.ok(adminPassword && sessionSecret && sessionSecret !== adminPassword && B
   'Configure ADMIN_E2E_PASSWORD e ADMIN_E2E_SESSION_SECRET com valores sintéticos.');
 
 const db = new PrismaClient();
-const [{ review, audit }] = await db.$queryRaw`SELECT to_regclass('"ArticleEditorialReview"')::text AS review, to_regclass('"ArticleDateAudit"')::text AS audit`;
-assert.ok(review === null && audit === null,
-  'Este teste exige um banco sem ArticleEditorialReview e ArticleDateAudit (esquema atual de produção: SQL 20261222 e 20261223 não aplicados).');
+const [{ review, audit, corrections }] = await db.$queryRaw`SELECT to_regclass('"ArticleEditorialReview"')::text AS review,
+  to_regclass('"ArticleDateAudit"')::text AS audit, to_regclass('"ArticleCorrectionAudit"')::text AS corrections`;
+assert.ok(review === null && audit === null && corrections === null,
+  'Este teste exige o esquema atual de produção: sem ArticleEditorialReview, ArticleDateAudit e ArticleCorrectionAudit (SQL 20261222–20261224 não aplicados).');
 
 const probe = createServer();
 probe.listen(0, '127.0.0.1');
