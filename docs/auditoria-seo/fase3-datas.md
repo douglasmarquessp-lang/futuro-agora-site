@@ -113,3 +113,36 @@ O plano atual ([`fase3-plano-datas.json`](fase3-plano-datas.json)) contém só a
 - O SQL `20261222_article_date_audit.sql` precisa ser aplicado em produção antes de usar a seção de datas ou o script. A aplicação depende da sua autorização.
 - Páginas HTML continuam 500 (não 503) com o banco fora: é limitação do App Router.
 - A confirmação de despublicar ou trocar o slug depende de JavaScript para o diálogo. Sem ele, o servidor recusa a alteração e mostra a mensagem.
+
+## 9. Correções pós-revisão (antes da Fase 4)
+
+1. **Validação conjunta no script.** Publicação e atualização do mesmo artigo agora são decididas juntas, em três passos:
+   - a publicação é validada contra a atualização já gravada;
+   - a atualização é validada contra a publicação que efetivamente resultará;
+   - o par final é conferido de novo.
+
+   Uma atualização que dependa de publicação rejeitada (futura, provável, rascunho, inconsistente) é recusada com o motivo "depende da publicação rejeitada".
+2. **Reversão vinculada ao banco de origem.**
+   - O hash do plano e o arquivo de reversão incluem a identidade do banco (`system_identifier` do cluster quando legível, nome do banco e, no Neon, tenant e timeline).
+   - O arquivo tem formato versionado e checksum SHA-256 de todo o conteúdo.
+   - A reversão recusa arquivo alterado, de formato desconhecido ou de outro banco. Só reverte itens com registro de auditoria do próprio plano (marcado com o prefixo do hash).
+3. **Previews.**
+   - A regra `noindex, nofollow` para hosts não oficiais passou a ser a última do `next.config.mjs`.
+   - A regra da pesquisa (`noindex, follow`) só vale no domínio oficial. Antes, ela sobrescrevia o `nofollow` em previews.
+   - O teste `npm run seo:preview` confere 23 rotas × 3 hosts de preview: cada resposta tem exatamente um `X-Robots-Tag: noindex, nofollow`.
+4. **Retenção da auditoria.** `ArticleDateAudit` deixou de ser apagada em cascata:
+   - excluir o artigo põe `articleId` em `NULL` e preserva `articleSlug`;
+   - a tabela é somente inserção (UPDATE e TRUNCATE recusados por gatilho);
+   - DELETE só é aceito para registros com mais de 5 anos.
+
+   Política proposta:
+   - manter por no mínimo 5 anos;
+   - expurgo manual e explícito pelo dono do banco;
+   - nenhuma informação pessoal no campo de evidência.
+
+   O SQL continua não aplicado em produção.
+5. **Testes novos:**
+   - `tests/editorial-dates-recover.e2e.mjs`: 6 etapas, com 13 cenários de plano;
+   - `tests/preview-noindex.e2e.mjs`;
+   - `tests/next-config.test.mjs`;
+   - o e2e do painel confere `articleSlug` na auditoria.
