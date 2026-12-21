@@ -1,0 +1,12 @@
+{
+  "descricao": "Plano de recuperação de datas de publicação do acervo (Fase 3). Gerado a partir do inventário somente leitura de 21/12/2026. Nenhuma entrada está classificada como confirmada: o script ignora as prováveis até que haja evidência externa e aprovação expressa.",
+  "entradas": [
+    {
+      "slug": "bmw-m4-alto-desempenho",
+      "field": "publishedAt",
+      "value": "2026-07-02T09:49:04.715Z",
+      "classification": "provavel",
+      "evidence": "Cadastrado em 02/07/2026 06:49 (BRT), antes do commit cb97b4a (02/07/2026 16:04 BRT) que criou rascunhos: o cadastro tornava a matéria pública no mesmo instante. Falta evidência externa (newsletter, redes sociais, Search Console ou Wayback Machine)."
+    }
+  ]
+}
