@@ -114,7 +114,9 @@ export async function checkCategoryPages({ page, request, origin, path, category
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   assert.match(await page.title(), /últimas notícias/);
   assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
-  assert.equal(await page.locator('meta[name=robots]').count(), 0);
+  const robots = await page.locator('meta[name=robots]').getAttribute('content');
+  assert.doesNotMatch(robots, /noindex|nofollow/);
+  assert.match(robots, /max-image-preview:large/);
   assert.ok(await page.locator(`a[href="${path}"]`).count() > 0, 'categoria lista a matéria');
   const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
   assert.equal(structured.find((data) => data['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, categoryUrl);
