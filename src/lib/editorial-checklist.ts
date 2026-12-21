@@ -12,7 +12,7 @@ export const EDITORIAL_CHECKLIST = [
   ['titulo', 'Título preciso, sem exagero e sem superlativo sem fonte'],
   ['resumo', 'Resumo e descrição SEO conferidos com o texto'],
   ['imagem', 'Autor, licença e origem da imagem conhecidos e creditados'],
-  ['ia', 'Uso de IA no texto ou na imagem indicado ao leitor, se houver'],
+  ['ia', 'Imagem sintética identificada como ilustração, se houver'],
   ['patrocinio', 'Conteúdo patrocinado identificado, se houver'],
 ] as const;
 
@@ -137,8 +137,9 @@ export function externalLinks(html: string, siteHost = 'futuroagora.tech') {
 }
 
 /**
- * Pendências editoriais de um artigo antes da publicação. Não bloqueia nada:
- * a lista é exibida ao editor, que decide publicar ou corrigir.
+ * Pendências editoriais de um artigo antes da publicação. A lista é exibida ao editor;
+ * publicar exige confirmá-las (verificado no servidor por publicationBlock), e conteúdo
+ * pago sem identificação é bloqueado.
  */
 export function editorialWarnings(draft: EditorialDraft): string[] {
   const warnings: string[] = [];
@@ -178,10 +179,94 @@ export function editorialWarnings(draft: EditorialDraft): string[] {
     }
   }
 
-  if (review.sponsored && !review.sponsorName) warnings.push('Conteúdo patrocinado sem o nome do patrocinador.');
+  const sponsorship = sponsorshipProblem(draft);
+  if (sponsorship) warnings.push(sponsorship);
   const missing = EDITORIAL_CHECKLIST.filter(([id]) => !review.checklist.includes(id));
   if (missing.length) warnings.push(`Checklist incompleto: ${missing.map(([, label]) => label).join('; ')}.`);
   return warnings;
 }
 
 export const AI_IMAGE_NOTICE = 'Imagem ilustrativa gerada por IA';
+
+/** Rótulo legível de uma fonte (domínio e caminho encurtado) para a seção pública "Fontes e referências". */
+export function sourceLabel(source: string) {
+  try {
+    const url = new URL(source);
+    const host = url.hostname.replace(/^www\./, '');
+    const path = decodeURIComponent(url.pathname).replace(/\/$/, '');
+    const shown = path.length > 60 ? `${path.slice(0, 57)}…` : path;
+    return `${host}${shown}`;
+  } catch {
+    return source;
+  }
+}
+
+/** Fontes publicáveis: apenas URLs HTTP(S) válidas, sem repetição. */
+export function publicSources(sources: readonly string[] | null | undefined) {
+  return [...new Set((sources ?? []).filter((source) => httpUrl(source)))];
+}
+
+// Marcas inequívocas de conteúdo pago no texto. "Publicidade" e "patrocinado por" ficam de fora:
+// aparecem em notícias comuns (ex.: "evento patrocinado por").
+const SPONSORSHIP_MARKERS = /publieditorial|publi-?post|conte[úu]do patrocinado|parceria paga|#publi\b/i;
+
+/** Motivo que impede publicar conteúdo pago sem identificação, ou null. */
+export function sponsorshipProblem(draft: Pick<EditorialDraft, 'title' | 'excerpt' | 'content' | 'review'>): string | null {
+  const { review } = draft;
+  if (review.sponsored && !review.sponsorName?.trim()) return 'Conteúdo patrocinado sem o nome do patrocinador.';
+  if (!review.sponsored && SPONSORSHIP_MARKERS.test(plainText(`${draft.title} ${draft.excerpt ?? ''} ${draft.content}`))) {
+    return 'O texto indica conteúdo pago (publieditorial, publipost, parceria paga ou conteúdo patrocinado): marque "Conteúdo patrocinado" e informe o patrocinador.';
+  }
+  return null;
+}
+
+/** Rascunho editorial a partir do formulário do painel; o mesmo cálculo roda no navegador e no servidor. */
+export function draftFromForm(formData: FormData, referenceDate?: Date | string): EditorialDraft {
+  const value = (name: string) => {
+    const entry = formData.get(name);
+    return typeof entry === 'string' ? entry : '';
+  };
+  return {
+    title: value('title'),
+    seoTitle: value('seoTitle'),
+    metaDescription: value('metaDescription'),
+    excerpt: value('excerpt'),
+    content: value('content'),
+    imageUrl: value('imageUrl'),
+    imageAlt: value('imageAlt'),
+    credit: value('credit'),
+    caption: value('caption'),
+    review: readEditorialReviewForm(formData) ?? EMPTY_REVIEW,
+    referenceDate: referenceDate ?? new Date(),
+  };
+}
+
+/** Lê a lista de pendências que o editor confirmou no navegador (campo oculto acknowledgedWarnings). */
+export function readAcknowledgedWarnings(value: FormDataEntryValue | null): Set<string> {
+  if (typeof value !== 'string' || !value || value.length > 20_000) return new Set();
+  try {
+    const parsed = JSON.parse(value);
+    return new Set(Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export type PublicationBlock = 'patrocinio' | 'pendencias' | 'revisao-indisponivel';
+
+/**
+ * Regras verificadas no servidor antes de gravar uma publicação:
+ * - conteúdo pago precisa estar identificado (e, para isso, a tabela de revisão precisa existir);
+ * - cada pendência do checklist precisa ter sido confirmada pelo editor.
+ * Rascunhos não são bloqueados.
+ */
+export function publicationBlock({ draft, publishing, acknowledged, reviewAvailable }: {
+  draft: EditorialDraft;
+  publishing: boolean;
+  acknowledged: Set<string>;
+  reviewAvailable: boolean;
+}): PublicationBlock | null {
+  if (!publishing) return null;
+  if (sponsorshipProblem(draft)) return reviewAvailable ? 'patrocinio' : 'revisao-indisponivel';
+  return editorialWarnings(draft).every((warning) => acknowledged.has(warning)) ? null : 'pendencias';
+}

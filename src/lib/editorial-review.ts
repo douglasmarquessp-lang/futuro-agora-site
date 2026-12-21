@@ -16,3 +16,14 @@ export const getEditorialReview = cache(async (articleId: string) => {
     throw error;
   }
 });
+
+/** Indica se a tabela de revisão existe (sem cache: usado antes de gravar). */
+export async function editorialReviewAvailable(client: { articleEditorialReview: { findFirst: (args: object) => Promise<unknown> } } = db) {
+  try {
+    await client.articleEditorialReview.findFirst({ select: { articleId: true } });
+    return true;
+  } catch (error) {
+    if (reviewTableMissing(error)) return false;
+    throw error;
+  }
+}

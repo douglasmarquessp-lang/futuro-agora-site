@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  EDITORIAL_CHECKLIST, EMPTY_REVIEW, editorialWarnings, externalLinks, markSponsoredLinks,
-  readEditorialReviewForm, reviewIsEmpty,
+  EDITORIAL_CHECKLIST, EMPTY_REVIEW, draftFromForm, editorialWarnings, externalLinks, markSponsoredLinks, publicationBlock,
+  publicSources, readAcknowledgedWarnings, readEditorialReviewForm, reviewIsEmpty, sourceLabel, sponsorshipProblem,
 } from '../src/lib/editorial-checklist.ts';
 
 const allChecked = EDITORIAL_CHECKLIST.map(([id]) => id);
@@ -97,4 +97,62 @@ test('rel="sponsored" em links externos de conteúdo patrocinado', () => {
   assert.equal(markSponsoredLinks('<a href="https://x.com" rel="noopener">x</a>'), '<a href="https://x.com" rel="noopener sponsored">x</a>');
   assert.equal(markSponsoredLinks('<a href="/artigo/y">y</a>'), '<a href="/artigo/y">y</a>');
   assert.equal(markSponsoredLinks("<a rel='sponsored' href='https://x.com'>x</a>"), "<a rel='sponsored' href='https://x.com'>x</a>");
+});
+
+const completeDraft = () => ({
+  title: 'NASA prolonga a vida da Voyager 2',
+  metaDescription: 'Descrição.',
+  excerpt: 'Resumo.',
+  content: '<p>Segundo a <a href="https://www.jpl.nasa.gov/news/x">NASA</a>, a sonda segue ativa.</p>',
+  imageUrl: '',
+  review: { ...EMPTY_REVIEW, checklist: allChecked },
+  referenceDate: '2026-08-16',
+});
+
+test('patrocínio: conteúdo pago sem identificação é detectado; notícias comuns não', () => {
+  const draft = completeDraft();
+  assert.equal(sponsorshipProblem(draft), null);
+  assert.equal(sponsorshipProblem({ ...draft, content: '<p>O evento foi patrocinado por uma empresa. Publicidade digital cresce.</p>' }), null);
+  for (const marker of ['Publieditorial', 'publipost', 'Conteúdo patrocinado', 'parceria paga', '#publi']) {
+    assert.match(sponsorshipProblem({ ...draft, content: `<p>${marker}: conheça o produto.</p>` }), /marque "Conteúdo patrocinado"/, marker);
+  }
+  const declared = { ...draft, content: '<p>Publieditorial</p>', review: { ...draft.review, sponsored: true, sponsorName: 'Empresa X' } };
+  assert.equal(sponsorshipProblem(declared), null);
+  assert.match(sponsorshipProblem({ ...declared, review: { ...declared.review, sponsorName: ' ' } }), /sem o nome do patrocinador/);
+});
+
+test('publicação: servidor exige confirmação de cada pendência e identificação de patrocínio', () => {
+  const draft = completeDraft();
+  const ok = { draft, publishing: true, acknowledged: new Set(), reviewAvailable: true };
+  assert.equal(publicationBlock(ok), null);
+  const pending = { ...draft, metaDescription: '' };
+  assert.equal(publicationBlock({ ...ok, draft: pending }), 'pendencias');
+  assert.equal(publicationBlock({ ...ok, draft: pending, acknowledged: new Set(['Outra pendência']) }), 'pendencias');
+  assert.equal(publicationBlock({ ...ok, draft: pending, acknowledged: new Set(editorialWarnings(pending)) }), null);
+  assert.equal(publicationBlock({ ...ok, draft: pending, publishing: false }), null, 'rascunho não é bloqueado');
+  const paid = { ...draft, content: '<p>Publieditorial</p>' };
+  assert.equal(publicationBlock({ ...ok, draft: paid, acknowledged: new Set(editorialWarnings(paid)) }), 'patrocinio', 'confirmar não libera patrocínio oculto');
+  assert.equal(publicationBlock({ ...ok, draft: paid, reviewAvailable: false }), 'revisao-indisponivel');
+});
+
+test('pendências confirmadas: entrada malformada vale como nenhuma confirmação', () => {
+  assert.deepEqual([...readAcknowledgedWarnings(JSON.stringify(['a', 'b']))], ['a', 'b']);
+  for (const value of [null, '', '{', '{"a":1}', '[1,2]', 'x'.repeat(20_001)]) assert.equal(readAcknowledgedWarnings(value).size, 0);
+});
+
+test('rascunho do formulário: mesmo cálculo no navegador e no servidor', () => {
+  const data = form([['title', 'Título'], ['content', '<p>Texto</p>'], ['excerpt', ''], ['reviewSources', 'https://example.org/a'], ['reviewChecklist', 'fontes']]);
+  const draft = draftFromForm(data, '2026-08-16');
+  assert.equal(draft.title, 'Título');
+  assert.equal(draft.metaDescription, '');
+  assert.deepEqual(draft.review.sources, ['https://example.org/a']);
+  assert.deepEqual(editorialWarnings(draft), editorialWarnings(draftFromForm(data, '2026-08-16')));
+  assert.deepEqual(draftFromForm(form([['reviewSources', 'invalida']])).review, EMPTY_REVIEW, 'revisão inválida não gera pendência espúria');
+});
+
+test('fontes públicas: só HTTP(S), sem repetição, com rótulo legível', () => {
+  assert.deepEqual(publicSources(['https://a.org/x', 'javascript:alert(1)', 'https://a.org/x', 'ftp://b']), ['https://a.org/x']);
+  assert.deepEqual(publicSources(null), []);
+  assert.equal(sourceLabel('https://www.nasa.gov/missions/voyager/'), 'nasa.gov/missions/voyager');
+  assert.equal(sourceLabel(`https://example.org/${'a'.repeat(80)}`), `example.org/${'a'.repeat(56)}…`);
 });

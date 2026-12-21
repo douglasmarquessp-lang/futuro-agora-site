@@ -18,8 +18,8 @@ import { CATEGORIES, categoryForName, categoryValue, CATEGORY_VALUES } from '../
 import { Prisma } from '@prisma/client';
 import { readEditorialDateForm } from '../../lib/editorial-date-form';
 import { EDITORIAL_DATE_MESSAGES, formatEditorialDateTime, toEditorialInputValue } from '../../lib/editorial-dates';
-import { readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
-import { getEditorialReview, reviewTableMissing } from '../../lib/editorial-review';
+import { draftFromForm, publicationBlock, readAcknowledgedWarnings, readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
+import { editorialReviewAvailable, getEditorialReview } from '../../lib/editorial-review';
 import { EditorialReviewFields } from '../../components/editorial-review-fields';
 
 // Configuração de metadados para noindex/nofollow na rota admin
@@ -60,7 +60,9 @@ async function saveArticleAction(formData: FormData) {
   if (id === null) redirect('/admin?erro=campos');
 
   const editQuery = id ? `&id=${encodeURIComponent(id)}` : '';
-  const current = id ? await db.article.findUnique({ where: { id }, select: { slug: true, content: true, category: true, published: true } }) : null;
+  const current = id ? await db.article.findUnique({
+    where: { id }, select: { slug: true, content: true, category: true, published: true, createdAt: true, publication: { select: { publishedAt: true } } },
+  }) : null;
   if (id && !current) redirect('/admin?erro=ausente');
   const slug = formData.getAll('slug');
   const title = formData.get('title');
@@ -81,6 +83,19 @@ async function saveArticleAction(formData: FormData) {
   const review = readEditorialReviewForm(formData);
   if (!review) redirect(`/admin?erro=revisao${editQuery}`);
   if (formData.get('saveDraft') === 'on') data.published = false;
+
+  // Revisão editorial: sem a tabela (migração 20261223 não aplicada), uma revisão preenchida
+  // não é aceita, para não publicar algo diferente do que o editor declarou.
+  const reviewAvailable = await editorialReviewAvailable();
+  if (!reviewAvailable && !reviewIsEmpty(review)) redirect(`/admin?erro=revisao-indisponivel${editQuery}`);
+  // As mesmas regras do navegador, recalculadas sobre o formulário enviado.
+  const block = publicationBlock({
+    draft: draftFromForm(formData, current ? (current.publication?.publishedAt ?? current.createdAt) : undefined),
+    publishing: data.published,
+    acknowledged: readAcknowledgedWarnings(formData.get('acknowledgedWarnings')),
+    reviewAvailable,
+  });
+  if (block) redirect(`/admin?erro=${block}${editQuery}`);
   // Despublicar ou trocar o slug de matéria no ar exige a confirmação do formulário.
   if (current?.published && (!data.published || data.slug !== current.slug) && formData.get('confirmRelevant') !== 'on') {
     redirect(`/admin?erro=confirmacao${editQuery}`);
@@ -99,6 +114,13 @@ async function saveArticleAction(formData: FormData) {
       const article = id ? await tx.article.update({ where: { id }, data }) : await tx.article.create({ data });
       if (previous && previous.slug !== article.slug && (previous.published || previous.publication?.publishedAt)) {
         await tx.articleSlugRedirect.create({ data: { slug: previous.slug, articleId: article.id } });
+      }
+      // Revisão gravada na mesma transação: se falhar, o artigo também não é salvo nem publicado.
+      if (reviewAvailable) {
+        const existingReview = await tx.articleEditorialReview.findUnique({ where: { articleId: article.id }, select: { articleId: true } });
+        if (existingReview || !reviewIsEmpty(review)) {
+          await tx.articleEditorialReview.upsert({ where: { articleId: article.id }, create: { articleId: article.id, ...review }, update: review });
+        }
       }
       const old = await tx.articleCms.findUnique({ where: { articleId: article.id } });
       const changed = old ? Object.entries(cms).some(([key, value]) => JSON.stringify(old[key]) !== JSON.stringify(value))
@@ -121,27 +143,16 @@ async function saveArticleAction(formData: FormData) {
       if (error.code === 'P2021') redirect(`/admin?erro=configuracao${editQuery}`);
       if (error.code === 'P2025') redirect('/admin?erro=ausente');
     }
+    // Falha do banco durante a transação (por exemplo, ao gravar a revisão): nada foi salvo.
+    if (error instanceof Prisma.PrismaClientUnknownRequestError) {
+      console.error('Falha ao salvar artigo e revisão editorial', error);
+      redirect(`/admin?erro=falha${editQuery}`);
+    }
     throw error;
   }
 
-  // A revisão editorial é gravada à parte: sem a migração 20261223 aplicada, o
-  // artigo continua sendo salvo normalmente e o painel avisa que a revisão não foi gravada.
-  let reviewSaved = true;
-  const savedId = id || (await db.article.findUnique({ where: { slug: data.slug }, select: { id: true } }))?.id;
-  if (savedId) {
-    try {
-      const existing = await db.articleEditorialReview.findUnique({ where: { articleId: savedId } });
-      if (existing || !reviewIsEmpty(review)) {
-        await db.articleEditorialReview.upsert({ where: { articleId: savedId }, create: { articleId: savedId, ...review }, update: review });
-      }
-    } catch (error) {
-      if (!reviewTableMissing(error)) throw error;
-      reviewSaved = reviewIsEmpty(review);
-    }
-  }
-
   refreshArticles();
-  redirect(reviewSaved ? '/admin?sucesso=salvo' : `/admin?sucesso=salvo-sem-revisao${savedId ? `&id=${encodeURIComponent(savedId)}` : ''}`);
+  redirect('/admin?sucesso=salvo');
 }
 
 // Registro ou correção de datas editoriais comprovadas. Não altera a linha do artigo
@@ -228,6 +239,10 @@ const articleErrors = new Map([
   ['datas-rascunho', 'Rascunhos nunca publicados não recebem data de publicação. Publique a matéria primeiro.'],
   ['datas-regra', 'As datas editoriais informadas são inconsistentes.'],
   ['revisao', 'Revise os campos da revisão editorial: fontes e origem da imagem devem ser URLs HTTP(S) (uma por linha, até 30) e conteúdo patrocinado exige o nome do patrocinador.'],
+  ['falha', 'Não foi possível salvar o artigo e a revisão editorial. Nada foi alterado; tente novamente.'],
+  ['revisao-indisponivel', 'A revisão editorial e a identificação de conteúdo patrocinado exigem o SQL 20261223_article_editorial_review.sql neste banco. Nada foi salvo.'],
+  ['patrocinio', 'Publicação bloqueada: conteúdo pago precisa estar marcado como “Conteúdo patrocinado”, com o nome do patrocinador. Nada foi salvo.'],
+  ['pendencias', 'Publicação não confirmada: há pendências do checklist editorial que não foram confirmadas. Nada foi salvo; revise e confirme antes de publicar.'],
   ['datas-configuracao', 'O banco deste ambiente precisa receber o SQL de auditoria de datas (20261222_article_date_audit.sql).'],
 ]);
 
@@ -314,7 +329,6 @@ export default async function AdminPage({ searchParams }: {
             typeof erro === 'string' && articleErrors.has(erro) && <p role="alert">{articleErrors.get(erro)}</p>
           }
           {sucesso === 'salvo' && <p role="status">Artigo salvo.</p>}
-          {sucesso === 'salvo-sem-revisao' && <p role="status">Artigo salvo. A revisão editorial não foi gravada: o banco deste ambiente precisa receber o SQL 20261223_article_editorial_review.sql.</p>}
           {erro === 'datas-regra' && typeof regra === 'string' && EDITORIAL_DATE_MESSAGES[Number(regra)] && <p role="alert">{EDITORIAL_DATE_MESSAGES[Number(regra)]}</p>}
           {sucesso === 'excluido' && <p role="status">Artigo excluído.</p>}
           {sucesso === 'datas' && <p role="status">Datas editoriais registradas.</p>}

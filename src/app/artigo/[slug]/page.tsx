@@ -2,7 +2,7 @@ import { EditorialAds } from '../../../components/editorial-ads';
 import { db } from '../../../lib/db';
 import { getArticleCms, relatedArticles, resolveArticleRedirect } from '../../../lib/article-cms';
 import { getEditorialReview } from '../../../lib/editorial-review';
-import { AI_IMAGE_NOTICE, markSponsoredLinks } from '../../../lib/editorial-checklist';
+import { AI_IMAGE_NOTICE, markSponsoredLinks, publicSources, sourceLabel } from '../../../lib/editorial-checklist';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -163,6 +163,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const categoryName = category?.name ?? 'Notícias';
   const categoryUrl = `${SITE_URL}${categoryHref}`;
 
+  // Fontes cadastradas na revisão editorial (painel); exibidas ao fim do artigo e citadas no JSON-LD.
+  const sources = publicSources(review?.sources);
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -177,6 +180,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     'inLanguage': 'pt-BR',
     'articleSection': categoryName,
     ...(cms?.tags?.length ? { keywords: cms.tags } : {}),
+    ...(sources.length ? { citation: sources } : {}),
     'isAccessibleForFree': true,
     ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
     ...(editedAt ? { dateModified: editedAt.toISOString() } : {}),
@@ -292,6 +296,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             style={{ fontFamily: 'var(--font-lora)', lineHeight: '1.8', color: 'var(--ink)' }}
             dangerouslySetInnerHTML={{ __html: sponsor ? markSponsoredLinks(contentHtml) : contentHtml }}
           />
+
+          {sources.length > 0 && (
+            <section className="article-sources" aria-labelledby="fontes-titulo" style={{ marginTop: '32px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+              <h2 id="fontes-titulo" style={{ fontSize: '1rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 10px' }}>Fontes e referências</h2>
+              <ol style={{ paddingLeft: '20px', fontSize: '0.85rem', lineHeight: 1.6, overflowWrap: 'anywhere' }}>
+                {sources.map((source) => (
+                  <li key={source}><a href={source} rel={sponsor ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}>{sourceLabel(source)}</a></li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {/* Bloco de Autoria / EEAT (Estrutura técnica preparada) */}
           {author && (

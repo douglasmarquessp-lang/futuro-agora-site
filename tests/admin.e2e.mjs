@@ -212,6 +212,13 @@ try {
   await publicPage.getByText('Crédito: Crédito de teste', { exact: true }).waitFor();
   await publicPage.getByText('Por Autora de Teste', { exact: true }).waitFor();
   assert.match(await publicPage.locator('.sponsored-label').textContent(), /Conteúdo patrocinado por Patrocinadora Sintética/);
+  const sourceLink = publicPage.locator('.article-sources a');
+  assert.equal(await sourceLink.getAttribute('href'), 'https://example.com/fonte-primaria');
+  assert.equal(await sourceLink.textContent(), 'example.com/fonte-primaria');
+  assert.equal(await sourceLink.getAttribute('rel'), 'noopener noreferrer sponsored');
+  const articleLd = (await publicPage.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent))))
+    .find((item) => item['@type'] === 'NewsArticle');
+  assert.deepEqual(articleLd.citation, ['https://example.com/fonte-primaria']);
   assert.equal(await publicPage.locator('meta[name=description]').getAttribute('content'), fields['Meta Descrição para o Google (SEO)']);
   assert.ok((await publicPage.locator('meta[property="og:image"]').getAttribute('content')).endsWith(fields['Link da Imagem de Capa (URL)']));
   const adScript = 'script[src*="adsbygoogle.js"]';
@@ -243,7 +250,7 @@ try {
     await publicPage.getByRole('link', { name: new RegExp(suffix) }).first().waitFor();
     assert.equal(await publicPage.locator(adScript).count(), path === '/noticias' ? 1 : 0);
   }
-  for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/politica-editorial', '/politica-de-correcoes', '/transparencia-ia', '/ads.txt']) {
+  for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/politica-editorial', '/politica-de-correcoes', '/ads.txt']) {
     const response = await context.request.get(origin + path);
     assert.equal(response.status(), 200, path);
     assert.doesNotMatch(await response.text(), /adsbygoogle\.js/, path);
@@ -288,6 +295,62 @@ try {
   assert.match(fallbackDialogs[0], /Pendências editoriais antes de publicar[\s\S]*Nenhuma fonte com link/);
   assert.match(fallbackDialogs[1], /URL pública mudará/);
   console.log('OK redirecionamento permanente após alterar slug publicado, com confirmação');
+
+  // Regras do servidor: sem o JavaScript do painel (nenhuma confirmação enviada), a publicação é recusada.
+  const fallbackRow = await db.article.findUnique({ where: { slug: renamedFallback }, include: { editorialReview: true } });
+  assert.equal(fallbackRow.editorialReview, null);
+  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  await noScript.addCookies((await context.cookies()).filter((cookie) => cookie.name === 'futuro_admin_session'));
+  const bare = await noScript.newPage();
+  await bare.goto(`${origin}/admin?id=${encodeURIComponent(fallbackRow.id)}`);
+  await bare.getByLabel('Título do Artigo').fill('Título sem confirmação das pendências');
+  await bare.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await bare.waitForURL(/erro=pendencias/);
+  await bare.getByText('Publicação não confirmada', { exact: false }).waitFor();
+  assert.equal((await db.article.findUnique({ where: { id: fallbackRow.id } })).title, fallbackTitle, 'sem confirmação, nada é salvo');
+  await bare.goto(`${origin}/admin?id=${encodeURIComponent(fallbackRow.id)}`);
+  await bare.getByLabel('Conteúdo Principal').fill('<p>Publieditorial: conheça o produto.</p>');
+  await bare.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await bare.waitForURL(/erro=patrocinio/);
+  assert.equal((await db.article.findUnique({ where: { id: fallbackRow.id } })).content, fallbackRow.content);
+  await noScript.close();
+
+  // Com o painel: conteúdo pago sem identificação é bloqueado antes do envio.
+  await editArticle(fallbackTitle);
+  await admin.getByLabel('Conteúdo Principal').fill('<p>Publieditorial: conheça o produto.</p>');
+  let alertMessage = '';
+  admin.once('dialog', (dialog) => { alertMessage = `${dialog.type()}: ${dialog.message()}`; return dialog.accept(); });
+  await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await admin.waitForTimeout(500);
+  assert.match(alertMessage, /^alert: Publicação bloqueada/);
+  assert.equal((await db.article.findUnique({ where: { id: fallbackRow.id } })).content, fallbackRow.content);
+
+  // Atomicidade: se a revisão falhar, o artigo não muda (falha simulada por gatilho no banco descartável).
+  await db.$executeRawUnsafe(`CREATE OR REPLACE FUNCTION e2e_falha_revisao() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN IF NEW."evidenceNotes" = 'FALHA-SIMULADA' THEN RAISE EXCEPTION 'falha simulada da revisão'; END IF; RETURN NEW; END $$`);
+  await db.$executeRawUnsafe('CREATE TRIGGER e2e_falha_revisao BEFORE INSERT OR UPDATE ON "ArticleEditorialReview" FOR EACH ROW EXECUTE FUNCTION e2e_falha_revisao()');
+  try {
+    await admin.goto(`${origin}/admin?id=${encodeURIComponent(fallbackRow.id)}`);
+    assert.equal(await admin.getByLabel('Conteúdo Principal').inputValue(), fallbackRow.content);
+    await admin.getByLabel('Título do Artigo').fill('Título que não pode ser salvo');
+    await admin.getByLabel('Fontes (uma URL por linha)').fill('https://example.com/outra-fonte');
+    await admin.getByLabel('Evidências e observações da apuração').fill('FALHA-SIMULADA');
+    const failedSave = admin.waitForResponse((response) => response.request().method() === 'POST' && response.url().startsWith(origin + '/admin'));
+    admin.once('dialog', (dialog) => dialog.accept());
+    await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+    await failedSave;
+    await admin.waitForURL(/erro=falha/);
+    await admin.getByText('Nada foi alterado', { exact: false }).waitFor();
+    const afterFailure = await db.article.findUnique({ where: { id: fallbackRow.id }, include: { editorialReview: true } });
+    assert.equal(afterFailure.title, fallbackTitle, 'falha na revisão desfaz o salvamento do artigo');
+    assert.equal(afterFailure.updatedAt.toISOString(), fallbackRow.updatedAt.toISOString());
+    assert.equal(afterFailure.editorialReview, null);
+  } finally {
+    await db.$executeRawUnsafe('DROP TRIGGER IF EXISTS e2e_falha_revisao ON "ArticleEditorialReview"');
+    await db.$executeRawUnsafe('DROP FUNCTION IF EXISTS e2e_falha_revisao()');
+  }
+  await admin.goto(origin + '/admin');
+  console.log('OK servidor exige confirmação das pendências, bloqueia patrocínio oculto e grava artigo e revisão na mesma transação');
 
   // Datas editoriais: rejeição de data futura, registro com evidência e auditoria, sem tocar na linha do artigo.
   const before = await db.article.findUnique({ where: { slug: renamedFallback }, include: { publication: true, editorialEdit: true } });

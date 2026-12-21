@@ -9,6 +9,7 @@
     "postinstall": "prisma generate",
     "test": "node --test tests/security.test.mjs tests/categories.test.mjs tests/seo-audit.test.mjs tests/editorial-dates.test.mjs tests/db-errors.test.mjs tests/editorial-dates-classify.test.mjs tests/next-config.test.mjs tests/article-summary.test.mjs tests/editorial-report.test.mjs tests/html-entities.test.mjs tests/editorial-factcheck.test.mjs tests/image-inventory.test.mjs tests/editorial-checklist.test.mjs",
     "test:admin": "node tests/admin.e2e.mjs",
+    "test:admin-legacy": "node tests/admin-legacy-db.e2e.mjs",
     "seo:audit": "node tests/seo-audit.mjs",
     "seo:seed": "node tests/fixtures/seo-seed.mjs",
     "seo:categories": "node tests/seo-categories.e2e.mjs",
