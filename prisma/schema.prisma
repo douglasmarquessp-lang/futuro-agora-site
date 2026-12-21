@@ -44,16 +44,19 @@ model ArticleEditorialEdit {
 // Correções manuais de datas editoriais, com evidência obrigatória (prisma/sql/20261222_article_date_audit.sql).
 model ArticleDateAudit {
   id            BigInt    @id @default(autoincrement())
-  articleId     String
+  articleId     String?
+  articleSlug   String
   field         String
   previousValue DateTime?
   newValue      DateTime?
   evidence      String
   source        String
   recordedAt    DateTime  @default(now())
-  article       Article   @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  // Excluir o artigo preserva a trilha (SET NULL); a retenção mínima é de 5 anos (ver SQL).
+  article       Article?  @relation(fields: [articleId], references: [id], onDelete: SetNull, onUpdate: Restrict)
 
   @@index([articleId, recordedAt(sort: Desc)])
+  @@index([recordedAt])
 }
 
 model ArticlePublication {

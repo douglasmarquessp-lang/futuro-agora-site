@@ -293,6 +293,7 @@ try {
   assert.equal(audits.length, 1);
   assert.equal(audits[0].field, 'editedAt');
   assert.equal(audits[0].source, 'painel');
+  assert.equal(audits[0].articleSlug, renamedFallback, 'auditoria guarda o slug para sobreviver à exclusão');
   assert.equal(audits[0].newValue.toISOString(), editedAt.toISOString());
   assert.equal(audits[0].previousValue?.toISOString(), before.editorialEdit?.editedAt?.toISOString());
   await checkEditorialDates({

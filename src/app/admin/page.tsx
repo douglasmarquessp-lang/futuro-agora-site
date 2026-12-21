@@ -136,7 +136,7 @@ async function saveEditorialDatesAction(formData: FormData) {
     const result = await db.$transaction(async (tx) => {
       const article = await tx.article.findUnique({
         where: { id },
-        select: { createdAt: true, published: true, publication: { select: { publishedAt: true } }, editorialEdit: { select: { editedAt: true } } },
+        select: { slug: true, createdAt: true, published: true, publication: { select: { publishedAt: true } }, editorialEdit: { select: { editedAt: true } } },
       });
       if (!article) return { ok: false as const, error: 'ausente' };
       const form = readEditorialDateForm(formData, {
@@ -158,7 +158,7 @@ async function saveEditorialDatesAction(formData: FormData) {
         } else {
           await tx.articleEditorialEdit.deleteMany({ where: { articleId: id } });
         }
-        await tx.articleDateAudit.create({ data: { articleId: id, ...change, evidence: form.evidence, source: 'painel' } });
+        await tx.articleDateAudit.create({ data: { articleId: id, articleSlug: article.slug, ...change, evidence: form.evidence, source: 'painel' } });
       }
       return form;
     }, { isolationLevel: 'Serializable' });
