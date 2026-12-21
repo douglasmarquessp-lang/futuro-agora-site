@@ -22,6 +22,7 @@ const cliOptions = () => parseArgs({
     out: { type: 'string' },
     probe: { type: 'string', multiple: true, default: [] },
     'allow-remote': { type: 'boolean', default: false },
+    timeout: { type: 'string', default: '15000' },
     strict: { type: 'boolean', default: false },
   },
 }).values;
@@ -30,15 +31,42 @@ export const DEFAULT_PROBES = [
   '/', '/noticias', '/noticias?page=2', '/noticias?page=9999', '/noticias?page=abc',
   '/pesquisa', '/pesquisa?q=ciencia', '/admin',
   '/?cat=Tecnologia', '/?cat=tecnologia', '/?cat=Tecnologia&page=2', '/?cat=Categoria%20Inexistente', '/?cat=',
-  '/?page=2', '/categoria/tecnologia', '/artigo/slug-que-nao-existe', '/pagina-inexistente',
+  '/?page=2', '/?cat=Ci%C3%AAncia', '/?cat=Tecnologia&page=99',
+  '/categoria/tecnologia', '/categoria/tecnologia?page=2', '/categoria/tecnologia?page=1', '/categoria/tecnologia?page=abc',
+  '/categoria/tecnologia?page=9999', '/categoria/categoria-inexistente',
+  '/artigo/slug-que-nao-existe', '/pagina-inexistente',
   '/robots.txt', '/sitemap.xml', '/news-sitemap.xml', '/rss.xml', '/ads.txt', '/site.webmanifest',
 ];
 
-export async function runAudit({ origin, site, max = 400, probes = [], allowRemote = false }) {
+const MAX_REDIRECTS = 5;
+
+export function isArticlePath(url) {
+  let path = new URL(url).pathname;
+  try {
+    path = decodeURIComponent(path);
+  } catch { /* mantém o caminho codificado */ }
+  return /^\/+artigo(?:\/|$)/i.test(path);
+}
+
+export function redirectKind(status) {
+  if (status === 301 || status === 308) return 'permanente';
+  if (status === 302 || status === 303 || status === 307) return 'temporario';
+  return 'outro';
+}
+
+function connectionError(error, timeoutMs) {
+  if (error?.name === 'TimeoutError' || error?.name === 'AbortError') return `tempo esgotado após ${timeoutMs} ms`;
+  const cause = error?.cause?.code ?? error?.code ?? error?.cause?.message ?? error?.message;
+  return `falha de conexão: ${cause ?? 'erro desconhecido'}`;
+}
+
+export async function runAudit({
+  origin, site, max = 400, probes = [], allowRemote = false, timeoutMs = 15_000, fetchImpl = fetch, forceSkipArticles = false,
+}) {
   const originUrl = new URL(origin);
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(originUrl.hostname);
   assert.ok(loopback || allowRemote, 'Audite apenas um build local. Para um preview remoto use --allow-remote.');
-  const skipArticles = !loopback;
+  const skipArticles = !loopback || forceSkipArticles;
 
   const records = new Map();
   const issues = [];
@@ -60,26 +88,46 @@ export async function runAudit({ origin, site, max = 400, probes = [], allowRemo
     return url;
   };
 
+  const blocked = (url) => skipArticles && isArticlePath(url);
+  const emptyResponse = { contentType: '', xRobotsTag: '', retryAfter: null, body: '' };
+
+  // Segue os redirects manualmente. A proteção contra artigos é verificada antes de cada requisição.
   async function fetchRecord(url) {
-    const path = new URL(url).pathname;
-    if (skipArticles && path.startsWith('/artigo/')) {
-      return { url, skipped: 'artigo não requisitado em ambiente remoto' };
-    }
+    if (blocked(url)) return { url, skipped: 'artigo não requisitado em ambiente remoto', chain: [] };
     const chain = [];
     let current = url;
     let response;
-    for (let hop = 0; hop < 6; hop++) {
-      response = await fetch(current, { redirect: 'manual', headers: { 'User-Agent': 'FuturoAgoraSeoAudit/1.0 (+verificador local)' } });
+    const failure = (error) => ({
+      ...emptyResponse, url, finalUrl: current, status: chain[0]?.status ?? 0, finalStatus: 0, chain, error,
+    });
+    for (let hop = 0; ; hop++) {
+      if (hop > MAX_REDIRECTS) return failure(`mais de ${MAX_REDIRECTS} redirects`);
+      try {
+        response = await fetchImpl(current, {
+          redirect: 'manual', signal: AbortSignal.timeout(timeoutMs),
+          headers: { 'User-Agent': 'FuturoAgoraSeoAudit/1.0 (+verificador local)' },
+        });
+      } catch (error) {
+        return failure(connectionError(error, timeoutMs));
+      }
       if (response.status < 300 || response.status >= 400) break;
       const location = response.headers.get('location');
       chain.push({ status: response.status, location });
-      await response.arrayBuffer();
+      await response.body?.cancel().catch(() => {});
       if (!location) break;
       const next = toAuditUrl(location, current, site, origin);
-      if (!next) break;
+      if (!next) return { ...emptyResponse, url, finalUrl: current, status: chain[0].status, finalStatus: response.status, chain, externalRedirect: location };
+      if (blocked(next)) {
+        return { url, finalUrl: current, status: chain[0].status, chain, skipped: `redirect para ${new URL(next).pathname} não seguido em ambiente remoto` };
+      }
       current = next;
     }
-    const body = await response.text();
+    let body;
+    try {
+      body = await response.text();
+    } catch (error) {
+      return failure(connectionError(error, timeoutMs));
+    }
     return {
       url, finalUrl: current, status: chain[0]?.status ?? response.status, finalStatus: response.status, chain,
       contentType: response.headers.get('content-type') ?? '', xRobotsTag: response.headers.get('x-robots-tag') ?? '',
@@ -153,8 +201,9 @@ export async function runAudit({ origin, site, max = 400, probes = [], allowRemo
     const record = await fetchRecord(url);
     records.set(url, record);
     // URLs redirecionadas não são analisadas como página: o destino entra na fila por conta própria.
-    if (record.chain?.length) enqueue(record.finalUrl, 'redirect');
-    if (record.skipped || record.chain.length || record.finalStatus !== 200 || !record.contentType.includes('text/html')) continue;
+    if (record.skipped || record.error || record.externalRedirect) continue;
+    if (record.chain.length) enqueue(record.finalUrl, 'redirect');
+    if (record.chain.length || record.finalStatus !== 200 || !record.contentType.includes('text/html')) continue;
     record.page = parseHtml(record.body);
     for (const href of record.page.anchors) {
       const target = enqueue(href, 'link', record.finalUrl);
@@ -175,14 +224,19 @@ export async function runAudit({ origin, site, max = 400, probes = [], allowRemo
     const siteUrl = toSiteUrl(record.url, site);
     const row = {
       url: siteUrl, origem: [...(sources.get(record.url) ?? [])].join(','), status: record.status ?? '-',
-      destino: record.chain?.length ? toSiteUrl(record.finalUrl, site) : '', indexavel: false,
+      destino: record.chain?.length ? record.chain.at(-1).location ?? '' : '', indexavel: false,
       canonical: '', titulo: '', h1: 0, jsonLd: '', skipped: record.skipped,
     };
     inventory.push(row);
+    const hops = record.chain.map(({ status, location }) => `${status} → ${location}`).join(' | ');
+    if (record.chain.length > 1) issue('aviso', 'cadeia-de-redirects', record.url, hops);
+    if (record.chain.some(({ status }) => redirectKind(status) === 'temporario')) issue('aviso', 'redirect-temporario', record.url, hops);
+    if (record.chain.some(({ status }) => redirectKind(status) === 'outro')) issue('erro', 'redirect-invalido', record.url, hops);
+    if (record.externalRedirect) issue('info', 'redirect-externo', record.url, record.externalRedirect);
     if (record.skipped) continue;
-    if (record.chain.length > 1) issue('aviso', 'cadeia-de-redirects', record.url, record.chain.map(({ status, location }) => `${status} → ${location}`).join(' | '));
-    if (record.chain.some(({ status }) => status === 301 || status === 302 || status === 307)) {
-      issue('aviso', 'redirect-nao-permanente', record.url, record.chain.map(({ status }) => status).join(','));
+    if (record.error) {
+      issue('erro', 'erro-de-conexao', record.url, record.error);
+      continue;
     }
     if (record.finalStatus >= 500) issue('erro', 'erro-servidor', record.url, `HTTP ${record.finalStatus}`);
     const page = record.page;
@@ -199,8 +253,9 @@ export async function runAudit({ origin, site, max = 400, probes = [], allowRemo
     row.noindex = noindex;
     row.description = page.descriptions[0] ?? '';
 
-    const params = new URL(record.url).searchParams;
-    if ((params.has('cat') || params.has('page')) && !page.anchors.some((href) => /\/artigo\//.test(href))) {
+    const { searchParams: params, pathname } = new URL(record.url);
+    const listing = params.has('cat') || params.has('page') || pathname.startsWith('/categoria/');
+    if (listing && !noindex && !page.anchors.some((href) => /\/artigo\//.test(href))) {
       issue('aviso', 'soft-404', record.url, 'listagem vazia respondida com HTTP 200');
     }
     if (noindex) continue;
@@ -258,7 +313,8 @@ export async function runAudit({ origin, site, max = 400, probes = [], allowRemo
     for (const target of record.links ?? []) {
       const destination = records.get(target);
       if (!destination || destination.skipped) continue;
-      if (destination.finalStatus >= 400) issue('erro', 'link-quebrado', record.url, `${toSiteUrl(target, site)} (HTTP ${destination.finalStatus})`);
+      if (destination.error) issue('erro', 'link-sem-resposta', record.url, `${toSiteUrl(target, site)} (${destination.error})`);
+      else if (destination.finalStatus >= 400) issue('erro', 'link-quebrado', record.url, `${toSiteUrl(target, site)} (HTTP ${destination.finalStatus})`);
       else if (destination.chain.length) issue('info', 'link-para-redirect', record.url, toSiteUrl(target, site));
     }
   }
@@ -313,7 +369,7 @@ export function markdownReport(report) {
     '## Problemas', '', '| Gravidade | Código | URL | Detalhe |', '| --- | --- | --- | --- |',
     ...groupedIssues(report.issues).map(({ severity, code, url, detail }) => `| ${severity} | ${code} | ${cell(url)} | ${cell(detail)} |`),
     '', '## URLs', '', '| URL | Origem | HTTP | Destino | Indexável | Canonical | H1 | JSON-LD | Título |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
-    ...report.inventory.map((row) => `| ${cell(row.url)} | ${row.origem} | ${row.skipped ? 'não requisitada' : row.status} | ${cell(row.destino)} | ${row.indexavel ? 'sim' : 'não'} | ${cell(row.canonical)} | ${row.h1} | ${row.jsonLd} | ${cell(row.titulo)} |`),
+    ...report.inventory.map((row) => `| ${cell(row.url)} | ${row.origem} | ${row.skipped ? (typeof row.status === 'number' ? `${row.status} (destino não requisitado)` : 'não requisitada') : row.status} | ${cell(row.destino)} | ${row.indexavel ? 'sim' : 'não'} | ${cell(row.canonical)} | ${row.h1} | ${row.jsonLd} | ${cell(row.titulo)} |`),
   ];
   return lines.join('\n') + '\n';
 }
@@ -323,6 +379,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   assert.ok(options.origin, 'Informe --origin, por exemplo http://127.0.0.1:3100');
   const report = await runAudit({
     origin: options.origin, site: options.site, max: Number(options.max), probes: options.probe, allowRemote: options['allow-remote'],
+    timeoutMs: Number(options.timeout),
   });
   if (options.out) {
     await mkdir(options.out, { recursive: true });
