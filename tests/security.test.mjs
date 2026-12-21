@@ -51,7 +51,7 @@ function articleForm() {
   const form = new FormData();
   for (const [name, value] of Object.entries({
     id: '', title: 'Título', slug: 'ciência-e-espaço', excerpt: 'Resumo',
-    content: ' <p>Conteúdo</p> ', category: 'Ciência', emoji: '⚡', readTime: '3 min',
+    content: ' <p>Conteúdo</p> ', category: '🌌Ciência e Espaço', emoji: '⚡', readTime: '3 min',
     imageUrl: '/capa.jpg', published: 'on', isTrending: 'on',
   })) form.set(name, value);
   return form;
@@ -83,4 +83,17 @@ test('rejeita campos inválidos e ambíguos', () => {
   assert.equal(articleId(form), null);
   form.set('title', new Blob(['arquivo']));
   assert.equal(readArticleForm(form), null);
+});
+
+test('padroniza categorias novas e preserva a grafia de matérias existentes', () => {
+  const form = articleForm();
+  assert.equal(readArticleForm(form)?.category, '🌌Ciência e Espaço');
+  form.set('category', 'Categoria livre');
+  assert.equal(readArticleForm(form), null);
+  form.set('category', '💻Tecnologia ');
+  assert.equal(readArticleForm(form), null);
+  assert.equal(readArticleForm(form, 'ciência-e-espaço', '💻Tecnologia ')?.category, '💻Tecnologia ');
+  assert.equal(readArticleForm(form, 'ciência-e-espaço', '💻Tecnologia'), null);
+  form.set('category', '💻Tecnologia');
+  assert.equal(readArticleForm(form, 'ciência-e-espaço', '💻Tecnologia ')?.category, '💻Tecnologia');
 });

@@ -13,6 +13,7 @@ import { ARTICLE_PAGE_SIZE, pageNumber } from '../../lib/article-list';
 import { getArticleCms } from '../../lib/article-cms';
 import { slugFromTitle } from '../../lib/article-slug';
 import { cmsHtml } from '../../lib/cms-content';
+import { CATEGORIES, categoryForName, categoryValue, CATEGORY_VALUES } from '../../lib/categories';
 import { Prisma } from '@prisma/client';
 
 // Configuração de metadados para noindex/nofollow na rota admin
@@ -42,6 +43,7 @@ function refreshArticles() {
   revalidatePath('/admin');
   revalidatePath('/noticias');
   revalidatePath('/sitemap.xml');
+  revalidatePath('/categoria/[slug]', 'page');
   revalidatePath('/artigo/[slug]', 'page');
 }
 
@@ -52,14 +54,14 @@ async function saveArticleAction(formData: FormData) {
   if (id === null) redirect('/admin?erro=campos');
 
   const editQuery = id ? `&id=${encodeURIComponent(id)}` : '';
-  const current = id ? await db.article.findUnique({ where: { id }, select: { slug: true, content: true } }) : null;
+  const current = id ? await db.article.findUnique({ where: { id }, select: { slug: true, content: true, category: true } }) : null;
   if (id && !current) redirect('/admin?erro=ausente');
   const slug = formData.getAll('slug');
   const title = formData.get('title');
   if (slug.length === 1 && typeof slug[0] === 'string' && !slug[0].trim() && typeof title === 'string') {
     formData.set('slug', current?.slug ?? slugFromTitle(title));
   }
-  const data = readArticleForm(formData, current?.slug);
+  const data = readArticleForm(formData, current?.slug, current?.category);
   if (!data) redirect(`/admin?erro=campos${editQuery}`);
 
   const extra = Object.fromEntries(['seoTitle', 'imageAlt', 'credit', 'caption', 'tags'].map((field) => {
@@ -229,7 +231,20 @@ export default async function AdminPage({ searchParams }: {
 
             <div className="form-group">
               <label htmlFor="article-category">Categoria</label>
-              <input id="article-category" type="text" name="category" className="form-input" placeholder="ex: Inteligência Artificial" defaultValue={editArticle?.category || ''} required />
+              <select id="article-category" name="category" className="form-input" defaultValue={editArticle?.category ?? ''} required aria-describedby="article-category-help">
+                <option value="" disabled>Selecione a categoria</option>
+                {editArticle && !CATEGORY_VALUES.includes(editArticle.category) && (
+                  <option value={editArticle.category}>
+                    {`Manter a grafia atual: “${editArticle.category.trim()}”`}{categoryForName(editArticle.category) ? ` (exibida em ${categoryForName(editArticle.category).name})` : ' (fora das categorias permanentes)'}
+                  </option>
+                )}
+                {CATEGORIES.map((category) => (
+                  <option key={category.slug} value={categoryValue(category)}>{category.emoji} {category.name}</option>
+                ))}
+              </select>
+              <p id="article-category-help" style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '4px' }}>
+                Matérias antigas mantêm a grafia gravada até que outra categoria seja escolhida.
+              </p>
             </div>
 
             <div className="form-group">
