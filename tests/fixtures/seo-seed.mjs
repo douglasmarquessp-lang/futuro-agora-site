@@ -54,6 +54,21 @@ export const FIXTURES = [
   {
     slug: `${PREFIX}resumo-vazio`, title: 'IA', excerpt: '', metaDescription: '', category: 'Inteligência Artificial', content: '<p>Oi.</p>', publishedHoursAgo: 10,
   },
+  // Fase 4: casos do acervo real (resumo vazio com descrição SEO, só com texto, capa com &amp;).
+  {
+    slug: `${PREFIX}resumo-vazio-com-seo`, title: 'Matéria sintética sem resumo, mas com descrição de busca',
+    excerpt: '', metaDescription: 'Descrição sintética de busca escrita pelo autor, usada como resumo de reserva no RSS.',
+    category: 'Inteligência Artificial', content: longContent, publishedHoursAgo: 14,
+  },
+  {
+    slug: `${PREFIX}resumo-vazio-so-texto`, title: 'Matéria sintética sem resumo nem descrição de busca',
+    excerpt: '', metaDescription: null, category: 'Inteligência Artificial', content: longContent, publishedHoursAgo: 15,
+  },
+  {
+    slug: `${PREFIX}capa-amp`, title: 'Matéria sintética com capa gravada com entidade HTML na URL',
+    excerpt: 'Resumo sintético de matéria cuja URL de capa foi gravada com entidade HTML no lugar do separador.',
+    category: 'Inteligência Artificial', imageUrl: '/android-chrome-512x512.png?q=80&amp;w=800', content: longContent, publishedHoursAgo: 16,
+  },
   {
     slug: `${PREFIX}imagem-sem-alt`, title: 'Matéria sintética com imagem sem texto alternativo no corpo',
     excerpt: 'Resumo sintético de matéria com imagem incorporada ao conteúdo sem descrição alternativa.',

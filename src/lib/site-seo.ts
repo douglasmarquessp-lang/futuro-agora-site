@@ -7,15 +7,25 @@ export const SITE_DESCRIPTION = 'Inteligência Artificial, Tecnologia e Ciência
 export const SITE_LOGO = `${SITE_URL}/android-chrome-512x512.png`;
 export const RSS_ALTERNATE = { 'application/rss+xml': `${SITE_URL}/rss.xml` };
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const SITE_LOGO_SIZE = 512;
+// Permissão para prévias grandes de imagem (Discover) e trechos sem limite nas páginas indexáveis.
+export const INDEXABLE_ROBOTS = { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } as const;
 
 export function articleUrl(slug: string) {
   return `${SITE_URL}/artigo/${encodeURIComponent(slug)}`;
 }
 
-export function socialImage(value?: string | null) {
+// URLs de capa gravadas com "&amp;" (HTML escapado) apontam para outro recurso; corrige só a leitura.
+export function normalizeImageUrl(value?: string | null) {
   if (!value) return undefined;
+  return value.trim().replace(/&amp;/gi, '&') || undefined;
+}
+
+export function socialImage(value?: string | null) {
+  const normalized = normalizeImageUrl(value);
+  if (!normalized) return undefined;
   try {
-    const url = new URL(value, SITE_URL);
+    const url = new URL(normalized, SITE_URL);
     if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password) return url.href;
   } catch {
     return undefined;
@@ -31,5 +41,6 @@ export function websiteMetadata(path: string, title: string, description: string
     alternates: { canonical: url, types: RSS_ALTERNATE },
     openGraph: { type: 'website', url, title, description, images, siteName: SITE_NAME, locale: 'pt_BR' },
     twitter: { card: 'summary', title, description, images },
+    robots: INDEXABLE_ROBOTS,
   };
 }

@@ -5,7 +5,9 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { cache } from 'react';
-import { articleUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
+import { articleUrl, INDEXABLE_ROBOTS, normalizeImageUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
+import { articleDescription } from '../../../lib/article-summary';
+import { authorJsonLd, authorProfile } from '../../../lib/authors';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
 import { getArticleEditorialDates, recordArticleView } from '../../../lib/article-editorial';
 import { serializeJsonLd } from '../../../lib/json-ld';
@@ -85,7 +87,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   const [{ publishedAt, editedAt }, cms] = await Promise.all([getArticleEditorialDates(article.id), getArticleCms(article.id)]);
   const title = cms?.seoTitle || `${article.title} — FuturoAgora.tech`;
-  const description = article.metaDescription || article.excerpt || '';
+  const description = articleDescription(article);
   const url = articleUrl(article.slug);
   const cover = socialImage(article.imageUrl);
   const images = [{ url: cover || SITE_LOGO, alt: cover ? cms?.imageAlt || article.title : SITE_NAME }];
@@ -115,38 +117,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       description,
       images,
     },
-    robots: {
-      index: true,
-      follow: true,
-      'max-image-preview': cover ? 'large' : 'standard',
-    }
+    robots: INDEXABLE_ROBOTS,
   };
 }
-
-interface AuthorProfile {
-  name: string;
-  avatarUrl?: string;
-  bio?: string;
-  socials?: {
-    twitter?: string;
-    linkedin?: string;
-    instagram?: string;
-  };
-  aboutUrl?: string;
-}
-
-const AUTHOR_PROFILES = new Map<string, AuthorProfile>(Object.entries({
-  "Douglas Marques": {
-    name: "Douglas Marques",
-    avatarUrl: "", // Preparado para preenchimento de URL de foto posterior pelo administrador
-    bio: "Jornalista de tecnologia e editor do FuturoAgora.tech. Especializado em traduzir os impactos da inteligência artificial, avanços em física e ciência espacial de forma simples e acessível para o público brasileiro.",
-    socials: {
-      twitter: "https://x.com/DouglasMarkes1",
-      instagram: "https://www.instagram.com/futuroagora.tech",
-    },
-    aboutUrl: "/sobre-nos#douglas-marques"
-  }
-}));
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
@@ -168,9 +141,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const displayDate = publishedAt ?? article.createdAt;
   const dateLabel = publishedAt ? 'Publicado em' : 'Cadastrado em';
   const dateText = publishedAt ? formatEditorialDateTime(publishedAt) : formatEditorialDate(article.createdAt);
-  const byline = article.authorName?.trim();
-  const authorName = byline || SITE_NAME;
-  const author: AuthorProfile = AUTHOR_PROFILES.get(authorName) || { name: authorName };
+  const { profile: author } = authorProfile(article.authorName);
+  const authorName = author.name;
 
   const [views, recent] = await Promise.all([
     recordArticleView(article.id).catch(() => undefined),
@@ -179,6 +151,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
   const canonicalUrl = articleUrl(article.slug);
+  const description = articleDescription(article);
   const cover = socialImage(article.imageUrl);
   // Categorias fora da lista permanente (acervo antigo) apontam para a listagem geral.
   const category = categoryForName(article.category);
@@ -190,14 +163,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     'headline': article.title,
-    'description': article.metaDescription || article.excerpt || '',
-    ...(cover ? { image: [cover] } : {}),
+    ...(description ? { description } : {}),
+    ...(cover ? { image: [{
+      '@type': 'ImageObject', url: cover,
+      ...(cms?.caption ? { caption: cms.caption } : {}),
+      ...(cms?.credit ? { creditText: cms.credit } : {}),
+    }] } : {}),
+    'url': canonicalUrl,
     'inLanguage': 'pt-BR',
+    'articleSection': categoryName,
+    ...(cms?.tags?.length ? { keywords: cms.tags } : {}),
+    'isAccessibleForFree': true,
     ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
     ...(editedAt ? { dateModified: editedAt.toISOString() } : {}),
-    author: byline
-      ? { '@type': 'Person', name: byline, ...(author.aboutUrl ? { url: `${SITE_URL}${author.aboutUrl}` } : {}) }
-      : { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
+    author: authorJsonLd(article.authorName),
     'publisher': {
       '@type': 'Organization',
       '@id': ORGANIZATION_ID,
@@ -205,6 +184,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       'logo': {
         '@type': 'ImageObject',
         'url': SITE_LOGO,
+        'width': SITE_LOGO_SIZE,
+        'height': SITE_LOGO_SIZE,
       }
     },
     'mainEntityOfPage': {
@@ -280,12 +261,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span>{article.readTime}</span>
           </div>
 
-          <p className="article-excerpt" style={{ fontFamily: 'var(--font-lora)', fontStyle: 'italic', color: 'var(--muted)', marginBottom: '30px', borderLeft: '3px solid var(--red)', paddingLeft: '15px' }}>
+          {/* Sem resumo cadastrado, o bloco não é exibido (nenhum texto é criado no lugar). */}
+          {article.excerpt.trim() && <p className="article-excerpt" style={{ fontFamily: 'var(--font-lora)', fontStyle: 'italic', color: 'var(--muted)', marginBottom: '30px', borderLeft: '3px solid var(--red)', paddingLeft: '15px' }}>
             {article.excerpt}
-          </p>
+          </p>}
 
           {displayCover && <figure className="cms-article-cover">
-            <img src={article.imageUrl} alt={cms?.imageAlt ?? article.title} decoding="async" />
+            <img src={normalizeImageUrl(article.imageUrl)} alt={cms?.imageAlt ?? article.title} decoding="async" />
             {(cms?.caption || cms?.credit) && <figcaption>{[cms.caption, cms.credit && `Crédito: ${cms.credit}`].filter(Boolean).join(' · ')}</figcaption>}
           </figure>}
           {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (

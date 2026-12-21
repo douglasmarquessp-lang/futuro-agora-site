@@ -5,7 +5,8 @@ import { ArticleThumbnail } from '../components/article-thumbnail';
 import { categoryForName, categoryPath } from '../lib/categories';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
-import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
+import { normalizeImageUrl, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
+import { pageParam } from '../lib/pagination';
 import { serializeJsonLd } from '../lib/json-ld';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +19,8 @@ const orgJsonLd = {
   '@id': ORGANIZATION_ID,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: SITE_LOGO,
+  logo: { '@type': 'ImageObject', url: SITE_LOGO, width: SITE_LOGO_SIZE, height: SITE_LOGO_SIZE },
+  description: SITE_DESCRIPTION,
   sameAs: [
     'https://x.com/DouglasMarkes1',
     'https://www.facebook.com/share/1HBmFNkcdU/',
@@ -44,6 +46,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     const category = typeof cat === 'string' ? categoryForName(cat) : undefined;
     if (!category) notFound();
     permanentRedirect(categoryPath(category.slug, pageNumber(requestedPage)));
+  }
+  // A home não pagina: /?page=N leva à página N de /noticias; valores inválidos ou 1 voltam à home.
+  if (requestedPage !== undefined) {
+    const page = pageParam(requestedPage);
+    permanentRedirect(typeof page === 'number' && page > 1 ? `/noticias?page=${page}` : '/');
   }
   const { featured, recent, trending: trendingArticles } = await loadHomeArticles();
   const hasArticles = Boolean(featured) || recent.length > 0;
@@ -76,7 +83,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <Link href={`/artigo/${encodeURIComponent(featured.slug)}`} prefetch={false} className="hero-main">
                 {featured.imageUrl ? (
                   <div className="hero-img">
-                    <img className="hero-cover" src={featured.imageUrl} alt="" fetchPriority="high" />
+                    <img className="hero-cover" src={normalizeImageUrl(featured.imageUrl)} alt="" fetchPriority="high" />
                     <div className="hero-tag"><span className="live-pulse"></span>Destaque</div>
                   </div>
                 ) : (

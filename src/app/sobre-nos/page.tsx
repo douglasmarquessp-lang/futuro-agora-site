@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { websiteMetadata } from '../../lib/site-seo';
+import { personJsonLd } from '../../lib/authors';
+import { serializeJsonLd } from '../../lib/json-ld';
 
 export const metadata = websiteMetadata(
   '/sobre-nos',
@@ -10,6 +12,7 @@ export const metadata = websiteMetadata(
 export default function SobreNosPage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd('Douglas Marques')) }} />
       <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>

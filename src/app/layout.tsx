@@ -2,7 +2,7 @@ import './globals.css';
 import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
 import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
-import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
+import { INDEXABLE_ROBOTS, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 import { CATEGORIES, categoryPath } from '../lib/categories';
 import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
 
@@ -31,6 +31,7 @@ export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   alternates: { types: RSS_ALTERNATE },
+  robots: INDEXABLE_ROBOTS,
 };
 
 export default async function RootLayout({
@@ -40,13 +41,8 @@ export default async function RootLayout({
 }) {
   const tickerArticles = await loadTickerArticles().catch(() => []);
 
-  const tickerItems = tickerArticles.length > 0 
-    ? tickerArticles.map(a => a.title)
-    : [
-        "Google I/O 2026 — IA por voz chega ao Gmail e Docs",
-        "Microsoft lança 3 modelos próprios de IA contra OpenAI",
-        "Brasil anuncia plano de R$ 23 bilhões em Inteligência Artificial"
-      ];
+  // Somente manchetes reais do banco. Sem matérias (ou com o banco indisponível), o letreiro fica vazio.
+  const tickerItems = tickerArticles.map(a => a.title);
 
   const newsletterUrl = "https://preview.mailerlite.io/forms/2490045/192095157590426882/share";
 
@@ -173,7 +169,6 @@ export default async function RootLayout({
             <div className="f-badges">
               <div className="fbadge">SSL</div>
               <div className="fbadge">LGPD</div>
-              <div className="fbadge">GOOGLE NEWS</div>
             </div>
           </div>
         </footer>
