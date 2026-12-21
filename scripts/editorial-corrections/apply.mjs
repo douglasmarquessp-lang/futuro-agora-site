@@ -42,7 +42,23 @@ export function articleState(article) {
   };
 }
 
-export const stateHash = (state) => sha256(state);
+// Hash canônico reproduzível em SQL (read-only) para gerar o hashAntes das propostas:
+//   encode(sha256(convert_to(concat_ws(E'\x1e', coalesce(title, E'\x01'), ..., coalesce(array_to_string(tags, E'\x1f'), '')), 'UTF8')), 'hex')
+// Campos nulos viram \x01; tags ausentes viram texto vazio. Ver STATE_HASH_SQL.
+const NULL_MARK = '\u0001';
+export function stateHash(state) {
+  const parts = ['title', 'excerpt', 'content', 'metaDescription', 'imageUrl', 'seoTitle', 'imageAlt', 'credit', 'caption']
+    .map((field) => state[field] ?? NULL_MARK);
+  parts.push((state.tags ?? []).join('\u001f'));
+  return createHash('sha256').update(parts.join('\u001e'), 'utf8').digest('hex');
+}
+
+/** Consulta somente leitura que calcula, no banco, o mesmo hash de stateHash para cada slug. */
+export const STATE_HASH_SQL = `SELECT a.slug, encode(sha256(convert_to(concat_ws(E'\\x1e',
+  coalesce(a.title, E'\\x01'), coalesce(a.excerpt, E'\\x01'), coalesce(a.content, E'\\x01'), coalesce(a."metaDescription", E'\\x01'),
+  coalesce(a."imageUrl", E'\\x01'), coalesce(c."seoTitle", E'\\x01'), coalesce(c."imageAlt", E'\\x01'), coalesce(c.credit, E'\\x01'),
+  coalesce(c.caption, E'\\x01'), coalesce(array_to_string(c.tags, E'\\x1f'), '')), 'UTF8')), 'hex') AS hash
+FROM "Article" a LEFT JOIN "ArticleCms" c ON c."articleId" = a.id`;
 
 function validText(field, value, where) {
   if (field === 'tags') {

@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaClient } from '@prisma/client';
 import { checkDisposableUrl } from './fixtures/disposable-db.mjs';
 import {
-  applyPlan, articleState, buildReport, PLAN_FORMAT, requireConfirmation, rollbackPlan, sealBackup, stateHash, validatePlan, verifyBackup,
+  applyPlan, articleState, buildReport, PLAN_FORMAT, STATE_HASH_SQL, requireConfirmation, rollbackPlan, sealBackup, stateHash, validatePlan, verifyBackup,
 } from '../scripts/editorial-corrections/apply.mjs';
 
 checkDisposableUrl(process.env.DATABASE_URL, process.env.SEO_SEED_CONFIRM);
@@ -43,7 +43,11 @@ try {
   })));
   await db.articleCms.create({ data: { articleId: created[0].id, credit: 'Unsplash / CC0', tags: ['ia'] } });
   const publicationBefore = await db.articlePublication.findUnique({ where: { articleId: created[0].id } });
+  await db.article.update({ where: { id: created[2].id }, data: { content: 'Linha 1\r\nAção “aspas” — 😀', metaDescription: null } });
   const approvedHash = await hashOf(slug('alvo'));
+  // O hashAntes das propostas é gerado por consulta somente leitura no banco: precisa coincidir com o do script.
+  const sqlHashes = new Map((await db.$queryRawUnsafe(`${STATE_HASH_SQL} WHERE a.slug LIKE $1`, `%${suffix}`)).map((row) => [row.slug, row.hash]));
+  for (const name of ['alvo', 'mudou', 'falha', 'integridade']) assert.equal(sqlHashes.get(slug(name)), await hashOf(slug(name)), `hash SQL = hash do script (${name})`);
   const staleHash = await hashOf(slug('mudou'));
   await db.article.update({ where: { id: created[1].id }, data: { title: 'Editado depois da aprovação' } });
 
