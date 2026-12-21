@@ -7,7 +7,7 @@
     "build": "prisma generate && next build --webpack",
     "start": "next start",
     "postinstall": "prisma generate",
-    "test": "node --test tests/security.test.mjs tests/categories.test.mjs tests/seo-audit.test.mjs tests/editorial-dates.test.mjs tests/db-errors.test.mjs tests/editorial-dates-classify.test.mjs tests/next-config.test.mjs tests/article-summary.test.mjs tests/editorial-report.test.mjs tests/html-entities.test.mjs",
+    "test": "node --test tests/security.test.mjs tests/categories.test.mjs tests/seo-audit.test.mjs tests/editorial-dates.test.mjs tests/db-errors.test.mjs tests/editorial-dates-classify.test.mjs tests/next-config.test.mjs tests/article-summary.test.mjs tests/editorial-report.test.mjs tests/html-entities.test.mjs tests/editorial-factcheck.test.mjs tests/image-inventory.test.mjs",
     "test:admin": "node tests/admin.e2e.mjs",
     "seo:audit": "node tests/seo-audit.mjs",
     "seo:seed": "node tests/fixtures/seo-seed.mjs",
@@ -17,7 +17,8 @@
     "dates:recover": "node scripts/editorial-dates/recover.mjs",
     "seo:preview": "node tests/preview-noindex.e2e.mjs",
     "seo:editorial": "node tests/seo-editorial.e2e.mjs",
-    "editorial:report": "node scripts/editorial-audit/report.mjs"
+    "editorial:report": "node scripts/editorial-audit/report.mjs",
+    "editorial:fase5": "node scripts/editorial-audit/fase5-report.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",
