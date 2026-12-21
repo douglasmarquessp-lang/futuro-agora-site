@@ -32,6 +32,7 @@ model Article {
   redirectSlugs   ArticleSlugRedirect[]
   dateAudits      ArticleDateAudit[]
   editorialReview ArticleEditorialReview?
+  correctionAudits ArticleCorrectionAudit[]
 
   @@index([published, createdAt(sort: Desc), id])
 }
@@ -124,4 +125,23 @@ model ArticleEditorialReview {
   checklist        String[] @default([])
   updatedAt        DateTime @updatedAt
   article          Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+}
+
+// Trilha somente inserção das correções aplicadas por script (prisma/sql/20261224_article_correction_audit.sql).
+model ArticleCorrectionAudit {
+  id           BigInt   @id @default(autoincrement())
+  articleId    String?
+  articleSlug  String
+  batch        String
+  planHash     String
+  fields       String[]
+  previousHash String
+  newHash      String
+  note         String?
+  source       String
+  recordedAt   DateTime @default(now())
+  article      Article? @relation(fields: [articleId], references: [id], onDelete: SetNull, onUpdate: Restrict)
+
+  @@index([articleId, recordedAt(sort: Desc)])
+  @@index([planHash])
 }

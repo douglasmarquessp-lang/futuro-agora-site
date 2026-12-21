@@ -14,6 +14,8 @@
     "seo:seed": "node tests/fixtures/seo-seed.mjs",
     "seo:categories": "node tests/seo-categories.e2e.mjs",
     "test:dates": "node tests/editorial-dates-recover.e2e.mjs",
+    "test:corrections": "node tests/editorial-corrections.e2e.mjs",
+    "editorial:apply": "node scripts/editorial-corrections/apply.mjs",
     "dates:classify": "node scripts/editorial-dates/classify.mjs",
     "dates:recover": "node scripts/editorial-dates/recover.mjs",
     "seo:preview": "node tests/preview-noindex.e2e.mjs",
