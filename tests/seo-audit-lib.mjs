@@ -1,16 +1,9 @@
 // Funções puras do verificador SEO. Sem dependências externas, para rodar em Node 22.
 
-const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+import { decodeHtmlEntities } from '../src/lib/html-entities.ts';
 
-export function decodeEntities(value) {
-  return value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code) => {
-    if (code[0] === '#') {
-      const point = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : match;
-    }
-    return entities[code.toLowerCase()] ?? match;
-  });
-}
+// Mesma decodificação do site: entidades numéricas inválidas viram U+FFFD em vez de lançar RangeError.
+export const decodeEntities = decodeHtmlEntities;
 
 export function parseAttributes(source) {
   const attributes = {};

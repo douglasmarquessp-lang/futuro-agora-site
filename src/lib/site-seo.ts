@@ -32,6 +32,20 @@ export function socialImage(value?: string | null) {
   }
 }
 
+// A capa declarada no JSON-LD, Open Graph e RSS precisa estar visível na página.
+// Muitas matérias antigas repetem a capa dentro do texto; nesse caso ela não é exibida de novo.
+export function imageAppearsInContent(imageUrl?: string | null, content?: string | null) {
+  const normalized = normalizeImageUrl(imageUrl);
+  if (!normalized || !content) return false;
+  const absolute = socialImage(normalized);
+  const candidates = new Set([normalized, normalized.replace(/&/g, '&amp;')]);
+  if (absolute) {
+    candidates.add(absolute);
+    candidates.add(absolute.replace(/&/g, '&amp;'));
+  }
+  return [...candidates].some((candidate) => content.includes(candidate));
+}
+
 export function websiteMetadata(path: string, title: string, description: string): Metadata {
   const url = new URL(path, SITE_URL).href;
   const images = [{ url: SITE_LOGO, alt: SITE_NAME }];

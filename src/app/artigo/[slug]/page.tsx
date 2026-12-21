@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { cache } from 'react';
-import { articleUrl, INDEXABLE_ROBOTS, normalizeImageUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
+import { articleUrl, imageAppearsInContent, INDEXABLE_ROBOTS, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
 import { articleDescription } from '../../../lib/article-summary';
 import { authorJsonLd, authorProfile } from '../../../lib/authors';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
@@ -220,7 +220,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ],
   };
 
-  const displayCover = cover && Boolean(cms?.imageAlt || cms?.caption || cms?.credit);
+  // A imagem declarada nos dados estruturados é sempre a mesma exibida ao leitor:
+  // a capa aparece no topo, salvo quando o próprio texto já a mostra.
+  const displayCover = cover && (Boolean(cms?.imageAlt || cms?.caption || cms?.credit) || !imageAppearsInContent(article.imageUrl, article.content));
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
@@ -267,7 +269,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </p>}
 
           {displayCover && <figure className="cms-article-cover">
-            <img src={normalizeImageUrl(article.imageUrl)} alt={cms?.imageAlt ?? article.title} decoding="async" />
+            <img src={cover} alt={cms?.imageAlt || article.title} decoding="async" fetchPriority="high" />
             {(cms?.caption || cms?.credit) && <figcaption>{[cms.caption, cms.credit && `Crédito: ${cms.credit}`].filter(Boolean).join(' · ')}</figcaption>}
           </figure>}
           {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (

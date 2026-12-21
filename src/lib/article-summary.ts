@@ -1,23 +1,14 @@
 // Resumo de reserva para matérias sem "excerpt". Nunca cria texto: usa a descrição SEO
 // escrita pelo autor ou, na falta dela, o primeiro parágrafo da própria matéria.
-// Módulo sem dependências, importável pelos testes do Node.
+// Módulo sem dependências externas, importável pelos testes do Node.
+
+import { decodeHtmlEntities, toWellFormed } from './html-entities.ts';
 
 export type SummarySource = 'resumo' | 'descricao-seo' | 'primeiro-paragrafo' | 'vazio';
 export const SUMMARY_MAX = 300;
 export const META_DESCRIPTION_MAX = 160;
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
-
-function decodeEntities(text: string) {
-  return text.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (match, entity: string) => {
-    const key = entity.toLowerCase();
-    if (key.startsWith('#x')) return String.fromCodePoint(parseInt(key.slice(2), 16));
-    if (key.startsWith('#')) return key === '#39' ? "'" : String.fromCodePoint(Number(key.slice(1)));
-    return ENTITIES[key] ?? match;
-  });
-}
-
-const clean = (text: string) => decodeEntities(text).replace(/\s+/g, ' ').trim();
+const clean = (text: string) => toWellFormed(decodeHtmlEntities(text)).replace(/\s+/g, ' ').trim();
 
 // Parágrafos de texto corrido, em HTML ou Markdown, sem títulos, listas, tabelas e imagens.
 export function contentParagraphs(content: string) {

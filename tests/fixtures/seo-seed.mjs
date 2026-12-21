@@ -70,6 +70,12 @@ export const FIXTURES = [
     category: 'Inteligência Artificial', imageUrl: '/android-chrome-512x512.png?q=80&amp;w=800', content: longContent, publishedHoursAgo: 16,
   },
   {
+    slug: `${PREFIX}capa-no-texto`, title: 'Matéria sintética cuja capa também aparece dentro do texto',
+    excerpt: 'Resumo sintético de matéria antiga que repete a imagem de capa no primeiro bloco do conteúdo.',
+    category: 'Inteligência Artificial', imageUrl: '/apple-touch-icon.png?v=1&amp;w=800',
+    content: `<p><img src="/apple-touch-icon.png?v=1&amp;w=800" alt="Capa repetida"></p>${longContent}`, publishedHoursAgo: 17,
+  },
+  {
     slug: `${PREFIX}imagem-sem-alt`, title: 'Matéria sintética com imagem sem texto alternativo no corpo',
     excerpt: 'Resumo sintético de matéria com imagem incorporada ao conteúdo sem descrição alternativa.',
     category: '🇧🇷Brasil ', imageUrl: '/favicon-32x32.png', content: `${longContent}<img src="/apple-touch-icon.png">`, publishedHoursAgo: 12,

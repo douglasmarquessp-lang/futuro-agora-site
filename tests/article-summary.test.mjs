@@ -31,3 +31,14 @@ test('truncamento não corta palavras', () => {
   assert.equal(truncateWords('curto', 10), 'curto');
   assert.equal(truncateWords('uma frase com várias palavras longas', 20), 'uma frase com…');
 });
+
+test('capa repetida no texto é detectada com URL relativa, absoluta ou com &amp;', async () => {
+  const { imageAppearsInContent } = await import('../src/lib/site-seo.ts');
+  assert.equal(imageAppearsInContent('/media/abc', '<p><img src="/media/abc"></p>'), true);
+  assert.equal(imageAppearsInContent('/media/abc', '<img src="https://www.futuroagora.tech/media/abc">'), true);
+  assert.equal(imageAppearsInContent('https://images.unsplash.com/x?q=80&amp;w=800', '<img src="https://images.unsplash.com/x?q=80&amp;w=800">'), true);
+  assert.equal(imageAppearsInContent('https://images.unsplash.com/x?q=80&w=800', '![capa](https://images.unsplash.com/x?q=80&w=800)'), true);
+  assert.equal(imageAppearsInContent('https://i.postimg.cc/a.png', '<img src="https://i.postimg.cc/b.png">'), false);
+  assert.equal(imageAppearsInContent(null, '<img src="/x">'), false);
+  assert.equal(imageAppearsInContent('/x', ''), false);
+});

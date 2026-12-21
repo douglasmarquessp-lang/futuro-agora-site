@@ -75,6 +75,36 @@ assert.equal(newsArticle(amp.page).image[0].url, `${site}/android-chrome-512x512
 assert.doesNotMatch(amp.body, /(?:src|content)="[^"]*&amp;amp;/, 'nenhuma URL com &amp; duplicado');
 console.log('OK URL de capa com &amp; normalizada na página, no Open Graph e no JSON-LD');
 
+// A imagem declarada (JSON-LD, Open Graph, Twitter) é a mesma exibida ao leitor, em todas as matérias.
+const sitemap = (await get('/sitemap.xml')).body;
+const articlePaths = [...sitemap.matchAll(/<loc>https:\/\/www\.futuroagora\.tech(\/artigo\/[^<]+)<\/loc>/g)].map(([, path]) => path);
+assert.ok(articlePaths.length >= 20, `matérias no sitemap: ${articlePaths.length}`);
+let withCover = 0;
+for (const path of articlePaths) {
+  const { page } = await get(path);
+  const declared = newsArticle(page).image?.[0]?.url;
+  const og = page.og['og:image'];
+  const shown = page.images.map(({ src }) => new URL(src, site).href);
+  if (!declared) {
+    assert.equal(og, `${site}/android-chrome-512x512.png`, `${path}: sem capa, Open Graph usa o logo`);
+    assert.equal(page.twitter['twitter:card'], 'summary', path);
+    continue;
+  }
+  withCover += 1;
+  assert.equal(og, declared, `${path}: og:image = JSON-LD`);
+  assert.equal(page.twitter['twitter:image'], declared, `${path}: twitter:image = JSON-LD`);
+  assert.equal(page.twitter['twitter:card'], 'summary_large_image', path);
+  assert.ok(shown.includes(declared), `${path}: capa declarada ${declared} não está visível (${shown.join(', ')})`);
+  assert.equal(shown.filter((src) => src === declared).length, 1, `${path}: capa exibida uma única vez`);
+}
+assert.ok(withCover >= 4, `matérias com capa verificadas: ${withCover}`);
+const repeated = await get('/artigo/seo-audit-capa-no-texto');
+assert.equal(repeated.page.images.filter(({ src }) => src.startsWith('/apple-touch-icon.png')).length, 1);
+assert.doesNotMatch(repeated.body, /cms-article-cover/);
+const coverOnly = await get('/artigo/seo-audit-capa-amp');
+assert.match(coverOnly.body, /<figure class="cms-article-cover"><img src="https:\/\/www\.futuroagora\.tech\/android-chrome-512x512\.png\?q=80&amp;w=800" alt="Matéria sintética com capa gravada/);
+console.log(`OK imagem declarada = imagem exibida em ${withCover} matérias com capa; sem capa duplicada`);
+
 // Transparência: sem selo do Google News e sem manchetes de reserva fictícias.
 assert.doesNotMatch(home.body, /GOOGLE NEWS/i);
 for (const fake of ['Google I/O 2026', 'Microsoft lança 3 modelos', 'R$ 23 bilhões']) assert.ok(!home.body.includes(fake), fake);
