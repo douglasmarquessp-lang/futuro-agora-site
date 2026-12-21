@@ -18,6 +18,9 @@ import { CATEGORIES, categoryForName, categoryValue, CATEGORY_VALUES } from '../
 import { Prisma } from '@prisma/client';
 import { readEditorialDateForm } from '../../lib/editorial-date-form';
 import { EDITORIAL_DATE_MESSAGES, formatEditorialDateTime, toEditorialInputValue } from '../../lib/editorial-dates';
+import { readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
+import { getEditorialReview, reviewTableMissing } from '../../lib/editorial-review';
+import { EditorialReviewFields } from '../../components/editorial-review-fields';
 
 // Configuração de metadados para noindex/nofollow na rota admin
 export const metadata = {
@@ -75,6 +78,8 @@ async function saveArticleAction(formData: FormData) {
   const tags = [...new Set(extra.tags.split(',').map((tag) => tag.trim().toLocaleLowerCase('pt-BR')).filter(Boolean))];
   if (tags.length > 12 || tags.some((tag) => tag.length > 50)) redirect(`/admin?erro=campos${editQuery}`);
   const cms = { seoTitle: extra.seoTitle || null, imageAlt: extra.imageAlt || null, credit: extra.credit || null, caption: extra.caption || null, tags };
+  const review = readEditorialReviewForm(formData);
+  if (!review) redirect(`/admin?erro=revisao${editQuery}`);
   if (formData.get('saveDraft') === 'on') data.published = false;
   // Despublicar ou trocar o slug de matéria no ar exige a confirmação do formulário.
   if (current?.published && (!data.published || data.slug !== current.slug) && formData.get('confirmRelevant') !== 'on') {
@@ -119,8 +124,24 @@ async function saveArticleAction(formData: FormData) {
     throw error;
   }
 
+  // A revisão editorial é gravada à parte: sem a migração 20261223 aplicada, o
+  // artigo continua sendo salvo normalmente e o painel avisa que a revisão não foi gravada.
+  let reviewSaved = true;
+  const savedId = id || (await db.article.findUnique({ where: { slug: data.slug }, select: { id: true } }))?.id;
+  if (savedId) {
+    try {
+      const existing = await db.articleEditorialReview.findUnique({ where: { articleId: savedId } });
+      if (existing || !reviewIsEmpty(review)) {
+        await db.articleEditorialReview.upsert({ where: { articleId: savedId }, create: { articleId: savedId, ...review }, update: review });
+      }
+    } catch (error) {
+      if (!reviewTableMissing(error)) throw error;
+      reviewSaved = reviewIsEmpty(review);
+    }
+  }
+
   refreshArticles();
-  redirect('/admin?sucesso=salvo');
+  redirect(reviewSaved ? '/admin?sucesso=salvo' : `/admin?sucesso=salvo-sem-revisao${savedId ? `&id=${encodeURIComponent(savedId)}` : ''}`);
 }
 
 // Registro ou correção de datas editoriais comprovadas. Não altera a linha do artigo
@@ -206,6 +227,7 @@ const articleErrors = new Map([
   ['datas-sem-alteracao', 'Nenhuma data editorial foi alterada.'],
   ['datas-rascunho', 'Rascunhos nunca publicados não recebem data de publicação. Publique a matéria primeiro.'],
   ['datas-regra', 'As datas editoriais informadas são inconsistentes.'],
+  ['revisao', 'Revise os campos da revisão editorial: fontes e origem da imagem devem ser URLs HTTP(S) (uma por linha, até 30) e conteúdo patrocinado exige o nome do patrocinador.'],
   ['datas-configuracao', 'O banco deste ambiente precisa receber o SQL de auditoria de datas (20261222_article_date_audit.sql).'],
 ]);
 
@@ -265,6 +287,8 @@ export default async function AdminPage({ searchParams }: {
   }
 
   const cms = editArticle ? await getArticleCms(editArticle.id) : null;
+  // Consulta com id vazio no artigo novo: não encontra linha, mas revela se a tabela de revisão já existe.
+  const editorialReview = await getEditorialReview(editArticle?.id ?? '');
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
@@ -290,11 +314,12 @@ export default async function AdminPage({ searchParams }: {
             typeof erro === 'string' && articleErrors.has(erro) && <p role="alert">{articleErrors.get(erro)}</p>
           }
           {sucesso === 'salvo' && <p role="status">Artigo salvo.</p>}
+          {sucesso === 'salvo-sem-revisao' && <p role="status">Artigo salvo. A revisão editorial não foi gravada: o banco deste ambiente precisa receber o SQL 20261223_article_editorial_review.sql.</p>}
           {erro === 'datas-regra' && typeof regra === 'string' && EDITORIAL_DATE_MESSAGES[Number(regra)] && <p role="alert">{EDITORIAL_DATE_MESSAGES[Number(regra)]}</p>}
           {sucesso === 'excluido' && <p role="status">Artigo excluído.</p>}
           {sucesso === 'datas' && <p role="status">Datas editoriais registradas.</p>}
           {editArticle && <p>Registro técnico da última gravação (inclui alterações não editoriais): {formatEditorialDateTime(editArticle.updatedAt)}</p>}
-          <CmsSaveForm key={editArticle?.id ?? 'novo'} action={saveArticleAction} published={!!editArticle?.published} slug={editArticle?.slug}>
+          <CmsSaveForm key={editArticle?.id ?? 'novo'} action={saveArticleAction} published={!!editArticle?.published} slug={editArticle?.slug} referenceDate={(editArticle?.publication?.publishedAt ?? editArticle?.createdAt)?.toISOString()}>
             <input type="hidden" name="id" value={editArticle?.id || ''} />
             <SeoFields initial={{ title: editArticle?.title, slug: editArticle?.slug, seoTitle: cms?.seoTitle, description: editArticle?.metaDescription }} />
 
@@ -346,6 +371,7 @@ export default async function AdminPage({ searchParams }: {
               <input id="article-tags" className="form-input" name="tags" defaultValue={cms?.tags.join(', ')} maxLength={500} />
             </div>
             <CmsEditor initial={editArticle?.content ?? ''} />
+            <EditorialReviewFields available={editorialReview.available} initial={editorialReview.review} />
             <div className="form-group" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
               <label className="form-checkbox">
                 <input type="checkbox" name="published" defaultChecked={editArticle ? !!editArticle.published : true} /> Publicar Artigo Oficialmente (Se desmarcar, vira Rascunho)

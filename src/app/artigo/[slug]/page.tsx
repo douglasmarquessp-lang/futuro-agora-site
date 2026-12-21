@@ -1,6 +1,8 @@
 import { EditorialAds } from '../../../components/editorial-ads';
 import { db } from '../../../lib/db';
 import { getArticleCms, relatedArticles, resolveArticleRedirect } from '../../../lib/article-cms';
+import { getEditorialReview } from '../../../lib/editorial-review';
+import { AI_IMAGE_NOTICE, markSponsoredLinks } from '../../../lib/editorial-checklist';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -136,7 +138,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const [{ publishedAt, editedAt }, cms] = await Promise.all([getArticleEditorialDates(article.id), getArticleCms(article.id)]);
+  const [{ publishedAt, editedAt }, cms, { review }] = await Promise.all([
+    getArticleEditorialDates(article.id), getArticleCms(article.id), getEditorialReview(article.id),
+  ]);
   // Publicação confirmada; sem ela, a data de cadastro com rótulo próprio (nunca apresentada como publicação).
   const displayDate = publishedAt ?? article.createdAt;
   const dateLabel = publishedAt ? 'Publicado em' : 'Cadastrado em';
@@ -222,7 +226,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   // A imagem declarada nos dados estruturados é sempre a mesma exibida ao leitor:
   // a capa aparece no topo, salvo quando o próprio texto já a mostra.
-  const displayCover = cover && (Boolean(cms?.imageAlt || cms?.caption || cms?.credit) || !imageAppearsInContent(article.imageUrl, article.content));
+  const aiCover = Boolean(review?.imageAiGenerated);
+  const displayCover = cover && (Boolean(cms?.imageAlt || cms?.caption || cms?.credit) || aiCover || !imageAppearsInContent(article.imageUrl, article.content));
+  const coverCaption = [cms?.caption, cms?.credit && `Crédito: ${cms.credit}`, aiCover && AI_IMAGE_NOTICE].filter(Boolean).join(' · ');
+  const sponsor = review?.sponsored && review.sponsorName?.trim() ? review.sponsorName.trim() : null;
+  const contentHtml = formatArticleContent(article.content.replace(/\n/g, '<br />'), article.title);
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
@@ -263,6 +271,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span>{article.readTime}</span>
           </div>
 
+          {sponsor && <p className="sponsored-label" role="note" style={{ border: '2px solid var(--ink)', background: 'var(--gold)', padding: '10px 14px', fontWeight: 800, marginBottom: '20px' }}>
+            Conteúdo patrocinado por {sponsor}. <Link href="/politica-editorial">Saiba como tratamos conteúdo patrocinado</Link>.
+          </p>}
           {/* Sem resumo cadastrado, o bloco não é exibido (nenhum texto é criado no lugar). */}
           {article.excerpt.trim() && <p className="article-excerpt" style={{ fontFamily: 'var(--font-lora)', fontStyle: 'italic', color: 'var(--muted)', marginBottom: '30px', borderLeft: '3px solid var(--red)', paddingLeft: '15px' }}>
             {article.excerpt}
@@ -270,7 +281,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           {displayCover && <figure className="cms-article-cover">
             <img src={cover} alt={cms?.imageAlt || article.title} decoding="async" fetchPriority="high" />
-            {(cms?.caption || cms?.credit) && <figcaption>{[cms.caption, cms.credit && `Crédito: ${cms.credit}`].filter(Boolean).join(' · ')}</figcaption>}
+            {coverCaption && <figcaption>{coverCaption}</figcaption>}
           </figure>}
           {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (
             <Link key={tag} href={`/pesquisa?q=${encodeURIComponent(tag)}`}>{tag}</Link>
@@ -279,7 +290,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div
             className="article-content"
             style={{ fontFamily: 'var(--font-lora)', lineHeight: '1.8', color: 'var(--ink)' }}
-            dangerouslySetInnerHTML={{ __html: formatArticleContent(article.content.replace(/\n/g, '<br />'), article.title) }}
+            dangerouslySetInnerHTML={{ __html: sponsor ? markSponsoredLinks(contentHtml) : contentHtml }}
           />
 
           {/* Bloco de Autoria / EEAT (Estrutura técnica preparada) */}

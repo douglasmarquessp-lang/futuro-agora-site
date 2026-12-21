@@ -97,6 +97,7 @@ try {
     await admin.getByText(articleTitle, { exact: true }).locator('..').getByRole('link', { name: 'Editar' }).click();
     await admin.getByRole('heading', { name: `Editando: ${articleTitle}`, exact: true }).waitFor();
   };
+  let dialogMessage = '';
   const articleRow = (articleTitle) => admin.getByText(articleTitle, { exact: true }).locator('..');
   const publicPage = await context.newPage();
 
@@ -179,8 +180,29 @@ try {
   await admin.getByLabel('Tags separadas por vírgula').fill('Ciência, Espaço');
   await admin.getByLabel('Slug (URL amigável)').fill(finalSlug);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).check();
+  const warningsPanel = admin.locator('aside.editorial-warnings');
+  assert.match(await warningsPanel.textContent(), /Nenhuma fonte com link/);
+  await admin.getByLabel('Fontes (uma URL por linha)').fill('https://example.com/fonte-primaria');
+  await admin.getByLabel('Evidências e observações da apuração').fill('Dados conferidos na fonte sintética.');
+  await admin.getByLabel('Autor da imagem de capa').fill('Autor sintético');
+  await admin.getByLabel('Licença da imagem').fill('Imagem própria');
+  await admin.getByLabel('URL de origem da imagem').fill('https://example.com/imagem');
+  await admin.getByRole('checkbox', { name: 'Conteúdo patrocinado', exact: true }).check();
+  await admin.getByLabel(/Patrocinador/).fill('Patrocinadora Sintética');
+  await admin.locator('input[name=reviewChecklist][value=fontes]').check();
+  assert.doesNotMatch(await warningsPanel.textContent(), /Nenhuma fonte com link/);
+  admin.once('dialog', (dialog) => { dialogMessage = dialog.message(); return dialog.dismiss(); });
+  await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+  assert.match(dialogMessage, /Pendências editoriais antes de publicar[\s\S]*Checklist incompleto/);
+  assert.equal((await db.article.findUnique({ where: { slug: draftSlug } })).published, false, 'cancelar o aviso não publica');
+  admin.once('dialog', (dialog) => dialog.accept());
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
   await articleRow(title).getByText('Publicado', { exact: true }).waitFor();
+  const savedReview = await db.articleEditorialReview.findFirst({ where: { article: { slug: finalSlug } } });
+  assert.deepEqual(savedReview.sources, ['https://example.com/fonte-primaria']);
+  assert.deepEqual(savedReview.checklist, ['fontes']);
+  assert.equal(savedReview.imageLicense, 'Imagem própria');
+  assert.equal(savedReview.sponsorName, 'Patrocinadora Sintética');
   assert.equal((await publicPage.goto(origin + articlePath(draftSlug))).status(), 404);
   assert.equal((await publicPage.goto(origin + articlePath(finalSlug))).status(), 200);
   await publicPage.getByRole('heading', { name: 'Pesquisa de teste' }).waitFor();
@@ -189,6 +211,7 @@ try {
   await publicPage.getByRole('img', { name: 'Imagem sintética' }).waitFor();
   await publicPage.getByText('Crédito: Crédito de teste', { exact: true }).waitFor();
   await publicPage.getByText('Por Autora de Teste', { exact: true }).waitFor();
+  assert.match(await publicPage.locator('.sponsored-label').textContent(), /Conteúdo patrocinado por Patrocinadora Sintética/);
   assert.equal(await publicPage.locator('meta[name=description]').getAttribute('content'), fields['Meta Descrição para o Google (SEO)']);
   assert.ok((await publicPage.locator('meta[property="og:image"]').getAttribute('content')).endsWith(fields['Link da Imagem de Capa (URL)']));
   const adScript = 'script[src*="adsbygoogle.js"]';
@@ -220,7 +243,7 @@ try {
     await publicPage.getByRole('link', { name: new RegExp(suffix) }).first().waitFor();
     assert.equal(await publicPage.locator(adScript).count(), path === '/noticias' ? 1 : 0);
   }
-  for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/ads.txt']) {
+  for (const path of ['/contato', '/sobre-nos', '/anuncie-aqui', '/politica-de-privacidade', '/termos-de-uso', '/politica-de-cookies', '/lgpd', '/politica-editorial', '/politica-de-correcoes', '/transparencia-ia', '/ads.txt']) {
     const response = await context.request.get(origin + path);
     assert.equal(response.status(), 200, path);
     assert.doesNotMatch(await response.text(), /adsbygoogle\.js/, path);
@@ -229,7 +252,7 @@ try {
 
   await editArticle(title);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
-  let dialogMessage = '';
+  dialogMessage = '';
   admin.once('dialog', (dialog) => { dialogMessage = dialog.message(); return dialog.dismiss(); });
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
   await admin.waitForTimeout(500);
@@ -248,7 +271,9 @@ try {
 
   await editArticle(fallbackTitle);
   await admin.getByLabel('Slug (URL amigável)').fill(renamedFallback);
-  admin.once('dialog', (dialog) => { dialogMessage = dialog.message(); return dialog.accept(); });
+  const fallbackDialogs = [];
+  const acceptAll = (dialog) => { fallbackDialogs.push(dialog.message()); return dialog.accept(); };
+  admin.on('dialog', acceptAll);
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
   await articleRow(fallbackTitle).getByText('Publicado', { exact: true }).waitFor();
   await admin.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
@@ -258,7 +283,10 @@ try {
   const redirect = await context.request.get(origin + articlePath(fallbackSlug), { maxRedirects: 0 });
   assert.equal(redirect.status(), 308);
   assert.ok(redirect.headers().location.endsWith(articlePath(renamedFallback)));
-  assert.match(dialogMessage, /URL pública mudará/);
+  admin.off('dialog', acceptAll);
+  assert.equal(fallbackDialogs.length, 2);
+  assert.match(fallbackDialogs[0], /Pendências editoriais antes de publicar[\s\S]*Nenhuma fonte com link/);
+  assert.match(fallbackDialogs[1], /URL pública mudará/);
   console.log('OK redirecionamento permanente após alterar slug publicado, com confirmação');
 
   // Datas editoriais: rejeição de data futura, registro com evidência e auditoria, sem tocar na linha do artigo.
@@ -335,6 +363,7 @@ try {
   await context.addCookies([session]);
   await admin.reload();
   await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  stalePage.on('dialog', (dialog) => dialog.accept());
   await stalePage.getByRole('button', { name: /Publicar Artigo/ }).click();
   await stalePage.getByRole('heading', { name: /Restrito/ }).waitFor();
   assert.equal(await db.article.findUnique({ where: { slug: unauthorizedSlug } }), null);

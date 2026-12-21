@@ -31,6 +31,7 @@ model Article {
   cms             ArticleCms?
   redirectSlugs   ArticleSlugRedirect[]
   dateAudits      ArticleDateAudit[]
+  editorialReview ArticleEditorialReview?
 
   @@index([published, createdAt(sort: Desc), id])
 }
@@ -106,4 +107,21 @@ model ArticleMedia {
   size      Int
   createdAt DateTime @default(now())
   @@index([createdAt])
+}
+
+// Fase 5: fontes, evidências, direitos da imagem, patrocínio e checklist editorial.
+// Tabela criada por prisma/sql/20261223_article_editorial_review.sql (não aplicada em produção).
+model ArticleEditorialReview {
+  articleId        String   @id
+  sources          String[] @default([])
+  evidenceNotes    String?
+  imageAuthor      String?
+  imageLicense     String?
+  imageSourceUrl   String?
+  imageAiGenerated Boolean  @default(false)
+  sponsored        Boolean  @default(false)
+  sponsorName      String?
+  checklist        String[] @default([])
+  updatedAt        DateTime @updatedAt
+  article          Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
 }
