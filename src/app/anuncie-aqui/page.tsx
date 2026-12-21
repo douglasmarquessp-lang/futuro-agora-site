@@ -26,10 +26,10 @@ export default function AnuncieAquiPage() {
           Por que anunciar no FuturoAgora.tech?
         </h2>
         <p style={{ marginBottom: '15px' }}>
-          O FuturoAgora.tech publica notícias e explicações sobre inteligência artificial, tecnologia e ciência em linguagem simples, para o público brasileiro. Dados de audiência (visitas, origem do tráfego e perfil disponível nas ferramentas de análise) são enviados sob solicitação, com o período de referência.
+          O FuturoAgora.tech publica notícias e explicações sobre inteligência artificial, tecnologia e ciência em linguagem simples, para o público brasileiro. Dados de audiência podem ser solicitados pelo e-mail abaixo; quando disponíveis, são informados com a fonte e o período de referência.
         </p>
         <p style={{ marginBottom: '20px' }}>
-          Mantemos poucos espaços publicitários por página para preservar a leitura. Publicidade e conteúdo patrocinado nunca interferem na pauta nem nas conclusões dos artigos editoriais.
+          Os anúncios do Google AdSense aparecem apenas na página inicial, nas listagens, nas categorias e nos artigos; as páginas institucionais não exibem anúncios. Publicidade e conteúdo patrocinado nunca interferem na pauta nem nas conclusões dos artigos editoriais.
         </p>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
@@ -53,7 +53,7 @@ export default function AnuncieAquiPage() {
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
             <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📬 Patrocínio de Newsletter</h4>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
-              Inserção de banner ou texto promocional no boletim por e-mail enviado aos leitores cadastrados, sempre identificado como publicidade.
+              Quando houver envio do boletim por e-mail, inserção de banner ou texto promocional para os leitores cadastrados, sempre identificada como publicidade.
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function AnuncieAquiPage() {
         <div style={{ background: 'var(--gold)', padding: '25px', border: '2px solid var(--ink)', borderRadius: '4px', textAlign: 'center', margin: '30px 0' }}>
           <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.6rem', marginBottom: '10px' }}>Fale com a redação</h3>
           <p style={{ fontSize: '0.95rem', marginBottom: '20px', fontWeight: 500 }}>
-            Para solicitar valores, dados de audiência com o período de referência ou propor um formato, envie um e-mail para:
+            Para solicitar valores, dados de audiência disponíveis ou propor um formato, envie um e-mail para:
           </p>
           <p style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '20px' }}>
             📧 contato@futuroagora.tech

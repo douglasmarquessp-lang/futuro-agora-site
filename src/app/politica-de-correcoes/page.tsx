@@ -43,7 +43,8 @@ export default function PoliticaDeCorrecoesPage() {
       <Section title="Remoção de conteúdo">
         <P>
           Um artigo só é retirado do ar em casos excepcionais, como ordem judicial, risco à segurança de pessoas ou erro que
-          não possa ser corrigido. Nesses casos, sempre que possível, o endereço passa a exibir uma nota explicando a remoção.
+          não possa ser corrigido, sempre por decisão do responsável editorial. O artigo despublicado deixa de aparecer no site,
+          nas listagens, no sitemap e no RSS.
         </P>
       </Section>
 

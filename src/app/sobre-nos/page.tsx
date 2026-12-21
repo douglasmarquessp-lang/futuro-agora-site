@@ -23,7 +23,7 @@ export default function SobreNosPage() {
       
       <div style={{ lineHeight: '1.8', fontSize: '1.05rem', color: 'var(--ink)' }}>
         <p style={{ marginBottom: '20px', fontSize: '1.1rem', fontWeight: 600, color: 'var(--red-dark)' }}>
-          O FuturoAgora.tech nasceu com uma missão simples e clara: traduzir e explicar o amanhã para todo brasileiro.
+          O FuturoAgora.tech é um site brasileiro de notícias e explicações sobre inteligência artificial, tecnologia, ciência, inovação e games, escrito em português para leitores do Brasil.
         </p>
         
         <p style={{ marginBottom: '20px' }}>
@@ -38,7 +38,7 @@ export default function SobreNosPage() {
           Nossa Missão
         </h2>
         <p style={{ marginBottom: '20px' }}>
-          Traduzir o complexo universo da tecnologia em uma linguagem simples, didática, direta e 100% acessível para qualquer pessoa — independentemente de você ter ou não conhecimento técnico prévio.
+          Explicar temas de tecnologia e ciência em linguagem simples e direta, para quem tem ou não conhecimento técnico prévio.
         </p>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
@@ -67,20 +67,20 @@ export default function SobreNosPage() {
           Redação
         </h2>
         <p style={{ marginBottom: '20px' }}>
-          <strong>Douglas Marques</strong> é o responsável editorial do FuturoAgora.tech. Escreve e assina os artigos sobre inteligência artificial, tecnologia e ciência publicados com seu nome e responde pelas decisões de publicação e correção.
+          O FuturoAgora.tech é mantido por <strong>Douglas Marques</strong>, pessoa física, que é o responsável legal e editorial do site. Ele escreve e assina os artigos publicados com seu nome e responde pelas decisões de publicação, correção e remoção de conteúdo.
         </p>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
-          Contato e Parcerias
+          Contato
         </h2>
         <p style={{ marginBottom: '12px' }}>
-          Para sugerir uma pauta, solicitar a correção de uma matéria ou conversar sobre parcerias, entre em contato com a redação:
+          Para sugerir uma pauta, pedir a correção de uma matéria ou tratar de publicidade, escreva para:
         </p>
         <p style={{ marginBottom: '5px' }}>
           📧 E-mail: <strong>contato@futuroagora.tech</strong>
         </p>
         <p>
-          🌐 Site Oficial: <strong>futuroagora.tech</strong>
+          Também é possível usar o <Link href="/contato">formulário de contato</Link>. Informações sobre anúncios e conteúdo patrocinado estão em <Link href="/anuncie-aqui">Anuncie aqui</Link>.
         </p>
       </div>
     </div>

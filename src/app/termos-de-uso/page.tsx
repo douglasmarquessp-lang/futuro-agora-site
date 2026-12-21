@@ -20,11 +20,11 @@ export default function TermosDeUsoPage() {
       
       <div style={{ lineHeight: '1.8', fontSize: '1rem', color: 'var(--ink)' }}>
         <p style={{ marginBottom: '10px', fontWeight: 'bold' }}>
-          Última atualização: Junho de 2026
+          Última atualização: dezembro de 2026
         </p>
         
         <p style={{ marginBottom: '25px', fontStyle: 'italic', color: 'var(--muted)' }}>
-          Bem-vindo ao FuturoAgora.tech. Ao acessar e utilizar este site, você concorda com os termos e condições descritos abaixo.
+          O FuturoAgora.tech é mantido por Douglas Marques, pessoa física, responsável legal e editorial do site. Ao acessar e utilizar este site, você concorda com os termos e condições descritos abaixo.
         </p>
         
         <ol style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -40,7 +40,7 @@ export default function TermosDeUsoPage() {
           
           <li>
             <strong>Propriedade Intelectual</strong><br />
-            Todo o conteúdo publicado no site, incluindo textos, logotipos, imagens, gráficos e elementos visuais, é protegido por direitos autorais e de propriedade intelectual. É proibida a reprodução, cópia ou distribuição sem autorização prévia por escrito, exceto nos casos previstos expressamente em lei.
+            Os textos, o logotipo e os elementos visuais próprios do FuturoAgora.tech são protegidos por direitos autorais. Imagens e outros materiais de terceiros pertencem aos respectivos titulares, indicados nos créditos, e são usados conforme a licença ou autorização de cada um. É proibida a reprodução, cópia ou distribuição sem autorização prévia por escrito, exceto nos casos previstos em lei.
           </li>
           
           <li>
@@ -50,7 +50,7 @@ export default function TermosDeUsoPage() {
           
           <li>
             <strong>Links Externos</strong><br />
-            O FuturoAgora.tech może conter links para sites de terceiros. Não nos responsabilizamos pelo conteúdo, políticas de privacidade, termos de uso ou práticas dessas páginas externas.
+            O FuturoAgora.tech pode conter links para sites de terceiros. Não nos responsabilizamos pelo conteúdo, políticas de privacidade, termos de uso ou práticas dessas páginas externas.
           </li>
           
           <li>

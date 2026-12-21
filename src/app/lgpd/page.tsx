@@ -25,6 +25,10 @@ export default function LgpdPage() {
         <p style={{ marginBottom: '15px' }}>
           A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) prevê direitos em relação ao tratamento de dados pessoais. A <Link href="/politica-de-privacidade">Política de Privacidade</Link> descreve como o portal usa dados de contato e da newsletter e quais serviços participam da hospedagem e da publicidade.
         </p>
+        <h2 style={{ fontSize: '1.2rem' }}>Controlador</h2>
+        <p style={{ marginBottom: '15px' }}>
+          O controlador dos dados tratados pelo portal é Douglas Marques, pessoa física, responsável legal e editorial do FuturoAgora.tech, que atende às solicitações pelo e-mail <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
+        </p>
         <h2 style={{ fontSize: '1.2rem' }}>Seus direitos</h2>
         <ul style={{ paddingLeft: '20px', marginBottom: '15px' }}>
           <li>Solicitar confirmação de tratamento e acesso aos dados.</li>

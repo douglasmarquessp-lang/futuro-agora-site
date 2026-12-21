@@ -30,7 +30,7 @@ export default function ContatoPage() {
         Contato
       </h1>
       <p style={{ lineHeight: '1.6', fontSize: '1rem', color: 'var(--muted)', marginBottom: '30px' }}>
-        Tem alguma dúvida, sugestão de pauta, proposta comercial ou apenas quer mandar um alô? Fale conosco pelo e-mail oficial ou WhatsApp.
+        Dúvidas, sugestões de pauta, pedidos de correção e propostas de publicidade podem ser enviados pelo e-mail oficial ou pelo WhatsApp. As mensagens são lidas pelo responsável editorial, Douglas Marques.
       </p>
 
       <div className="two-col" style={{ border: 'none', gridTemplateColumns: '1fr 300px', gap: '30px', marginBottom: '0' }}>
@@ -111,14 +111,14 @@ export default function ContatoPage() {
             </a>
             
             <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '12px' }}>
-              💡 Respondemos em até 24 horas úteis.
+              Pedidos de correção seguem a <a href="/politica-de-correcoes">Política de Correções</a>.
             </p>
           </div>
 
           <div style={{ background: 'var(--gold)', padding: '20px', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Imprensa e Publi</h3>
+            <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Publicidade e patrocínio</h3>
             <p style={{ fontSize: '0.85rem', lineHeight: '1.6', color: 'var(--ink)' }}>
-              Para propostas de publicidade, patrocínio ou parcerias comerciais, indique <strong>[PARCERIA]</strong> no assunto do e-mail.
+              Para propostas de publicidade ou conteúdo patrocinado, indique <strong>[PARCERIA]</strong> no assunto do e-mail. As condições estão em <a href="/anuncie-aqui">Anuncie aqui</a>.
             </p>
           </div>
         </div>

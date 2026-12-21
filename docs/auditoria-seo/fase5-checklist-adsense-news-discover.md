@@ -1,5 +1,7 @@
 # Fase 5 — Checklist de prontidão: AdSense, Google News e Discover
 
+> **Atualização da Fase 5.1:** a página `/transparencia-ia` foi removida a pedido do responsável. Douglas Marques, pessoa física, foi identificado como responsável legal e editorial, e a Política de Privacidade recebeu o texto sobre cookies publicitários. O checklist do AdSense atualizado está em `fase5-1-checklist-adsense.md`.
+
 Consulta às páginas oficiais do Google em 21/12/2026. Este checklist **não garante aprovação nem inclusão**: o Google decide sozinho, pode revisar todas as páginas do site e muda as políticas sem aviso ([requisitos do AdSense](https://support.google.com/adsense/answer/9724?hl=en)). No Google News, cumprir as políticas não garante exibição: a posição depende de relevância, proeminência, autoridade, atualidade, local e idioma ([políticas do Google News](https://support.google.com/news/publisher-center/answer/6204050?hl=en)).
 
 Legenda: ✅ atendido no código desta branch · ⚠️ parcial ou dependente de decisão do editor · ❌ pendente.

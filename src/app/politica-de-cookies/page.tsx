@@ -28,7 +28,7 @@ export default function PoliticaCookiesPage() {
         <h2 style={{ fontSize: '1.2rem' }}>Cookies e serviços do portal</h2>
         <ul style={{ paddingLeft: '20px', marginBottom: '15px' }}>
           <li><strong>Sessão administrativa:</strong> o painel usa um cookie para manter a sessão de pessoas autorizadas.</li>
-          <li><strong>Publicidade:</strong> o portal carrega o Google AdSense. O Google pode usar cookies, identificadores e dados de navegação para exibir e medir anúncios, conforme as configurações aplicáveis.</li>
+          <li><strong>Publicidade:</strong> a página inicial, as listagens, as categorias e os artigos carregam o Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites, e para medir os anúncios. As páginas institucionais e o painel não carregam anúncios.</li>
           <li><strong>Serviços externos:</strong> ao abrir o formulário hospedado da newsletter, um link externo ou um conteúdo incorporado, o serviço correspondente pode usar suas próprias tecnologias de armazenamento.</li>
         </ul>
         <h2 style={{ fontSize: '1.2rem' }}>Escolhas de privacidade</h2>
@@ -36,7 +36,7 @@ export default function PoliticaCookiesPage() {
           Quando uma escolha de privacidade for apresentada, use os controles exibidos para registrá-la. O portal não interpreta a continuidade da navegação como consentimento.
         </p>
         <p style={{ marginBottom: '15px' }}>
-          Você pode bloquear ou apagar cookies nas configurações do navegador. Para entender o uso de dados na publicidade, consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa dados de sites parceiros</a> e as <a href="https://myadcenter.google.com/">preferências de anúncios da sua Conta Google</a>.
+          Você pode bloquear ou apagar cookies nas configurações do navegador. Para entender o uso de dados na publicidade, consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa dados de sites parceiros</a> e as <a href="https://myadcenter.google.com/">configurações de anúncios do Google</a>, onde é possível desativar a publicidade personalizada. Cookies de publicidade personalizada de fornecedores terceiros podem ser desativados em <a href="https://www.aboutads.info/">www.aboutads.info</a>.
         </p>
         <p style={{ marginBottom: '15px' }}>
           Consulte a <Link href="/politica-de-privacidade">Política de Privacidade</Link> ou envie dúvidas para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
