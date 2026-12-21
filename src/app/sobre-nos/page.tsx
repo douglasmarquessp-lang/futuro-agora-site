@@ -6,7 +6,7 @@ import { serializeJsonLd } from '../../lib/json-ld';
 export const metadata = websiteMetadata(
   '/sobre-nos',
   'Sobre Nós — FuturoAgora.tech',
-  'Conheça a missão, os valores e a equipe por trás do FuturoAgora.tech, seu portal de Inteligência Artificial, tecnologia e ciência do amanhã.',
+  'Conheça a missão do FuturoAgora.tech, quem responde pelo conteúdo e como entrar em contato com a redação.',
 );
 
 export default function SobreNosPage() {
@@ -47,16 +47,16 @@ export default function SobreNosPage() {
         <ul style={{ paddingLeft: '0', listStyleType: 'none', marginBottom: '25px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <li>🤖 <strong>Inteligência Artificial:</strong> O avanço das IAs e algoritmos explicados sem termos complicados.</li>
           <li>💻 <strong>Tecnologia e Trabalho:</strong> Novidades, gadgets e como as novas ferramentas impactam a sua rotina produtiva.</li>
-          <li>⚛️ <strong>Ciência do Futuro:</strong> Descobertas científicas incríveis que em breve estarão mudando a sua qualidade de vida.</li>
+          <li>⚛️ <strong>Ciência do Futuro:</strong> Descobertas científicas e o que elas significam, explicadas com base nos estudos publicados.</li>
           <li>🇧🇷 <strong>Brasil Tech:</strong> O impacto, as tendências e o avanço da inovação tecnológica no cenário brasileiro.</li>
           <li>🔮 <strong>Tendências:</strong> Visões claras e descomplicadas sobre o que esperar das próximas décadas.</li>
         </ul>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
-          Nossa Promessa
+          Nossos Compromissos
         </h2>
         <p style={{ marginBottom: '25px' }}>
-          Todo conteúdo publicado em nosso portal é verificado, planejado com cuidado e escrito de forma clara para que você consiga aprender e se atualizar facilmente, sem jargões ou termos difíceis desnecessários.
+          Buscamos informar com base em fontes primárias, citadas com link, e escrever de forma clara, sem jargões desnecessários. Quando erramos, corrigimos de forma visível. As regras estão na <Link href="/politica-editorial">Política Editorial</Link>, na <Link href="/politica-de-correcoes">Política de Correções</Link> e na página de <Link href="/transparencia-ia">Transparência sobre Uso de IA</Link>.
         </p>
         
         <p style={{ fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '30px', borderLeft: '4px solid var(--red)', paddingLeft: '15px' }}>
@@ -67,7 +67,7 @@ export default function SobreNosPage() {
           Redação
         </h2>
         <p style={{ marginBottom: '20px' }}>
-          <strong>Douglas Marques</strong> é jornalista de tecnologia e editor do FuturoAgora.tech. Escreve sobre inteligência artificial, ciência e inovação.
+          <strong>Douglas Marques</strong> é o responsável editorial do FuturoAgora.tech. Escreve e assina os artigos sobre inteligência artificial, tecnologia e ciência publicados com seu nome e responde pelas decisões de publicação e correção.
         </p>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>

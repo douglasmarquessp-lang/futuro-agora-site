@@ -20,7 +20,7 @@ const AUTHOR_PROFILES = new Map<string, AuthorProfile>(Object.entries({
   'Douglas Marques': {
     name: 'Douglas Marques',
     avatarUrl: '', // Preparado para preenchimento de URL de foto posterior pelo administrador
-    bio: 'Jornalista de tecnologia e editor do FuturoAgora.tech. Especializado em traduzir os impactos da inteligência artificial, avanços em física e ciência espacial de forma simples e acessível para o público brasileiro.',
+    bio: 'Responsável editorial do FuturoAgora.tech. Escreve sobre inteligência artificial, tecnologia e ciência.',
     socials: {
       twitter: 'https://x.com/DouglasMarkes1',
       instagram: 'https://www.instagram.com/futuroagora.tech',

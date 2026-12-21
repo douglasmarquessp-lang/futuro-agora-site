@@ -4,7 +4,7 @@ import { websiteMetadata } from '../../lib/site-seo';
 export const metadata = websiteMetadata(
   '/anuncie-aqui',
   'Anuncie Conosco — FuturoAgora.tech',
-  'Conecte sua marca à nossa audiência qualificada e interessada em Inteligência Artificial, inovação, ciência e tecnologia do futuro.',
+  'Formatos de publicidade e conteúdo patrocinado no FuturoAgora.tech, sempre identificados como tal e separados do conteúdo editorial.',
 );
 
 export default function AnuncieAquiPage() {
@@ -18,7 +18,7 @@ export default function AnuncieAquiPage() {
         Anuncie Conosco
       </h1>
       <p style={{ lineHeight: '1.6', fontSize: '1rem', color: 'var(--muted)', marginBottom: '30px' }}>
-        Conecte sua marca, produto ou serviço à audiência mais qualificada do Brasil interessada em Inteligência Artificial, tecnologia, inovação e ciência do futuro.
+        Conecte sua marca, produto ou serviço aos leitores do FuturoAgora.tech, interessados em inteligência artificial, tecnologia, inovação e ciência.
       </p>
       
       <div style={{ lineHeight: '1.8', fontSize: '1rem', color: 'var(--ink)' }}>
@@ -26,10 +26,10 @@ export default function AnuncieAquiPage() {
           Por que anunciar no FuturoAgora.tech?
         </h2>
         <p style={{ marginBottom: '15px' }}>
-          O FuturoAgora.tech explica o amanhã em uma linguagem simples, direta e altamente didática para o público brasileiro. Nossa audiência é composta por profissionais de tecnologia, tomadores de decisão, empreendedores, desenvolvedores e entusiastas de inovação — pessoas que buscam ativamente novas ferramentas e soluções inteligentes para o dia a dia.
+          O FuturoAgora.tech publica notícias e explicações sobre inteligência artificial, tecnologia e ciência em linguagem simples, para o público brasileiro. Dados de audiência (visitas, origem do tráfego e perfil disponível nas ferramentas de análise) são enviados sob solicitação, com o período de referência.
         </p>
         <p style={{ marginBottom: '20px' }}>
-          Ao anunciar conosco, sua marca é exibida em uma plataforma limpa, de altíssima velocidade de carregamento, livre de excesso de poluição visual e com foco absoluto na experiência de leitura de qualidade.
+          Mantemos poucos espaços publicitários por página para preservar a leitura. Publicidade e conteúdo patrocinado nunca interferem na pauta nem nas conclusões dos artigos editoriais.
         </p>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '30px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
@@ -37,38 +37,38 @@ export default function AnuncieAquiPage() {
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '15px' }}>
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📝 Publiposts (Artigos Patrocinados)</h4>
+            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📝 Conteúdo patrocinado</h4>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
-              Publicação de artigos detalhados, análises de ferramentas, resenhas de produtos ou estudos de caso escritos em tom editorial nativo, integrando sua marca de forma orgânica e duradoura ao nosso acervo de leitura.
+              Artigos, análises de ferramentas ou estudos de caso pagos por uma empresa ou instituição. São publicados com o rótulo “Conteúdo patrocinado” no topo, o nome de quem patrocinou e links marcados como patrocinados (rel="sponsored"), conforme a <Link href="/politica-editorial">Política Editorial</Link>. O conteúdo patrocinado não é apresentado como reportagem independente.
             </p>
           </div>
 
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>🖼️ Banners Publicitários Otimizados</h4>
+            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>🖼️ Banners publicitários</h4>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
-              Espaços de alta visibilidade no topo do site (Header Banner) ou na barra lateral (Sidebar) do nosso portal, integrados de forma limpa ao design para garantir excelente taxa de cliques sem comprometer a navegação.
+              Espaços no topo do site ou na barra lateral, identificados com o rótulo “Publicidade” e separados do conteúdo editorial.
             </p>
           </div>
 
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
             <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📬 Patrocínio de Newsletter</h4>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
-              Inserção de banner promocional ou recomendação editorial em texto diretamente no boletim eletrônico semanal que enviamos à nossa base de leitores cadastrados.
+              Inserção de banner ou texto promocional no boletim por e-mail enviado aos leitores cadastrados, sempre identificado como publicidade.
             </p>
           </div>
         </div>
 
         <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', marginTop: '35px', marginBottom: '10px', borderBottom: '2px solid var(--border)', paddingBottom: '5px' }}>
-          Solicite nosso Mídia Kit Completo
+          Solicite informações
         </h2>
         <p style={{ marginBottom: '20px' }}>
-          Temos formatos flexíveis que se adaptam aos objetivos de marketing e ao orçamento de empresas de todos os portes (desde startups locais até grandes marcas de tecnologia).
+          Os formatos e valores são combinados caso a caso. Não aceitamos patrocínio condicionado à cobertura editorial nem pedidos para ocultar a natureza paga de um conteúdo.
         </p>
         
         <div style={{ background: 'var(--gold)', padding: '25px', border: '2px solid var(--ink)', borderRadius: '4px', textAlign: 'center', margin: '30px 0' }}>
-          <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.6rem', marginBottom: '10px' }}>Fale com nossa Área Comercial</h3>
+          <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.6rem', marginBottom: '10px' }}>Fale com a redação</h3>
           <p style={{ fontSize: '0.95rem', marginBottom: '20px', fontWeight: 500 }}>
-            Para solicitar nossa tabela de preços, estatísticas de tráfego atuais ou desenhar uma campanha sob medida, envie um e-mail para:
+            Para solicitar valores, dados de audiência com o período de referência ou propor um formato, envie um e-mail para:
           </p>
           <p style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '20px' }}>
             📧 contato@futuroagora.tech
