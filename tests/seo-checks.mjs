@@ -132,3 +132,51 @@ export async function checkCategoryPages({ page, request, origin, path, category
   assert.equal(await page.locator('nav a[href^="/?cat="], footer a[href^="/?cat="]').count(), 0);
   assert.ok(await page.locator(`nav a[href="/categoria/${categorySlug}"]`).count() > 0);
 }
+
+const saoPaulo = (value, withTime) => {
+  const date = new Date(value);
+  const day = date.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  if (!withTime) return day;
+  return `${day} às ${date.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}`;
+};
+
+// Datas editoriais iguais na página, JSON-LD, Open Graph, sitemap, News Sitemap e RSS.
+// publishedAt/editedAt nulos = data desconhecida: nenhum desses lugares pode inventar uma.
+export async function checkEditorialDates({ page, request, origin, path, createdAt, publishedAt, editedAt }) {
+  const url = site + path;
+  const response = await page.goto(origin + path);
+  assert.equal(response.status(), 200, path);
+  const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  const article = structured.find((data) => data['@type'] === 'NewsArticle');
+  const meta = async (property) => {
+    const node = page.locator(`meta[property="${property}"]`);
+    return await node.count() ? node.getAttribute('content') : undefined;
+  };
+  const iso = (value) => value ? new Date(value).toISOString() : undefined;
+  assert.equal(article.datePublished, iso(publishedAt), 'JSON-LD datePublished');
+  assert.equal(article.dateModified, iso(editedAt), 'JSON-LD dateModified');
+  assert.equal(await meta('article:published_time'), iso(publishedAt), 'og published_time');
+  assert.equal(await meta('article:modified_time'), iso(editedAt), 'og modified_time');
+
+  const byline = await page.locator('h1 ~ div time').first().textContent();
+  assert.equal(byline, publishedAt ? `Publicado em ${saoPaulo(publishedAt, true)}` : `Cadastrado em ${saoPaulo(createdAt, false)}`);
+  const updated = page.getByText('🔄 Atualizado em:', { exact: false });
+  if (editedAt) assert.ok((await updated.textContent()).includes(saoPaulo(editedAt, true)));
+  else assert.equal(await updated.count(), 0);
+
+  const [sitemap, news, rss] = await Promise.all(['/sitemap.xml', '/news-sitemap.xml', '/rss.xml']
+    .map(async (route) => (await request.get(origin + route)).text()));
+  const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const entry = (body, tag) => new RegExp(`<${tag}>(?:(?!</${tag}>)[\\s\\S])*?${escaped}<(?:(?!</${tag}>)[\\s\\S])*</${tag}>`).exec(body)?.[0];
+  const sitemapEntry = entry(sitemap, 'url');
+  assert.ok(sitemapEntry, 'artigo publicado no sitemap');
+  assert.equal(/<lastmod>([^<]+)<\/lastmod>/.exec(sitemapEntry)?.[1], iso(editedAt ?? publishedAt), 'sitemap lastmod');
+  const newsEntry = entry(news, 'url');
+  const recent = publishedAt && Date.now() - new Date(publishedAt).getTime() <= 48 * 60 * 60 * 1000;
+  if (recent) assert.equal(/<news:publication_date>([^<]+)</.exec(newsEntry ?? '')?.[1], iso(publishedAt), 'news publication_date');
+  else assert.equal(newsEntry, undefined, 'fora do News Sitemap');
+  const item = entry(rss, 'item');
+  assert.ok(item, 'artigo no RSS');
+  const pubDate = /<pubDate>([^<]+)<\/pubDate>/.exec(item)?.[1];
+  assert.equal(pubDate, publishedAt ? new Date(publishedAt).toUTCString() : undefined, 'RSS pubDate');
+}

@@ -61,24 +61,36 @@ export type EditorialDateCheck = {
   editedAt: Date | null;
   createdAt: Date;
   now?: Date;
+  // Falso quando a publicação já gravada não está sendo alterada: não bloqueia a correção de outra data.
+  checkPublishedAgainstCreation?: boolean;
 };
 
+// Mensagens fixas: o painel transmite apenas o índice na URL, nunca texto livre.
+export const EDITORIAL_DATE_MESSAGES = [
+  'A data de publicação é inválida.',
+  'A data de publicação não pode estar no futuro.',
+  'A data de publicação é anterior a 2000.',
+  'A data de atualização é inválida.',
+  'A data de atualização não pode estar no futuro.',
+  'A data de atualização é anterior a 2000.',
+  'A publicação não pode ser anterior ao cadastro da matéria neste sistema.',
+  'Registre a data de publicação antes da data de atualização.',
+  'A atualização editorial precisa ser posterior à publicação.',
+] as const;
+export type EditorialDateMessage = typeof EDITORIAL_DATE_MESSAGES[number];
+
 // Regras para registrar ou corrigir datas comprovadas.
-export function editorialDateError({ publishedAt, editedAt, createdAt, now = new Date() }: EditorialDateCheck) {
+export function editorialDateError({ publishedAt, editedAt, createdAt, now = new Date(), checkPublishedAgainstCreation = true }: EditorialDateCheck): EditorialDateMessage | null {
   const latest = now.getTime() + FUTURE_TOLERANCE_MS;
-  for (const [label, date] of [['publicação', publishedAt], ['atualização', editedAt]] as const) {
+  for (const [offset, date] of [[0, publishedAt], [3, editedAt]] as const) {
     if (!date) continue;
-    if (Number.isNaN(date.getTime())) return `A data de ${label} é inválida.`;
-    if (date.getTime() > latest) return `A data de ${label} não pode estar no futuro.`;
-    if (date.getTime() < EARLIEST_EDITORIAL_DATE) return `A data de ${label} é anterior a 2000.`;
+    if (Number.isNaN(date.getTime())) return EDITORIAL_DATE_MESSAGES[offset];
+    if (date.getTime() > latest) return EDITORIAL_DATE_MESSAGES[offset + 1];
+    if (date.getTime() < EARLIEST_EDITORIAL_DATE) return EDITORIAL_DATE_MESSAGES[offset + 2];
   }
-  if (publishedAt && publishedAt < createdAt) {
-    return 'A publicação não pode ser anterior ao cadastro da matéria neste sistema.';
-  }
-  if (editedAt && !publishedAt) return 'Registre a data de publicação antes da data de atualização.';
-  if (editedAt && publishedAt && editedAt <= publishedAt) {
-    return 'A atualização editorial precisa ser posterior à publicação.';
-  }
+  if (checkPublishedAgainstCreation && publishedAt && publishedAt < createdAt) return EDITORIAL_DATE_MESSAGES[6];
+  if (editedAt && !publishedAt) return EDITORIAL_DATE_MESSAGES[7];
+  if (editedAt && publishedAt && editedAt <= publishedAt) return EDITORIAL_DATE_MESSAGES[8];
   return null;
 }
 

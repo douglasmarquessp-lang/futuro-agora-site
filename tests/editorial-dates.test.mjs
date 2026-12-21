@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  editorialDateError, formatEditorialDate, formatEditorialDateTime, listingDate, parseEditorialInput, toEditorialInputValue,
+  EDITORIAL_DATE_MESSAGES, editorialDateError, formatEditorialDate, formatEditorialDateTime, listingDate, parseEditorialInput, toEditorialInputValue,
 } from '../src/lib/editorial-dates.ts';
 import { pageHref, pageNumber, pageParam } from '../src/lib/pagination.ts';
 
@@ -64,4 +64,51 @@ test('paginação estrita para páginas indexáveis', () => {
   assert.equal(pageHref('/categoria/games', 1), '/categoria/games');
   assert.equal(pageHref('/categoria/games', 2), '/categoria/games?page=2');
   assert.equal(pageHref('/pesquisa', 2, { q: 'ia' }), '/pesquisa?q=ia&page=2');
+});
+
+test('formulário de datas editoriais exige confirmação, evidência e regras consistentes', async () => {
+  const { readEditorialDateForm } = await import('../src/lib/editorial-date-form.ts');
+  const now = new Date('2026-12-21T12:00:00Z');
+  const current = { createdAt: new Date('2026-07-02T09:49:04.715Z'), published: true, publishedAt: null, editedAt: null };
+  const form = (fields) => {
+    const data = new FormData();
+    for (const [key, value] of Object.entries({ confirmDates: 'on', evidence: 'Campanha da newsletter de 02/07/2026', ...fields })) {
+      if (value !== undefined) data.set(key, value);
+    }
+    return data;
+  };
+  assert.deepEqual(readEditorialDateForm(form({ confirmDates: undefined, publishedAt: '2026-07-02T08:00', editedAt: '' }), current, now), { ok: false, error: 'confirmacao' });
+  assert.deepEqual(readEditorialDateForm(form({ evidence: 'curta', publishedAt: '2026-07-02T08:00', editedAt: '' }), current, now), { ok: false, error: 'evidencia' });
+  assert.deepEqual(readEditorialDateForm(form({ publishedAt: '02/07/2026', editedAt: '' }), current, now), { ok: false, error: 'formato' });
+  assert.deepEqual(readEditorialDateForm(form({ publishedAt: '', editedAt: '' }), current, now), { ok: false, error: 'sem-alteracao' });
+  // 06:00 em São Paulo = 09:00 UTC, antes do cadastro (09:49 UTC).
+  const early = readEditorialDateForm(form({ publishedAt: '2026-07-02T06:00', editedAt: '' }), current, now);
+  assert.equal(early.error, 'regra');
+  assert.match(EDITORIAL_DATE_MESSAGES[early.rule], /anterior ao cadastro/);
+  assert.equal(readEditorialDateForm(form({ publishedAt: '2026-12-22T10:00', editedAt: '' }), current, now).error, 'regra');
+  assert.deepEqual(
+    readEditorialDateForm(form({ publishedAt: '2026-07-02T08:00', editedAt: '' }), { ...current, published: false }, now),
+    { ok: false, error: 'rascunho' },
+  );
+
+  const ok = readEditorialDateForm(form({ publishedAt: '2026-07-02T08:00', editedAt: '' }), current, now);
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.changes, [{ field: 'publishedAt', previousValue: null, newValue: new Date('2026-07-02T11:00:00Z') }]);
+
+  // Campo intacto mantém a precisão gravada (milissegundos) e não gera alteração.
+  const confirmed = { ...current, publishedAt: new Date('2026-12-13T14:36:59.408Z'), editedAt: new Date('2026-12-13T14:42:08.727Z') };
+  const removal = readEditorialDateForm(form({ publishedAt: '2026-12-13T11:36', editedAt: '2026-12-13T11:42', removeEditedAt: 'on' }), confirmed, now);
+  assert.deepEqual(removal.changes, [{ field: 'editedAt', previousValue: confirmed.editedAt, newValue: null }]);
+  assert.equal(removal.publishedAt, confirmed.publishedAt);
+});
+
+test('publicação já gravada e não alterada não bloqueia a correção da atualização', async () => {
+  const { readEditorialDateForm } = await import('../src/lib/editorial-date-form.ts');
+  const now = new Date('2026-12-21T12:00:00Z');
+  const current = { createdAt: new Date('2026-12-10T12:00:00Z'), published: true, publishedAt: new Date('2026-12-09T12:00:00Z'), editedAt: null };
+  const data = new FormData();
+  for (const [key, value] of Object.entries({ confirmDates: 'on', evidence: 'Evidência sintética suficiente', publishedAt: '2026-12-09T09:00', editedAt: '2026-12-15T09:00' })) data.set(key, value);
+  assert.equal(readEditorialDateForm(data, current, now).ok, true);
+  data.set('publishedAt', '2026-12-09T08:00');
+  assert.equal(readEditorialDateForm(data, current, now).error, 'regra');
 });

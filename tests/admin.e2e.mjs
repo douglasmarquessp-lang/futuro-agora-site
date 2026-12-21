@@ -6,7 +6,7 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { PrismaClient } from '@prisma/client';
 import { chromium } from 'playwright';
-import { checkArticleFeeds, checkCategoryPages } from './seo-checks.mjs';
+import { checkArticleFeeds, checkCategoryPages, checkEditorialDates } from './seo-checks.mjs';
 
 const database = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid');
 assert.ok(['postgres:', 'postgresql:'].includes(database.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname),
@@ -42,6 +42,7 @@ const draftTitle = `Rascunho de teste ${suffix}`;
 const title = `Matéria & ciência de teste ${suffix}`;
 const renamedFallback = `e2e-redirecionado-${suffix}`;
 const fallbackTitle = `Matéria automática ${suffix}`;
+const legacySlug = `e2e-acervo-sem-data-${suffix}`;
 const articlePath = (slug) => `/artigo/${encodeURIComponent(slug)}`;
 const fillField = (page, label, value) => label === 'Categoria'
   ? page.getByLabel(label, { exact: true }).selectOption(value)
@@ -73,7 +74,7 @@ try {
   const oldArticle = await db.article.create({
     data: {
       title: fallbackTitle, slug: fallbackSlug, excerpt: 'Resumo sintético', content: '<p>Texto</p>',
-      category: 'Ciência', views: 100, published: true,
+      category: 'Ciência', views: 100, published: true, createdAt: new Date(Date.now() - 73 * 60 * 60 * 1000),
     },
   });
   await db.articlePublication.update({
@@ -228,6 +229,13 @@ try {
 
   await editArticle(title);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
+  let dialogMessage = '';
+  admin.once('dialog', (dialog) => { dialogMessage = dialog.message(); return dialog.dismiss(); });
+  await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await admin.waitForTimeout(500);
+  assert.match(dialogMessage, /sairá do ar/);
+  assert.equal((await db.article.findUnique({ where: { slug: finalSlug } })).published, true, 'cancelar mantém a matéria publicada');
+  admin.once('dialog', (dialog) => dialog.accept());
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
   await articleRow(title).getByText('Rascunho', { exact: true }).waitFor();
   assert.equal((await publicPage.goto(origin + articlePath(finalSlug))).status(), 404);
@@ -240,6 +248,7 @@ try {
 
   await editArticle(fallbackTitle);
   await admin.getByLabel('Slug (URL amigável)').fill(renamedFallback);
+  admin.once('dialog', (dialog) => { dialogMessage = dialog.message(); return dialog.accept(); });
   await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
   await articleRow(fallbackTitle).getByText('Publicado', { exact: true }).waitFor();
   await admin.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
@@ -249,7 +258,72 @@ try {
   const redirect = await context.request.get(origin + articlePath(fallbackSlug), { maxRedirects: 0 });
   assert.equal(redirect.status(), 308);
   assert.ok(redirect.headers().location.endsWith(articlePath(renamedFallback)));
-  console.log('OK redirecionamento permanente após alterar slug publicado');
+  assert.match(dialogMessage, /URL pública mudará/);
+  console.log('OK redirecionamento permanente após alterar slug publicado, com confirmação');
+
+  // Datas editoriais: rejeição de data futura, registro com evidência e auditoria, sem tocar na linha do artigo.
+  const before = await db.article.findUnique({ where: { slug: renamedFallback }, include: { publication: true, editorialEdit: true } });
+  await editArticle(fallbackTitle);
+  const datesForm = admin.locator('form', { has: admin.getByRole('button', { name: 'Registrar datas editoriais' }) });
+  const spInput = (date) => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+      .formatToParts(date).map(({ type, value }) => [type, value]));
+    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+  };
+  assert.equal(await datesForm.getByLabel(/Data de publicação/).inputValue(), spInput(before.publication.publishedAt));
+  await datesForm.getByLabel(/Data da atualização editorial/).fill(spInput(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)));
+  await datesForm.getByLabel('Evidência da data').fill('Teste sintético de data futura');
+  await datesForm.getByRole('checkbox', { name: /Confirmo que as datas/ }).check();
+  await datesForm.getByRole('button', { name: 'Registrar datas editoriais' }).click();
+  await admin.getByText('A data de atualização não pode estar no futuro.', { exact: true }).waitFor();
+  assert.equal(await db.articleDateAudit.count({ where: { articleId: before.id } }), 0);
+
+  const editedAt = new Date(Math.floor((Date.now() - 2 * 60 * 60 * 1000) / 60_000) * 60_000);
+  const form2 = admin.locator('form', { has: admin.getByRole('button', { name: 'Registrar datas editoriais' }) });
+  await form2.getByLabel(/Data da atualização editorial/).fill(spInput(editedAt));
+  await form2.getByLabel('Evidência da data').fill('Registro sintético de atualização para o teste e2e');
+  await form2.getByRole('checkbox', { name: /Confirmo que as datas/ }).check();
+  await form2.getByRole('button', { name: 'Registrar datas editoriais' }).click();
+  await admin.getByText('Datas editoriais registradas.', { exact: true }).waitFor();
+  const after = await db.article.findUnique({ where: { id: before.id }, include: { publication: true, editorialEdit: true } });
+  assert.equal(after.editorialEdit.editedAt.toISOString(), editedAt.toISOString());
+  assert.equal(after.publication.publishedAt.toISOString(), before.publication.publishedAt.toISOString());
+  assert.equal(after.updatedAt.toISOString(), before.updatedAt.toISOString(), 'correção de data não altera updatedAt');
+  const audits = await db.articleDateAudit.findMany({ where: { articleId: before.id } });
+  assert.equal(audits.length, 1);
+  assert.equal(audits[0].field, 'editedAt');
+  assert.equal(audits[0].source, 'painel');
+  assert.equal(audits[0].newValue.toISOString(), editedAt.toISOString());
+  assert.equal(audits[0].previousValue?.toISOString(), before.editorialEdit?.editedAt?.toISOString());
+  await checkEditorialDates({
+    page: publicPage, request: context.request, origin, path: articlePath(renamedFallback),
+    createdAt: after.createdAt, publishedAt: after.publication.publishedAt, editedAt,
+  });
+  // Visualizações não alteram datas editoriais nem updatedAt.
+  const viewed = await db.article.findUnique({ where: { id: before.id }, include: { publication: true, editorialEdit: true } });
+  assert.ok(viewed.views > after.views, 'a visita contou uma visualização');
+  assert.equal(viewed.updatedAt.toISOString(), after.updatedAt.toISOString());
+  assert.equal(viewed.editorialEdit.editedAt.toISOString(), editedAt.toISOString());
+  assert.equal(viewed.publication.publishedAt.toISOString(), after.publication.publishedAt.toISOString());
+  console.log('OK datas editoriais: validação, auditoria, consistência em página, JSON-LD, OG, sitemaps e RSS');
+
+  // Acervo sem publicação confirmada: nada inventado a partir do cadastro.
+  const legacyArticle = await db.article.create({
+    data: { title: `Acervo sem data ${suffix}`, slug: legacySlug, excerpt: 'Resumo', content: '<p>Texto</p>', category: '🎮Games', published: true },
+  });
+  await db.articlePublication.delete({ where: { articleId: legacyArticle.id } });
+  await checkEditorialDates({
+    page: publicPage, request: context.request, origin, path: articlePath(legacySlug),
+    createdAt: legacyArticle.createdAt, publishedAt: null, editedAt: null,
+  });
+  await publicPage.goto(origin + '/noticias');
+  const legacyCard = publicPage.locator('a', { hasText: `Acervo sem data ${suffix}` }).first().locator('xpath=ancestor-or-self::*[.//time][1]');
+  assert.match(await legacyCard.locator('time').first().textContent(), /^Cadastrado em /);
+  const legacyAfter = await db.article.findUnique({ where: { id: legacyArticle.id }, include: { publication: true, editorialEdit: true } });
+  assert.equal(legacyAfter.publication, null);
+  assert.equal(legacyAfter.editorialEdit, null);
+  assert.equal(legacyAfter.updatedAt.toISOString(), legacyArticle.updatedAt.toISOString());
+  console.log('OK acervo sem data confirmada exibe cadastro, sem datePublished, lastmod ou pubDate inventados');
 
   const stalePage = await context.newPage();
   await stalePage.goto(origin + '/admin');
@@ -276,7 +350,7 @@ try {
 } finally {
   try {
     await browser?.close();
-    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug, renamedFallback, unauthorizedSlug] } } });
+    await db.article.deleteMany({ where: { slug: { in: [draftSlug, finalSlug, fallbackSlug, renamedFallback, unauthorizedSlug, legacySlug] } } });
   } finally {
     await db.$disconnect();
     next.kill();
