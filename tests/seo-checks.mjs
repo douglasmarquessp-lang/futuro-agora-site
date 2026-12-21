@@ -78,3 +78,57 @@ export async function checkArticleFeeds({ page, request, origin, path, oldPath, 
     assert.match(response.headers()['x-robots-tag'], /noindex/);
   }
 }
+
+// Categorias permanentes, redirects das URLs antigas e respostas 404.
+export async function checkCategoryPages({ page, request, origin, path, categorySlug, emptySlug }) {
+  const categoryUrl = `${site}/categoria/${categorySlug}`;
+  const redirect = async (route) => {
+    const response = await request.get(origin + route, { maxRedirects: 0 });
+    return { status: response.status(), location: response.headers().location };
+  };
+
+  for (const [route, target] of [
+    ['/?cat=Ci%C3%AAncia', `/categoria/${categorySlug}`],
+    ['/?cat=%F0%9F%8C%8CCi%C3%AAncia%20e%20Espa%C3%A7o%20', `/categoria/${categorySlug}`],
+    ['/?cat=ci%C3%AAncia%20e%20espa%C3%A7o&page=2', `/categoria/${categorySlug}?page=2`],
+    ['/?cat=', '/'],
+    [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
+    [`/categoria/${categorySlug.toUpperCase()}`, `/categoria/${categorySlug}`],
+  ]) {
+    const { status, location } = await redirect(route);
+    assert.equal(status, 308, route);
+    assert.equal(new URL(location, origin).pathname + new URL(location, origin).search, target, route);
+  }
+
+  for (const route of ['/?cat=IA', '/?cat=Categoria%20Inexistente', '/categoria/inexistente',
+    `/categoria/${categorySlug}?page=abc`, `/categoria/${categorySlug}?page=2`, `/categoria/${categorySlug}?page=0`]) {
+    assert.equal((await request.get(origin + route, { maxRedirects: 0 })).status(), 404, route);
+  }
+
+  const response = await page.goto(`${origin}/categoria/${categorySlug}`);
+  assert.equal(response.status(), 200);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), categoryUrl);
+  assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+  assert.match(await page.title(), /últimas notícias/);
+  assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
+  assert.equal(await page.locator('meta[name=robots]').count(), 0);
+  assert.ok(await page.locator(`a[href="${path}"]`).count() > 0, 'categoria lista a matéria');
+  const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  assert.equal(structured.find((data) => data['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, categoryUrl);
+  assert.equal(structured.find((data) => data['@type'] === 'CollectionPage').url, categoryUrl);
+
+  const empty = await page.goto(`${origin}/categoria/${emptySlug}`);
+  assert.equal(empty.status(), 200);
+  assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
+
+  const sitemap = await (await request.get(origin + '/sitemap.xml')).text();
+  assert.ok(sitemap.includes(`<loc>${categoryUrl}</loc>`));
+  assert.ok(!sitemap.includes(`/categoria/${emptySlug}<`));
+  assert.ok(!sitemap.includes('?cat='));
+
+  await page.goto(origin + path);
+  const article = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  assert.equal(article.find((data) => data['@type'] === 'BreadcrumbList').itemListElement[1].item, categoryUrl);
+  assert.equal(await page.locator('nav a[href^="/?cat="], footer a[href^="/?cat="]').count(), 0);
+  assert.ok(await page.locator(`nav a[href="/categoria/${categorySlug}"]`).count() > 0);
+}

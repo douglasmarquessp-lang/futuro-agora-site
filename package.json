@@ -7,10 +7,11 @@
     "build": "prisma generate && next build --webpack",
     "start": "next start",
     "postinstall": "prisma generate",
-    "test": "node --test tests/security.test.mjs tests/seo-audit.test.mjs",
+    "test": "node --test tests/security.test.mjs tests/categories.test.mjs tests/seo-audit.test.mjs",
     "test:admin": "node tests/admin.e2e.mjs",
     "seo:audit": "node tests/seo-audit.mjs",
-    "seo:seed": "node tests/fixtures/seo-seed.mjs"
+    "seo:seed": "node tests/fixtures/seo-seed.mjs",
+    "seo:categories": "node tests/seo-categories.e2e.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",

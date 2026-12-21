@@ -6,7 +6,7 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { PrismaClient } from '@prisma/client';
 import { chromium } from 'playwright';
-import { checkArticleFeeds } from './seo-checks.mjs';
+import { checkArticleFeeds, checkCategoryPages } from './seo-checks.mjs';
 
 const database = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid');
 assert.ok(['postgres:', 'postgresql:'].includes(database.protocol) && ['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname),
@@ -43,13 +43,16 @@ const title = `Matéria & ciência de teste ${suffix}`;
 const renamedFallback = `e2e-redirecionado-${suffix}`;
 const fallbackTitle = `Matéria automática ${suffix}`;
 const articlePath = (slug) => `/artigo/${encodeURIComponent(slug)}`;
+const fillField = (page, label, value) => label === 'Categoria'
+  ? page.getByLabel(label, { exact: true }).selectOption(value)
+  : page.getByLabel(label, { exact: true }).fill(value);
 let browser;
 
 const fields = {
   'Título do Artigo': draftTitle,
   'Slug (URL amigável)': draftSlug,
   'Autor do Artigo': 'Autora de Teste',
-  'Categoria': 'Ciência e Tecnologia',
+  'Categoria': '🌌Ciência e Espaço',
   'Emoji de Identificação': '🔬',
   'Link da Imagem de Capa (URL)': '/favicon-32x32.png',
   'Tempo de Leitura': '7 min',
@@ -138,7 +141,7 @@ try {
   fields['Link da Imagem de Capa (URL)'] = uploaded;
   console.log('OK Markdown, prévia sanitizada, editor visual, validação e upload WebP');
 
-  for (const [label, value] of Object.entries(fields)) await admin.getByLabel(label, { exact: true }).fill(value);
+  for (const [label, value] of Object.entries(fields)) await fillField(admin, label, value);
   await admin.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
   await admin.getByRole('checkbox', { name: /Artigo em Destaque/ }).check();
   await admin.getByRole('checkbox', { name: /Incluir em Trending/ }).check();
@@ -197,6 +200,8 @@ try {
     page: publicPage, request: context.request, origin, path: articlePath(finalSlug), oldPath: articlePath(fallbackSlug), title,
   });
   console.log('OK sanitização na matéria, metadados, robots.txt, sitemap, News Sitemap e RSS');
+  await checkCategoryPages({ page: publicPage, request: context.request, origin, path: articlePath(finalSlug), categorySlug: 'ciencia-e-espaco', emptySlug: 'games' });
+  console.log('OK categorias permanentes, redirects 308 de ?cat=, 404, canonical, breadcrumbs e sitemap');
   await publicPage.goto(origin);
   assert.equal(await publicPage.locator('.hero-title').textContent(), title);
   assert.equal(await publicPage.locator('.trending-row .t-title').first().textContent(), title);
@@ -239,6 +244,8 @@ try {
   await articleRow(fallbackTitle).getByText('Publicado', { exact: true }).waitFor();
   await admin.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
   assert.ok(await db.articleSlugRedirect.findUnique({ where: { slug: fallbackSlug } }));
+  const legacy = await db.article.findUnique({ where: { slug: renamedFallback }, select: { category: true } });
+  assert.equal(legacy.category, 'Ciência', 'a grafia antiga da categoria é preservada ao editar');
   const redirect = await context.request.get(origin + articlePath(fallbackSlug), { maxRedirects: 0 });
   assert.equal(redirect.status(), 308);
   assert.ok(redirect.headers().location.endsWith(articlePath(renamedFallback)));
@@ -246,7 +253,7 @@ try {
 
   const stalePage = await context.newPage();
   await stalePage.goto(origin + '/admin');
-  for (const [label, value] of Object.entries(fields)) await stalePage.getByLabel(label, { exact: true }).fill(value);
+  for (const [label, value] of Object.entries(fields)) await fillField(stalePage, label, value);
   await stalePage.getByLabel('Slug (URL amigável)').fill(unauthorizedSlug);
   await admin.getByRole('button', { name: /Sair/ }).click();
   await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
