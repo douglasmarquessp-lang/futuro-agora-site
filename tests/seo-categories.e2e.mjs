@@ -38,6 +38,10 @@ assert.equal(new Set(listed).size, 28);
 assert.equal((await get('/categoria/tecnologia?page=3')).status, 404);
 assert.equal((await get('/categoria/games')).page.robots, 'noindex, follow');
 assert.equal((await get('/?cat=Tecnologia&page=2')).location.replace(/^https?:\/\/[^/]+/, ''), '/categoria/tecnologia?page=2');
+assert.equal((await get('/categoria/TECNOLOGIA?page=2')).location.replace(/^https?:\/\/[^/]+/, ''), '/categoria/tecnologia?page=2');
+assert.equal((await get('/categoria/tecnologia?page=02')).status, 404);
+assert.equal((await get('/noticias?page=1')).location.replace(/^https?:\/\/[^/]+/, ''), '/noticias');
+assert.equal((await get('/noticias?page=abc')).status, 404);
 console.log('OK grafias equivalentes, intervalo de páginas, categoria vazia e redirect com paginação');
 
 const legacy = await get('/artigo/seo-audit-categoria-legada');

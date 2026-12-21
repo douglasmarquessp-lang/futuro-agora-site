@@ -94,6 +94,8 @@ export async function checkCategoryPages({ page, request, origin, path, category
     ['/?cat=', '/'],
     [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
     [`/categoria/${categorySlug.toUpperCase()}`, `/categoria/${categorySlug}`],
+    [`/categoria/${categorySlug.toUpperCase()}?page=2`, `/categoria/${categorySlug}?page=2`],
+    ['/noticias?page=1', '/noticias'],
   ]) {
     const { status, location } = await redirect(route);
     assert.equal(status, 308, route);
@@ -101,7 +103,8 @@ export async function checkCategoryPages({ page, request, origin, path, category
   }
 
   for (const route of ['/?cat=IA', '/?cat=Categoria%20Inexistente', '/categoria/inexistente',
-    `/categoria/${categorySlug}?page=abc`, `/categoria/${categorySlug}?page=2`, `/categoria/${categorySlug}?page=0`]) {
+    `/categoria/${categorySlug}?page=abc`, `/categoria/${categorySlug}?page=2`, `/categoria/${categorySlug}?page=0`,
+    '/noticias?page=abc', '/noticias?page=0', '/noticias?page=01']) {
     assert.equal((await request.get(origin + route, { maxRedirects: 0 })).status(), 404, route);
   }
 
