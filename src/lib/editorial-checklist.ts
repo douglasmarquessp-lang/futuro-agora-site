@@ -270,3 +270,20 @@ export function publicationBlock({ draft, publishing, acknowledged, reviewAvaila
   if (sponsorshipProblem(draft)) return reviewAvailable ? 'patrocinio' : 'revisao-indisponivel';
   return editorialWarnings(draft).every((warning) => acknowledged.has(warning)) ? null : 'pendencias';
 }
+
+/**
+ * Nota pública de correção enviada pelo painel.
+ * `null`: campo vazio (nenhuma nota nova). `false`: texto inválido (fora de 10 a 2000 caracteres).
+ */
+export function readCorrectionNote(value: FormDataEntryValue | null): string | null | false {
+  if (typeof value !== 'string') return null;
+  const note = value.replace(/\r\n?/g, '\n').trim();
+  if (!note) return null;
+  if (note.length < 10 || note.length > 2000 || note.includes('\0')) return false;
+  return note;
+}
+
+/** Notas de correção no formato do schema.org (CorrectionComment), em ordem cronológica. */
+export function correctionJsonLd(notes: readonly { note: string; correctedAt: Date }[]) {
+  return notes.map(({ note, correctedAt }) => ({ '@type': 'CorrectionComment', text: note, datePublished: correctedAt.toISOString() }));
+}

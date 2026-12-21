@@ -18,7 +18,8 @@ import { CATEGORIES, categoryForName, categoryValue, CATEGORY_VALUES } from '../
 import { Prisma } from '@prisma/client';
 import { readEditorialDateForm } from '../../lib/editorial-date-form';
 import { EDITORIAL_DATE_MESSAGES, formatEditorialDateTime, toEditorialInputValue } from '../../lib/editorial-dates';
-import { draftFromForm, publicationBlock, readAcknowledgedWarnings, readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
+import { draftFromForm, publicationBlock, readAcknowledgedWarnings, readCorrectionNote, readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
+import { correctionNotesAvailable, getCorrectionNotes } from '../../lib/correction-notes';
 import { editorialReviewAvailable, getEditorialReview } from '../../lib/editorial-review';
 import { EditorialReviewFields } from '../../components/editorial-review-fields';
 
@@ -82,6 +83,10 @@ async function saveArticleAction(formData: FormData) {
   const cms = { seoTitle: extra.seoTitle || null, imageAlt: extra.imageAlt || null, credit: extra.credit || null, caption: extra.caption || null, tags };
   const review = readEditorialReviewForm(formData);
   if (!review) redirect(`/admin?erro=revisao${editQuery}`);
+  // Nota pública de correção: só para matéria existente, com 10 a 2000 caracteres e com a tabela disponível.
+  const correctionNote = readCorrectionNote(formData.get('correctionNote'));
+  if (correctionNote === false || (correctionNote && !current)) redirect(`/admin?erro=nota${editQuery}`);
+  if (correctionNote && !(await correctionNotesAvailable())) redirect(`/admin?erro=nota-indisponivel${editQuery}`);
   if (formData.get('saveDraft') === 'on') data.published = false;
 
   // Revisão editorial: sem a tabela (migração 20261223 não aplicada), uma revisão preenchida
@@ -121,6 +126,12 @@ async function saveArticleAction(formData: FormData) {
         if (existingReview || !reviewIsEmpty(review)) {
           await tx.articleEditorialReview.upsert({ where: { articleId: article.id }, create: { articleId: article.id, ...review }, update: review });
         }
+      }
+      // Nota de correção na mesma transação; a data da nota é também a data real de atualização.
+      if (correctionNote) {
+        const correctedAt = new Date();
+        await tx.articleCorrectionNote.create({ data: { articleId: article.id, note: correctionNote, origin: 'painel', correctedAt } });
+        await tx.articleEditorialEdit.upsert({ where: { articleId: article.id }, create: { articleId: article.id, editedAt: correctedAt }, update: { editedAt: correctedAt } });
       }
       const old = await tx.articleCms.findUnique({ where: { articleId: article.id } });
       const changed = old ? Object.entries(cms).some(([key, value]) => JSON.stringify(old[key]) !== JSON.stringify(value))
@@ -239,6 +250,8 @@ const articleErrors = new Map([
   ['datas-rascunho', 'Rascunhos nunca publicados não recebem data de publicação. Publique a matéria primeiro.'],
   ['datas-regra', 'As datas editoriais informadas são inconsistentes.'],
   ['revisao', 'Revise os campos da revisão editorial: fontes e origem da imagem devem ser URLs HTTP(S) (uma por linha, até 30) e conteúdo patrocinado exige o nome do patrocinador.'],
+  ['nota', 'A nota de correção deve ter de 10 a 2000 caracteres e só pode ser registrada em artigo já existente. Nada foi salvo.'],
+  ['nota-indisponivel', 'Notas de correção exigem o SQL 20261225_article_correction_note.sql neste banco. Nada foi salvo.'],
   ['falha', 'Não foi possível salvar o artigo e a revisão editorial. Nada foi alterado; tente novamente.'],
   ['revisao-indisponivel', 'A revisão editorial e a identificação de conteúdo patrocinado exigem o SQL 20261223_article_editorial_review.sql neste banco. Nada foi salvo.'],
   ['patrocinio', 'Publicação bloqueada: conteúdo pago precisa estar marcado como “Conteúdo patrocinado”, com o nome do patrocinador. Nada foi salvo.'],
@@ -304,6 +317,7 @@ export default async function AdminPage({ searchParams }: {
   const cms = editArticle ? await getArticleCms(editArticle.id) : null;
   // Consulta com id vazio no artigo novo: não encontra linha, mas revela se a tabela de revisão já existe.
   const editorialReview = await getEditorialReview(editArticle?.id ?? '');
+  const correctionNotes = editArticle ? await getCorrectionNotes(editArticle.id) : null;
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
@@ -386,6 +400,24 @@ export default async function AdminPage({ searchParams }: {
             </div>
             <CmsEditor initial={editArticle?.content ?? ''} />
             <EditorialReviewFields available={editorialReview.available} initial={editorialReview.review} />
+            {editArticle && correctionNotes && (
+              <fieldset className="form-group correction-notes" disabled={!correctionNotes.available} style={{ border: '2px solid var(--border)', padding: '15px', borderRadius: '4px' }}>
+                <legend style={{ fontWeight: 800 }}>Nota de correção pública</legend>
+                {!correctionNotes.available && (
+                  <p role="note" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
+                    Indisponível neste ambiente até a aplicação do SQL 20261225_article_correction_note.sql. O artigo pode ser salvo normalmente.
+                  </p>
+                )}
+                {correctionNotes.notes.length > 0 && (
+                  <ul style={{ fontSize: '0.8rem' }}>
+                    {correctionNotes.notes.map((item) => <li key={String(item.id)}>{formatEditorialDateTime(item.correctedAt)}: {item.note}</li>)}
+                  </ul>
+                )}
+                <label htmlFor="correction-note">Nova nota (exibida ao fim do artigo, com a data de hoje)</label>
+                <textarea id="correction-note" name="correctionNote" className="form-input" rows={2} maxLength={2000}
+                  placeholder="Ex.: Correção: a versão anterior informava 530 cv; o modelo tem 510 cv." />
+              </fieldset>
+            )}
             <div className="form-group" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
               <label className="form-checkbox">
                 <input type="checkbox" name="published" defaultChecked={editArticle ? !!editArticle.published : true} /> Publicar Artigo Oficialmente (Se desmarcar, vira Rascunho)

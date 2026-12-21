@@ -2,7 +2,8 @@ import { EditorialAds } from '../../../components/editorial-ads';
 import { db } from '../../../lib/db';
 import { getArticleCms, relatedArticles, resolveArticleRedirect } from '../../../lib/article-cms';
 import { getEditorialReview } from '../../../lib/editorial-review';
-import { AI_IMAGE_NOTICE, markSponsoredLinks, publicSources, sourceLabel } from '../../../lib/editorial-checklist';
+import { getCorrectionNotes } from '../../../lib/correction-notes';
+import { AI_IMAGE_NOTICE, correctionJsonLd, markSponsoredLinks, publicSources, sourceLabel } from '../../../lib/editorial-checklist';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -138,8 +139,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const [{ publishedAt, editedAt }, cms, { review }] = await Promise.all([
-    getArticleEditorialDates(article.id), getArticleCms(article.id), getEditorialReview(article.id),
+  const [{ publishedAt, editedAt }, cms, { review }, { notes: corrections }] = await Promise.all([
+    getArticleEditorialDates(article.id), getArticleCms(article.id), getEditorialReview(article.id), getCorrectionNotes(article.id),
   ]);
   // Publicação confirmada; sem ela, a data de cadastro com rótulo próprio (nunca apresentada como publicação).
   const displayDate = publishedAt ?? article.createdAt;
@@ -181,6 +182,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     'articleSection': categoryName,
     ...(cms?.tags?.length ? { keywords: cms.tags } : {}),
     ...(sources.length ? { citation: sources } : {}),
+    ...(corrections.length ? { correction: correctionJsonLd(corrections) } : {}),
     'isAccessibleForFree': true,
     ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
     ...(editedAt ? { dateModified: editedAt.toISOString() } : {}),
@@ -296,6 +298,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             style={{ fontFamily: 'var(--font-lora)', lineHeight: '1.8', color: 'var(--ink)' }}
             dangerouslySetInnerHTML={{ __html: sponsor ? markSponsoredLinks(contentHtml) : contentHtml }}
           />
+
+          {corrections.length > 0 && (
+            <section className="article-corrections" aria-labelledby="correcoes-titulo" style={{ marginTop: '32px', padding: '16px', borderLeft: '4px solid var(--accent, #c00)', background: 'var(--warm)' }}>
+              <h2 id="correcoes-titulo" style={{ fontSize: '1rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 10px' }}>Correções e atualizações</h2>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '0.9rem', lineHeight: 1.6 }}>
+                {corrections.map((item) => (
+                  <li key={String(item.id)} style={{ marginBottom: '8px' }}>
+                    <time dateTime={item.correctedAt.toISOString()}>{formatEditorialDate(item.correctedAt)}</time>: {item.note}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ fontSize: '0.75rem', color: 'var(--muted)', margin: '8px 0 0' }}>
+                Saiba como corrigimos erros na <a href="/politica-de-correcoes">Política de Correções</a>.
+              </p>
+            </section>
+          )}
 
           {sources.length > 0 && (
             <section className="article-sources" aria-labelledby="fontes-titulo" style={{ marginTop: '32px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>

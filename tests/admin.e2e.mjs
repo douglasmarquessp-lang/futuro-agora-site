@@ -352,6 +352,43 @@ try {
   await admin.goto(origin + '/admin');
   console.log('OK servidor exige confirmação das pendências, bloqueia patrocínio oculto e grava artigo e revisão na mesma transação');
 
+  // Nota pública de correção: validada no servidor, gravada com a data real e exibida na matéria e no JSON-LD.
+  const corrected = await db.article.findUnique({ where: { slug: renamedFallback }, include: { editorialEdit: true } });
+  const noteContext = await browser.newContext({ javaScriptEnabled: false });
+  await noteContext.addCookies((await context.cookies()).filter((cookie) => cookie.name === 'futuro_admin_session'));
+  const notePage = await noteContext.newPage();
+  await notePage.goto(`${origin}/admin?id=${encodeURIComponent(corrected.id)}`);
+  await notePage.getByLabel(/Nova nota/).fill('Curta');
+  await notePage.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await notePage.waitForURL(/erro=nota/);
+  assert.equal(await db.articleCorrectionNote.count({ where: { articleId: corrected.id } }), 0);
+  await noteContext.close();
+  const noteText = 'Correção: a versão anterior informava 530 cv; o modelo tem 510 cv.';
+  await editArticle(fallbackTitle);
+  await admin.getByLabel(/Nova nota/).fill(noteText);
+  admin.once('dialog', (dialog) => dialog.accept());
+  await admin.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await admin.waitForURL(/sucesso=salvo/);
+  const [savedNote] = await db.articleCorrectionNote.findMany({ where: { articleId: corrected.id } });
+  assert.equal(savedNote.note, noteText);
+  assert.equal(savedNote.origin, 'painel');
+  const afterNote = await db.article.findUnique({ where: { id: corrected.id }, include: { editorialEdit: true, publication: true } });
+  assert.equal(afterNote.editorialEdit.editedAt.toISOString(), savedNote.correctedAt.toISOString(), 'a nota registra a data real de atualização');
+  assert.equal(afterNote.slug, renamedFallback);
+  await publicPage.goto(origin + articlePath(renamedFallback));
+  const correctionBox = publicPage.locator('section.article-corrections');
+  await correctionBox.getByRole('heading', { name: 'Correções e atualizações' }).waitFor();
+  assert.match(await correctionBox.textContent(), /a versão anterior informava 530 cv/);
+  assert.equal(await correctionBox.locator('time').getAttribute('datetime'), savedNote.correctedAt.toISOString());
+  const correctedLd = (await publicPage.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent))))
+    .find((item) => item['@type'] === 'NewsArticle');
+  assert.deepEqual(correctedLd.correction, [{ '@type': 'CorrectionComment', text: noteText, datePublished: savedNote.correctedAt.toISOString() }]);
+  assert.equal(correctedLd.dateModified, savedNote.correctedAt.toISOString());
+  await editArticle(fallbackTitle);
+  assert.match(await admin.locator('fieldset.correction-notes').textContent(), /530 cv/);
+  await admin.goto(origin + '/admin');
+  console.log('OK nota de correção validada no servidor, gravada com a data real e exibida na matéria e no JSON-LD');
+
   // Datas editoriais: rejeição de data futura, registro com evidência e auditoria, sem tocar na linha do artigo.
   const before = await db.article.findUnique({ where: { slug: renamedFallback }, include: { publication: true, editorialEdit: true } });
   await editArticle(fallbackTitle);

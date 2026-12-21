@@ -156,3 +156,16 @@ test('fontes públicas: só HTTP(S), sem repetição, com rótulo legível', () 
   assert.equal(sourceLabel('https://www.nasa.gov/missions/voyager/'), 'nasa.gov/missions/voyager');
   assert.equal(sourceLabel(`https://example.org/${'a'.repeat(80)}`), `example.org/${'a'.repeat(56)}…`);
 });
+
+test('nota de correção: vazia, inválida e normalizada', async () => {
+  const { readCorrectionNote, correctionJsonLd } = await import('../src/lib/editorial-checklist.ts');
+  assert.equal(readCorrectionNote(null), null);
+  assert.equal(readCorrectionNote('   '), null);
+  assert.equal(readCorrectionNote('curta'), false);
+  assert.equal(readCorrectionNote('x'.repeat(2001)), false);
+  assert.equal(readCorrectionNote('Correção: texto\r\ncorrigido.\0'), false);
+  assert.equal(readCorrectionNote('  Correção: linha 1\r\nlinha 2  '), 'Correção: linha 1\nlinha 2');
+  const date = new Date('2026-12-21T12:00:00.000Z');
+  assert.deepEqual(correctionJsonLd([{ note: 'Correção: dado corrigido.', correctedAt: date }]),
+    [{ '@type': 'CorrectionComment', text: 'Correção: dado corrigido.', datePublished: '2026-12-21T12:00:00.000Z' }]);
+});
