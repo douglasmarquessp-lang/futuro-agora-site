@@ -27,7 +27,7 @@
 - Resumo vazio no original → resumo novo.
 - "Riscos existenciais" na descrição → a carta trata de risco biológico; retirado.
 - Título original citava só OpenAI e Anthropic; signatários incluem Google DeepMind e Microsoft AI.
-- Ressalva: Fortune não cita Hassabis; outras fontes (Quartz, MobiHealthNews e o texto da carta) citam. Conferir a lista de signatários na página da FAI antes de aprovar.
+- Demis Hassabis e Alexandr Wang confirmados como signatários por Quartz e outras reportagens; organizadores FAI e IFP.
 - Situação do projeto de lei: fontes divergem; o texto não afirma o estágio.
 
 ## Fontes verificadas
@@ -35,6 +35,7 @@
 | Fonte | Tipo | O que confirma |
 |---|---|---|
 | <https://www.thefai.org/posts/in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping> | primária | Texto da carta, organizadores, pedidos. |
+| <https://qz.com/ai-ceos-synthetic-dna-screening-bioweapons-congress-060526> | imprensa | Signatários, incluindo Hassabis e Wang. |
 | <https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/> | imprensa | Signatários e contexto. |
 | <https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors> | imprensa | Signatários e data. |
 
@@ -48,7 +49,7 @@
 |---|---|
 | Imagem atual | Foto de Freddie Addery no Unsplash, via Postimages. |
 | Proposta | Manter a foto com crédito correto, servida do original. |
-| Licença e autorização | PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID YdLU4OO1R90). Licença Unsplash; não é CC0. |
+| Licença e autorização | NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID YdLU4OO1R90). Licença Unsplash; não é CC0. |
 | Largura mínima | 1200 px, sem ampliação artificial |
 | Texto alternativo | Amostras em tubos de ensaio em um laboratório |
 | Legenda | A carta pede triagem obrigatória de pedidos de DNA e RNA sintéticos. |
@@ -62,12 +63,12 @@ A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS
 - [testes de segurança de modelos de IA](/artigo/modelos-ia-openai-anthropic-escapam-testes-seguranca)
 - [revisão voluntária de modelos de IA nos EUA](/artigo/trump-assina-decreto-ia)
 
-## Texto integral corrigido (236 palavras)
+## Texto integral corrigido (241 palavras)
 
 ```html
 <p>Executivos das principais empresas de inteligência artificial assinaram em junho de 2026 uma <a href="https://www.thefai.org/posts/in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping" rel="noopener noreferrer">carta aberta</a> que pede ao Congresso dos Estados Unidos regras obrigatórias para a venda de DNA e RNA sintéticos. O objetivo é dificultar que alguém use esses materiais, com ou sem ajuda de IA, para produzir armas biológicas.</p>
 <h2>Quem assinou</h2>
-<p>Entre os signatários estão Sam Altman (OpenAI), Dario Amodei (Anthropic), Demis Hassabis (Google DeepMind) e Mustafa Suleyman (Microsoft AI), além de cientistas e outros executivos (<a href="https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/" rel="noopener noreferrer">Fortune</a>, <a href="https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors" rel="noopener noreferrer">Euronews</a>). A carta foi organizada pela Foundation for American Innovation e pelo Institute for Progress.</p>
+<p>Entre os signatários estão Sam Altman (OpenAI), Dario Amodei (Anthropic), Demis Hassabis (Google DeepMind) e Mustafa Suleyman (Microsoft AI), além de cientistas e outros executivos, como Alexandr Wang (<a href="https://qz.com/ai-ceos-synthetic-dna-screening-bioweapons-congress-060526" rel="noopener noreferrer">Quartz</a>, <a href="https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/" rel="noopener noreferrer">Fortune</a>, <a href="https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors" rel="noopener noreferrer">Euronews</a>). A carta foi organizada pela Foundation for American Innovation e pelo Institute for Progress.</p>
 <h2>O que a carta pede</h2>
 <ul>
 <li><strong>Triagem obrigatória:</strong> empresas que fabricam DNA e RNA sintéticos devem verificar se as sequências encomendadas são perigosas.</li>

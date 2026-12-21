@@ -1,7 +1,7 @@
 // Gera os documentos de revisão do lote 01 e o plano de correções (somente para dry-run).
 // Uso: node docs/auditoria-seo/fase5-1-lote-01/gerar.mjs
 // Não acessa banco de dados. Os hashes "hashAntes" foram calculados em produção por consulta
-// SELECT (STATE_HASH_SQL) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
+// SELECT (STATE_HASH_SQL_LEGADO, formato estado@2, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,18 +12,18 @@ import { artigos2 } from './artigos-2.mjs';
 const dir = dirname(fileURLToPath(import.meta.url));
 const artigos = [...artigos1, ...artigos2];
 
-// Estado lido do Neon de produção (SELECT) em 21/12/2026, antes de qualquer alteração.
+// Estado estado@2 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 21/12/2026.
 const HASH_ANTES = {
-  'bmw-m4-alto-desempenho': 'a5a52f5644e73b38799ad0a7f2a8350a145ec21f964adde783aefe529decb822',
-  '5-funcoes-samsung': '39be7074ca5154939e78547609843b60d3317d0215758144084250699f2e7918',
-  'o-esportivo-alemao': '55c9ba85bee4ce43ea41cb6922caa04dbe17a394d592b3330171ee7424bf5996',
-  'doj-defende-turbinas-a-gas': '5d70e440fb4ca2671efd238af2af8047db54d66a34f94eaa4b254d610302d2aa',
-  'strictlyvc-los-angeles': '56dff14a88c0abaada1a2088f496d3b257ab874c1334e489728eaa75d2b617f4',
-  'canada-proibir-empresas-usar-dados': '35750b8d9325d13fa17bc56f0d699a10d5f493b944d67fad1ffb6d6c21f488f1',
-  'anthropic-lanca-programa': 'a5e76087a3e361a84c498b85996725b528dcea67cfdec7091f165f7425ad4fe7',
-  'ia-data-center': '8de65f5190555a69fda68d79603970ee5db7cc42299ef5cfbad6ed7ceec8e56a',
-  'trump-assina-decreto-ia': '3f9aecb30027399904feaa02152ac0d58bad205e6132044b988ae7e61796a91f',
-  'ia-armas-biologicas': '3133d2da3d3320b5257a40c1b9d0dac31fc0cc17ffb8f814c25ad476e773fdb3',
+  'bmw-m4-alto-desempenho': '3be30b40351ff1d2ee94552c979249d4afe916e549339ba1125275bf31a01240',
+  '5-funcoes-samsung': 'b3ec002b1e4103f62fe2455cd48030e3c3c6e947da9631ca08be5fe28ca7d25f',
+  'o-esportivo-alemao': 'c7f920051508993106960b47dd7a15083c36931a83e8b1fc5d3238f258b795cc',
+  'doj-defende-turbinas-a-gas': '56d50dab94809e1f37fdbeb807e40d8fc8f7b9ecd345a963e5cbeef4d9a78be1',
+  'strictlyvc-los-angeles': '373e7f4eeb86f47aca007e4258c4c1a55695d2857185096a59720e3e079da5dc',
+  'canada-proibir-empresas-usar-dados': 'f961f8eee6b4ae7a383adbeb9536e322b54d99b0cba61b42f363dbb438aae092',
+  'anthropic-lanca-programa': '37a5a0389022c2be2ac6ae4e19c8cb67cfbd0688608245095c6fd0b1785096ed',
+  'ia-data-center': '1b5215a1fefe53b0560cc8bfacbb73d1277513ef37771a9a23fe083764e86ae4',
+  'trump-assina-decreto-ia': 'f8a3558eb195a19656d7f9fdab9e816a8014febb35b45a5c657fb3172701c28a',
+  'ia-armas-biologicas': '9fde618791ee1feefa4ccfe71bb022d063c7302a473928c8f1fc628fc3c1ad82',
 };
 
 const words = (html) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -62,7 +62,7 @@ const indice = [];
 artigos.forEach((art, i) => {
   const n = String(i + 1).padStart(2, '0');
   const arquivo = `${n}-${art.slug}.md`;
-  indice.push(`| ${n} | \`${art.slug}\` | ${art.title} | ${art.recomendacao ? 'Reescrever ou despublicar (decisão sua)' : 'Corrigir'} | [${arquivo}](${arquivo}) |`);
+  indice.push(`| ${n} | \`${art.slug}\` | ${art.title} | ${art.recomendacao ? 'Reescrever (decidido)' : 'Corrigir'} | [${arquivo}](${arquivo}) |`);
   const md = [
     `# ${n}. ${art.title}`,
     '',
@@ -148,15 +148,21 @@ const readme = [
   '- Os textos originais foram lidos do Neon de produção somente com SELECT.',
   '- Cada número, data, nome e acontecimento mantido tem fonte listada; o que não pôde ser confirmado foi retirado e está registrado em "Correções e evidências".',
   '- Slugs, categorias e datas editoriais não mudam. As 65 datas desconhecidas e a data do BMW M4 continuam sem alteração.',
-  '- As fontes aparecem como links no texto. Quando a tabela de revisão editorial existir em produção, as mesmas fontes podem ser cadastradas no painel para a seção pública "Fontes e referências".',
+  '- As fontes aparecem como links no texto e também entram no plano (`fontes`): na aplicação, são somadas às fontes do checklist editorial (`ArticleEditorialReview.sources`), alimentam a seção pública "Fontes e referências" e o `citation` do JSON-LD; as evidências vão para as notas internas da revisão.',
+  '- Cada artigo recebe uma nota pública de correção (`ArticleCorrectionNote`), exibida ao fim da matéria na seção "Correções e atualizações", com a data real da aplicação, e publicada no JSON-LD como `CorrectionComment`. A data de atualização (`dateModified`) passa a ser a da nota.',
+  '- Fatos confirmados nesta revisão final: tração traseira do BMW M4 no Brasil; ficha oficial do Bovensiepen 05 GT (305 km/h, não 306); palestrante de abertura do StrictlyVC; prazos da ordem executiva 14409; datas do Claude Corps; signatários da carta sobre biossegurança; decisões de 19 e 30 de outubro de 2026 no caso xAI. A Samsung foi reescrita com cinco funções documentadas pela própria fabricante.',
   '',
   '## Imagens',
   '',
-  'Nenhuma licença foi dada como comprovada. O acesso a Wikimedia Commons, Unsplash e Postimages está bloqueado na rede desta sessão, então as imagens propostas estão marcadas como **PENDENTE**. Antes de aprovar cada imagem é preciso abrir a página de origem, confirmar autor, licença e largura (mínimo 1200 px) e só então informar `imageUrl`, texto alternativo, legenda e crédito. Por isso os campos de imagem **não estão no plano** abaixo.',
+  'Nenhuma licença foi dada como comprovada. O acesso a Wikimedia Commons, Unsplash e Postimages está bloqueado na rede desta sessão, então as imagens propostas estão marcadas como **NÃO VERIFICADA** e nenhuma foi aprovada. Antes de aprovar cada imagem é preciso abrir a página de origem, confirmar autor, licença e largura (mínimo 1200 px) e só então informar `imageUrl`, texto alternativo, legenda e crédito. Por isso os campos de imagem **não estão no plano** abaixo.',
   '',
   '## Plano de aplicação futura',
   '',
-  '`lote-01.plano.json` está no formato `futuroagora/correcoes@1` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash do estado atual em produção; se o artigo mudar antes da aplicação, o script recusa a entrada.',
+  '`lote-01.plano.json` está no formato `futuroagora/correcoes@2` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@2` do artigo em produção, que cobre textos, SEO, tags, imagem, slug, categoria, status, autor, data de publicação, patrocínio, fontes e notas de correção. Se qualquer um desses itens mudar entre a aprovação e a aplicação, o script recusa a entrada.',
+  '',
+  'Antes de gravar, o script faz um backup por artigo. A reversão é feita campo a campo: só desfaz o que continua igual ao que o plano gravou, preserva edições feitas depois no painel (textos, fontes, data de atualização) e registra na auditoria o que foi preservado.',
+  '',
+  'Gravar exige as tabelas `ArticleEditorialReview` e `ArticleCorrectionNote`, que **não existem em produção** e não foram criadas. Por isso, hoje, só o dry-run funciona contra produção.',
   '',
   'Ele só deve ser usado após sua aprovação, primeiro em dry-run (`npm run editorial:apply -- --plan … --report`). A aplicação em produção exige as confirmações descritas no script e não foi executada.',
   '',

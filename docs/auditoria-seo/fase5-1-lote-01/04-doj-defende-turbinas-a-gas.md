@@ -1,4 +1,4 @@
-# 04. Departamento de Justiça dos EUA pede arquivamento de ação contra turbinas da xAI no Mississippi
+# 04. Justiça dos EUA mantém ação contra turbinas a gás da xAI e rejeita pedido do governo Trump
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria e datas são preservados.
 
@@ -15,35 +15,39 @@
 
 | Campo | Original (produção) | Proposto |
 |---|---|---|
-| Título | DOJ defende turbinas a gás não autorizadas da xAI de Elon Musk como questão de 'segurança nacional e energética' | Departamento de Justiça dos EUA pede arquivamento de ação contra turbinas da xAI no Mississippi |
-| Título SEO | _(vazio no banco)_ | DOJ pede arquivamento de ação contra turbinas da xAI no Mississippi (67 caracteres) |
-| Resumo | DOJ defende turbinas a gás não autorizadas da xAI de Elon Musk como questão de 'segurança nacional e energética' | O governo dos EUA entrou na ação da NAACP contra as turbinas a gás que abastecem o data center Colossus 2, da xAI, em Southaven, e alegou razões de segurança nacional e energética. |
-| Meta description | A batalha em torno das turbinas a gás instaladas sem permissão pela xAI […] trata-se, segundo o governo americano, de uma questão diretamente ligada à segurança nacional, econômica e energética do país. | Governo dos EUA pediu em 16 de junho de 2026 o arquivamento da ação da NAACP contra turbinas a gás da xAI em Southaven, citando segurança nacional e energética. (160 caracteres) |
+| Título | DOJ defende turbinas a gás não autorizadas da xAI de Elon Musk como questão de 'segurança nacional e energética' | Justiça dos EUA mantém ação contra turbinas a gás da xAI e rejeita pedido do governo Trump |
+| Título SEO | _(vazio no banco)_ | Juíza mantém ação da NAACP contra turbinas a gás da xAI (55 caracteres) |
+| Resumo | DOJ defende turbinas a gás não autorizadas da xAI de Elon Musk como questão de 'segurança nacional e energética' | Em outubro de 2026, uma juíza federal do Mississippi negou o pedido do Departamento de Justiça para encerrar a ação da NAACP contra as turbinas a gás da xAI e, depois, rejeitou o pedido da própria empresa. |
+| Meta description | A batalha em torno das turbinas a gás instaladas sem permissão pela xAI […] trata-se, segundo o governo americano, de uma questão diretamente ligada à segurança nacional, econômica e energética do país. | Juíza federal negou em outubro de 2026 os pedidos do governo dos EUA e da xAI para encerrar a ação da NAACP contra as turbinas a gás em Southaven. (146 caracteres) |
 | Tags | _(nenhuma)_ | xAI, data centers, energia, meio ambiente, Estados Unidos |
 | Imagem | https://i.postimg.cc/CLwShybQ/eduardo-buscariolli-zn-KUv5-vadk-unsplash.jpg | Ver seção "Imagem de capa" |
 
 ## Correções e evidências
 
-- "Memphis, no Tennessee" → a ação de 2026 trata de Southaven (Mississippi), sede do Colossus 2.
-- "Mais de 30 turbinas" → a ação cita 27; reportagens posteriores falam em até 57.
-- Afirmações sobre posicionamentos da EPA e postagens de Musk no X → sem fonte localizada; removidas.
-- Removidos do texto por falta de link primário nesta sessão: data de abertura da ação (abril de 2026), detalhes do argumento jurídico sobre a Lei do Ar Limpo e os pedidos do governador Tate Reeves e do Pentágono, relatados por Route Fifty, Mississippi Free Press, ABC News e UPI.
-- Pendência: obter a petição do DOJ no PACER/CourtListener para citar a fonte primária; não acessível nesta sessão.
-- Pendência: verificar se houve decisão sobre o pedido depois de junho de 2026 antes de republicar.
+- Atualização pedida pelo responsável editorial: decisões de outubro de 2026 (19/10, pedido do DOJ negado; 30/10, pedido da xAI negado).
+- "Memphis, no Tennessee" → a ação trata de Southaven (Mississippi), que abastece o Colossus 2.
+- "Mais de 30 turbinas" → a ação cita 27. Reportagens posteriores citam números maiores (até 69); não incluídos por divergirem.
+- Afirmações sobre posicionamentos da EPA e postagens de Musk no X → sem fonte; removidas.
+- Datas das decisões: algumas reportagens dão 20/10 para a primeira (data da divulgação); a Earthjustice indica 19/10.
+- Os links da Reuters e da Earthjustice indicados pelo responsável editorial não puderam ser abertos nesta sessão (rede restrita); o conteúdo foi conferido pelos resumos de busca e por outras fontes que relatam as mesmas decisões.
+- Pendência: confirmar no PACER/CourtListener se houve decisão sobre a liminar depois de outubro de 2026.
+- A licença estadual de março de 2026 (41 turbinas permanentes, segundo a imprensa) é mencionada sem o número, que não foi conferido em documento oficial.
 
 ## Fontes verificadas
 
 | Fonte | Tipo | O que confirma |
 |---|---|---|
-| <https://news.bloomberglaw.com/ip-law/trump-doj-argues-xai-gas-turbines-are-key-for-national-security> | imprensa | Argumento de segurança nacional do DOJ. |
-| <https://www.aljazeera.com/economy/2026/6/17/trump-administration-seeks-to-halt-air-pollution-lawsuit-against-xai-data> | imprensa | Pedido de arquivamento. |
-| <https://www.utilitydive.com/news/doj-intervenes-xai-data-center-gas-turbine-lawsuit/823267/> | imprensa | Intervenção, Southaven, Colossus 2, 27 turbinas. |
-| <https://mississippitoday.org/2026/05/25/elon-musk-xai-dater-center-mississippi/> | imprensa | Contexto local e número de turbinas. |
-| <https://earthjustice.org/press/2026/trump-administration-attempts-massive-power-grab-in-defense-of-musks-xai> | parte do processo | Posição dos autores. |
+| <https://www.reuters.com/legal/government/us-judge-rejects-trump-administration-bid-block-naacp-lawsuit-against-musks-xai-2026-10-20/> | imprensa (indicada pelo responsável editorial) | Juíza rejeita pedido do governo Trump para encerrar a ação. |
+| <https://earthjustice.org/press/2026/judge-throws-out-u-s-doj-attempt-to-deny-communities-day-in-court-against-musks-company-xai> | parte do processo | Decisão de 19/10/2026; trecho sobre segurança nacional. |
+| <https://www.earthjustice.org/press/2026/court-denies-xais-motion-to-dismiss-air-pollution-lawsuit-against-elon-musks-company> | parte do processo (indicada pelo responsável editorial) | Decisão de 30/10/2026; argumento das fontes móveis; liminar pendente. |
+| <https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/> | imprensa | Ação segue após decisão de 30/10. |
+| <https://mississippitoday.org/2026/10/21/judge-trump-administration-xai-naacp-lawsuit-southaven/> | imprensa | Juíza Debra Brown; intervenção aceita e arquivamento negado; licença estadual. |
+| <https://www.utilitydive.com/news/doj-intervenes-xai-data-center-gas-turbine-lawsuit/823267/> | imprensa | Southaven, Colossus 2, 27 turbinas. |
+| <https://www.aljazeera.com/economy/2026/6/17/trump-administration-seeks-to-halt-air-pollution-lawsuit-against-xai-data> | imprensa | Pedido do DOJ em junho de 2026. |
 
 ## Nota de correção (exibida ao fim do artigo)
 
-> Correção: a versão anterior situava o caso em Memphis (Tennessee) e mencionava "mais de 30 turbinas". A ação trata do data center Colossus 2, em Southaven (Mississippi), e cita 27 turbinas. Também retiramos afirmações sem fonte sobre a EPA e publicações de Elon Musk.
+> Atualização: o texto foi atualizado com as decisões de outubro de 2026, que mantiveram a ação contra a xAI. Correção: a versão anterior situava o caso em Memphis (Tennessee) e mencionava "mais de 30 turbinas". A ação trata do data center Colossus 2, abastecido por turbinas em Southaven (Mississippi), e cita 27 turbinas. Também retiramos afirmações sem fonte sobre a EPA e publicações de Elon Musk.
 
 ## Imagem de capa
 
@@ -51,11 +55,12 @@
 |---|---|
 | Imagem atual | Foto de Eduardo Buscariolli no Unsplash, via Postimages; não mostra o local do caso. |
 | Proposta | Manter a foto (imagem genérica de infraestrutura) com crédito correto e legenda que não sugira ser o local do caso. |
-| Licença e autorização | PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID znKUv5-vadk). Licença Unsplash; não é CC0. |
+| Licença e autorização | NÃO VERIFICADA. Conferir na página do Unsplash (ID znKUv5-vadk) autor, licença e largura. Licença Unsplash; não é CC0. |
 | Largura mínima | 1200 px, sem ampliação artificial |
 | Texto alternativo | Instalação industrial com tubulações e chaminés |
 | Legenda | Imagem ilustrativa de instalação industrial; não retrata o data center da xAI. |
 | Crédito | Foto: Eduardo Buscariolli/Unsplash |
+| Observação | Conferir visualmente o conteúdo da foto e ajustar o alt. |
 
 A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS e no JSON-LD (o site já deriva todos do campo `imageUrl`).
 
@@ -64,16 +69,18 @@ A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS
 - [o consumo de energia dos data centers de IA](/artigo/ia-data-center)
 - [investimentos em data centers no Brasil](/artigo/brasil-polo-mundial-data-centers-ia-investimentos-energia)
 
-## Texto integral corrigido (263 palavras)
+## Texto integral corrigido (432 palavras)
 
 ```html
-<p>O Departamento de Justiça dos Estados Unidos (DOJ) pediu, em 16 de junho de 2026, para intervir na ação movida contra a xAI, empresa de inteligência artificial de Elon Musk, e solicitou o arquivamento do processo. A ação questiona turbinas a gás usadas para abastecer o data center Colossus 2, em Southaven, no Mississippi, perto da divisa com Memphis.</p>
-<h2>O que diz a ação</h2>
-<p>A ação foi movida pela NAACP na Justiça Federal do Mississippi. A entidade afirma que as turbinas operam sem as licenças de emissão exigidas pela Lei do Ar Limpo (Clean Air Act). A ação cita 27 turbinas; reportagens posteriores falam em até 57 unidades no local (<a href="https://www.utilitydive.com/news/doj-intervenes-xai-data-center-gas-turbine-lawsuit/823267/" rel="noopener noreferrer">Utility Dive</a>, <a href="https://mississippitoday.org/2026/05/25/elon-musk-xai-dater-center-mississippi/" rel="noopener noreferrer">Mississippi Today</a>).</p>
-<h2>O argumento do governo</h2>
-<p>Segundo a <a href="https://news.bloomberglaw.com/ip-law/trump-doj-argues-xai-gas-turbines-are-key-for-national-security" rel="noopener noreferrer">Bloomberg Law</a> e a <a href="https://www.aljazeera.com/economy/2026/6/17/trump-administration-seeks-to-halt-air-pollution-lawsuit-against-xai-data" rel="noopener noreferrer">Al Jazeera</a>, o DOJ afirma que o caso afeta a segurança nacional, econômica e energética do país. Para o governo, a disputa não deveria ser decidida em uma ação movida por particulares.</p>
-<h2>A reação</h2>
-<p>A organização ambiental <a href="https://earthjustice.org/press/2026/trump-administration-attempts-massive-power-grab-in-defense-of-musks-xai" rel="noopener noreferrer">Earthjustice</a>, que atua no caso, classificou a intervenção como uma tentativa de esvaziar o direito de comunidades afetadas de recorrer à Justiça. Moradores da região relatam preocupação com a qualidade do ar.</p>
+<p>A ação que questiona as turbinas a gás usadas pela xAI, empresa de inteligência artificial de Elon Musk, para abastecer um data center no Mississippi vai continuar. Em outubro de 2026, a juíza federal Debra Brown, do Distrito Norte do Mississippi, rejeitou primeiro o pedido do Departamento de Justiça dos Estados Unidos (DOJ) para encerrar o caso e, dias depois, o pedido de arquivamento apresentado pela própria xAI.</p>
+<h2>O que está em disputa</h2>
+<p>A NAACP, organização de direitos civis, processou a xAI na Justiça Federal do Mississippi. A entidade afirma que turbinas a gás instaladas em Southaven, perto da divisa com Memphis, operam sem as licenças de emissão exigidas pela Lei do Ar Limpo (Clean Air Act). As turbinas fornecem energia ao data center Colossus 2, usado pela empresa para treinar e operar seus modelos, incluindo o chatbot Grok. A ação cita 27 turbinas (<a href="https://www.utilitydive.com/news/doj-intervenes-xai-data-center-gas-turbine-lawsuit/823267/" rel="noopener noreferrer">Utility Dive</a>).</p>
+<h2>O pedido do governo Trump</h2>
+<p>Em junho de 2026, o DOJ pediu para entrar no processo e solicitou seu arquivamento, alegando que o caso afetava a segurança nacional, econômica e energética do país (<a href="https://www.aljazeera.com/economy/2026/6/17/trump-administration-seeks-to-halt-air-pollution-lawsuit-against-xai-data" rel="noopener noreferrer">Al Jazeera</a>). Em 19 de outubro, a juíza aceitou a participação do governo no caso, mas negou o pedido para encerrá-lo. Segundo a <a href="https://earthjustice.org/press/2026/judge-throws-out-u-s-doj-attempt-to-deny-communities-day-in-court-against-musks-company-xai" rel="noopener noreferrer">Earthjustice</a>, que representa os autores, a decisão afirma que a Corte não considera relevantes para o caso as preocupações de segurança nacional apresentadas pelos Estados Unidos. A decisão foi noticiada pela <a href="https://www.reuters.com/legal/government/us-judge-rejects-trump-administration-bid-block-naacp-lawsuit-against-musks-xai-2026-10-20/" rel="noopener noreferrer">Reuters</a> e pelo <a href="https://mississippitoday.org/2026/10/21/judge-trump-administration-xai-naacp-lawsuit-southaven/" rel="noopener noreferrer">Mississippi Today</a>.</p>
+<h2>O pedido da xAI</h2>
+<p>Em 30 de outubro, a mesma juíza negou o pedido de arquivamento da xAI. A empresa argumentava que as turbinas seriam "fontes móveis", o que as livraria das regras de licenciamento para fontes fixas. A juíza rejeitou o argumento e permitiu que a ação prossiga (<a href="https://www.earthjustice.org/press/2026/court-denies-xais-motion-to-dismiss-air-pollution-lawsuit-against-elon-musks-company" rel="noopener noreferrer">Earthjustice</a>, <a href="https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/" rel="noopener noreferrer">TechCrunch</a>).</p>
+<h2>O que ainda não foi decidido</h2>
+<p>As decisões de outubro não dizem se a xAI violou a lei; elas apenas mantêm o processo em andamento. Segundo a Earthjustice, a Corte ainda não havia decidido o pedido de liminar da NAACP para impedir o funcionamento das turbinas sem licença. Em paralelo, o órgão ambiental do Mississippi já havia concedido, em março de 2026, uma licença estadual para turbinas permanentes no local, segundo o <a href="https://mississippitoday.org/2026/10/21/judge-trump-administration-xai-naacp-lawsuit-southaven/" rel="noopener noreferrer">Mississippi Today</a>.</p>
 <h2>Por que o caso importa</h2>
-<p>Data centers de IA precisam de muita energia, e algumas empresas recorrem a geração própria a gás enquanto aguardam conexão à rede elétrica. A decisão do juiz pode indicar se essas instalações temporárias precisam passar pelo mesmo licenciamento ambiental de outras fontes de emissão. Nas fontes consultadas, de junho de 2026, o pedido de arquivamento ainda não havia sido julgado.</p>
+<p>Data centers de IA consomem muita energia, e algumas empresas recorrem a geração própria a gás enquanto aguardam conexão à rede elétrica. O caso de Southaven deve indicar se essas usinas precisam passar pelo mesmo licenciamento ambiental de outras fontes de emissão, e se o governo federal pode encerrar ações movidas por comunidades afetadas.</p>
 ```

@@ -56,7 +56,7 @@
 |---|---|
 | Imagem atual | Foto de İsmail Enes Ayhan no Unsplash, via Postimages. |
 | Proposta | Manter a foto (corredor de servidores) com crédito correto, servida do original. |
-| Licença e autorização | PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID lVZjvw-u9V8). Licença Unsplash; não é CC0. |
+| Licença e autorização | NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID lVZjvw-u9V8). Licença Unsplash; não é CC0. |
 | Largura mínima | 1200 px, sem ampliação artificial |
 | Texto alternativo | Corredor de racks de servidores com cabos em um data center |
 | Legenda | A AIE projeta cerca de 945 TWh de consumo de data centers em 2030. |

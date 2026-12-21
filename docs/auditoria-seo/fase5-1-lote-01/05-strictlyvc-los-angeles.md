@@ -29,13 +29,14 @@
 - "Maior Evento de Tech da Costa Oeste" → exagero sem fonte; retirado.
 - Pipefy e Nuvemshop descritas como startups de IA → classificação incorreta e sem relação com o evento; retiradas.
 - Erro de digitação "Discussions" no texto → texto reescrito.
-- Ethan Thornton (Mach Industries) consta em reportagens que reproduzem o anúncio da TechCrunch; confirmar na página oficial antes de aprovar.
+- Ethan Thornton (Mach Industries) confirmado como palestrante de abertura na página oficial e na reportagem da TechCrunch de 21/06/2026.
 
 ## Fontes verificadas
 
 | Fonte | Tipo | O que confirma |
 |---|---|---|
-| <https://techcrunch.com/events/strictlyvc-los-angeles-2026/> | primária (organizador) | Data, local, temas e convite a investidores e fundadores. |
+| <https://techcrunch.com/events/strictlyvc-los-angeles-2026/> | primária (organizador) | Data, local, temas e palestrante de abertura. |
+| <https://techcrunch.com/2026/06/21/ethan-thornton-is-trying-to-do-everything-all-at-once> | primária (organizador) | Participação de Ethan Thornton. |
 
 ## Nota de correção (exibida ao fim do artigo)
 
@@ -47,7 +48,7 @@
 |---|---|
 | Imagem atual | Postimages (file-0000…1744…png). Nome típico de imagem gerada por IA; origem e licença não comprovadas. |
 | Proposta | Ilustração própria (gráfico com data, local e temas do evento) produzida pelo responsável editorial, ou foto oficial do evento com autorização escrita da TechCrunch. |
-| Licença e autorização | PENDENTE. Ilustração própria: direitos do FuturoAgora.tech. Foto da TechCrunch: só com autorização. |
+| Licença e autorização | NÃO VERIFICADA. Ilustração própria: direitos do FuturoAgora.tech. Foto da TechCrunch: só com autorização. |
 | Alternativa | Manter a atual com a legenda "Imagem ilustrativa gerada por IA". |
 | Largura mínima | 1200 px, sem ampliação artificial |
 | Texto alternativo | Ilustração com o nome do evento StrictlyVC Los Angeles 2026 e os temas defense tech, IA e captação |
@@ -61,14 +62,14 @@ A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS
 - [parceria da Nvidia com Wall Street para financiar IA](/artigo/nvidia-parceria-wall-street-500-bilhoes-ia)
 - [efeitos da IA sobre o emprego](/artigo/ia-elimina-empregos)
 
-## Texto integral corrigido (225 palavras)
+## Texto integral corrigido (238 palavras)
 
 ```html
 <p>A TechCrunch realizou o StrictlyVC Los Angeles em 18 de junho de 2026, no campus da Aerospace Corporation, em El Segundo, na Califórnia. A <a href="https://techcrunch.com/events/strictlyvc-los-angeles-2026/" rel="noopener noreferrer">página oficial do evento</a> apresentou a noite como um encontro de investidores e fundadores com foco em tecnologia de defesa, IA aplicada ao mundo físico e captação de recursos.</p>
 <h2>O formato</h2>
 <p>O StrictlyVC é uma série de encontros curtos, com entrevistas no palco e espaço para contatos entre fundadores e investidores. Diferentemente de grandes feiras, reúne um público pequeno e voltado a quem investe ou busca investimento.</p>
 <h2>Os temas da edição</h2>
-<p>A escolha de El Segundo não é casual: a região concentra empresas aeroespaciais e de defesa. Entre os participantes anunciados pela organização estava Ethan Thornton, fundador da Mach Industries, empresa de sistemas de defesa. A programação completa não foi localizada nas fontes consultadas, por isso esta reportagem não lista outros palestrantes.</p>
+<p>A escolha de El Segundo não é casual: a região concentra empresas aeroespaciais e de defesa. A noite foi aberta por Ethan Thornton, fundador e CEO da Mach Industries, empresa de sistemas de defesa, que falou sobre a trajetória da empresa em <a href="https://techcrunch.com/2026/06/21/ethan-thornton-is-trying-to-do-everything-all-at-once" rel="noopener noreferrer">entrevista publicada pela TechCrunch</a>. A programação completa não foi localizada nas fontes consultadas, por isso esta reportagem não lista outros palestrantes.</p>
 <h2>O que isso diz para quem empreende no Brasil</h2>
 <p>O interesse de fundos americanos por defesa e por IA que opera máquinas e sensores mostra onde parte do capital de risco está concentrada em 2026. Para startups brasileiras, o sinal é de que investidores pedem aplicações concretas, com clientes e receita, e não apenas modelos de IA genéricos. Quem pretende captar fora do país pode acompanhar esses eventos pela cobertura da TechCrunch, que publica entrevistas gravadas após cada edição.</p>
 ```

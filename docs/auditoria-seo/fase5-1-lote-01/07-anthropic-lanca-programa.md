@@ -30,7 +30,8 @@
 - COLAI com 21 jovens e bairros específicos → números e locais não confirmados no comunicado da Microsoft; removidos.
 - "R$ 490.000" → sem fonte; removido.
 - 30 milhões de trabalhadores expostos → é de estudo complementar com metodologia da OIT; não incluído para evitar mistura de estudos.
-- Ressalva: datas de inscrição e de turmas vêm de CodePath e imprensa; confirmar na página oficial antes de aprovar.
+- Datas conferidas: inscrições até 17/07/2026 e primeira turma em outubro de 2026 (página oficial de participantes). As datas das turmas seguintes divergem entre as páginas oficiais (janeiro de 2027 na página de organizações; 8 de março de 2027 na de participantes); o texto diz apenas "2027".
+- Requisitos de experiência: a página oficial diz não haver limite de anos de experiência, ao contrário do que a imprensa informou; o texto não cita requisitos e remete à página oficial.
 - Título sem "o Brasil Precisa Prestar Atenção".
 
 ## Fontes verificadas
@@ -40,7 +41,8 @@
 | <https://www.anthropic.com/news/claude-corps> | primária | Anúncio, valor, número de participantes, parceiros. |
 | <https://www.codepath.org/news/introducing-claude-corps> | primária (parceira) | Papel da CodePath, salário. |
 | <https://socialfinance.org/work/claude-corps/> | primária (parceira) | Participação da Social Finance. |
-| <https://www.anthropic.com/claude-corps/fellow> | primária | Requisitos para participantes. |
+| <https://www.anthropic.com/claude-corps/fellow> | primária | Requisitos, prazo de 17/07/2026 e início da primeira turma. |
+| <https://www.anthropic.com/claude-corps/host> | primária | Organizações anfitriãs e calendário das turmas. |
 | <https://fortune.com/2026/06/11/anthropic-claude-corps-nonprofit-fellows-fox-henhouse/> | imprensa | Data de 11/06/2026 e críticas. |
 | <https://blogdoibre.fgv.br/sites/blogdoibre.fgv.br/files/u139/inteligencia_artificial_generativa_e_mercado_de_trabalho_no_brasil.pdf> | primária (estudo) | Estudo do FGV IBRE. |
 | <https://olhardigital.com.br/2026/04/19/inteligencia-artificial/ia-ja-reduz-emprego-e-renda-de-jovens-brasileiros-diz-estudo/> | imprensa | Resultados de 5% e 7%. |
@@ -70,7 +72,7 @@ A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS
 - [efeitos da IA sobre o emprego](/artigo/ia-elimina-empregos)
 - [outros anúncios da Anthropic em 2026](/artigo/anthropic-restabelece-fable-5-mythos-5)
 
-## Texto integral corrigido (319 palavras)
+## Texto integral corrigido (327 palavras)
 
 ```html
 <p>A Anthropic, empresa que desenvolve o assistente Claude, anunciou em 11 de junho de 2026 o <a href="https://www.anthropic.com/news/claude-corps" rel="noopener noreferrer">Claude Corps</a>, programa de US$ 150 milhões para levar inteligência artificial a organizações sem fins lucrativos nos Estados Unidos.</p>
@@ -79,7 +81,7 @@ A mesma imagem deve ser usada na página, no Open Graph, no Twitter Card, no RSS
 <li>O programa prevê 1.000 participantes, chamados de fellows, alocados em mais de 400 ONGs durante um ano, em tempo integral.</li>
 <li>Cada participante recebe salário de US$ 85 mil, com benefícios, e a organização anfitriã recebe US$ 10 mil.</li>
 <li>A <a href="https://www.codepath.org/news/introducing-claude-corps" rel="noopener noreferrer">CodePath</a>, organização de ensino de tecnologia, é a empregadora formal e cuida da formação. A <a href="https://socialfinance.org/work/claude-corps/" rel="noopener noreferrer">Social Finance</a> também participa da iniciativa.</li>
-<li>A primeira turma, de 100 participantes, começa em outubro de 2026; as inscrições foram até 17 de julho. Novas turmas estão previstas para janeiro e agosto de 2027.</li>
+<li>A primeira turma, de cerca de 100 participantes, começa em outubro de 2026; as inscrições foram até 17 de julho. Novas turmas estão previstas para 2027, com datas que variam entre as páginas oficiais do programa.</li>
 </ul>
 <p>O programa é restrito aos Estados Unidos. Os requisitos de elegibilidade estão na <a href="https://www.anthropic.com/claude-corps/fellow" rel="noopener noreferrer">página oficial</a>.</p>
 <h2>As críticas</h2>

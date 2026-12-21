@@ -50,7 +50,7 @@
 |---|---|
 | Imagem atual | Foto de Jason Hafso no Unsplash, via Postimages. |
 | Proposta | Manter a foto com o crédito correto, servida do original. |
-| Licença e autorização | PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID C2keINMOhIE). Licença Unsplash; não é CC0. |
+| Licença e autorização | NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID C2keINMOhIE). Licença Unsplash; não é CC0. |
 | Largura mínima | 1200 px, sem ampliação artificial |
 | Texto alternativo | Bandeira do Canadá hasteada |
 | Legenda | O Projeto C-36 foi apresentado ao Parlamento canadense em 15 de junho de 2026. |

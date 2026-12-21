@@ -48,7 +48,7 @@ export const artigos2 = [
     imagem: {
       atual: 'Foto de Jason Hafso no Unsplash, via Postimages.',
       proposta: 'Manter a foto com o crédito correto, servida do original.',
-      licenca: 'PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID C2keINMOhIE). Licença Unsplash; não é CC0.',
+      licenca: 'NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID C2keINMOhIE). Licença Unsplash; não é CC0.',
       larguraMinima: 1200,
       alt: 'Bandeira do Canadá hasteada',
       legenda: 'O Projeto C-36 foi apresentado ao Parlamento canadense em 15 de junho de 2026.',
@@ -80,7 +80,7 @@ export const artigos2 = [
 <li>O programa prevê 1.000 participantes, chamados de fellows, alocados em mais de 400 ONGs durante um ano, em tempo integral.</li>
 <li>Cada participante recebe salário de US$ 85 mil, com benefícios, e a organização anfitriã recebe US$ 10 mil.</li>
 <li>A ${a('https://www.codepath.org/news/introducing-claude-corps', 'CodePath')}, organização de ensino de tecnologia, é a empregadora formal e cuida da formação. A ${a('https://socialfinance.org/work/claude-corps/', 'Social Finance')} também participa da iniciativa.</li>
-<li>A primeira turma, de 100 participantes, começa em outubro de 2026; as inscrições foram até 17 de julho. Novas turmas estão previstas para janeiro e agosto de 2027.</li>
+<li>A primeira turma, de cerca de 100 participantes, começa em outubro de 2026; as inscrições foram até 17 de julho. Novas turmas estão previstas para 2027, com datas que variam entre as páginas oficiais do programa.</li>
 </ul>
 <p>O programa é restrito aos Estados Unidos. Os requisitos de elegibilidade estão na ${a('https://www.anthropic.com/claude-corps/fellow', 'página oficial')}.</p>
 <h2>As críticas</h2>
@@ -92,7 +92,8 @@ export const artigos2 = [
       { url: 'https://www.anthropic.com/news/claude-corps', tipo: 'primária', confirma: 'Anúncio, valor, número de participantes, parceiros.' },
       { url: 'https://www.codepath.org/news/introducing-claude-corps', tipo: 'primária (parceira)', confirma: 'Papel da CodePath, salário.' },
       { url: 'https://socialfinance.org/work/claude-corps/', tipo: 'primária (parceira)', confirma: 'Participação da Social Finance.' },
-      { url: 'https://www.anthropic.com/claude-corps/fellow', tipo: 'primária', confirma: 'Requisitos para participantes.' },
+      { url: 'https://www.anthropic.com/claude-corps/fellow', tipo: 'primária', confirma: 'Requisitos, prazo de 17/07/2026 e início da primeira turma.' },
+      { url: 'https://www.anthropic.com/claude-corps/host', tipo: 'primária', confirma: 'Organizações anfitriãs e calendário das turmas.' },
       { url: 'https://fortune.com/2026/06/11/anthropic-claude-corps-nonprofit-fellows-fox-henhouse/', tipo: 'imprensa', confirma: 'Data de 11/06/2026 e críticas.' },
       { url: 'https://blogdoibre.fgv.br/sites/blogdoibre.fgv.br/files/u139/inteligencia_artificial_generativa_e_mercado_de_trabalho_no_brasil.pdf', tipo: 'primária (estudo)', confirma: 'Estudo do FGV IBRE.' },
       { url: 'https://olhardigital.com.br/2026/04/19/inteligencia-artificial/ia-ja-reduz-emprego-e-renda-de-jovens-brasileiros-diz-estudo/', tipo: 'imprensa', confirma: 'Resultados de 5% e 7%.' },
@@ -106,7 +107,8 @@ export const artigos2 = [
       'COLAI com 21 jovens e bairros específicos → números e locais não confirmados no comunicado da Microsoft; removidos.',
       '"R$ 490.000" → sem fonte; removido.',
       '30 milhões de trabalhadores expostos → é de estudo complementar com metodologia da OIT; não incluído para evitar mistura de estudos.',
-      'Ressalva: datas de inscrição e de turmas vêm de CodePath e imprensa; confirmar na página oficial antes de aprovar.',
+      'Datas conferidas: inscrições até 17/07/2026 e primeira turma em outubro de 2026 (página oficial de participantes). As datas das turmas seguintes divergem entre as páginas oficiais (janeiro de 2027 na página de organizações; 8 de março de 2027 na de participantes); o texto diz apenas "2027".',
+      'Requisitos de experiência: a página oficial diz não haver limite de anos de experiência, ao contrário do que a imprensa informou; o texto não cita requisitos e remete à página oficial.',
       'Título sem "o Brasil Precisa Prestar Atenção".',
     ],
     nota: 'Correção: a versão anterior informava que o programa foi lançado em 13 de junho de 2026; o anúncio foi em 11 de junho. Também retiramos afirmações sem fonte sobre a receita da Anthropic, a abertura de escritório em São Paulo e números de um programa brasileiro de capacitação.',
@@ -176,7 +178,7 @@ export const artigos2 = [
     imagem: {
       atual: 'Foto de İsmail Enes Ayhan no Unsplash, via Postimages.',
       proposta: 'Manter a foto (corredor de servidores) com crédito correto, servida do original.',
-      licenca: 'PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID lVZjvw-u9V8). Licença Unsplash; não é CC0.',
+      licenca: 'NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID lVZjvw-u9V8). Licença Unsplash; não é CC0.',
       larguraMinima: 1200,
       alt: 'Corredor de racks de servidores com cabos em um data center',
       legenda: 'A AIE projeta cerca de 945 TWh de consumo de data centers em 2030.',
@@ -207,10 +209,10 @@ export const artigos2 = [
 <p>A assinatura estava prevista para 21 de maio, mas foi adiada horas antes da cerimônia. Trump disse que não queria atrapalhar a liderança americana em IA (${a('https://techcrunch.com/2026/05/21/trump-delays-ai-security-executive-order-i-dont-want-to-get-in-the-way-of-that-leading/', 'TechCrunch')}). A versão assinada é mais branda do que o rascunho debatido em maio.</p>
 <h2>O que o decreto prevê</h2>
 <ul>
-<li><strong>Acesso antecipado voluntário:</strong> empresas podem dar ao governo acesso a modelos de fronteira antes do lançamento, para avaliação de riscos à segurança. Reportagens indicam janela de até 30 dias antes da divulgação (${a('https://rollcall.com/2026/06/02/executive-order-sets-voluntary-cyber-reviews-for-advanced-ai/', 'Roll Call')}).</li>
-<li><strong>Prazo para o governo:</strong> as agências federais devem montar a estrutura dessa revisão até 1º de agosto de 2026.</li>
-<li><strong>Foco em cibersegurança:</strong> o decreto prevê testes, inclusive sigilosos, das capacidades cibernéticas dos modelos e cooperação com parceiros responsáveis pela segurança de infraestruturas críticas.</li>
-<li><strong>Sem licença obrigatória:</strong> o texto não cria licenciamento nem autorização prévia para lançar modelos de IA.</li>
+<li><strong>Acesso antecipado voluntário:</strong> empresas podem dar ao governo acesso a modelos de fronteira antes do lançamento, para avaliação de riscos à segurança. O acesso pode começar até 30 dias corridos antes da divulgação; o rascunho de maio previa 90 dias (${a('https://rollcall.com/2026/06/02/executive-order-sets-voluntary-cyber-reviews-for-advanced-ai/', 'Roll Call')}, ${a('https://www.nortonrosefulbright.com/en-us/knowledge/publications/900af3cf/executive-order-establishes-voluntary-early-access-framework-to-frontier-ai-models', 'Norton Rose Fulbright')}).</li>
+<li><strong>Prazos para o governo:</strong> em até 60 dias (1º de agosto de 2026), as agências deviam criar um processo sigiloso de testes das capacidades cibernéticas dos modelos e definir o critério para classificar um modelo como de fronteira; outras medidas de defesa cibernética tinham prazo de 30 dias (${a('https://skadden.com/insights/publications/2026/06/new-ai-executive-order', 'Skadden')}).</li>
+<li><strong>Foco em cibersegurança:</strong> o decreto prioriza a defesa cibernética de sistemas federais e de segurança nacional e prevê cooperação com parceiros responsáveis pela segurança de infraestruturas críticas (${a('https://www.whitehouse.gov/fact-sheets/2026/06/fact-sheet-president-donald-j.-trump-promotes-advanced-artificial-intelligence-innovation-and-security/', 'resumo da Casa Branca')}).</li>
+<li><strong>Sem licença obrigatória:</strong> o texto afirma que nada nele autoriza a criação de um regime obrigatório de licenciamento pelo governo.</li>
 </ul>
 <h2>Diferença em relação a 2023</h2>
 <p>Em outubro de 2023, o então presidente Joe Biden assinou a Ordem Executiva 14110, que exigia que desenvolvedores de modelos muito grandes informassem resultados de testes de segurança ao governo. Trump revogou esse decreto em janeiro de 2025. A nova ordem volta a tratar da segurança dos modelos, mas pela via voluntária.</p>
@@ -220,6 +222,9 @@ export const artigos2 = [
       { url: 'https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/', tipo: 'primária', confirma: 'Texto da ordem, data de assinatura.' },
       { url: 'https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security', tipo: 'primária', confirma: 'Publicação oficial em 05/06/2026, número 14409.' },
       { url: 'https://www.presidency.ucsb.edu/documents/executive-order-14409-promoting-advanced-artificial-intelligence-innovation-and-security', tipo: 'arquivo acadêmico', confirma: 'Número 14409.' },
+      { url: 'https://www.whitehouse.gov/fact-sheets/2026/06/fact-sheet-president-donald-j.-trump-promotes-advanced-artificial-intelligence-innovation-and-security/', tipo: 'primária', confirma: 'Prioridades de defesa cibernética.' },
+      { url: 'https://skadden.com/insights/publications/2026/06/new-ai-executive-order', tipo: 'análise jurídica', confirma: 'Prazos de 30 e 60 dias.' },
+      { url: 'https://www.nortonrosefulbright.com/en-us/knowledge/publications/900af3cf/executive-order-establishes-voluntary-early-access-framework-to-frontier-ai-models', tipo: 'análise jurídica', confirma: 'Janela de 30 dias; caráter voluntário.' },
       { url: 'https://techcrunch.com/2026/05/21/trump-delays-ai-security-executive-order-i-dont-want-to-get-in-the-way-of-that-leading/', tipo: 'imprensa', confirma: 'Adiamento em 21/05/2026.' },
       { url: 'https://rollcall.com/2026/06/02/executive-order-sets-voluntary-cyber-reviews-for-advanced-ai/', tipo: 'imprensa', confirma: 'Caráter voluntário e janela de acesso.' },
       { url: 'https://www25.senado.leg.br/web/atividade/materias/-/materia/157233', tipo: 'primária', confirma: 'PL 2338/2023.' },
@@ -229,13 +234,15 @@ export const artigos2 = [
       '"Assinou na noite de segunda-feira" → 2 de junho de 2026 foi terça-feira; usada a data.',
       '"Especialistas ouvidos pela FuturoAgora.tech" → entrevistas não documentadas; removido.',
       '"Finalmente" retirado do título.',
-      'A janela de 30 dias e o prazo de 1º de agosto devem ser conferidos no texto oficial antes da aprovação; algumas fontes falam em "até um mês".',
+      'Janela de até 30 dias corridos e prazo de 60 dias (1º/08/2026) para o processo sigiloso de testes e o critério de modelo de fronteira: confirmados por Skadden, Norton Rose Fulbright, Tom\'s Hardware e TechTarget. O prazo de 30 dias (2/07/2026) refere-se a medidas de defesa cibernética, não à revisão dos modelos.',
+      'Ausência de licenciamento obrigatório: seção 3(c) da ordem, conforme o Federal Register.',
+      'Não foi localizada informação pública sobre o cumprimento do prazo de 1º de agosto; o texto não afirma que foi cumprido.',
     ],
     nota: 'Correção: a versão anterior descrevia medidas de um decreto de janeiro de 2025 como se fossem do decreto assinado em 2 de junho de 2026, informava a assinatura em uma segunda-feira e citava especialistas ouvidos pelo site sem identificação. O texto foi reescrito com base na Ordem Executiva 14409.',
     imagem: {
       atual: 'Foto de "History in HD" no Unsplash, via Postimages; conteúdo histórico, sem relação com o decreto.',
       proposta: 'Foto oficial da Casa Branca da assinatura de uma ordem executiva por Trump em 2026.',
-      licenca: 'PENDENTE. Fotos feitas por funcionários federais dos EUA em serviço costumam ser de domínio público, mas é preciso confirmar o autor e a nota de direitos da foto escolhida. Não usar foto de agências (AP, Reuters, Getty).',
+      licenca: 'NÃO VERIFICADA. Fotos feitas por funcionários federais dos EUA em serviço costumam ser de domínio público, mas é preciso confirmar o autor e a nota de direitos da foto escolhida. Não usar foto de agências (AP, Reuters, Getty).',
       larguraMinima: 1200,
       alt: 'Donald Trump assina documento no Salão Oval da Casa Branca',
       legenda: 'Trump assinou a Ordem Executiva 14409 em 2 de junho de 2026.',
@@ -264,7 +271,7 @@ export const artigos2 = [
     tags: ['biossegurança', 'OpenAI', 'Anthropic', 'regulação de IA', 'DNA sintético'],
     content: `<p>Executivos das principais empresas de inteligência artificial assinaram em junho de 2026 uma ${a('https://www.thefai.org/posts/in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping', 'carta aberta')} que pede ao Congresso dos Estados Unidos regras obrigatórias para a venda de DNA e RNA sintéticos. O objetivo é dificultar que alguém use esses materiais, com ou sem ajuda de IA, para produzir armas biológicas.</p>
 <h2>Quem assinou</h2>
-<p>Entre os signatários estão Sam Altman (OpenAI), Dario Amodei (Anthropic), Demis Hassabis (Google DeepMind) e Mustafa Suleyman (Microsoft AI), além de cientistas e outros executivos (${a('https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/', 'Fortune')}, ${a('https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors', 'Euronews')}). A carta foi organizada pela Foundation for American Innovation e pelo Institute for Progress.</p>
+<p>Entre os signatários estão Sam Altman (OpenAI), Dario Amodei (Anthropic), Demis Hassabis (Google DeepMind) e Mustafa Suleyman (Microsoft AI), além de cientistas e outros executivos, como Alexandr Wang (${a('https://qz.com/ai-ceos-synthetic-dna-screening-bioweapons-congress-060526', 'Quartz')}, ${a('https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/', 'Fortune')}, ${a('https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors', 'Euronews')}). A carta foi organizada pela Foundation for American Innovation e pelo Institute for Progress.</p>
 <h2>O que a carta pede</h2>
 <ul>
 <li><strong>Triagem obrigatória:</strong> empresas que fabricam DNA e RNA sintéticos devem verificar se as sequências encomendadas são perigosas.</li>
@@ -277,6 +284,7 @@ export const artigos2 = [
 <p>Críticos argumentam que definir quais sequências são perigosas envolve julgamento e que o custo de cumprir as regras pode pesar sobre empresas menores. As fontes consultadas divergem sobre o estágio de tramitação das propostas legislativas citadas na carta.</p>`,
     fontes: [
       { url: 'https://www.thefai.org/posts/in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping', tipo: 'primária', confirma: 'Texto da carta, organizadores, pedidos.' },
+      { url: 'https://qz.com/ai-ceos-synthetic-dna-screening-bioweapons-congress-060526', tipo: 'imprensa', confirma: 'Signatários, incluindo Hassabis e Wang.' },
       { url: 'https://fortune.com/2026/06/05/openai-anthropic-microsoft-ceos-congress-bioweapon-safeguards/', tipo: 'imprensa', confirma: 'Signatários e contexto.' },
       { url: 'https://www.euronews.com/health/2026/06/05/tech-giants-warn-ai-safety-gaps-could-hand-bioweapons-to-bad-actors', tipo: 'imprensa', confirma: 'Signatários e data.' },
     ],
@@ -284,14 +292,14 @@ export const artigos2 = [
       'Resumo vazio no original → resumo novo.',
       '"Riscos existenciais" na descrição → a carta trata de risco biológico; retirado.',
       'Título original citava só OpenAI e Anthropic; signatários incluem Google DeepMind e Microsoft AI.',
-      'Ressalva: Fortune não cita Hassabis; outras fontes (Quartz, MobiHealthNews e o texto da carta) citam. Conferir a lista de signatários na página da FAI antes de aprovar.',
+      'Demis Hassabis e Alexandr Wang confirmados como signatários por Quartz e outras reportagens; organizadores FAI e IFP.',
       'Situação do projeto de lei: fontes divergem; o texto não afirma o estágio.',
     ],
     nota: 'Atualização: o texto foi ampliado com os signatários, os organizadores e os três pedidos da carta. Retiramos da descrição a expressão "riscos existenciais", que não corresponde ao tema da carta.',
     imagem: {
       atual: 'Foto de Freddie Addery no Unsplash, via Postimages.',
       proposta: 'Manter a foto com crédito correto, servida do original.',
-      licenca: 'PENDENTE DE CONFIRMAÇÃO na página do Unsplash (ID YdLU4OO1R90). Licença Unsplash; não é CC0.',
+      licenca: 'NÃO VERIFICADA DE CONFIRMAÇÃO na página do Unsplash (ID YdLU4OO1R90). Licença Unsplash; não é CC0.',
       larguraMinima: 1200,
       alt: 'Amostras em tubos de ensaio em um laboratório',
       legenda: 'A carta pede triagem obrigatória de pedidos de DNA e RNA sintéticos.',
