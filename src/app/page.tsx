@@ -1,7 +1,8 @@
 import { EditorialAds } from '../components/editorial-ads';
-import { loadArticlePage, loadHomeArticles, pageNumber } from '../lib/article-list';
-import { ArticlePagination } from '../components/article-pagination';
+import { loadHomeArticles, pageNumber } from '../lib/article-list';
 import { ArticleThumbnail } from '../components/article-thumbnail';
+import { categoryForName, categoryPath } from '../lib/categories';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
@@ -36,15 +37,15 @@ const websiteJsonLd = {
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[]; page?: string | string[] }> }) {
   const { cat, page: requestedPage } = await searchParams;
-  const selectedCategory = typeof cat === 'string' ? cat : undefined;
-  const page = pageNumber(requestedPage);
-  const categoryPage = selectedCategory
-    ? await loadArticlePage({ category: { contains: selectedCategory, mode: 'insensitive' } }, page)
-    : null;
-  const { featured, recent, trending: trendingArticles } = selectedCategory
-    ? { featured: undefined, recent: [], trending: [] }
-    : await loadHomeArticles();
-  const hasArticles = categoryPage ? categoryPage.articles.length > 0 : Boolean(featured) || recent.length > 0;
+  // URLs antigas de categoria (/?cat=) redirecionam permanentemente para /categoria/[slug].
+  if (cat !== undefined) {
+    if (typeof cat === 'string' && !cat.trim()) permanentRedirect('/');
+    const category = typeof cat === 'string' ? categoryForName(cat) : undefined;
+    if (!category) notFound();
+    permanentRedirect(categoryPath(category.slug, pageNumber(requestedPage)));
+  }
+  const { featured, recent, trending: trendingArticles } = await loadHomeArticles();
+  const hasArticles = Boolean(featured) || recent.length > 0;
   const otherArticles = recent.filter((article) => article.id !== featured?.id);
   const sideArticles = otherArticles.slice(0, 3);
   const remainingArticles = otherArticles.slice(3, 9);
@@ -60,37 +61,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
       />
-      {selectedCategory ? (
-        /* VISUALIZAÇÃO DE FILTRO POR CATEGORIA */
-        <div style={{ marginTop: '30px', marginBottom: '40px' }}>
-          <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
-            ← Ver todos os destaques (Home)
-          </Link>
-          <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginTop: '15px', marginBottom: '25px' }}>
-            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({categoryPage.total})
-          </h1>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            {categoryPage.articles.length > 0 ? (
-              categoryPage.articles.map((art) => (
-                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
-                  <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
-                  <div className="art-info">
-                    <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
-                    <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views}</p>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <p style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Nenhum artigo publicado nesta categoria no momento.</p>
-            )}
-          </div>
-          <ArticlePagination path="/" page={page} total={categoryPage.total} filters={{ cat: selectedCategory }} />
-        </div>
-      ) : (
-        /* VISUALIZAÇÃO PADRÃO DA HOMEPAGE COMPLETA (SEM FILTROS) */
-        <>
+      <>
           <div className="sec-head">
             <div className="sec-line"></div>
             <div style={{ fontSize: '.66rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
@@ -216,8 +187,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </div>
             </div>
           </div>
-        </>
-      )}
+      </>
     </div>
   );
 }
