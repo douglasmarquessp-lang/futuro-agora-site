@@ -3,6 +3,7 @@ import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
 import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
+import { CATEGORIES, categoryPath } from '../lib/categories';
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -90,12 +91,9 @@ export default async function RootLayout({
             
             <ul className="nav-links">
               <li><Link href="/">Início</Link></li>
-              <li><Link href="/?cat=Inteligência Artificial">🤖 Inteligência Artificial</Link></li>
-              <li><Link href="/?cat=Tecnologia">💻 Tecnologia</Link></li>
-              <li><Link href="/?cat=Ciência">🌌 Ciência e Espaço</Link></li>
-              <li><Link href="/?cat=Inovação">💡 Inovação</Link></li>
-              <li><Link href="/?cat=Games">🎮 Games</Link></li>
-              <li><Link href="/?cat=Brasil">🇧🇷 Brasil</Link></li>
+              {CATEGORIES.map((category) => (
+                <li key={category.slug}><Link href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+              ))}
             </ul>
 
             <div className="nav-right">
@@ -113,12 +111,9 @@ export default async function RootLayout({
         <div className="cat-strip">
           <div className="cat-inner">
             <Link href="/" className="cat-pill fire">🔥 Em Alta</Link>
-            <Link href="/?cat=Inteligência Artificial" className="cat-pill">🤖 Inteligência Artificial</Link>
-            <Link href="/?cat=Tecnologia" className="cat-pill">💻 Tecnologia</Link>
-            <Link href="/?cat=Ciência" className="cat-pill">🌌 Ciência e Espaço</Link>
-            <Link href="/?cat=Inovação" className="cat-pill">💡 Inovação</Link>
-            <Link href="/?cat=Games" className="cat-pill">🎮 Games</Link>
-            <Link href="/?cat=Brasil" className="cat-pill">🇧🇷 Brasil</Link>
+            {CATEGORIES.map((category) => (
+              <Link key={category.slug} href={categoryPath(category.slug)} className="cat-pill">{category.emoji} {category.name}</Link>
+            ))}
           </div>
         </div>
 
@@ -146,12 +141,9 @@ export default async function RootLayout({
             <div className="fc">
               <div className="f-col-ttl">Categorias</div>
               <ul className="f-links">
-                <li><Link href="/?cat=Inteligência Artificial">🤖 Inteligência Artificial</Link></li>
-                <li><Link href="/?cat=Tecnologia">💻 Tecnologia</Link></li>
-                <li><Link href="/?cat=Ciência">🌌 Ciência e Espaço</Link></li>
-                <li><Link href="/?cat=Inovação">💡 Inovação</Link></li>
-                <li><Link href="/?cat=Games">🎮 Games</Link></li>
-                <li><Link href="/?cat=Brasil">🇧🇷 Brasil</Link></li>
+                {CATEGORIES.map((category) => (
+                  <li key={category.slug}><Link href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+                ))}
               </ul>
             </div>
 

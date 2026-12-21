@@ -9,6 +9,7 @@ import { articleUrl, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_NAME, SITE_
 import { sanitizeArticleHtml } from '../../../lib/article-html';
 import { getArticleEditorialDates, recordArticleView } from '../../../lib/article-editorial';
 import { serializeJsonLd } from '../../../lib/json-ld';
+import { categoryForName, categoryPath } from '../../../lib/categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -177,7 +178,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
   const canonicalUrl = articleUrl(article.slug);
   const cover = socialImage(article.imageUrl);
-  const categoryUrl = `${SITE_URL}/?cat=${encodeURIComponent(article.category)}`;
+  // Categorias fora da lista permanente (acervo antigo) apontam para a listagem geral.
+  const category = categoryForName(article.category);
+  const categoryHref = category ? categoryPath(category.slug) : '/noticias';
+  const categoryName = category?.name ?? 'Notícias';
+  const categoryUrl = `${SITE_URL}${categoryHref}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -220,7 +225,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {
         '@type': 'ListItem',
         'position': 2,
-        'name': article.category,
+        'name': categoryName,
         'item': categoryUrl,
       },
       {
@@ -250,7 +255,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div style={{ marginBottom: '25px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', display: 'flex', gap: '8px', alignItems: 'center', color: 'var(--muted)', flexWrap: 'wrap', letterSpacing: '0.5px' }}>
         <Link href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Home</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
-        <Link href={`/?cat=${encodeURIComponent(article.category)}`} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{article.category}</Link>
+        <Link href={categoryHref} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{categoryName}</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
         <span style={{ color: 'var(--ink)' }}>Artigo</span>
       </div>

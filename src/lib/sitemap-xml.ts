@@ -15,15 +15,20 @@ const indexablePaths = [
 
 type SitemapArticle = { slug: string; lastModified?: Date | null };
 
-export async function sitemapResponse(loadPublishedArticles: () => Promise<SitemapArticle[]>) {
+export async function sitemapResponse(
+  loadPublishedArticles: () => Promise<SitemapArticle[]>,
+  loadCategoryPaths: () => Promise<string[]> = async () => [],
+) {
   let articles: SitemapArticle[];
+  let categoryPaths: string[];
   try {
-    articles = await loadPublishedArticles();
+    [articles, categoryPaths] = await Promise.all([loadPublishedArticles(), loadCategoryPaths()]);
   } catch {
     return xmlUnavailable('Sitemap temporariamente indisponível.');
   }
 
-  const publicEntries: { url: string; lastModified?: Date | null }[] = indexablePaths.map((path) => ({ url: new URL(path, SITE_URL).href }));
+  const publicEntries: { url: string; lastModified?: Date | null }[] = [...indexablePaths, ...categoryPaths]
+    .map((path) => ({ url: new URL(path, SITE_URL).href }));
   const articleEntries = articles.map(({ slug, lastModified }) => ({ url: articleUrl(slug), lastModified }));
   const entries = [...publicEntries, ...articleEntries].map(({ url, lastModified }) => {
     const date = lastModified ? `<lastmod>${lastModified.toISOString()}</lastmod>` : '';
