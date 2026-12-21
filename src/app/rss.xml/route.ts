@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { publicationTableMissing } from '../../lib/article-publication';
 import { db } from '../../lib/db';
+import { databaseUnavailable } from '../../lib/db-errors';
 import { articleUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../../lib/site-seo';
 import { escapeXml, xmlResponse, xmlUnavailable } from '../../lib/xml-response';
 
@@ -57,7 +58,8 @@ export async function GET() {
       '  </channel>',
       '</rss>',
     ].join('\n'), 'application/rss+xml');
-  } catch {
-    return xmlUnavailable('Feed RSS temporariamente indisponível.');
+  } catch (error) {
+    if (databaseUnavailable(error)) return xmlUnavailable('Feed RSS temporariamente indisponível.');
+    throw error;
   }
 }

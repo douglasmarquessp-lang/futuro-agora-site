@@ -1,4 +1,5 @@
 import { articleUrl, SITE_URL } from './site-seo';
+import { databaseUnavailable } from './db-errors';
 import { escapeXml, xmlResponse, xmlUnavailable } from './xml-response';
 
 const indexablePaths = [
@@ -23,8 +24,10 @@ export async function sitemapResponse(
   let categoryPaths: string[];
   try {
     [articles, categoryPaths] = await Promise.all([loadPublishedArticles(), loadCategoryPaths()]);
-  } catch {
-    return xmlUnavailable('Sitemap temporariamente indisponível.');
+  } catch (error) {
+    // Só a indisponibilidade do banco vira 503. Erros de aplicação continuam como 500.
+    if (databaseUnavailable(error)) return xmlUnavailable('Sitemap temporariamente indisponível.');
+    throw error;
   }
 
   const publicEntries: { url: string; lastModified?: Date | null }[] = [...indexablePaths, ...categoryPaths]

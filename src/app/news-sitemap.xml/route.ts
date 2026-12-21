@@ -1,4 +1,6 @@
+import { publicationTableMissing } from '../../lib/article-publication';
 import { db } from '../../lib/db';
+import { databaseUnavailable } from '../../lib/db-errors';
 import { articleUrl, SITE_NAME } from '../../lib/site-seo';
 import { escapeXml, xmlResponse, xmlUnavailable } from '../../lib/xml-response';
 
@@ -30,7 +32,11 @@ export async function GET() {
       ...entries,
       '</urlset>',
     ].join('\n'));
-  } catch {
-    return xmlUnavailable('Sitemap de notícias temporariamente indisponível.');
+  } catch (error) {
+    // Banco fora do ar ou SQL de publicação ainda não aplicado: indisponibilidade temporária.
+    if (databaseUnavailable(error) || publicationTableMissing(error)) {
+      return xmlUnavailable('Sitemap de notícias temporariamente indisponível.');
+    }
+    throw error;
   }
 }
