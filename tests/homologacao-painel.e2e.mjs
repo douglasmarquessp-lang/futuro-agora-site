@@ -4,6 +4,9 @@
 // Uso:
 //   HOMOLOGACAO_CONFIRM=banco-de-homologacao HOMOLOGACAO_ENDPOINT=ep-... DATABASE_URL=... \
 //   ADMIN_E2E_PASSWORD=... ADMIN_E2E_SESSION_SECRET=... node tests/homologacao-painel.e2e.mjs [pasta-de-capturas]
+// Contra um deploy publicado (Netlify), sem subir servidor local: defina também
+//   HOMOLOGACAO_ORIGEM=https://... HOMOLOGACAO_ACESSO=usuario:senha (login HTTP Basic da Edge Function)
+// e use em ADMIN_E2E_PASSWORD a senha do painel configurada no deploy.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomUUID, randomInt } from 'node:crypto';
@@ -19,7 +22,12 @@ const endpoint = process.env.HOMOLOGACAO_ENDPOINT;
 assert.match(endpoint ?? '', /^ep-[a-z0-9-]+$/, 'Defina HOMOLOGACAO_ENDPOINT com o endpoint do branch de homologação.');
 const adminPassword = process.env.ADMIN_E2E_PASSWORD;
 const sessionSecret = process.env.ADMIN_E2E_SESSION_SECRET;
-assert.ok(adminPassword && sessionSecret && Buffer.byteLength(sessionSecret) >= 32, 'Configure a senha e o segredo sintéticos.');
+const remoto = process.env.HOMOLOGACAO_ORIGEM;
+assert.ok(adminPassword && (remoto || (sessionSecret && Buffer.byteLength(sessionSecret) >= 32)), 'Configure a senha e o segredo sintéticos.');
+const acesso = process.env.HOMOLOGACAO_ACESSO ?? '';
+const httpCredentials = remoto ? { username: acesso.split(':', 1)[0], password: acesso.slice(acesso.indexOf(':') + 1) } : undefined;
+if (remoto) assert.match(remoto, /^https:\/\/[a-z0-9-]+(?:--[a-z0-9-]+)?\.netlify\.app$/, 'HOMOLOGACAO_ORIGEM deve ser um endereço *.netlify.app.');
+if (remoto) assert.ok(acesso.includes(':'), 'Defina HOMOLOGACAO_ACESSO=usuario:senha.');
 const shots = process.argv[2];
 
 const db = new PrismaClient();
@@ -27,35 +35,72 @@ const [{ setting }] = await db.$queryRawUnsafe("SELECT setting FROM pg_settings 
 assert.equal(setting, endpoint, `Banco inesperado (${setting}): nada foi gravado.`);
 console.log(`OK identidade do banco: ${setting}`);
 
-const probe = createServer().listen(0, '127.0.0.1');
-await once(probe, 'listening');
-const { port } = probe.address();
-probe.close();
-const origin = `http://localhost:${port}`;
-const next = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
+let port = 0;
+if (!remoto) {
+  const probe = createServer().listen(0, '127.0.0.1');
+  await once(probe, 'listening');
+  port = probe.address().port;
+  probe.close();
+}
+const origin = remoto ?? `http://localhost:${port}`;
+const next = remoto ? null : spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
   env: { ...process.env, ADMIN_PASSWORD: adminPassword, ADMIN_SESSION_SECRET: sessionSecret, FUTURO_AGORA_HOMOLOGACAO: '1', NEXT_TELEMETRY_DISABLED: '1' },
   stdio: ['ignore', 'ignore', 'inherit'],
 });
-const closed = once(next, 'close');
+const closed = next ? once(next, 'close') : Promise.resolve();
 
 const suffix = randomUUID().slice(0, 8);
 const slug = `homologacao-teste-${suffix}`;
 const title = `Artigo de teste da homologação ${suffix}`;
 let mediaId = null;
+let desafios = 0;
+// Na Netlify, rajadas de navegação de um navegador automatizado acionam a proteção contra robôs
+// ("We are verifying your connection", 403). As navegações são espaçadas e o desafio é aguardado.
+// Leitura direta (sem navegador). No modo remoto usa o fetch do Node (que respeita o proxy da máquina)
+// com o login HTTP Basic, como faria um visitante sem sessão no painel.
+async function buscar(url) {
+  if (!remoto) {
+    const r = await fetch(url);
+    return { status: () => r.status, headers: () => Object.fromEntries(r.headers) };
+  }
+  const r = await fetch(url, { headers: { authorization: `Basic ${Buffer.from(acesso).toString('base64')}` } });
+  await r.arrayBuffer();
+  return { status: () => r.status, headers: () => Object.fromEntries(r.headers) };
+}
+async function ir(pagina, url) {
+  if (remoto) await delay(1500);
+  let res = await pagina.goto(url);
+  for (let i = 0; remoto && res.status() === 403 && i < 6; i++) {
+    if (!(await pagina.content()).includes('verifying your connection')) break;
+    desafios++;
+    await delay(10_000);
+    res = await pagina.goto(url);
+  }
+  return res;
+}
 let mediaExisted = true;
 let browser;
 
 try {
-  for (let i = 0; i < 80 && !(await fetch(`http://127.0.0.1:${port}/ads.txt`).then((r) => r.ok).catch(() => false)); i++) await delay(250);
+  if (!remoto) for (let i = 0; i < 80 && !(await fetch(`http://127.0.0.1:${port}/ads.txt`).then((r) => r.ok).catch(() => false)); i++) await delay(250);
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined });
-  const context = await browser.newContext();
+  if (remoto) {
+    // A proteção de acesso vem antes de tudo: sem credencial, 401 com noindex em qualquer caminho.
+    for (const rota of ['/', '/admin', '/media/' + '0'.repeat(64), '/sitemap.xml', '/rss.xml', '/robots.txt']) {
+      const res = await fetch(origin + rota, { redirect: 'manual' });
+      assert.equal(res.status, 401, rota);
+      assert.match(res.headers.get('x-robots-tag') ?? '', /noindex/, rota);
+    }
+    console.log('OK sem credencial: 401 e noindex em todas as rotas');
+  }
+  const context = await browser.newContext({ httpCredentials });
   // Nenhuma requisição sai para terceiros (anúncios, newsletter, imagens externas) durante o teste.
   await context.route('**/*', (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
   const page = await context.newPage();
   page.setDefaultTimeout(15_000);
 
   // 1. Modo homologação: aviso, noindex, sem anúncios e sem envio ao MailerLite.
-  await page.goto(origin + '/');
+  await ir(page, origin + '/');
   await page.locator('.homolog-banner').waitFor();
   assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
   assert.equal(await page.locator('script[src*="adsbygoogle"]').count(), 0);
@@ -70,39 +115,39 @@ try {
   const rotas = ['/', '/categoria/inteligencia-artificial', '/categoria/games', '/noticias', '/pesquisa?q=intelig%C3%AAncia', `/artigo/${piloto}`,
     '/sobre-nos', '/contato', '/politica-editorial', '/politica-de-correcoes', '/politica-de-privacidade', '/termos-de-uso', '/admin'];
   for (const rota of rotas) {
-    const res = await page.goto(origin + rota);
+    const res = await ir(page, origin + rota);
     assert.equal(res.status(), 200, rota);
     assert.equal(await page.locator('h1').count(), 1, rota);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), rota);
   }
-  await page.goto(`${origin}/artigo/${piloto}`);
+  await ir(page, `${origin}/artigo/${piloto}`);
   assert.ok(await page.locator('.article-sources a').count() > 0, 'fontes do piloto');
   await page.locator('section.article-corrections').getByRole('heading', { name: 'Correções e atualizações' }).waitFor();
   console.log(`OK ${rotas.length} páginas com o acervo real; artigo do lote piloto com fontes e nota de correção`);
 
   if (shots) {
-    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, httpCredentials });
     await mobile.route('**/*', (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
     const m = await mobile.newPage();
     for (const [nome, rota, full] of [['home-celular', '/', false], ['categoria-celular', '/categoria/inteligencia-artificial', false],
       ['artigo-piloto-celular', `/artigo/${piloto}`, false], ['pesquisa-celular', '/pesquisa?q=intelig%C3%AAncia', false]]) {
-      await m.goto(origin + rota);
+      await ir(m, origin + rota);
       await m.screenshot({ path: `${shots}/${nome}.png`, fullPage: full });
     }
-    await m.goto(`${origin}/artigo/${piloto}`);
+    await ir(m, `${origin}/artigo/${piloto}`);
     await m.locator('.article-sources').scrollIntoViewIfNeeded();
     await m.screenshot({ path: `${shots}/fontes-e-notas-celular.png` });
     await mobile.close();
-    const desk = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, httpCredentials });
     await desk.route('**/*', (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
     const d = await desk.newPage();
-    await d.goto(origin + '/');
+    await ir(d, origin + '/');
     await d.screenshot({ path: `${shots}/home-computador.png` });
     await desk.close();
   }
 
   // 3. Painel: login, upload de imagem de teste, rascunho, edição, publicação e nota de correção.
-  await page.goto(origin + '/admin');
+  await ir(page, origin + '/admin');
   await page.getByLabel('Senha de Acesso').fill(adminPassword);
   await page.getByRole('button', { name: 'Entrar no Painel' }).click();
   await page.getByRole('heading', { name: 'Painel Administrativo' }).waitFor();
@@ -115,10 +160,17 @@ try {
   assert.match(cover, /^\/media\/[a-f0-9]{64}$/);
   mediaId = cover.split('/').pop();
   mediaExisted = false;
-  const asset = await context.request.get(origin + cover);
+  const asset = await buscar(origin + cover);
   assert.equal(asset.status(), 200);
   assert.equal(asset.headers()['content-type'], 'image/webp');
-  assert.match(asset.headers()['cdn-cache-control'], /immutable/);
+  if (remoto) {
+    // Na Netlify o cabeçalho CDN-Cache-Control é consumido pela CDN; confere-se o cache pela segunda leitura.
+    const segunda = await buscar(origin + cover);
+    assert.equal(segunda.status(), 200);
+    console.log(`   cache da imagem: ${segunda.headers()['cache-status'] ?? '(sem cache-status)'} | cache-control: ${segunda.headers()['cache-control']}`);
+  } else {
+    assert.match(asset.headers()['cdn-cache-control'], /immutable/);
+  }
   console.log('OK upload de imagem de teste convertida para WebP e servida por /media');
 
   const campos = {
@@ -132,8 +184,11 @@ try {
   await page.getByRole('button', { name: /Publicar Artigo/ }).click();
   const row = page.getByText(title, { exact: true }).locator('..');
   await row.getByText('Rascunho', { exact: true }).waitFor();
-  assert.equal((await context.request.get(`${origin}/artigo/${slug}`)).status(), 404);
+  assert.equal((await buscar(`${origin}/artigo/${slug}`)).status(), 404);
   console.log('OK rascunho criado e invisível ao público');
+  // O rascunho gravado pelo site aparece neste banco: o deploy usa o mesmo branch de homologação conferido acima.
+  assert.equal(await db.article.count({ where: { slug, published: false } }), 1, 'o site gravou em outro banco');
+  console.log(`OK o rascunho gravado pelo site está no banco ${setting}`);
 
   await row.getByRole('link', { name: 'Editar' }).click();
   await page.getByRole('heading', { name: `Editando: ${title}` }).waitFor();
@@ -144,7 +199,7 @@ try {
   await page.getByRole('button', { name: /Salvar Alterações/ }).click();
   await page.getByText(title, { exact: true }).locator('..').getByText('Publicado', { exact: true }).waitFor();
   const publico = await context.newPage();
-  assert.equal((await publico.goto(`${origin}/artigo/${slug}`)).status(), 200);
+  assert.equal((await ir(publico, `${origin}/artigo/${slug}`)).status(), 200);
   await publico.getByRole('heading', { name: 'Seção de teste' }).waitFor();
   assert.match(await publico.locator('meta[name=robots]').getAttribute('content'), /noindex/);
   console.log('OK edição e publicação do artigo de teste');
@@ -153,18 +208,26 @@ try {
   await page.getByLabel(/Nova nota/).fill('Atualização: nota criada no teste de homologação, sem efeito no site real.');
   await page.getByRole('button', { name: /Salvar Alterações/ }).click();
   await page.waitForURL(/sucesso=salvo/);
-  await publico.goto(`${origin}/artigo/${slug}`);
+  await ir(publico, `${origin}/artigo/${slug}`);
   await publico.locator('section.article-corrections').getByRole('heading', { name: 'Correções e atualizações' }).waitFor();
   console.log('OK nota pública de correção pelo painel');
+
+  await ir(page, origin + '/admin');
+  await page.getByRole('button', { name: /Sair \(Logout\)/ }).click();
+  await page.getByLabel('Senha de Acesso').waitFor();
+  await ir(page, origin + '/admin');
+  await page.getByLabel('Senha de Acesso').waitFor();
+  console.log('OK logout: a sessão foi encerrada');
 } finally {
   try {
     await browser?.close();
     const apagados = await db.article.deleteMany({ where: { slug } });
     if (mediaId && !mediaExisted) await db.articleMedia.deleteMany({ where: { id: mediaId } });
+    if (desafios) console.log(`   desafios da proteção contra robôs da Netlify aguardados: ${desafios}`);
     console.log(`Limpeza: ${apagados.count} artigo de teste e ${mediaId ? 1 : 0} imagem de teste removidos`);
   } finally {
     await db.$disconnect();
-    next.kill();
+    next?.kill();
     await closed;
   }
 }
