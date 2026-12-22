@@ -159,3 +159,61 @@ Me avise. Eu leio os registros da Netlify (erros 5xx, falhas de função e de co
 | Desfazer o merge no GitHub | `git revert -m 1 c873f4f` num PR novo, com autorização. O ponto anterior da `main` é `98cece3` |
 | Banco | As migrações são removíveis enquanto as tabelas novas estiverem vazias (`migracoes-producao.md`, seção 4). Os dados antigos estão cobertos pelo branch de backup, pelo dump da Fase 8.2 e pela sua cópia |
 | Depois da troca do DNS (Fase 8.7) | Voltar os registros na Hostinger para A `216.198.79.1` e CNAME `www` → `53bce4bd9b8875ba.vercel-dns-017.com`. A Vercel continua com o deploy `dpl_F2e1…` pronto |
+
+## 9. Fase 8.6: testes manuais aprovados (22/12/2026)
+
+### 9.1 Resultado informado por você
+
+| Item | Resultado |
+|---|---|
+| Página inicial | ✅ OK |
+| Notícias | ✅ OK |
+| Categoria Games | ✅ OK |
+| Categoria Inteligência Artificial | ✅ OK |
+| Pesquisa por "GTA 6" | ✅ OK |
+| Artigo com imagem | ✅ OK |
+| Sitemap | ✅ OK |
+| RSS | ✅ OK |
+| robots.txt | ✅ OK |
+| ads.txt | ✅ OK |
+| Painel administrativo | ✅ OK |
+
+**Os testes manuais da Fase 8.6 estão aprovados.**
+
+### 9.2 Conferência pelos registros da Netlify
+
+Janela: 19:25 a 19:58 UTC. Seus testes aconteceram entre 19:42 e 19:46 UTC.
+
+| Verificação | Resultado |
+|---|---|
+| Requisições | 75: 50 respostas 200, 24 respostas 401 e 1 resposta 204. As 401 são a tela de login da equipe, incluindo as minhas checagens de proteção. **Nenhum 5xx e nenhum 404** |
+| Função do Next.js | 19 execuções, todas com resposta 200 |
+| `/media` | As duas mídias (`a08e85ee…` e `baefe658…`) responderam 200 com os tamanhos corretos (19 KB e 224 KB) |
+| Pesquisa, categorias, notícias, artigo, sitemap, RSS, robots, ads.txt e painel | 200 |
+| Registro de visualização (`/api/visualizacao`) | 1 chamada, 200 |
+| Cache | Arquivos estáticos (`/_next/static`, fontes): `hit` (11). Páginas dinâmicas: `miss` no primeiro acesso, como esperado. Cada endereço foi aberto uma vez e com parâmetros diferentes (`utm_source`, `_rsc`) |
+| Conexão com o Neon de produção | ✅ As páginas com dados do banco (home, listas, pesquisa, artigo, `/media`, painel) responderam 200 |
+| Aviso nos registros | Às 19:57 a Prisma registrou `Error in PostgreSQL connection: Error { kind: Closed }` com gravidade INFO, fora de qualquer requisição. A causa provável é o Neon suspender o computador ocioso e fechar a conexão parada da função; a Prisma reabre a conexão na requisição seguinte. Nenhuma requisição falhou. Vale observar se o aviso se repete com erro na Fase 8.7 |
+
+### 9.3 Integridade dos dados (Neon de produção, 19:57 UTC)
+
+| Verificação | Antes (Fase 8.4/8.5) | Agora | Resultado |
+|---|---|---|---|
+| Artigos e impressão de ids/slugs | 69, `96e9aaad…` | 69, `96e9aaad…` | ✅ |
+| Impressão editorial (texto, datas, capa, flags, sem visualizações) | `1e236317…` | `1e236317…` | ✅ |
+| Publicados | 69 | 69 | ✅ |
+| Datas de criação | 2026-07-02 09:49:04.715 a 2026-12-19 14:36:41.405 | iguais | ✅ |
+| Última alteração editorial | 2026-12-19 14:36:41.405 | igual | ✅ |
+| Mídias (sha256 = id) | 2, 18.138 e 222.686 bytes | iguais, hash conferido | ✅ |
+| Tabelas novas | 0 linhas | 0 linhas | ✅ |
+| Artigo GPT-Ada na produção | 0 | 0 | ✅ |
+| Visualizações | 9.074 | 9.079 | Esperado: tráfego real da Vercel e 1 visualização do teste |
+| Painel | — | 1 sessão (expira às 21:46 UTC) e 1 tentativa de login registrada | Esperado. O "Sair" não foi registrado e a sessão expira sozinha. O teste com senha errada não aparece no contador |
+
+### 9.4 Recursos
+
+| Recurso | Situação |
+|---|---|
+| Créditos Netlify | O conector não informa o saldo. Previsão: 15 créditos (1 deploy bem-sucedido; o que falhou não consome). Confirme em **Billing → Usage** |
+| Neon (plano gratuito, dezembro) | Cerca de 31,7 CU-hora de computação e cerca de 500 MB de transferência no mês; a computação está limitada a 0,25 CU |
+| Recarga automática e serviços extras | Nada foi ativado ou contratado |

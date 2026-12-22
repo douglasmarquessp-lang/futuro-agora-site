@@ -41,6 +41,8 @@
 | 26 | **Fase 8.3: projeto definitivo `futuroagora-tech` na Netlify, variáveis, instruções pelo celular e cópia independente do backup** | `fase8/preparacao-netlify.md` |
 | 27 | **Fase 8.4: migrações aditivas no banco de produção, validação antes e depois e recuperação** | `fase8/migracoes-producao.md` |
 | 28 | **Fase 8.5: merge, deploy definitivo na Netlify (protegido), domínios, HTTPS, volta e checklist da Fase 8.6** | `fase8/implantacao-netlify.md` |
+| 29 | **Fase 8.6: testes manuais aprovados, registros, banco e recursos** | `fase8/implantacao-netlify.md` (seção 9) |
+| 30 | **Fase 8.7 (plano): DNS atual, valores da Netlify, bloqueio do domínio principal, HSTS, procedimento e rollback** | `fase8/transferencia-dominio.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 

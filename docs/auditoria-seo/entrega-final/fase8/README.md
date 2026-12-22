@@ -9,7 +9,11 @@
 > - deploy de produção `6b2ad0fe7fd76a0a74fdfa40` no projeto `futuroagora-tech`, ainda protegido e com o domínio público na Vercel.
 >
 > Ver `implantacao-netlify.md`.
-> As etapas 8.6 a 8.9 estão **preparadas e não executadas**. Cada uma depende da sua autorização expressa (seção 4).
+> **Fase 8.6 concluída (22/12/2026):** testes manuais aprovados; registros da Netlify, conexão com o banco e integridade dos dados conferidos (`implantacao-netlify.md`, seção 9).
+>
+> **Fase 8.7 planejada, não executada:** ver `transferencia-dominio.md`. Depende de o `www` virar o domínio principal na Netlify e da sua aprovação.
+>
+> As etapas 8.7 a 8.9 estão **preparadas e não executadas**. Cada uma depende da sua autorização expressa (seção 4).
 > Este documento substitui `fase7-3/plano-migracao-definitiva.md`.
 
 ## 1. Diagnóstico de prontidão (Fase 8.1)
