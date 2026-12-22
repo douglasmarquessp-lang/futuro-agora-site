@@ -40,6 +40,7 @@
 | 25 | **Fase 8.2: backup do banco de produção, restauração testada e procedimentos de recuperação** | `fase8/backup-e-recuperacao.md` |
 | 26 | **Fase 8.3: projeto definitivo `futuroagora-tech` na Netlify, variáveis, instruções pelo celular e cópia independente do backup** | `fase8/preparacao-netlify.md` |
 | 27 | **Fase 8.4: migrações aditivas no banco de produção, validação antes e depois e recuperação** | `fase8/migracoes-producao.md` |
+| 28 | **Fase 8.5: merge, deploy definitivo na Netlify (protegido), domínios, HTTPS, volta e checklist da Fase 8.6** | `fase8/implantacao-netlify.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 
