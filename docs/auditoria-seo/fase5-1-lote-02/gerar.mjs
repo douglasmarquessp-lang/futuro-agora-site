@@ -1,7 +1,7 @@
 // Gera os documentos de revisão do lote 02 e o plano de correções (somente para dry-run).
 // Uso: node docs/auditoria-seo/fase5-1-lote-02/gerar.mjs
 // Não acessa banco de dados. Os hashes "hashAntes" foram calculados em produção por consulta
-// SELECT (STATE_HASH_SQL_LEGADO, formato estado@2, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
+// SELECT (STATE_HASH_SQL_LEGADO, formato estado@3, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,19 +17,8 @@ const artigos = [...artigos1, ...artigos2].map((art) => {
   return { ...art, categoria: o.categoria.trim(), original: o };
 });
 
-// Estado estado@2 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 21/12/2026.
-const HASH_ANTES = {
-  'aws-amazon-ia-engenheiros': '04463bb45437b4ebcddb940ca11a84ba48c51c73587bbfe56b676539e19526e8',
-  'google-corta-acesso-da-meta-ao-gemini': 'fb9b1e8739d505d85604d997992fbf20c97f6a0432a4175994f6945bf4d74938',
-  'ia-elimina-empregos': '5ce3d4f6ee6df9a70a1c67eb8445ac22453cbbfd786fb0e4cf38fe68f625ac42',
-  'ia-mais-poderosa-do-mundo': '0361c036e43121f5112da521942ec613dc38e55af69821f8ed931d84d51d4556',
-  'meta-lanca-oculos-inteligentes': 'c0fdcd4ea641a327c1649ca8a75aa14a828415285bc1580a083c2fdc62ba35a3',
-  'openai-lanca-jalapeno': '02f22bfa76985f08fc8c782d6811494067614aa8eb519c71e46a48f4e50b81a1',
-  'oracle-demite-funcionarios-por-ia': 'd58407574d0a6383c24e8c7a742fa78e6e44b3809c2ee09ab3440bad69604230',
-  'revolucao-agentes-autonomo': '6527de294319b85bedb39c851452da0149ddec59f6e12dcd7ea98e70b6607b3f',
-  'sol-terra-luna': 'c9f69925ac9f7fe3428715a2e3a839d4a605af0bbef7324855d0320388af9b94',
-  'usa-china-ia': 'd1c7221e17ca8972c88baf32d7fcf18df81fac7cebd3c57e6d9ed53d1105903b',
-};
+// Estado estado@3 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 22/12/2026.
+const HASH_ANTES = Object.fromEntries(JSON.parse(readFileSync(join(dir, '..', 'estado-producao-estado3.json'), 'utf8')).artigos);
 
 const words = (html) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const show = (v) => (v === null ? '_(vazio no banco)_' : v === '' ? '_(texto vazio)_' : v);
@@ -163,9 +152,9 @@ const readme = [
   '',
   '## Plano de aplicação futura',
   '',
-  '`lote-02.plano.json` está no formato `futuroagora/correcoes@2` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@2` do artigo em produção, que cobre textos, SEO, tags, imagem, slug, categoria, status, autor, data de publicação, patrocínio, fontes e notas de correção. Se qualquer um desses itens mudar entre a aprovação e a aplicação, o script recusa a entrada.',
+  '`lote-02.plano.json` está no formato `futuroagora/correcoes@3` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@3` do artigo em produção (codificação canônica com prefixo de tamanho), que cobre identidade, textos, SEO, tags, dados da capa (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), slug, categoria, status, autor, datas de publicação e de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção com seus metadados. Se qualquer item mudar entre a aprovação e a aplicação, o lote inteiro é recusado; um artigo só pode ficar de fora por exclusão explícita (`--excluir`), que exige novo dry-run.',
   '',
-  'Antes de gravar, o script faz um backup por artigo. A reversão é feita campo a campo: só desfaz o que continua igual ao que o plano gravou, preserva edições feitas depois no painel (textos, fontes, data de atualização) e registra na auditoria o que foi preservado.',
+  'Antes de gravar, o script exige as quatro tabelas e grava e relê um backup selado. Na reversão, um artigo editado depois no painel vai para revisão manual sem nenhuma alteração (texto, fontes e nota pública ficam); fontes citadas pelo texto restaurado ou acrescentadas pelo editor são mantidas; a data real da reversão é registrada. Procedimento completo em `docs/auditoria-seo/correcoes-operacao.md`.',
   '',
   'Gravar exige as tabelas `ArticleEditorialReview` e `ArticleCorrectionNote`, que **não existem em produção** e não foram criadas. Por isso, hoje, só o dry-run funciona contra produção.',
   '',

@@ -118,7 +118,7 @@ try {
   console.log('OK nota de correção sem a tabela é recusada e o artigo não muda');
 
   // Mecanismo de correções no esquema de produção: o hash por SQL somente leitura coincide e o dry-run funciona;
-  // gravar é recusado enquanto as tabelas de revisão e de notas não existirem.
+  // gravar é recusado enquanto as tabelas de revisão, de notas e de auditoria não existirem.
   const [{ hash }] = await db.$queryRawUnsafe(`${STATE_HASH_SQL_LEGADO} WHERE a.slug = $1`, slug);
   assert.equal(hash, stateHash((await loadStates(db, { slug })).states.get(slug).state));
   const legacyPlan = validatePlan({ formato: PLAN_FORMAT, lote: 'legado', entradas: [{
@@ -126,9 +126,10 @@ try {
     nota: 'Correção: teste do esquema legado.', alteracoes: { title: 'Título corrigido no legado' },
   }] });
   const legacyReport = await buildReport(db, legacyPlan);
-  assert.deepEqual(legacyReport.tables, { revisao: false, notas: false });
+  assert.deepEqual(legacyReport.tables, { ArticleEditorialEdit: true, ArticleEditorialReview: false, ArticleCorrectionNote: false, ArticleCorrectionAudit: false });
   assert.equal(legacyReport.totals.aplicar, 1);
-  await assert.rejects(applyPlan(db, legacyPlan, legacyReport.hash), /exige as tabelas ArticleEditorialReview e ArticleCorrectionNote/);
+  await assert.rejects(applyPlan(db, legacyPlan, legacyReport.hash), /Backup obrigatório/);
+  await assert.rejects(applyPlan(db, legacyPlan, legacyReport.hash, { onBackup: () => {} }), /exige as tabelas ArticleEditorialReview, ArticleCorrectionNote, ArticleCorrectionAudit/);
   assert.equal((await db.article.findUnique({ where: { slug } })).title, saved.title);
   console.log('OK correções: hash SQL legado, dry-run no esquema de produção e gravação recusada sem as tabelas');
 

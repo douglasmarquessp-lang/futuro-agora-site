@@ -1,19 +1,21 @@
-// Aplicação futura das correções editoriais aprovadas (lotes da Fase 5.1), formato 2.
+// Aplicação futura das correções editoriais aprovadas (lotes da Fase 5.1), formato 3.
+// Documentação completa: docs/auditoria-seo/correcoes-operacao.md
 //
 // Dry-run (padrão, não grava nada): confere cada artigo contra o hash do estado aprovado e imprime o hash do plano.
-// Funciona também no esquema atual de produção, sem as tabelas de revisão e de notas.
+// Funciona também no esquema atual de produção, sem as tabelas de revisão, de notas e de auditoria.
 //   node scripts/editorial-corrections/apply.mjs --plan lote-01.plano.json [--report relatorio.json]
-// Aplicação (numa única transação; backup selado gravado antes de qualquer alteração):
+// Aplicação (numa única transação; backup selado gravado e relido antes de qualquer alteração):
 //   EDITORIAL_CORRECTIONS_CONFIRM=aplicar-correcoes-aprovadas node scripts/editorial-corrections/apply.mjs \
-//     --plan lote-01.plano.json --apply --plan-hash <hash do dry-run> --backup backup-lote-01.json
-// Reversão (confere checksum, banco de origem e auditoria; desfaz só o que ainda está como o plano deixou):
-//   EDITORIAL_CORRECTIONS_CONFIRM=aplicar-correcoes-aprovadas node scripts/editorial-corrections/apply.mjs --rollback backup-lote-01.json
+//     --plan lote-01.plano.json --apply --plan-hash <hash do dry-run> --backup backup-lote-01.json [--excluir slug1,slug2]
+// Reversão (confere checksum, banco de origem e auditoria; reverte só artigos sem edição posterior):
+//   EDITORIAL_CORRECTIONS_CONFIRM=aplicar-correcoes-aprovadas node scripts/editorial-corrections/apply.mjs \
+//     --rollback backup-lote-01.json [--aceitar-revisao-manual]
 //
 // O que o plano grava: texto e SEO do artigo, campos de capa, tags, as fontes verificadas na revisão
 // editorial (ArticleEditorialReview.sources e evidenceNotes) e a nota pública de correção (ArticleCorrectionNote).
-// Nunca altera slug, categoria, autor, datas de publicação, visualizações ou status de publicação.
+// Nunca altera identificador, slug, categoria, autor, datas de publicação, visualizações ou status de publicação.
 // Bancos fora do loopback exigem também EDITORIAL_CORRECTIONS_TARGET=producao-autorizada.
-// Gravar exige os SQL 20261223 (revisão), 20261224 (auditoria) e 20261225 (notas).
+// Gravar exige os SQL 20261212 (data de atualização), 20261223 (revisão), 20261224 (auditoria) e 20261225 (notas).
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -23,9 +25,9 @@ import { databaseIdentity } from '../editorial-dates/recover.mjs';
 
 export const CONFIRMATION = 'aplicar-correcoes-aprovadas';
 export const REMOTE_CONFIRMATION = 'producao-autorizada';
-export const PLAN_FORMAT = 'futuroagora/correcoes@2';
-export const BACKUP_FORMAT = 'futuroagora/correcoes-backup@2';
-export const STATE_VERSION = 'estado@2';
+export const PLAN_FORMAT = 'futuroagora/correcoes@3';
+export const BACKUP_FORMAT = 'futuroagora/correcoes-backup@3';
+export const STATE_VERSION = 'estado@3';
 
 const ARTICLE_FIELDS = ['title', 'excerpt', 'content', 'metaDescription', 'imageUrl'];
 const CMS_FIELDS = ['seoTitle', 'imageAlt', 'credit', 'caption', 'tags'];
@@ -33,93 +35,133 @@ const EDITABLE = [...ARTICLE_FIELDS, ...CMS_FIELDS];
 const LIMITS = { title: 200, excerpt: 1000, content: 250_000, metaDescription: 300, imageUrl: 2000, seoTitle: 500, imageAlt: 500, credit: 500, caption: 500 };
 const MAX_SOURCES = 30;
 const MAX_EVIDENCE = 5000;
+export const REQUIRED_TABLES = ['ArticleEditorialEdit', 'ArticleEditorialReview', 'ArticleCorrectionNote', 'ArticleCorrectionAudit'];
 
 function sha256(value) {
   return createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 }
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
-const clone = (value) => JSON.parse(JSON.stringify(value));
+const iso = (value) => (value ? new Date(value).toISOString() : null);
 
 /**
- * Estado editorial de um artigo. Além do texto e do SEO, inclui o que não pode mudar sem nova aprovação:
- * slug, categoria, status e data de publicação, autor, patrocínio, fontes, identificação de imagem sintética
- * e notas públicas de correção. `review` e `notes` são null quando não há linha (ou tabela).
+ * Estado editorial completo de um artigo. Inclui a identidade permanente (id), o texto e o SEO, a capa
+ * (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), as datas editoriais
+ * (publicação e atualização), autor, categoria, status, patrocínio, checklist, fontes, evidências internas
+ * e as notas públicas de correção com seus metadados (texto, data, origem e plano).
+ * `review` é null quando não há linha (ou tabela); `notes` é null quando não há tabela de notas.
  */
-export function articleState(article, review = null, notes = []) {
+export function articleState(article, review = null, notes = null) {
   const cms = article.cms ?? {};
   return {
+    id: article.id, slug: article.slug,
     title: article.title, excerpt: article.excerpt, content: article.content,
     metaDescription: article.metaDescription ?? null, imageUrl: article.imageUrl ?? null,
     seoTitle: cms.seoTitle ?? null, imageAlt: cms.imageAlt ?? null, credit: cms.credit ?? null, caption: cms.caption ?? null,
     tags: [...(cms.tags ?? [])],
-    slug: article.slug, category: article.category, published: Boolean(article.published), authorName: article.authorName ?? null,
-    publishedAt: article.publication?.publishedAt ? new Date(article.publication.publishedAt).toISOString() : null,
+    category: article.category, emoji: article.emoji ?? null, readTime: article.readTime ?? null,
+    published: Boolean(article.published), authorName: article.authorName ?? null,
+    publishedAt: iso(article.publication?.publishedAt), editedAt: iso(article.editorialEdit?.editedAt),
     review: review ? {
-      sponsored: Boolean(review.sponsored), sponsorName: review.sponsorName ?? null, imageAiGenerated: Boolean(review.imageAiGenerated),
       sources: [...(review.sources ?? [])], evidenceNotes: review.evidenceNotes ?? null,
+      imageAuthor: review.imageAuthor ?? null, imageLicense: review.imageLicense ?? null, imageSourceUrl: review.imageSourceUrl ?? null,
+      imageAiGenerated: Boolean(review.imageAiGenerated), sponsored: Boolean(review.sponsored), sponsorName: review.sponsorName ?? null,
+      checklist: [...(review.checklist ?? [])],
     } : null,
-    notes: notes.map((note) => note.note),
+    notes: notes === null ? null : notes.map((note) => ({
+      note: note.note, correctedAt: iso(note.correctedAt), origin: note.origin, planHash: note.planHash ?? null,
+    })),
   };
 }
 
-// Hash canônico, reproduzível em SQL somente leitura (STATE_HASH_SQL e STATE_HASH_SQL_LEGADO).
-// Partes separadas por \x1e; listas por \x1f; campos da revisão por \x1d; nulos viram \x01.
-// As evidências internas (evidenceNotes) ficam fora do hash: não aparecem ao leitor.
-const NULL_MARK = '\u0001';
-export function stateHash(state) {
-  const review = state.review
-    ? [state.review.sponsored ? '1' : '0', state.review.sponsorName ?? NULL_MARK, state.review.imageAiGenerated ? '1' : '0',
-      state.review.sources.join('\u001f')].join('\u001d')
-    : NULL_MARK;
-  const parts = [STATE_VERSION, ...['title', 'excerpt', 'content', 'metaDescription', 'imageUrl', 'seoTitle', 'imageAlt', 'credit', 'caption']
-    .map((field) => state[field] ?? NULL_MARK)];
-  parts.push((state.tags ?? []).join('\u001f'), state.slug, state.category, state.published ? '1' : '0',
-    state.authorName ?? NULL_MARK, state.publishedAt ?? NULL_MARK, review,
-    state.notes?.length ? state.notes.join('\u001f') : NULL_MARK);
-  return createHash('sha256').update(parts.join('\u001e'), 'utf8').digest('hex');
+// Codificação canônica com prefixo de tamanho (sem separadores que possam colidir com o conteúdo):
+//   nulo "N"; booleano "T"/"F"; texto "S<n>:<texto>" (n = caracteres Unicode); lista "L<n>:<itens>";
+//   registro de campos fixos "R<n>:<campos>". Reproduzível em SQL somente leitura (STATE_HASH_SQL*).
+const encText = (value) => (value === null || value === undefined ? 'N' : `S${[...value].length}:${value}`);
+const encBool = (value) => (value ? 'T' : 'F');
+const encList = (items, encode) => `L${items.length}:${items.map(encode).join('')}`;
+const encRecord = (parts) => `R${parts.length}:${parts.join('')}`;
+const encReview = (review) => (review === null ? 'N' : encRecord([
+  encList(review.sources, encText), encText(review.evidenceNotes), encText(review.imageAuthor), encText(review.imageLicense),
+  encText(review.imageSourceUrl), encBool(review.imageAiGenerated), encBool(review.sponsored), encText(review.sponsorName),
+  encList(review.checklist, encText),
+]));
+const encNote = (note) => encRecord([encText(note.note), encText(note.correctedAt), encText(note.origin), encText(note.planHash)]);
+
+export function canonicalState(state) {
+  return encRecord([
+    encText(STATE_VERSION), encText(state.id), encText(state.slug),
+    ...['title', 'excerpt', 'content', 'metaDescription', 'imageUrl', 'seoTitle', 'imageAlt', 'credit', 'caption'].map((field) => encText(state[field])),
+    encList(state.tags ?? [], encText), encText(state.category), encText(state.emoji), encText(state.readTime),
+    encBool(state.published), encText(state.authorName), encText(state.publishedAt), encText(state.editedAt),
+    encReview(state.review), state.notes === null ? 'N' : encList(state.notes, encNote),
+  ]);
 }
 
-const HASH_SELECT = (review, notes) => `SELECT a.slug, encode(sha256(convert_to(concat_ws(E'\\x1e', '${STATE_VERSION}',
-  coalesce(a.title, E'\\x01'), coalesce(a.excerpt, E'\\x01'), coalesce(a.content, E'\\x01'), coalesce(a."metaDescription", E'\\x01'),
-  coalesce(a."imageUrl", E'\\x01'), coalesce(c."seoTitle", E'\\x01'), coalesce(c."imageAlt", E'\\x01'), coalesce(c.credit, E'\\x01'),
-  coalesce(c.caption, E'\\x01'), coalesce(array_to_string(c.tags, E'\\x1f'), ''),
-  a.slug, a.category, CASE WHEN a.published THEN '1' ELSE '0' END, coalesce(a."authorName", E'\\x01'),
-  coalesce(to_char(p."publishedAt", 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), E'\\x01'),
-  ${review}, ${notes}), 'UTF8')), 'hex') AS hash
-FROM "Article" a LEFT JOIN "ArticleCms" c ON c."articleId" = a.id LEFT JOIN "ArticlePublication" p ON p."articleId" = a.id`;
+export function stateHash(state) {
+  return createHash('sha256').update(canonicalState(state), 'utf8').digest('hex');
+}
 
-/** Hash no banco com as tabelas de revisão e de notas (ambiente de teste ou produção após as migrações). */
-export const STATE_HASH_SQL = HASH_SELECT(
-  `coalesce((SELECT concat_ws(E'\\x1d', CASE WHEN r.sponsored THEN '1' ELSE '0' END, coalesce(r."sponsorName", E'\\x01'),
-    CASE WHEN r."imageAiGenerated" THEN '1' ELSE '0' END, array_to_string(r.sources, E'\\x1f'))
-    FROM "ArticleEditorialReview" r WHERE r."articleId" = a.id), E'\\x01')`,
-  `coalesce((SELECT string_agg(n.note, E'\\x1f' ORDER BY n."correctedAt", n.id) FROM "ArticleCorrectionNote" n WHERE n."articleId" = a.id), E'\\x01')`,
-);
-/** Mesmo hash no esquema atual de produção, sem as tabelas de revisão e de notas (equivale a "sem revisão" e "sem notas"). */
-export const STATE_HASH_SQL_LEGADO = HASH_SELECT(`E'\\x01'`, `E'\\x01'`);
+// Versões SQL das mesmas funções de codificação.
+const sqlText = (expr) => `(CASE WHEN ${expr} IS NULL THEN 'N' ELSE 'S' || char_length(${expr}) || ':' || ${expr} END)`;
+const sqlBool = (expr) => `(CASE WHEN ${expr} THEN 'T' ELSE 'F' END)`;
+const sqlTs = (expr) => `to_char(${expr}, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`;
+const sqlList = (expr) => `('L' || cardinality(${expr}) || ':' || coalesce((SELECT string_agg(${sqlText('u.e')}, '' ORDER BY u.o) FROM unnest(${expr}) WITH ORDINALITY AS u(e, o)), ''))`;
+const sqlRecord = (parts) => `('R${parts.length}:' || ${parts.join(' || ')})`;
+const SQL_REVIEW = `coalesce((SELECT ${sqlRecord([
+  sqlList('r.sources'), sqlText('r."evidenceNotes"'), sqlText('r."imageAuthor"'), sqlText('r."imageLicense"'), sqlText('r."imageSourceUrl"'),
+  sqlBool('r."imageAiGenerated"'), sqlBool('r.sponsored'), sqlText('r."sponsorName"'), sqlList('r.checklist'),
+])} FROM "ArticleEditorialReview" r WHERE r."articleId" = a.id), 'N')`;
+const SQL_NOTES = `(SELECT 'L' || count(*) || ':' || coalesce(string_agg(${sqlRecord([
+  sqlText('n.note'), sqlText(sqlTs('n."correctedAt"')), sqlText('n.origin'), sqlText('n."planHash"'),
+])}, '' ORDER BY n."correctedAt", n.id), '') FROM "ArticleCorrectionNote" n WHERE n."articleId" = a.id)`;
+
+const HASH_SELECT = (review, notes) => `SELECT a.slug, encode(sha256(convert_to(${sqlRecord([
+  `'${encText(STATE_VERSION)}'`, sqlText('a.id'), sqlText('a.slug'),
+  ...['a.title', 'a.excerpt', 'a.content', 'a."metaDescription"', 'a."imageUrl"', 'c."seoTitle"', 'c."imageAlt"', 'c.credit', 'c.caption'].map(sqlText),
+  sqlList(`coalesce(c.tags, '{}'::text[])`), sqlText('a.category'), sqlText('a.emoji'), sqlText('a."readTime"'),
+  sqlBool('a.published'), sqlText('a."authorName"'), sqlText(sqlTs('p."publishedAt"')), sqlText(sqlTs('e."editedAt"')),
+  review, notes,
+])}, 'UTF8')), 'hex') AS hash
+FROM "Article" a LEFT JOIN "ArticleCms" c ON c."articleId" = a.id LEFT JOIN "ArticlePublication" p ON p."articleId" = a.id
+  LEFT JOIN "ArticleEditorialEdit" e ON e."articleId" = a.id`;
+
+/** Hash no banco com todas as tabelas (ambiente de teste ou produção após as migrações). */
+export const STATE_HASH_SQL = HASH_SELECT(SQL_REVIEW, SQL_NOTES);
+/** Mesmo hash no esquema atual de produção, sem as tabelas de revisão e de notas ("sem revisão" e "sem tabela de notas"). */
+export const STATE_HASH_SQL_LEGADO = HASH_SELECT(`'N'`, `'N'`);
 
 const ARTICLE_SELECT = {
   id: true, slug: true, title: true, excerpt: true, content: true, metaDescription: true, imageUrl: true,
-  category: true, published: true, authorName: true, cms: true, publication: { select: { publishedAt: true } },
+  category: true, emoji: true, readTime: true, published: true, authorName: true, cms: true,
+  publication: { select: { publishedAt: true } }, editorialEdit: { select: { editedAt: true } },
 };
+
+/** Tabelas presentes no banco (consulta ao catálogo, sem erro dentro de transação). */
+export async function tablesPresent(client) {
+  const [row] = await client.$queryRawUnsafe(`SELECT ${REQUIRED_TABLES.map((name) => `to_regclass('"${name}"') IS NOT NULL AS "${name}"`).join(', ')}`);
+  return Object.fromEntries(REQUIRED_TABLES.map((name) => [name, Boolean(row[name])]));
+}
+
+function requireTables(tables, action) {
+  const missing = REQUIRED_TABLES.filter((name) => !tables[name]);
+  if (missing.length) throw new Error(`${action} exige as tabelas ${missing.join(', ')} (SQL 20261212, 20261223, 20261224 e 20261225). Nada foi alterado.`);
+}
 
 /** Lê os estados editoriais; tolera a ausência das tabelas de revisão e de notas (esquema atual de produção). */
 export async function loadStates(client, where) {
   const articles = await client.article.findMany({ where, select: ARTICLE_SELECT });
   const ids = articles.map(({ id }) => id);
-  // Consulta ao catálogo (e não try/catch): um erro dentro da transação a abortaria.
-  const [tables] = await client.$queryRawUnsafe(`SELECT to_regclass('"ArticleEditorialReview"') IS NOT NULL AS revisao,
-    to_regclass('"ArticleCorrectionNote"') IS NOT NULL AS notas`);
-  const reviews = tables.revisao ? await client.articleEditorialReview.findMany({ where: { articleId: { in: ids } } }) : [];
-  const notes = tables.notas
+  const tables = await tablesPresent(client);
+  const reviews = tables.ArticleEditorialReview ? await client.articleEditorialReview.findMany({ where: { articleId: { in: ids } } }) : [];
+  const notes = tables.ArticleCorrectionNote
     ? await client.articleCorrectionNote.findMany({ where: { articleId: { in: ids } }, orderBy: [{ correctedAt: 'asc' }, { id: 'asc' }] })
-    : [];
+    : null;
   const reviewBy = new Map(reviews.map((review) => [review.articleId, review]));
   return {
-    tables: { revisao: Boolean(tables.revisao), notas: Boolean(tables.notas) },
+    tables,
     states: new Map(articles.map((article) => [article.slug, {
       articleId: article.id,
-      state: articleState(article, reviewBy.get(article.id) ?? null, notes.filter((note) => note.articleId === article.id)),
+      state: articleState(article, reviewBy.get(article.id) ?? null, notes === null ? null : notes.filter((note) => note.articleId === article.id)),
     }])),
   };
 }
@@ -154,7 +196,7 @@ function validSources(value, where) {
   }))];
 }
 
-/** Valida o plano aprovado. Campos fora da lista (slug, datas, categoria, publicação) são recusados. */
+/** Valida o plano aprovado. Campos fora da lista (identidade, slug, datas, categoria, autor, publicação) são recusados. */
 export function validatePlan(plan) {
   if (!plan || plan.formato !== PLAN_FORMAT || !Array.isArray(plan.entradas)) throw new Error(`Plano inválido: esperado { "formato": "${PLAN_FORMAT}", "lote", "entradas": [...] }.`);
   if (typeof plan.lote !== 'string' || !/^[\w-]{1,40}$/.test(plan.lote)) throw new Error('Plano sem identificação de lote.');
@@ -174,7 +216,7 @@ export function validatePlan(plan) {
     const changes = entry.alteracoes;
     if (!changes || typeof changes !== 'object') throw new Error(`${where}: alteracoes ausente.`);
     const unknown = Object.keys(changes).filter((field) => !EDITABLE.includes(field));
-    if (unknown.length) throw new Error(`${where}: campos não permitidos (${unknown.join(', ')}). Slug, datas, categoria e publicação nunca são alterados.`);
+    if (unknown.length) throw new Error(`${where}: campos não permitidos (${unknown.join(', ')}). Slug, datas, categoria, autor e publicação nunca são alterados.`);
     const normalized = Object.fromEntries(Object.entries(changes).map(([field, value]) => [field, validText(field, value, where)]));
     if (!Object.keys(normalized).length) throw new Error(`${where}: nenhuma alteração.`);
     return {
@@ -185,52 +227,73 @@ export function validatePlan(plan) {
   return { batch: plan.lote, entries };
 }
 
+const EMPTY_REVIEW = {
+  sources: [], evidenceNotes: null, imageAuthor: null, imageLicense: null, imageSourceUrl: null,
+  imageAiGenerated: false, sponsored: false, sponsorName: null, checklist: [],
+};
+
 function mergedReview(previous, sources, evidence, batch) {
-  const base = previous ?? { sponsored: false, sponsorName: null, imageAiGenerated: false, sources: [], evidenceNotes: null };
+  const base = previous ?? EMPTY_REVIEW;
   const merged = [...new Set([...base.sources, ...sources])];
   const tag = `[Correções, lote ${batch}] ${evidence}`;
   const evidenceNotes = base.evidenceNotes?.includes(tag) ? base.evidenceNotes : base.evidenceNotes ? `${base.evidenceNotes}\n\n${tag}` : tag;
-  return { ...base, sources: merged, evidenceNotes, problem: merged.length > MAX_SOURCES ? 'fontes acima do limite' : evidenceNotes.length > MAX_EVIDENCE ? 'evidências acima do limite' : null };
+  return {
+    review: { ...base, sources: merged, evidenceNotes },
+    problem: merged.length > MAX_SOURCES ? 'fontes acima do limite' : evidenceNotes.length > MAX_EVIDENCE ? 'evidências acima do limite' : null,
+  };
 }
 
-/** Decide o que será aplicado. Não altera nada. */
-export async function buildReport(client, { batch, entries }, now = new Date()) {
+/**
+ * Decide o que será aplicado. Não altera nada. O hash do plano cobre o banco, o lote, o estado aprovado de cada
+ * artigo e tudo o que será gravado; não depende do horário (o dry-run e a aplicação produzem o mesmo hash).
+ */
+export async function buildReport(client, { batch, entries }, now = new Date(), { excluir = [] } = {}) {
   const identity = await databaseIdentity(client);
+  const unknownExclusions = excluir.filter((slug) => !entries.some((entry) => entry.slug === slug));
+  if (unknownExclusions.length) throw new Error(`--excluir cita artigos fora do plano: ${unknownExclusions.join(', ')}.`);
   const { tables, states } = await loadStates(client, { slug: { in: entries.map(({ slug }) => slug) } });
   const items = entries.map((entry) => {
+    if (excluir.includes(entry.slug)) return { ...entry, action: 'excluido', reason: 'excluído explicitamente na linha de comando' };
     const found = states.get(entry.slug);
-    if (!found) return { ...entry, action: 'ignorar', reason: 'artigo não encontrado' };
+    if (!found) return { ...entry, action: 'conflito', reason: 'artigo não encontrado' };
     const before = found.state;
     const currentHash = stateHash(before);
     if (currentHash !== entry.hashAntes) {
-      return { ...entry, articleId: found.articleId, currentHash, action: 'ignorar', reason: 'o artigo mudou desde a aprovação (hash diferente): gere a proposta de novo' };
+      return { ...entry, articleId: found.articleId, currentHash, action: 'conflito', reason: 'o artigo mudou desde a aprovação (hash diferente): gere a proposta de novo' };
     }
-    const { problem, ...review } = mergedReview(before.review, entry.sources, entry.evidence, batch);
-    if (problem) return { ...entry, articleId: found.articleId, action: 'ignorar', reason: problem };
-    const after = { ...before, ...entry.changes, review, notes: entry.note ? [...before.notes, entry.note] : before.notes };
-    const fields = EDITABLE.filter((field) => field in entry.changes && !same(before[field], after[field]));
+    const { review, problem } = mergedReview(before.review, entry.sources, entry.evidence, batch);
+    if (problem) return { ...entry, articleId: found.articleId, action: 'conflito', reason: problem };
+    const fields = EDITABLE.filter((field) => field in entry.changes && !same(before[field], entry.changes[field]));
     if (!same(before.review?.sources ?? [], review.sources)) fields.push('fontes');
     if (entry.note) fields.push('nota');
-    if (!fields.length) return { ...entry, articleId: found.articleId, action: 'ignorar', reason: 'sem diferença em relação ao banco' };
-    return { ...entry, articleId: found.articleId, before, after, fields, previousHash: currentHash, newHash: stateHash(after), action: 'aplicar' };
+    if (!fields.length) return { ...entry, articleId: found.articleId, action: 'conflito', reason: 'sem diferença em relação ao banco (já aplicado?)' };
+    return { ...entry, articleId: found.articleId, before, review, fields, previousHash: currentHash, action: 'aplicar' };
   });
   const applicable = items.filter(({ action }) => action === 'aplicar');
   const hash = sha256({
-    format: PLAN_FORMAT, database: identity.fingerprint, batch,
-    entries: applicable.map(({ articleId, slug, previousHash, newHash, note, sources, evidence }) => ({ articleId, slug, previousHash, newHash, note, sources, evidence })),
+    format: PLAN_FORMAT, database: identity.fingerprint, batch, excluded: [...excluir].sort(),
+    entries: applicable.map(({ articleId, slug, previousHash, changes, note, sources, evidence }) => ({ articleId, slug, previousHash, changes, note, sources, evidence })),
   });
+  // Estado final previsto: depende do horário real da aplicação (data de atualização e data da nota).
+  const planned = Object.fromEntries(applicable.map((item) => {
+    const correctedAt = now.toISOString();
+    const notes = item.note ? [...(item.before.notes ?? []), { note: item.note, correctedAt, origin: 'script', planHash: hash }] : item.before.notes;
+    const after = { ...item.before, ...item.changes, review: item.review, notes, editedAt: correctedAt };
+    return [item.slug, { before: item.before, after, newHash: stateHash(after) }];
+  }));
+  const conflicts = items.filter(({ action }) => action === 'conflito');
   return {
     generatedAt: now.toISOString(), database: identity, batch, hash, tables,
-    totals: { entradas: items.length, aplicar: applicable.length, ignorar: items.length - applicable.length },
-    items: items.map(({ before, after, ...item }) => ({
+    totals: { entradas: items.length, aplicar: applicable.length, conflitos: conflicts.length, excluidos: items.filter(({ action }) => action === 'excluido').length },
+    items: items.map(({ before, review, ...item }) => ({
       ...item,
       diff: item.fields?.map((field) => ({
         field,
-        antes: field === 'fontes' ? before.review?.sources ?? [] : field === 'nota' ? before.notes : before[field],
-        depois: field === 'fontes' ? after.review.sources : field === 'nota' ? after.notes : after[field],
+        antes: field === 'fontes' ? before.review?.sources ?? [] : field === 'nota' ? null : before[field],
+        depois: field === 'fontes' ? review.sources : field === 'nota' ? item.note : item.changes[field],
       })),
     })),
-    _states: Object.fromEntries(applicable.map(({ slug, before, after }) => [slug, { before, after }])),
+    _planned: planned,
   };
 }
 
@@ -241,9 +304,9 @@ async function writeFields(tx, articleId, state, fields) {
   if (Object.keys(cms).length) await tx.articleCms.upsert({ where: { articleId }, create: { articleId, ...cms }, update: cms });
 }
 
+// O gatilho de 20261212 só avança editedAt (GREATEST); a data real da correção ou da reversão é gravada depois das alterações.
 async function setEditedAt(tx, articleId, editedAt) {
-  if (editedAt) await tx.articleEditorialEdit.upsert({ where: { articleId }, create: { articleId, editedAt }, update: { editedAt } });
-  else await tx.articleEditorialEdit.deleteMany({ where: { articleId } });
+  await tx.articleEditorialEdit.upsert({ where: { articleId }, create: { articleId, editedAt }, update: { editedAt } });
 }
 
 export function sealBackup(content) {
@@ -254,35 +317,47 @@ export function verifyBackup(file) {
   if (!file || typeof file !== 'object' || file.format !== BACKUP_FORMAT) throw new Error('Backup em formato desconhecido.');
   const { checksum, ...content } = file;
   if (typeof checksum !== 'string' || checksum !== sha256(content)) throw new Error('Backup corrompido ou alterado (checksum inválido).');
-  if (!Array.isArray(content.entries) || typeof content.database?.fingerprint !== 'string') throw new Error('Backup incompleto.');
+  if (!Array.isArray(content.entries) || typeof content.database?.fingerprint !== 'string' || !/^[a-f0-9]{64}$/.test(content.planHash ?? '')) {
+    throw new Error('Backup incompleto.');
+  }
+  for (const entry of content.entries) {
+    if (stateHash(entry.previous) !== entry.previousHash || stateHash(entry.applied) !== entry.newHash) throw new Error(`Backup inconsistente em ${entry.slug}.`);
+  }
   return content;
 }
 
-export async function applyPlan(client, plan, expectedHash, { now = new Date(), onBackup } = {}) {
+/**
+ * Aplica o plano inteiro ou nada. Qualquer conflito (artigo alterado desde a aprovação, ausente ou já corrigido)
+ * impede a aplicação de todo o lote; para seguir sem um artigo, ele precisa ser excluído explicitamente (excluir).
+ * O backup é obrigatório: `onBackup` grava e relê o arquivo antes da primeira escrita no banco.
+ */
+export async function applyPlan(client, plan, expectedHash, { now = new Date(), onBackup, excluir = [] } = {}) {
+  if (typeof onBackup !== 'function') throw new Error('Backup obrigatório: informe o destino do backup antes de aplicar. Nada foi alterado.');
   return client.$transaction(async (tx) => {
-    const report = await buildReport(tx, plan, now);
+    requireTables(await tablesPresent(tx), 'Gravar');
+    const report = await buildReport(tx, plan, now, { excluir });
     if (report.hash !== expectedHash) throw new Error(`O hash do plano mudou (esperado ${expectedHash}, atual ${report.hash}). Rode o dry-run de novo e revise.`);
-    if (!report.tables.revisao || !report.tables.notas) {
-      throw new Error('Gravar exige as tabelas ArticleEditorialReview e ArticleCorrectionNote (SQL 20261223 e 20261225). Nada foi aplicado.');
+    const conflicts = report.items.filter(({ action }) => action === 'conflito');
+    if (conflicts.length) {
+      throw new Error(`Conflitos impedem a aplicação do lote (nada foi alterado): ${conflicts.map(({ slug, reason }) => `${slug} (${reason})`).join('; ')}.`);
     }
     const applied = report.items.filter(({ action }) => action === 'aplicar');
-    const appliedEditedAt = now.toISOString();
+    if (!applied.length) throw new Error('Nenhum artigo a aplicar.');
     const backup = sealBackup({
       format: BACKUP_FORMAT, createdAt: now.toISOString(), batch: plan.batch, planHash: report.hash, database: report.database,
-      entries: await Promise.all(applied.map(async ({ articleId, slug, fields, previousHash, newHash }) => ({
-        articleId, slug, fields, previousHash, newHash,
-        previous: report._states[slug].before,
-        applied: report._states[slug].after,
-        previousEditedAt: (await tx.articleEditorialEdit.findUnique({ where: { articleId } }))?.editedAt?.toISOString() ?? null,
-        appliedEditedAt,
+      entries: await Promise.all(applied.map(async ({ articleId, slug, fields, previousHash }) => ({
+        articleId, slug, fields, previousHash, newHash: report._planned[slug].newHash,
+        previous: report._planned[slug].before,
+        applied: report._planned[slug].after,
         hadCms: Boolean(await tx.articleCms.findUnique({ where: { articleId } })),
-        hadReview: report._states[slug].before.review !== null,
+        hadEditedAt: report._planned[slug].before.editedAt !== null,
       }))),
     });
+    verifyBackup(backup);
     // O backup é gravado antes de qualquer alteração: se a escrita falhar, nada é aplicado.
-    if (onBackup) await onBackup(backup);
+    await onBackup(backup);
     for (const item of applied) {
-      const after = report._states[item.slug].after;
+      const after = report._planned[item.slug].after;
       await writeFields(tx, item.articleId, after, item.fields);
       // Fontes verificadas e evidências entram na revisão editorial (seção pública "Fontes e referências").
       const reviewData = { sources: after.review.sources, evidenceNotes: after.review.evidenceNotes };
@@ -293,92 +368,127 @@ export async function applyPlan(client, plan, expectedHash, { now = new Date(), 
       await tx.articleCorrectionAudit.create({
         data: {
           articleId: item.articleId, articleSlug: item.slug, batch: plan.batch, planHash: report.hash, fields: item.fields,
-          previousHash: item.previousHash, newHash: item.newHash, note: item.note, source: 'script',
+          previousHash: item.previousHash, newHash: report._planned[item.slug].newHash, note: item.note, source: 'script',
         },
       });
     }
     // Integridade: relê o banco e confere o hash final de cada artigo.
     const { states } = await loadStates(tx, { id: { in: applied.map(({ articleId }) => articleId) } });
     for (const item of applied) {
-      if (stateHash(states.get(item.slug)?.state ?? {}) !== item.newHash) throw new Error(`Validação de integridade falhou em ${item.slug}; nada foi aplicado.`);
+      if (stateHash(states.get(item.slug)?.state ?? {}) !== report._planned[item.slug].newHash) throw new Error(`Validação de integridade falhou em ${item.slug}; nada foi aplicado.`);
     }
     return { report, backup };
   }, { isolationLevel: 'Serializable', timeout: 60_000 });
 }
 
+/** Fontes citadas por links no HTML do texto. */
+function linkedSources(html) {
+  return new Set([...String(html ?? '').matchAll(/href\s*=\s*"([^"]+)"/gi)].map(([, href]) => {
+    try { return new URL(href.replaceAll('&amp;', '&')).href; } catch { return href; }
+  }));
+}
+
 /**
- * Reversão campo a campo: cada campo só volta ao valor anterior se ainda estiver exatamente como o plano deixou.
- * Alterações editoriais feitas depois da aplicação são preservadas e listadas em "preservados".
- * Fontes: remove apenas as que o plano acrescentou; as incluídas depois pelo editor ficam.
- * Notas: remove só a nota gravada por este plano. Data de atualização: só volta se não houve edição posterior.
+ * Decide a reversão de um artigo sem gravar nada.
+ * - "revertivel": todos os campos editoriais que o plano alterou continuam exatamente como o plano deixou;
+ *   o artigo volta ao estado anterior nesses campos, a nota do plano sai (a correção deixa de existir no texto) e
+ *   saem só as fontes acrescentadas pelo plano que o texto restaurado não cita.
+ * - "revisao-manual": algum desses campos foi editado depois (no painel ou por outro plano). Como a correção
+ *   continua total ou parcialmente no conteúdo, nada é alterado: texto, fontes e nota pública ficam como estão.
  */
-export async function rollbackPlan(client, file) {
+function rollbackDecision(entry, current) {
+  const textFields = entry.fields.filter((name) => EDITABLE.includes(name));
+  const changedLater = textFields.filter((field) => !same(current[field], entry.applied[field]));
+  if (changedLater.length) {
+    return { action: 'revisao-manual', reason: `campos editados depois da aplicação: ${changedLater.join(', ')}`, changedLater };
+  }
+  if (current.slug !== entry.applied.slug) return { action: 'revisao-manual', reason: 'o slug mudou depois da aplicação', changedLater: ['slug'] };
+  return { action: 'revertivel', textFields };
+}
+
+/**
+ * Reversão segura e idempotente. Antes de gravar, decide todos os artigos. Se algum exigir revisão manual,
+ * nada é alterado, a menos que `aceitarRevisaoManual` seja informado: então só os artigos revertíveis mudam e os
+ * demais são listados para revisão. Artigos já revertidos por este plano são ignorados.
+ * A data de atualização passa a ser a data real da reversão, que também é uma alteração editorial.
+ */
+export async function rollbackPlan(client, file, { now = new Date(), aceitarRevisaoManual = false } = {}) {
   const backup = verifyBackup(file);
   return client.$transaction(async (tx) => {
+    requireTables(await tablesPresent(tx), 'Reverter');
     const identity = await databaseIdentity(tx);
     if (identity.fingerprint !== backup.database.fingerprint) throw new Error(`Este backup pertence a outro banco (${backup.database.database}); nada foi alterado.`);
-    const results = [];
+
+    const plans = [];
     for (const entry of backup.entries) {
       const audit = await tx.articleCorrectionAudit.findFirst({ where: { articleId: entry.articleId, planHash: backup.planHash, source: 'script', newHash: entry.newHash } });
-      if (!audit) { results.push({ slug: entry.slug, action: 'ignorar', reason: 'sem auditoria deste plano para o artigo' }); continue; }
+      if (!audit) { plans.push({ entry, action: 'ignorar', reason: 'sem auditoria deste plano para o artigo' }); continue; }
       if (await tx.articleCorrectionAudit.findFirst({ where: { articleId: entry.articleId, planHash: backup.planHash, source: 'reversao' } })) {
-        results.push({ slug: entry.slug, action: 'ignorar', reason: 'já revertido' });
+        plans.push({ entry, action: 'ignorar', reason: 'já revertido' });
         continue;
       }
-      if (stateHash(entry.previous) !== entry.previousHash || stateHash(entry.applied) !== entry.newHash) throw new Error(`Backup inconsistente em ${entry.slug}.`);
       const { states } = await loadStates(tx, { id: entry.articleId });
       const current = [...states.values()][0]?.state;
-      if (!current) { results.push({ slug: entry.slug, action: 'ignorar', reason: 'artigo não encontrado' }); continue; }
+      if (!current) { plans.push({ entry, action: 'ignorar', reason: 'artigo não encontrado' }); continue; }
+      plans.push({ entry, current, ...rollbackDecision(entry, current) });
+    }
+    const manual = plans.filter(({ action }) => action === 'revisao-manual');
+    if (manual.length && !aceitarRevisaoManual) {
+      throw new Error(`Reversão interrompida, nada foi alterado. Revisão manual necessária em: ${manual.map(({ entry, reason }) => `${entry.slug} (${reason})`).join('; ')}. `
+        + 'Para reverter só os demais, repita com --aceitar-revisao-manual.');
+    }
 
-      // Lida antes de gravar: o gatilho de 20261212 atualiza editedAt a cada alteração do artigo.
-      const editedAt = (await tx.articleEditorialEdit.findUnique({ where: { articleId: entry.articleId } }))?.editedAt?.toISOString() ?? null;
-      const reverted = [];
-      const preserved = [];
-      const restore = {};
-      for (const field of entry.fields.filter((name) => EDITABLE.includes(name))) {
-        if (same(current[field], entry.applied[field])) { restore[field] = entry.previous[field]; reverted.push(field); } else preserved.push(field);
+    const results = [];
+    for (const item of plans) {
+      const { entry, current } = item;
+      if (item.action !== 'revertivel') {
+        results.push({ slug: entry.slug, action: item.action, reason: item.reason });
+        continue;
       }
-      await writeFields(tx, entry.articleId, restore, Object.keys(restore));
+      const reverted = [...item.textFields];
+      const preserved = [];
+      await writeFields(tx, entry.articleId, entry.previous, item.textFields);
 
       if (current.review) {
-        const added = entry.applied.review.sources.filter((source) => !(entry.previous.review?.sources ?? []).includes(source));
-        const sources = current.review.sources.filter((source) => !added.includes(source));
-        const evidenceReverted = current.review.evidenceNotes === entry.applied.review.evidenceNotes;
-        if (!evidenceReverted) preserved.push('evidencias');
-        const evidenceNotes = evidenceReverted ? entry.previous.review?.evidenceNotes ?? null : current.review.evidenceNotes;
+        const previousSources = entry.previous.review?.sources ?? [];
+        const added = entry.applied.review.sources.filter((source) => !previousSources.includes(source));
+        const cited = linkedSources(entry.previous.content);
+        const keptByText = added.filter((source) => cited.has(source));
+        const sources = current.review.sources.filter((source) => !added.includes(source) || keptByText.includes(source));
         if (!same(sources, current.review.sources)) reverted.push('fontes');
+        if (keptByText.length) preserved.push('fontes-citadas-no-texto');
         if (current.review.sources.some((source) => !entry.applied.review.sources.includes(source))) preserved.push('fontes-posteriores');
+        const evidenceReverted = current.review.evidenceNotes === entry.applied.review.evidenceNotes;
+        if (!evidenceReverted) preserved.push('evidencias-posteriores');
+        const evidenceNotes = evidenceReverted ? entry.previous.review?.evidenceNotes ?? null : current.review.evidenceNotes;
         const row = await tx.articleEditorialReview.findUnique({ where: { articleId: entry.articleId } });
-        const untouched = !entry.hadReview && evidenceReverted && sources.length === 0 && !row.sponsored && !row.sponsorName
+        const empty = entry.previous.review === null && sources.length === 0 && evidenceNotes === null && !row.sponsored && !row.sponsorName
           && !row.imageAiGenerated && !row.imageAuthor && !row.imageLicense && !row.imageSourceUrl && row.checklist.length === 0;
-        if (untouched) await tx.articleEditorialReview.delete({ where: { articleId: entry.articleId } });
+        if (empty) await tx.articleEditorialReview.delete({ where: { articleId: entry.articleId } });
         else await tx.articleEditorialReview.update({ where: { articleId: entry.articleId }, data: { sources, evidenceNotes } });
       }
+      // A correção deixa de existir no texto: a nota pública deste plano não descreve mais o conteúdo e sai.
       const { count } = await tx.articleCorrectionNote.deleteMany({ where: { articleId: entry.articleId, origin: 'script', planHash: backup.planHash } });
       if (count) reverted.push('nota');
-
-      if (editedAt === entry.appliedEditedAt) await setEditedAt(tx, entry.articleId, entry.previousEditedAt ? new Date(entry.previousEditedAt) : null);
-      else {
-        preserved.push('dataAtualizacao');
-        await setEditedAt(tx, entry.articleId, editedAt ? new Date(editedAt) : null);
-      }
       if (!entry.hadCms) {
         const cms = await tx.articleCms.findUnique({ where: { articleId: entry.articleId } });
         if (cms && !cms.seoTitle && !cms.imageAlt && !cms.credit && !cms.caption && cms.tags.length === 0) await tx.articleCms.delete({ where: { articleId: entry.articleId } });
       }
+      // Data real da reversão: o texto público mudou de novo.
+      await setEditedAt(tx, entry.articleId, now);
 
       const { states: after } = await loadStates(tx, { id: entry.articleId });
-      const resultHash = stateHash([...after.values()][0].state);
+      const resultState = [...after.values()][0].state;
+      const resultHash = stateHash(resultState);
+      const restoredExactly = stateHash({ ...resultState, editedAt: entry.previous.editedAt }) === entry.previousHash;
       await tx.articleCorrectionAudit.create({
         data: {
           articleId: entry.articleId, articleSlug: entry.slug, batch: backup.batch, planHash: backup.planHash,
-          fields: reverted.length ? reverted : ['nenhum'], previousHash: stateHash(current), newHash: resultHash,
-          note: `Reversão do plano ${backup.planHash}${preserved.length ? `; preservados: ${preserved.join(', ')}` : ''}`, source: 'reversao',
+          fields: reverted, previousHash: stateHash(current), newHash: resultHash,
+          note: `Reversão do plano ${backup.planHash} em ${now.toISOString()}${preserved.length ? `; preservados: ${preserved.join(', ')}` : ''}`, source: 'reversao',
         },
       });
-      results.push(preserved.length
-        ? { slug: entry.slug, action: 'revertido-parcial', revertidos: reverted, preservados: preserved }
-        : { slug: entry.slug, action: 'revertido', estadoAnteriorRestaurado: resultHash === entry.previousHash });
+      results.push({ slug: entry.slug, action: 'revertido', revertidos: reverted, preservados: preserved, estadoAnteriorRestaurado: restoredExactly });
     }
     return results;
   }, { isolationLevel: 'Serializable', timeout: 60_000 });
@@ -394,35 +504,42 @@ export function requireConfirmation(env) {
   }
 }
 
+/** Grava o backup sem sobrescrever arquivo existente e confere a cópia em disco antes de liberar a escrita no banco. */
+export async function writeBackupFile(path, backup) {
+  await writeFile(path, JSON.stringify(backup, null, 2), { flag: 'wx' });
+  verifyBackup(JSON.parse(await readFile(path, 'utf8')));
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     plan: { type: 'string' }, report: { type: 'string' }, apply: { type: 'boolean' }, 'plan-hash': { type: 'string' },
-    backup: { type: 'string' }, rollback: { type: 'string' },
+    backup: { type: 'string' }, rollback: { type: 'string' }, excluir: { type: 'string' }, 'aceitar-revisao-manual': { type: 'boolean' },
   } });
+  const excluir = values.excluir ? values.excluir.split(',').map((slug) => slug.trim()).filter(Boolean) : [];
   const client = new PrismaClient();
   try {
     if (values.rollback) {
       requireConfirmation(process.env);
-      const results = await rollbackPlan(client, JSON.parse(await readFile(values.rollback, 'utf8')));
+      const results = await rollbackPlan(client, JSON.parse(await readFile(values.rollback, 'utf8')), { aceitarRevisaoManual: Boolean(values['aceitar-revisao-manual']) });
       console.log(JSON.stringify(results, null, 2));
       return;
     }
     if (!values.plan) throw new Error('Informe --plan <arquivo.json>.');
     const plan = validatePlan(JSON.parse(await readFile(values.plan, 'utf8')));
     if (!values.apply) {
-      const { _states, ...report } = await buildReport(client, plan);
+      const { _planned, ...report } = await buildReport(client, plan, new Date(), { excluir });
       if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2));
-      console.log(`Lote ${report.batch}: ${report.totals.aplicar} a aplicar, ${report.totals.ignorar} ignorados. Banco: ${report.database.database}.`);
-      if (!report.tables.revisao || !report.tables.notas) console.log('Aviso: sem as tabelas de revisão e de notas, este banco aceita só o dry-run.');
+      console.log(`Lote ${report.batch}: ${report.totals.aplicar} a aplicar, ${report.totals.conflitos} conflito(s), ${report.totals.excluidos} excluído(s). Banco: ${report.database.database}.`);
+      const missing = REQUIRED_TABLES.filter((name) => !report.tables[name]);
+      if (missing.length) console.log(`Aviso: faltam as tabelas ${missing.join(', ')}; este banco aceita só o dry-run.`);
       for (const item of report.items) console.log(`- ${item.slug}: ${item.action}${item.reason ? ` (${item.reason})` : ` [${item.fields.join(', ')}]`}`);
+      if (report.totals.conflitos) console.log('Com conflitos, a aplicação do lote é recusada por inteiro.');
       console.log(`Hash do plano: ${report.hash}\nDry-run: nada foi gravado.`);
       return;
     }
     requireConfirmation(process.env);
-    if (!values['plan-hash'] || !values.backup) throw new Error('Aplicação exige --plan-hash (do dry-run) e --backup <arquivo>.');
-    const { report } = await applyPlan(client, plan, values['plan-hash'], {
-      onBackup: (backup) => writeFile(values.backup, JSON.stringify(backup, null, 2), { flag: 'wx' }),
-    });
+    if (!values['plan-hash'] || !values.backup) throw new Error('Aplicação exige --plan-hash (do dry-run) e --backup <arquivo novo>.');
+    const { report } = await applyPlan(client, plan, values['plan-hash'], { excluir, onBackup: (backup) => writeBackupFile(values.backup, backup) });
     console.log(`Aplicado: ${report.totals.aplicar} artigo(s). Backup: ${values.backup}`);
   } finally {
     await client.$disconnect();

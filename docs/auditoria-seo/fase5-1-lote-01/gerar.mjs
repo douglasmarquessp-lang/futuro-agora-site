@@ -1,8 +1,8 @@
 // Gera os documentos de revisão do lote 01 e o plano de correções (somente para dry-run).
 // Uso: node docs/auditoria-seo/fase5-1-lote-01/gerar.mjs
 // Não acessa banco de dados. Os hashes "hashAntes" foram calculados em produção por consulta
-// SELECT (STATE_HASH_SQL_LEGADO, formato estado@2, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
-import { writeFileSync } from 'node:fs';
+// SELECT (STATE_HASH_SQL_LEGADO, formato estado@3, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAN_FORMAT, validatePlan } from '../../../scripts/editorial-corrections/apply.mjs';
@@ -12,19 +12,8 @@ import { artigos2 } from './artigos-2.mjs';
 const dir = dirname(fileURLToPath(import.meta.url));
 const artigos = [...artigos1, ...artigos2];
 
-// Estado estado@2 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 21/12/2026.
-const HASH_ANTES = {
-  'bmw-m4-alto-desempenho': '3be30b40351ff1d2ee94552c979249d4afe916e549339ba1125275bf31a01240',
-  '5-funcoes-samsung': 'b3ec002b1e4103f62fe2455cd48030e3c3c6e947da9631ca08be5fe28ca7d25f',
-  'o-esportivo-alemao': 'c7f920051508993106960b47dd7a15083c36931a83e8b1fc5d3238f258b795cc',
-  'doj-defende-turbinas-a-gas': '56d50dab94809e1f37fdbeb807e40d8fc8f7b9ecd345a963e5cbeef4d9a78be1',
-  'strictlyvc-los-angeles': '373e7f4eeb86f47aca007e4258c4c1a55695d2857185096a59720e3e079da5dc',
-  'canada-proibir-empresas-usar-dados': 'f961f8eee6b4ae7a383adbeb9536e322b54d99b0cba61b42f363dbb438aae092',
-  'anthropic-lanca-programa': '37a5a0389022c2be2ac6ae4e19c8cb67cfbd0688608245095c6fd0b1785096ed',
-  'ia-data-center': '1b5215a1fefe53b0560cc8bfacbb73d1277513ef37771a9a23fe083764e86ae4',
-  'trump-assina-decreto-ia': 'f8a3558eb195a19656d7f9fdab9e816a8014febb35b45a5c657fb3172701c28a',
-  'ia-armas-biologicas': '9fde618791ee1feefa4ccfe71bb022d063c7302a473928c8f1fc628fc3c1ad82',
-};
+// Estado estado@3 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 22/12/2026.
+const HASH_ANTES = Object.fromEntries(JSON.parse(readFileSync(join(dir, '..', 'estado-producao-estado3.json'), 'utf8')).artigos);
 
 const words = (html) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const show = (v) => (v === null ? '_(vazio no banco)_' : v === '' ? '_(texto vazio)_' : v);
@@ -158,9 +147,9 @@ const readme = [
   '',
   '## Plano de aplicação futura',
   '',
-  '`lote-01.plano.json` está no formato `futuroagora/correcoes@2` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@2` do artigo em produção, que cobre textos, SEO, tags, imagem, slug, categoria, status, autor, data de publicação, patrocínio, fontes e notas de correção. Se qualquer um desses itens mudar entre a aprovação e a aplicação, o script recusa a entrada.',
+  '`lote-01.plano.json` está no formato `futuroagora/correcoes@3` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@3` do artigo em produção (codificação canônica com prefixo de tamanho), que cobre identidade, textos, SEO, tags, dados da capa (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), slug, categoria, status, autor, datas de publicação e de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção com seus metadados. Se qualquer item mudar entre a aprovação e a aplicação, o lote inteiro é recusado; um artigo só pode ficar de fora por exclusão explícita (`--excluir`), que exige novo dry-run.',
   '',
-  'Antes de gravar, o script faz um backup por artigo. A reversão é feita campo a campo: só desfaz o que continua igual ao que o plano gravou, preserva edições feitas depois no painel (textos, fontes, data de atualização) e registra na auditoria o que foi preservado.',
+  'Antes de gravar, o script exige as quatro tabelas e grava e relê um backup selado. Na reversão, um artigo editado depois no painel vai para revisão manual sem nenhuma alteração (texto, fontes e nota pública ficam); fontes citadas pelo texto restaurado ou acrescentadas pelo editor são mantidas; a data real da reversão é registrada. Procedimento completo em `docs/auditoria-seo/correcoes-operacao.md`.',
   '',
   'Gravar exige as tabelas `ArticleEditorialReview` e `ArticleCorrectionNote`, que **não existem em produção** e não foram criadas. Por isso, hoje, só o dry-run funciona contra produção.',
   '',
