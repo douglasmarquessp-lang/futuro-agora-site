@@ -1,0 +1,257 @@
+{
+ "formato": "futuroagora/correcoes@3",
+ "lote": "fase5-1-lote-03",
+ "entradas": [
+  {
+   "slug": "gta-6-data-lancamento-preco-tudo-que-se-sabe",
+   "hashAntes": "0de7b676a06b917afebea28f073e1679e94c53e2d7d5d81fc6b8e48e50799aa4",
+   "evidencias": "Data e plataformas: confirmadas (checagem da Fase 5, lote 03). | Preço em dólares: confirmado pela Reuters (24/06/2026). | Lançamento efetivo em 19/11/2026 e prêmio de jogo do ano: ver matéria gta-6-jogo-do-ano-the-game-awards-2026 e a lista oficial de vencedores (lote 07). | Retirados por falta de fonte: estimativa de preço em reais, projeção de 40 milhões de cópias, data provável do trailer 3, \"rumores\" de atualização do GTA Online, easter egg com ator, caixa física sem disco e a frase sobre a ausência de multiplayer. | Título sem \"Confirmada\" e sem superlativo; texto passado para o pretérito com nota de atualização.",
+   "fontes": [
+    "https://www.khaleejtimes.com/business/tech/gta-6-release-date-locked-take-two-ceo-shuts-down-delay-rumours",
+    "https://www.ibtimes.co.uk/gta-6-release-date-confirmed-no-delays-1798258",
+    "https://arynews.tv/take-two-prices-grand-theft-auto-vi-at-79-99"
+   ],
+   "nota": "Atualização: o texto foi revisado após o lançamento do jogo, em 19 de novembro de 2026. Retiramos estimativas e especulações sem fonte, como o preço em reais atribuído a varejistas, e incluímos links para as informações oficiais sobre data e preço.",
+   "alteracoes": {
+    "title": "GTA 6: data de lançamento, preço e edições do jogo da Rockstar",
+    "excerpt": "Grand Theft Auto VI foi lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S. A edição padrão custa US$ 79,99 nos EUA e a Ultimate, US$ 99,99. Veja o que foi confirmado pela Take-Two.",
+    "content": "<p><strong>Atualização:</strong> Grand Theft Auto VI foi lançado em 19 de novembro de 2026. Este texto, escrito antes da estreia, foi revisado para reunir as informações confirmadas sobre data, preço e plataformas.</p>\n<h2>Data e plataformas</h2>\n<p>A Take-Two Interactive, dona da Rockstar Games, reafirmou em maio de 2026 que o jogo sairia em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, descartando rumores de novo adiamento, segundo o <a href=\"https://www.khaleejtimes.com/business/tech/gta-6-release-date-locked-take-two-ceo-shuts-down-delay-rumours\" rel=\"noopener noreferrer\">Khaleej Times</a> e o <a href=\"https://www.ibtimes.co.uk/gta-6-release-date-confirmed-no-delays-1798258\" rel=\"noopener noreferrer\">IBTimes</a>. Não havia versão para PC anunciada na estreia; nos jogos anteriores da série, a versão para computadores chegou depois da de consoles.</p>\n<h2>Preço e edições</h2>\n<p>Em 24 de junho de 2026, a Take-Two definiu o preço da edição padrão em US$ 79,99 e o da Ultimate Edition em US$ 99,99 nos Estados Unidos, segundo reportagem da Reuters reproduzida pela <a href=\"https://arynews.tv/take-two-prices-grand-theft-auto-vi-at-79-99\" rel=\"noopener noreferrer\">ARY News</a>. O valor ficou acima dos US$ 69,99 cobrados pela maioria dos grandes lançamentos e reacendeu a discussão sobre o preço dos jogos.</p>\n<p>No Brasil, o preço é definido por cada loja e muda com o câmbio e as promoções. A versão anterior deste texto citava uma estimativa de varejistas sem fonte, que foi retirada; o valor vigente deve ser conferido diretamente na PlayStation Store e na Microsoft Store.</p>\n<h2>História e cenário</h2>\n<p>O jogo se passa no estado fictício de Leonida, inspirado na Flórida, com Vice City como principal cidade. Os protagonistas são Jason e Lucia, apresentados pela Rockstar nos trailers oficiais.</p>\n<h2>Cuidado com golpes</h2>\n<p>Ofertas de \"acesso antecipado\", chaves de ativação baratas e sorteios em redes sociais são golpes comuns em grandes lançamentos. A compra deve ser feita nas lojas oficiais dos consoles ou em varejistas conhecidos.</p>\n<h2>Depois do lançamento</h2>\n<p>Em dezembro de 2026, GTA 6 foi eleito o jogo do ano no The Game Awards. A cobertura está na matéria sobre a premiação, indicada abaixo.</p>",
+    "metaDescription": "GTA 6 saiu em 19/11/2026 para PS5 e Xbox Series X|S, por US$ 79,99 (padrão) e US$ 99,99 (Ultimate). Veja datas, preço, edições e plataformas.",
+    "seoTitle": "GTA 6: data de lançamento, preço e edições",
+    "tags": [
+     "GTA 6",
+     "Rockstar Games",
+     "Take-Two",
+     "PlayStation 5",
+     "Xbox Series"
+    ]
+   }
+  },
+  {
+   "slug": "nasa-missao-resgate-telescopio-swift-robo-link",
+   "hashAntes": "bd22c03246a5c19b96779b1a62ccce1da883955a43a8a9593f8b469b6f46193d",
+   "evidencias": "Horário corrigido: 4h36 EDT = 5h36 em Brasília (Space.com). | Desfecho incluído: cancelamento em 19/08/2026 e reentrada em 25/09/2026 (Space.com, Scientific American, AP). | Retirados por falta de fonte: reforço do Hubble \"já em 2028\", custo futuro \"de poucos milhões\", plano de nave maior \"no próximo ano\" e detalhes técnicos não conferidos (massa, envergadura, 16 propulsores). | Imagens do corpo retiradas da proposta até a conferência dos termos de cada uma.",
+   "fontes": [
+    "https://science.nasa.gov/mission/swift/swift-boost-mission/timeline/",
+    "https://www.space.com/space-exploration/launches-spacecraft/nasa-successfully-launches-rescue-mission-to-save-swift-space-telescope-from-burning-up-in-earths-atmosphere",
+    "https://www.space.com/space-exploration/missions/private-mission-to-save-nasas-swift-space-telescope-fails",
+    "https://www.scientificamerican.com/article/nasa-calls-off-rescue-mission-for-its-falling-swift-space-telescope/",
+    "https://abcnews.com/Technology/wireStory/private-spacecraft-falls-back-earth-after-failing-rescue-136750847"
+   ],
+   "nota": "Correção e atualização: o horário do lançamento foi corrigido para 5h36 (horário de Brasília). O texto também passou a informar que a tentativa de captura do Swift foi cancelada em 19 de agosto de 2026 e que a espaçonave LINK reentrou na atmosfera em 25 de setembro.",
+   "alteracoes": {
+    "title": "Missão privada para salvar o telescópio Swift, da NASA, termina sem captura",
+    "excerpt": "A espaçonave LINK, da Katalyst, foi lançada em 3 de julho de 2026 no último voo do foguete Pegasus para elevar a órbita do telescópio Swift. Em agosto, a NASA cancelou a captura por falha no controle de atitude.",
+    "content": "<p><strong>Atualização:</strong> em 19 de agosto de 2026, a NASA e a Katalyst desistiram da captura do telescópio Swift depois de uma falha no controle de atitude da espaçonave LINK. A LINK reentrou na atmosfera em 25 de setembro de 2026. O relato do lançamento, abaixo, foi mantido e corrigido.</p>\n<h2>O telescópio</h2>\n<p>O Observatório Neil Gehrels Swift foi lançado em 2004 para observar explosões de raios gama e outros eventos rápidos do universo. O satélite não tem propulsão própria, e o aumento da atividade solar acelerou a perda de altitude. Para reduzir o arrasto, a NASA suspendeu as observações científicas no início de 2026.</p>\n<h2>O lançamento</h2>\n<p>A NASA contratou a Katalyst Space Technologies por cerca de US$ 30 milhões para tentar elevar a órbita do Swift. A espaçonave LINK foi lançada em 3 de julho de 2026, às 4h36 no horário de Nova York (5h36 em Brasília), por um foguete Pegasus XL, da Northrop Grumman, solto de um avião em pleno voo. Foi o último voo do Pegasus, segundo a <a href=\"https://science.nasa.gov/mission/swift/swift-boost-mission/timeline/\" rel=\"noopener noreferrer\">linha do tempo da missão na NASA</a> e o <a href=\"https://www.space.com/space-exploration/launches-spacecraft/nasa-successfully-launches-rescue-mission-to-save-swift-space-telescope-from-burning-up-in-earths-atmosphere\" rel=\"noopener noreferrer\">Space.com</a>.</p>\n<p>O plano era aproximar a LINK do Swift, prender o telescópio com braços robóticos e usar motores iônicos para elevá-lo a uma órbita mais segura. Seria a primeira captura, por uma empresa privada, de um satélite do governo americano que não foi projetado para receber manutenção em órbita.</p>\n<h2>O que deu errado</h2>\n<p>Depois do lançamento, a LINK apresentou problemas no controle de atitude, o sistema que orienta a nave. Em 19 de agosto, a NASA e a Katalyst anunciaram o cancelamento da tentativa de captura, segundo o <a href=\"https://www.space.com/space-exploration/missions/private-mission-to-save-nasas-swift-space-telescope-fails\" rel=\"noopener noreferrer\">Space.com</a> e a <a href=\"https://www.scientificamerican.com/article/nasa-calls-off-rescue-mission-for-its-falling-swift-space-telescope/\" rel=\"noopener noreferrer\">Scientific American</a>. A LINK reentrou na atmosfera em 25 de setembro, de acordo com a <a href=\"https://abcnews.com/Technology/wireStory/private-spacecraft-falls-back-earth-after-failing-rescue-136750847\" rel=\"noopener noreferrer\">Associated Press, via ABC News</a>.</p>\n<h2>Por que importa</h2>\n<p>A tentativa testou, com prazo curto, um modelo em que empresas privadas fazem serviços em satélites já em órbita. O resultado mostra que a tecnologia ainda tem riscos e que a perda de altitude de satélites antigos continua sendo um problema sem solução simples.</p>",
+    "metaDescription": "A LINK, da Katalyst, foi lançada em 3/07/2026 para salvar o telescópio Swift. A captura foi cancelada em 19/08 e a nave reentrou na atmosfera em 25/09.",
+    "seoTitle": "Resgate do telescópio Swift: lançamento, falha e o que aconteceu",
+    "tags": [
+     "NASA",
+     "telescópio Swift",
+     "Katalyst",
+     "Pegasus",
+     "exploração espacial"
+    ]
+   }
+  },
+  {
+   "slug": "fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz",
+   "hashAntes": "e47bc8c9b5880e948f73c69ed85c3be5e799afbf53913dcf7474c9dc820a48cb",
+   "evidencias": "Artigo, autores e natureza do experimento confirmados (Paderborn, arXiv, ScienceAlert). | Título e abertura deixam claro que se trata de análogo óptico (checagem da Fase 5). | Removida a referência à \"Katalyst\", que pertence à matéria do telescópio Swift. | Removidos \"nesta semana\" e a atribuição de liderança a uma pessoa, não confirmada. | DOI do artigo na Nature não foi localizado nesta revisão; o link aponta para o registro institucional e o preprint.",
+   "fontes": [
+    "https://www.nature.com/articles/248030a0",
+    "https://ris.uni-paderborn.de/record/66414",
+    "https://arxiv.org/abs/2607.01118",
+    "https://www.sciencealert.com/physicists-simulated-a-black-hole-in-a-lab-then-it-started-to-evaporate"
+   ],
+   "nota": "Correção: o título e o texto foram ajustados para deixar claro que o experimento usa um análogo óptico em fibra, e não um buraco negro real. Também retiramos uma menção a uma empresa sem relação com o estudo e incluímos links para o artigo científico.",
+   "alteracoes": {
+    "title": "Experimento com luz em fibra óptica mede o \"recuo\" previsto na radiação Hawking",
+    "excerpt": "Físicos publicaram na Nature a observação do efeito de retroação (backreaction) da radiação Hawking estimulada em um análogo óptico: pulsos de laser em fibra que imitam um horizonte de eventos. Não houve buraco negro real.",
+    "content": "<p>Em 1974, Stephen Hawking propôs que buracos negros não são completamente negros: efeitos quânticos perto do horizonte de eventos fariam com que emitissem uma radiação térmica, hoje chamada de radiação Hawking. O trabalho saiu na <a href=\"https://www.nature.com/articles/248030a0\" rel=\"noopener noreferrer\">Nature</a> com o título \"Black hole explosions?\".</p>\n<p>Observar essa radiação em um buraco negro real está fora do alcance dos instrumentos atuais, porque o sinal seria muito fraco. Por isso, físicos usam análogos de laboratório: sistemas que reproduzem a matemática de um horizonte de eventos sem gravidade extrema.</p>\n<h2>O experimento</h2>\n<p>O estudo \"Backreaction of stimulated Hawking radiation in an optical analogue\", publicado na Nature em 2026 por Procopio Peña, Aguero-Santacruz, Bermudez e Leonhardt, usa pulsos de laser em uma fibra óptica. Um pulso altera as propriedades da fibra e cria, para a luz que o acompanha, o equivalente a um horizonte. O registro do artigo está no <a href=\"https://ris.uni-paderborn.de/record/66414\" rel=\"noopener noreferrer\">repositório da Universidade de Paderborn</a>, e o texto completo pode ser lido no <a href=\"https://arxiv.org/abs/2607.01118\" rel=\"noopener noreferrer\">arXiv</a>.</p>\n<h2>O que foi medido</h2>\n<p>Experimentos anteriores já haviam produzido radiação Hawking estimulada nesse tipo de sistema. A novidade é a medição da retroação (backreaction): a mudança que a emissão provoca no próprio pulso que cria o horizonte. Em termos simples, é o \"recuo\" de quem emite, como um patinador que empurra outro e também se desloca.</p>\n<p>Segundo os autores, os dados indicam que o processo ocorre de forma direta, e não por uma sequência de etapas intermediárias, o que simplifica os modelos teóricos. Uma explicação acessível está no <a href=\"https://www.sciencealert.com/physicists-simulated-a-black-hole-in-a-lab-then-it-started-to-evaporate\" rel=\"noopener noreferrer\">ScienceAlert</a>.</p>\n<h2>Limites</h2>\n<p>O experimento não cria um buraco negro e não observa um buraco negro real. Ele testa a física do horizonte em um sistema óptico. Se o mesmo comportamento vale para buracos negros astrofísicos é uma hipótese a ser examinada, e outros análogos, com ondas sonoras ou condensados atômicos, podem ajudar a confirmar se o resultado é geral.</p>",
+    "metaDescription": "Estudo na Nature mede, em fibra óptica, a retroação da radiação Hawking estimulada. Entenda o experimento e por que ele não cria um buraco negro.",
+    "seoTitle": "Análogo óptico mede o \"recuo\" da radiação Hawking",
+    "tags": [
+     "radiação Hawking",
+     "buracos negros",
+     "física",
+     "óptica",
+     "Nature"
+    ]
+   }
+  },
+  {
+   "slug": "brasil-polo-mundial-data-centers-ia-investimentos-energia",
+   "hashAntes": "2918481ec156aa8b5520fd2a1ad50ba820f71ad2e7f716d7796977b71a39047b",
+   "evidencias": "Projeto do Pecém, valor, cliente e acordo de energia confirmados (Reuters, Forbes Brasil, DCD). | Retirados por falta de fonte: 12ª posição em ranking, US$ 33 bi até 2030, US$ 3 tri (Moody's), 20 mil empregos, obra iniciada em janeiro, projetos RT-One (Maringá/Uberlândia) e Ascenty (US$ 1 bi, SPO05), dados da Microsoft (R$ 14,7 bi, data halls, ConectAI) e declarações atribuídas ao ministro da Fazenda sobre o Redata. | Título sem \"Polo Mundial\" e \"Que Poucos Comentam\". | Imagens do corpo com crédito \"Unsplash / CC0\" retiradas (licença Unsplash não é CC0).",
+   "fontes": [
+    "https://finance.yahoo.com/news/patria-backed-omnia-joins-9-001053754.html",
+    "https://forbes.com.br/forbes-money/2026/05/omnia-e-casa-dos-ventos-assinam-acordo-de-energia-de-us-2-bi-para-data-center-do-tiktok/",
+    "https://www.datacenterdynamics.com/br/not%C3%ADcias/omnia-compra-a-parte-da-casa-dos-ventos-no-data-center-do-tiktok-no-cear%C3%A1/"
+   ],
+   "nota": "Correção: retiramos rankings, projeções de investimento e números de empregos que não tinham fonte, mantivemos as informações confirmadas sobre o projeto do Pecém, com links, e corrigimos créditos de imagens que indicavam licença CC0 para fotos do Unsplash.",
+   "alteracoes": {
+    "title": "Data centers de IA no Brasil: o projeto do Pecém, a energia e as dúvidas",
+    "excerpt": "O complexo de data centers planejado no Pecém, no Ceará, com o TikTok como cliente, é o maior projeto do tipo anunciado no país. Veja o que está confirmado, por que o Brasil atrai esses investimentos e quais são as dúvidas sobre energia e água.",
+    "content": "<p>Modelos de inteligência artificial dependem de grandes centros de processamento de dados, que consomem muita energia. O Brasil passou a disputar esses investimentos, e o caso mais visível é um projeto no Complexo do Pecém, no Ceará.</p>\n<h2>O projeto do Pecém</h2>\n<p>A Omnia, plataforma ligada à gestora Patria, desenvolve no Pecém um complexo de data centers estimado em cerca de R$ 50 bilhões, com o TikTok, da ByteDance, como cliente, segundo a <a href=\"https://finance.yahoo.com/news/patria-backed-omnia-joins-9-001053754.html\" rel=\"noopener noreferrer\">Reuters, via Yahoo Finance</a>. Em maio de 2026, a Omnia e a Casa dos Ventos assinaram um acordo de fornecimento de energia de US$ 2 bilhões para o projeto, de acordo com a <a href=\"https://forbes.com.br/forbes-money/2026/05/omnia-e-casa-dos-ventos-assinam-acordo-de-energia-de-us-2-bi-para-data-center-do-tiktok/\" rel=\"noopener noreferrer\">Forbes Brasil</a>. A Omnia também comprou a participação da Casa dos Ventos no empreendimento, informou a <a href=\"https://www.datacenterdynamics.com/br/not%C3%ADcias/omnia-compra-a-parte-da-casa-dos-ventos-no-data-center-do-tiktok-no-cear%C3%A1/\" rel=\"noopener noreferrer\">DCD</a>.</p>\n<h2>Por que o Brasil</h2>\n<p>Empresas do setor costumam citar a matriz elétrica com grande participação de fontes renováveis, a disponibilidade de terrenos, o tamanho do mercado consumidor e a conexão por cabos submarinos, especialmente no Nordeste. Esses fatores ajudam a explicar o interesse, mas não garantem que os projetos anunciados sejam concluídos no prazo.</p>\n<h2>As dúvidas</h2>\n<p>Data centers funcionam o tempo todo e, dependendo do sistema de resfriamento, também consomem água. Especialistas em energia defendem que a expansão venha acompanhada de investimento em geração e transmissão, para não pressionar a rede em períodos de seca ou de menor produção solar e eólica. A carga tributária sobre equipamentos importados é outro ponto em debate no setor.</p>\n<h2>O que observar</h2>\n<p>A versão anterior deste texto trazia rankings e projeções de investimento sem indicar a fonte, e por isso eles foram retirados. Para acompanhar o tema, vale observar o andamento das obras, os contratos de energia firmados e as regras de incentivo ao setor discutidas pelo governo federal.</p>",
+    "metaDescription": "O projeto de data center no Pecém (CE), com o TikTok como cliente, simboliza a corrida por infraestrutura de IA no Brasil. Veja fatos, fontes e riscos.",
+    "seoTitle": "Data centers de IA no Brasil: Pecém, energia e dúvidas",
+    "tags": [
+     "data centers",
+     "inteligência artificial",
+     "Ceará",
+     "energia renovável",
+     "infraestrutura"
+    ]
+   }
+  },
+  {
+   "slug": "onu-dialogo-global-governanca-ia-genebra-brasil",
+   "hashAntes": "8c79c1f127b9576b0f2ad5c261dad4fe4fd3011434480aa1a7a4bc2a8501c691",
+   "evidencias": "Datas (6 e 7/07/2026), local (Palexpo) e 163 delegações confirmados pela UIT. | Fala de Doreen Bogdan-Martin sobre 2,2 bilhões sem internet confirmada pela UIT. | Retirados por falta de fonte conferida: falas de Maria Ressa e Yoshua Bengio, composição do painel (40 especialistas de 37 países), fala de Annalena Baerbock, fala de Khaled El-Enany e participantes brasileiros nomeados. | Título sem a promessa de protagonismo brasileiro.",
+   "fontes": [
+    "https://www.itu.int/en/mediacentre/Pages/PR-2026-07-06-Global-Dialogue.aspx",
+    "https://indico.un.org/event/1023375/overview",
+    "https://www.un.org/global-dialogue-ai-governance/en/faq"
+   ],
+   "nota": "Correção: incluímos as datas, o local e o número de países do encontro, com links para a UIT e a ONU. Retiramos falas e nomes de participantes, inclusive brasileiros, que não puderam ser confirmados em fonte oficial, e ajustamos o título.",
+   "alteracoes": {
+    "title": "ONU realiza em Genebra o primeiro Diálogo Global sobre Governança da IA",
+    "excerpt": "A primeira edição do Diálogo Global sobre Governança da Inteligência Artificial reuniu delegações de 163 países em Genebra, em 6 e 7 de julho de 2026. Veja o que é o fórum, o que ele pode e não pode fazer e o que foi apresentado.",
+    "content": "<p>A primeira edição do Diálogo Global sobre Governança da Inteligência Artificial ocorreu em 6 e 7 de julho de 2026, no Palexpo, em Genebra, com delegações de 163 países, segundo a <a href=\"https://www.itu.int/en/mediacentre/Pages/PR-2026-07-06-Global-Dialogue.aspx\" rel=\"noopener noreferrer\">União Internacional de Telecomunicações (UIT)</a>. A programação está na <a href=\"https://indico.un.org/event/1023375/overview\" rel=\"noopener noreferrer\">página oficial do evento</a>.</p>\n<h2>O que é o Diálogo Global</h2>\n<p>O fórum foi criado pela Assembleia Geral da ONU para que todos os Estados-membros discutam, com igualdade de participação, como governar a inteligência artificial. As <a href=\"https://www.un.org/global-dialogue-ai-governance/en/faq\" rel=\"noopener noreferrer\">perguntas frequentes da ONU</a> explicam o mandato. Na mesma estrutura, um Painel Científico Internacional Independente sobre IA tem a função de oferecer avaliações técnicas aos governos; em Genebra, o painel apresentou um relatório preliminar.</p>\n<h2>O que foi discutido</h2>\n<p>Os temas incluíram segurança e riscos dos sistemas de IA, desinformação, acesso desigual à tecnologia e diversidade cultural e linguística. A secretária-geral da UIT, Doreen Bogdan-Martin, lembrou que cerca de 2,2 bilhões de pessoas ainda não usam a internet, o que mostra que, para boa parte do mundo, o debate sobre IA ainda esbarra na conectividade básica.</p>\n<h2>O que o fórum pode fazer</h2>\n<p>O Diálogo Global não aprova leis nem tratados vinculantes. É um espaço de negociação e de construção de consensos. Seu peso depende de os governos levarem as conclusões para suas legislações e para acordos futuros.</p>\n<h2>E o Brasil</h2>\n<p>O Brasil participa do processo como Estado-membro da ONU. A versão anterior deste texto citava nomes de representantes brasileiros e atividades específicas que não puderam ser confirmados em fonte oficial; essas menções foram retiradas até a confirmação.</p>",
+    "metaDescription": "Em 6 e 7 de julho de 2026, a ONU reuniu 163 países em Genebra no 1º Diálogo Global sobre Governança da IA. Entenda o fórum e seus limites.",
+    "seoTitle": "ONU realiza em Genebra o 1º Diálogo Global sobre Governança da IA",
+    "tags": [
+     "ONU",
+     "governança da IA",
+     "Genebra",
+     "UIT",
+     "regulação"
+    ]
+   }
+  },
+  {
+   "slug": "gpt-5-6-lancamento-publico-aprovacao-governo-eua-chatgpt-work",
+   "hashAntes": "e441d1f34afa76d109621a8f3a1dd6ee814b5e36e232079cd1a57ee2d0649fe8",
+   "evidencias": "Restrição, aprovação e lançamento datados e confirmados (TechCrunch, Axios, Engadget; checagem da Fase 5). | Título sem \"Finalmente\". | Preços remetidos à matéria sol-terra-luna (lote 02), já revisada com fontes. | Imagens do corpo com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
+    "https://axios.com/2026/07/08/openai-gpt-trump-ban-lifted",
+    "https://axios.com/2026/07/09/ai-openai-gpt-release",
+    "https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9"
+   ],
+   "nota": "Atualização: incluímos as datas da restrição (26 de junho), da aprovação (8 de julho) e do lançamento público do GPT-5.6 (9 de julho de 2026), com links para as fontes, e ajustamos o título.",
+   "alteracoes": {
+    "title": "OpenAI libera o GPT-5.6 ao público após aprovação do governo dos EUA e lança o ChatGPT Work",
+    "excerpt": "Depois de cerca de duas semanas com acesso restrito a parceiros, a OpenAI liberou o GPT-5.6 ao público em 9 de julho de 2026, com aval do Departamento de Comércio dos EUA, e lançou o ChatGPT Work, um agente para tarefas de trabalho.",
+    "content": "<p>A OpenAI liberou o GPT-5.6 ao público em 9 de julho de 2026, depois de um período de acesso restrito pedido pelo governo dos Estados Unidos. No mesmo dia, lançou o ChatGPT Work, um agente que executa tarefas de trabalho a partir de arquivos e ferramentas do usuário.</p>\n<h2>A restrição</h2>\n<p>Em 26 de junho, a OpenAI limitou o acesso ao GPT-5.6 a cerca de 20 parceiros, atendendo a um pedido do governo americano, e afirmou que esse tipo de restrição não deveria virar regra, segundo o <a href=\"https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/\" rel=\"noopener noreferrer\">TechCrunch</a>. Durante o período, o Centro para Padrões e Inovação em IA (CAISI), do Departamento de Comércio, avaliou o modelo.</p>\n<h2>A liberação</h2>\n<p>Em 8 de julho, o <a href=\"https://axios.com/2026/07/08/openai-gpt-trump-ban-lifted\" rel=\"noopener noreferrer\">Axios</a> informou que o governo havia aprovado a liberação ampla. O lançamento público ocorreu no dia seguinte, de acordo com o <a href=\"https://axios.com/2026/07/09/ai-openai-gpt-release\" rel=\"noopener noreferrer\">Axios</a> e o <a href=\"https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9\" rel=\"noopener noreferrer\">Engadget</a>.</p>\n<p>O GPT-5.6 é oferecido em três versões, Sol, Terra e Luna, com capacidades e preços diferentes. Os detalhes de cada uma e a redução de preços feita depois estão na matéria específica sobre os modelos, indicada abaixo.</p>\n<h2>O ChatGPT Work</h2>\n<p>O ChatGPT Work é um agente: recebe um objetivo, como montar uma apresentação ou organizar uma planilha, e executa várias etapas usando os arquivos e aplicativos aos quais o usuário dá acesso. Como em outros agentes, a OpenAI recomenda revisar o resultado antes de usá-lo em decisões importantes.</p>\n<h2>Por que importa</h2>\n<p>O episódio mostrou um novo tipo de controle sobre modelos de IA de ponta nos Estados Unidos: a avaliação governamental antes da liberação ampla. A Anthropic passou por situação semelhante no mesmo período com os modelos Fable 5 e Mythos 5.</p>",
+    "metaDescription": "A OpenAI liberou o GPT-5.6 em 9/07/2026, após restrição desde 26/06 e aval do Departamento de Comércio dos EUA, e lançou o agente ChatGPT Work.",
+    "seoTitle": "GPT-5.6 é liberado ao público após aprovação do governo dos EUA",
+    "tags": [
+     "OpenAI",
+     "GPT-5.6",
+     "ChatGPT",
+     "regulação de IA",
+     "Estados Unidos"
+    ]
+   }
+  },
+  {
+   "slug": "instagram-suspende-recurso-ia-rosto-usuarios",
+   "hashAntes": "f72cfce03d81710160fedf38bebd34b16fbe66f9a30413315498680ad62dfa17",
+   "evidencias": "Data da retirada e manutenção em outros apps confirmadas (TechCrunch, Android Central). | Retiradas por falta de fonte: exclusão de contas privadas e de menores, reação de Hollywood e citações de veículos sem link. | \"Deepfakes\" retirado da meta description; o texto descreve o risco sem rotular. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://techcrunch.com/2026/07/10/meta-removes-controversial-ai-feature-on-instagram-after-backlash/",
+    "https://www.androidcentral.com/apps-software/meta/meta-removes-muse-image-ai-from-instagram-after-users-voiced-major-concerns"
+   ],
+   "nota": "Correção: incluímos a data em que o recurso foi retirado do Instagram (10 de julho de 2026) e a informação de que ele continua no WhatsApp e no Meta AI. Retiramos afirmações sem fonte e corrigimos créditos de imagens.",
+   "alteracoes": {
+    "title": "Instagram retira recurso de IA que criava imagens com o rosto de usuários",
+    "excerpt": "Cerca de três dias após o lançamento, a Meta retirou do Instagram, em 10 de julho de 2026, o Muse Image, que gerava imagens com o rosto de usuários de contas públicas incluídas por padrão. O recurso continua no WhatsApp e no app Meta AI.",
+    "content": "<p>A Meta retirou do Instagram, em 10 de julho de 2026, o Muse Image, recurso de inteligência artificial que criava imagens a partir do rosto de usuários. A decisão veio cerca de três dias após o lançamento, depois de críticas sobre privacidade, segundo o <a href=\"https://techcrunch.com/2026/07/10/meta-removes-controversial-ai-feature-on-instagram-after-backlash/\" rel=\"noopener noreferrer\">TechCrunch</a>.</p>\n<h2>Como funcionava</h2>\n<p>O Muse Image permitia gerar imagens realistas usando fotos de perfis. Contas públicas estavam incluídas por padrão, o que significava que outras pessoas podiam criar imagens com o rosto de um usuário sem que ele tivesse ativado a função.</p>\n<h2>A reação</h2>\n<p>Usuários e especialistas em privacidade criticaram o uso de rostos sem consentimento prévio e o risco de imagens falsas envolvendo pessoas reais. A Meta respondeu retirando o recurso do Instagram, mas o manteve no WhatsApp e no aplicativo Meta AI, de acordo com o <a href=\"https://www.androidcentral.com/apps-software/meta/meta-removes-muse-image-ai-from-instagram-after-users-voiced-major-concerns\" rel=\"noopener noreferrer\">Android Central</a>.</p>\n<h2>O que fazer</h2>\n<p>Quem quer reduzir a exposição pode revisar as configurações de privacidade do perfil, avaliar se a conta precisa ser pública e acompanhar, nos aplicativos da Meta, as opções relacionadas à IA. No Brasil, o uso de dados pessoais, inclusive imagens, está sujeito à Lei Geral de Proteção de Dados.</p>\n<h2>Por que importa</h2>\n<p>O caso repete um padrão do setor: recursos de IA lançados com participação automática dos usuários e ajustados depois da reação pública. A discussão sobre consentimento para o uso de imagem em sistemas de IA tende a continuar nos órgãos reguladores.</p>",
+    "metaDescription": "A Meta retirou do Instagram em 10/07/2026 o Muse Image, que usava rostos de contas públicas incluídas por padrão. O recurso segue no WhatsApp e no Meta AI.",
+    "seoTitle": "Instagram retira o Muse Image, recurso de IA com rostos de usuários",
+    "tags": [
+     "Meta",
+     "Instagram",
+     "privacidade",
+     "inteligência artificial",
+     "imagem"
+    ]
+   }
+  },
+  {
+   "slug": "cientistas-criam-material-muda-cor-toque-tato-robos",
+   "hashAntes": "bd4a495668a6cc59285c2fde906a25a286f9d0daad15b381128df6c1ad8eaf9a",
+   "evidencias": "Instituições, revista e funcionamento confirmados (QMUL, EurekAlert!). | Retirados por falta de confirmação: resolução de cerca de 100 micrômetros e leitura de impressão digital. | Linguagem de \"revolução\" retirada. | Imagens com crédito \"Unsplash / CC0\" retiradas. | DOI do artigo na Science Advances não localizado nesta revisão.",
+   "fontes": [
+    "https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/robots-can-now-see-touch-thanks-to-a-new-colour-changing-tactile-sensor.html",
+    "https://www.eurekalert.org/news-releases/1134405"
+   ],
+   "nota": "Correção: retiramos números de resolução que não puderam ser confirmados, incluímos links para o comunicado da universidade e corrigimos créditos de imagens que indicavam licença CC0 para fotos do Unsplash.",
+   "alteracoes": {
+    "title": "Sensor que muda de cor ao ser tocado pode dar sensibilidade tátil a robôs",
+    "excerpt": "Pesquisadores da Queen Mary University of London e da Universidade de Florença criaram um sensor tátil que muda de cor com a pressão e pode ser lido por uma câmera comum. O estudo saiu na Science Advances.",
+    "content": "<p>Robôs conseguem enxergar com precisão, mas ainda têm dificuldade para sentir o toque. Pesquisadores da Queen Mary University of London, em parceria com a Universidade de Florença, apresentaram um sensor tátil que muda de cor quando pressionado. O trabalho foi publicado na Science Advances e divulgado pela <a href=\"https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/robots-can-now-see-touch-thanks-to-a-new-colour-changing-tactile-sensor.html\" rel=\"noopener noreferrer\">universidade</a> em julho de 2026.</p>\n<h2>Como funciona</h2>\n<p>O material é mecanocrômico: sua cor muda conforme a força aplicada. Uma câmera USB comum filma a superfície, e o padrão de cores indica onde e com que intensidade houve contato. Como a informação de pressão aparece diretamente na imagem, o sistema dispensa redes complexas de sensores elétricos, segundo o resumo da pesquisa publicado no <a href=\"https://www.eurekalert.org/news-releases/1134405\" rel=\"noopener noreferrer\">EurekAlert!</a>.</p>\n<h2>Possíveis usos</h2>\n<p>Os pesquisadores apontam aplicações em garras robóticas que manipulam objetos frágeis, em robôs que trabalham perto de pessoas e, no futuro, em próteses. Um tato mais preciso permite ajustar a força ao segurar algo e detectar escorregamentos.</p>\n<h2>Limites</h2>\n<p>O sensor ainda é um protótipo de laboratório. Durabilidade, custo de produção em escala e desempenho fora do laboratório precisam ser avaliados. Números de resolução citados em outras reportagens não foram confirmados nesta revisão e, por isso, não constam deste texto.</p>",
+    "metaDescription": "Equipe da Queen Mary University of London criou sensor tátil que muda de cor com a pressão e é lido por câmera comum. Veja como funciona e os limites.",
+    "seoTitle": "Sensor que muda de cor ao toque pode dar tato a robôs",
+    "tags": [
+     "robótica",
+     "sensores",
+     "materiais",
+     "ciência",
+     "próteses"
+    ]
+   }
+  },
+  {
+   "slug": "intel-investimento-irlanda-baratear-ia",
+   "hashAntes": "ae25cb5406dbfd7bc329ae2c8ae9b4ccba1b6ff4e1a7d73728fee3c28ad3d439",
+   "evidencias": "Investimento, local, processo e data confirmados no comunicado da Intel (13/07/2026). | Lip-Bu Tan CEO desde março de 2025 (comunicado). | Retirados: apelido \"Xeon IA\" sem fonte, comparações de desempenho e o \"exemplo prático\" sem fonte, além da seção opinativa sobre a Nvidia. | Título deixa de atribuir à Intel a intenção de \"baratear a IA\". | Imagens com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://newsroom.intel.com/intel-foundry/intel-invests-5-billion-euro-to-expand-manufacturing-in-europe",
+    "https://newsroom.intel.com/pt/intel-foundry/intel-investe-5-bilhoes-euros-para-expandir-producao-na-europa"
+   ],
+   "nota": "Correção: o título e o texto foram ajustados ao comunicado oficial da Intel, de 13 de julho de 2026. Retiramos um apelido de produto sem fonte e comparações não comprovadas e corrigimos créditos de imagens.",
+   "alteracoes": {
+    "title": "Intel investe € 5 bilhões para ampliar fábrica na Irlanda e produzir chips Intel 3",
+    "excerpt": "A Intel anunciou em 13 de julho de 2026 um investimento de € 5 bilhões para ampliar a produção no processo Intel 3 em Leixlip, na Irlanda, base dos processadores Xeon 6. Veja o que foi anunciado e o que ainda é projeção.",
+    "content": "<p>A Intel anunciou em 13 de julho de 2026 um investimento de € 5 bilhões para ampliar sua capacidade de fabricação em Leixlip, na Irlanda. Segundo o <a href=\"https://newsroom.intel.com/intel-foundry/intel-invests-5-billion-euro-to-expand-manufacturing-in-europe\" rel=\"noopener noreferrer\">comunicado da empresa</a>, que tem <a href=\"https://newsroom.intel.com/pt/intel-foundry/intel-investe-5-bilhoes-euros-para-expandir-producao-na-europa\" rel=\"noopener noreferrer\">versão em português</a>, o dinheiro amplia a produção no processo Intel 3, usado nos processadores Xeon 6 e na geração seguinte.</p>\n<h2>O que foi anunciado</h2>\n<p>Leixlip é o principal polo de fabricação da Intel na Europa. A expansão do Intel 3 atende à demanda por processadores para servidores, inclusive cargas de inteligência artificial e computação de alto desempenho, de acordo com a empresa. O anúncio é feito sob o comando de Lip-Bu Tan, CEO da Intel desde março de 2025.</p>\n<h2>O papel dos processadores em IA</h2>\n<p>O treinamento dos maiores modelos de IA é feito principalmente em aceleradores gráficos (GPUs), mercado liderado pela Nvidia. Processadores de servidor como o Xeon, porém, também executam tarefas de IA, especialmente inferência de modelos menores e trabalhos que combinam IA com outras aplicações. É nesse espaço que a Intel busca competir, ao lado da AMD e de chips próprios das grandes empresas de nuvem.</p>\n<h2>O que ainda é projeção</h2>\n<p>O comunicado não informa quanto o investimento reduzirá o custo de IA para as empresas. Esse efeito depende de preço, desempenho e adoção dos chips, que só poderão ser avaliados depois que a nova capacidade entrar em operação.</p>",
+    "metaDescription": "A Intel anunciou em 13/07/2026 € 5 bilhões para ampliar a produção Intel 3 em Leixlip, na Irlanda, base dos Xeon 6. Veja o que foi confirmado.",
+    "seoTitle": "Intel investe € 5 bilhões na fábrica de Leixlip, na Irlanda",
+    "tags": [
+     "Intel",
+     "semicondutores",
+     "Irlanda",
+     "Xeon",
+     "data centers"
+    ]
+   }
+  },
+  {
+   "slug": "assassins-creed-black-flag-remake",
+   "hashAntes": "7ede9f92353eaa3fde4f080155678d95a30a0d7caf7be44639fdfa3a303a06b5",
+   "evidencias": "Vendas e datas confirmadas no comunicado da Ubisoft (10/07/2026). | Notas da crítica confirmadas (PC Gamer). | Valor das microtransações atribuído à fonte e marcado como não oficial. | Nome oficial \"Resynced\" no título. | Imagens com crédito \"Unsplash / CC0\" e capa do Postimages retiradas da proposta.",
+   "fontes": [
+    "https://news.ubisoft.com/en-us/article/49sRbVwK5ZaLki1KgqwBiG/assassins-creed-black-flag-resynced-launches-with-2-million-copies-sold",
+    "https://www.pcgamer.com/games/assassins-creed/assassins-creed-black-flag-resynced-sells-2-million-copies-in-1-day-and-achieves-the-highest-concurrent-player-count-ever-recorded-for-an-assassins-creed-title-on-steam/",
+    "https://tech4gamers.com/ac-black-flag-resynced-microtransactions-2/"
+   ],
+   "nota": "Correção: incluímos o nome oficial do jogo, as datas de lançamento e do anúncio de vendas e o link para o comunicado da Ubisoft. O valor dos itens pagos passou a ser atribuído à reportagem que o calculou, porque não há número oficial.",
+   "alteracoes": {
+    "title": "Assassin's Creed Black Flag Resynced vende 2 milhões de cópias no primeiro dia",
+    "excerpt": "A nova versão de Assassin's Creed IV: Black Flag, lançada em 9 de julho de 2026, vendeu 2 milhões de cópias no primeiro dia, segundo a Ubisoft. A crítica aprovou o jogo, mas a loja de itens pagos recebeu reclamações de jogadores.",
+    "content": "<p>Assassin's Creed Black Flag Resynced, nova versão do jogo de 2013 sobre piratas no Caribe, foi lançado em 9 de julho de 2026. No dia seguinte, a Ubisoft informou que o jogo havia vendido 2 milhões de cópias nas primeiras 24 horas, em <a href=\"https://news.ubisoft.com/en-us/article/49sRbVwK5ZaLki1KgqwBiG/assassins-creed-black-flag-resynced-launches-with-2-million-copies-sold\" rel=\"noopener noreferrer\">comunicado oficial</a>. O desenvolvimento ficou a cargo da Vantage Studios, subsidiária da Ubisoft.</p>\n<h2>Recepção</h2>\n<p>A crítica avaliou bem o lançamento: o jogo registrou 85% no OpenCritic e notas entre 84 e 86 no Metacritic, conforme a plataforma, segundo a <a href=\"https://www.pcgamer.com/games/assassins-creed/assassins-creed-black-flag-resynced-sells-2-million-copies-in-1-day-and-achieves-the-highest-concurrent-player-count-ever-recorded-for-an-assassins-creed-title-on-steam/\" rel=\"noopener noreferrer\">PC Gamer</a>, que também relatou o maior número de jogadores simultâneos já registrado por um Assassin's Creed na Steam.</p>\n<h2>As queixas sobre itens pagos</h2>\n<p>Parte dos jogadores criticou a quantidade de itens cosméticos vendidos à parte já no lançamento. O valor total desses pacotes varia entre as reportagens; o <a href=\"https://tech4gamers.com/ac-black-flag-resynced-microtransactions-2/\" rel=\"noopener noreferrer\">Tech4Gamers</a> listou oito pacotes de cerca de US$ 10 cada. A Ubisoft não divulgou um total oficial, e o valor não foi confirmado em fonte primária.</p>\n<h2>Por que importa</h2>\n<p>O caso mostra a força comercial das novas versões de jogos clássicos e, ao mesmo tempo, a resistência do público à venda de itens extras em jogos de preço cheio.</p>",
+    "metaDescription": "Lançado em 9/07/2026, AC Black Flag Resynced vendeu 2 milhões de cópias no 1º dia, segundo a Ubisoft. Veja notas da crítica e as queixas sobre itens pagos.",
+    "seoTitle": "AC Black Flag Resynced vende 2 milhões no 1º dia; loja gera críticas",
+    "tags": [
+     "Assassin's Creed",
+     "Ubisoft",
+     "remake",
+     "microtransações",
+     "games"
+    ]
+   }
+  }
+ ]
+}
