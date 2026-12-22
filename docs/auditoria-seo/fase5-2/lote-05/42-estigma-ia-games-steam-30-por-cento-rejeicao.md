@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 235 palavras · texto 5.2: 254 palavras · original: 1162 palavras.
+
+- Texto adequado; acrescentado link interno de contraste.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Polêmica envolvendo o estúdio de Stellar Blade | Continua sem fonte; fora do texto. |
+
 ## Recomendação final
 
 **corrigir** — Os números vêm de um censo independente confirmado; o título fala em "conteúdo artificial" quando o dado é sobre jogos que declaram uso de IA, há uma polêmica sem fonte e um erro de digitação.
@@ -31,7 +43,7 @@
 | Resumo | Enquanto a indústria de games debate publicamente os riscos da inteligência artificial, os números da própria Steam contam uma história difícil de ignorar: jogos com algum tipo de conteúdo gerado por IA já representam 30,8% de tudo lançado na plataforma em 2026. O crescimento é rápido — e vem acompanhado de um contraponto igualmente claro. | Um censo independente de 53.597 jogos da Steam mostra que 30,8% dos lançamentos de 2026, até julho, declararam uso de IA generativa, contra 10,9% em 2024. O mesmo estudo indica que quase nenhum desses jogos gera receita relevante. |
 | Meta description | Análise do censo da Steam sobre o uso de IA generativa em jogos em 2026, a rejeição comercial do público e a polêmica da ShiftUp de Stellar Blade. | Censo de 53.597 jogos mostra que 30,8% dos lançamentos de 2026 na Steam declaram uso de IA generativa, contra 10,9% em 2024. Veja o que dizem os dados. (151 caracteres) |
 | Tags | _(nenhuma)_ | Steam, IA generativa, games, indústria de jogos, Valve |
-| Estrutura | 1162 palavras; seções: Os números por trás da explosão \| Nem toda publisher está entrando nessa onda \| O preço de admitir o uso de IA \| A polêmica que mostra esse estigma na prática \| As regras (ainda incompletas) da própria Steam \| O que isso sinaliza para o futuro dos games | 235 palavras; seções: A curva de crescimento \| Muitos lançamentos, pouca receita \| O que significa "usar IA" \| Por que importa |
+| Estrutura | 1162 palavras; seções: Os números por trás da explosão \| Nem toda publisher está entrando nessa onda \| O preço de admitir o uso de IA \| A polêmica que mostra esse estigma na prática \| As regras (ainda incompletas) da própria Steam \| O que isso sinaliza para o futuro dos games | 254 palavras; seções: A curva de crescimento \| Muitos lançamentos, pouca receita \| O que significa "usar IA" \| Por que importa |
 | Imagens no corpo | 3; créditos: Unsplash / CC0 \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -81,7 +93,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a reestruturação do Xbox](/artigo/xbox-demissoes-3200-cortes-ocultos-estudios-vendidos)
 - [as vendas de AC Black Flag Resynced](/artigo/assassins-creed-black-flag-remake)
 
-## Texto integral revisado (235 palavras)
+## Texto integral revisado (254 palavras)
 
 ```html
 <p>Jogos que declaram uso de inteligência artificial generativa representam 30,8% dos lançamentos na Steam em 2026, até julho. O dado é de um censo independente feito por Sulka Haro, publicado no estudo <a href="https://fragwyz.substack.com/p/three-years-of-ai-on-steam" rel="noopener noreferrer">"Three years of AI on Steam"</a>, que analisou 53.597 jogos.</p>
@@ -92,5 +104,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>O que significa "usar IA"</h2>
 <p>A Steam pede que os desenvolvedores declarem o uso de IA generativa, seja em conteúdo pré-gerado, como artes, textos e vozes, seja em conteúdo criado durante o jogo. A declaração cobre usos muito diferentes, de um ícone a um jogo inteiro, e depende da honestidade de quem publica.</p>
 <h2>Por que importa</h2>
-<p>Os dados mostram uma mudança rápida na produção de jogos independentes e reforçam o debate sobre a transparência no uso de IA e sobre como as lojas devem lidar com o volume crescente de lançamentos.</p>
+<p>Os dados mostram uma mudança rápida na produção de jogos independentes e reforçam o debate sobre a transparência no uso de IA e sobre como as lojas devem lidar com o volume crescente de lançamentos.</p><p>Para comparação, um dos jogos mais bem avaliados de 2026, <a href="/artigo/big-walk-fenomeno-coop-melhor-jogo-2026-steam">Big Walk</a>, vem de um estúdio independente pequeno.</p>
 ```

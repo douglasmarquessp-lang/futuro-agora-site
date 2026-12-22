@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 220 palavras · texto 5.2: 262 palavras · original: 1252 palavras.
+
+- Texto adequado; acrescentados links internos sobre políticas públicas.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Percentuais do PIB investidos em P&D por país | Não conferidos nas bases do MCTI e da OCDE nesta revisão; continuam fora do texto. |
+
 ## Recomendação final
 
 **corrigir** — O documento existe e foi descrito corretamente no essencial, mas o texto omite que ele é dirigido aos candidatos das eleições de 2026, não traz link e usa percentuais do PIB sem fonte.
@@ -31,7 +43,7 @@
 | Resumo | A Academia Brasileira de Ciências (ABC) lançou um documento com propostas concretas para tirar o país do atraso tecnológico em relação às grandes economias mundiais. O texto reúne duas décadas de estudos e recomendações num roteiro único, com metas numéricas específicas para os próximos anos. | Em julho de 2026, a Academia Brasileira de Ciências divulgou o documento "O Futuro Não Pode Esperar", com propostas aos candidatos das eleições de 2026, como investir 2% do PIB em pesquisa e ampliar o ensino técnico. |
 | Meta description | Entenda as propostas do manifesto da Academia Brasileira de Ciências (ABC) para atingir 2% do PIB em pesquisa e expandir o ensino técnico. | A ABC divulgou em 2026 o documento "O Futuro Não Pode Esperar", com propostas aos candidatos: 2% do PIB em pesquisa e mais ensino técnico. (138 caracteres) |
 | Tags | _(nenhuma)_ | Academia Brasileira de Ciências, ciência, eleições 2026, educação, inovação |
-| Estrutura | 1252 palavras; seções: O diagnóstico: onde o Brasil está atrasado \| A meta central: 2% do PIB em pesquisa, como política de Estado \| Educação técnica como aposta central \| Seis áreas estratégicas para o futuro \| Minerais críticos e soberania industrial \| Clima, energia e saúde também entram no pacote \| Um documento pensado para quem vai decidir \| Por que isso importa agora | 220 palavras; seções: As principais propostas \| Onde o Brasil está \| O contexto eleitoral |
+| Estrutura | 1252 palavras; seções: O diagnóstico: onde o Brasil está atrasado \| A meta central: 2% do PIB em pesquisa, como política de Estado \| Educação técnica como aposta central \| Seis áreas estratégicas para o futuro \| Minerais críticos e soberania industrial \| Clima, energia e saúde também entram no pacote \| Um documento pensado para quem vai decidir \| Por que isso importa agora | 262 palavras; seções: As principais propostas \| Onde o Brasil está \| O contexto eleitoral |
 | Imagens no corpo | 3; créditos: Unsplash / CC0 \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -80,7 +92,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o marco legal da IA](/artigo/brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21)
 - [os investimentos em data centers no Brasil](/artigo/brasil-polo-mundial-data-centers-ia-investimentos-energia)
 
-## Texto integral revisado (220 palavras)
+## Texto integral revisado (262 palavras)
 
 ```html
 <p>A Academia Brasileira de Ciências (ABC) divulgou em julho de 2026 o documento <a href="https://www.apufsc.org.br/wp-content/uploads/2026/07/Documento-da-ABC-aos-Candidatos-nas-Eleicoes-de-2026.pdf" rel="noopener noreferrer">"O Futuro Não Pode Esperar: Ciência, Educação, Inovação e Soberania para um Projeto Nacional de Desenvolvimento"</a>, dirigido aos candidatos das eleições de 2026. O texto foi coordenado por Helena Nader e reúne recomendações de estudos anteriores da entidade, segundo o <a href="https://www.brasil247.com/brasil/ciencia-como-projeto-de-nacao-abc-apresenta-roteiro-para-tirar-o-brasil-do-atraso-tecnologico/" rel="noopener noreferrer">Brasil 247</a> e a <a href="https://www.itatiaia.com.br/politica/eleicoes/o-que-a-ciencia-quer-dos-pre-candidatos-entidade-lanca-documento-detalhando-propostas/" rel="noopener noreferrer">Itatiaia</a>.</p>
@@ -93,5 +105,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Onde o Brasil está</h2>
 <p>O Brasil investe em pesquisa e desenvolvimento uma fração do PIB menor que a de países como Alemanha, Estados Unidos, Coreia do Sul e Israel. Os percentuais exatos variam conforme o ano e a metodologia e podem ser consultados nos indicadores de ciência e tecnologia do Ministério da Ciência, Tecnologia e Inovação e nas estatísticas da OCDE.</p>
 <h2>O contexto eleitoral</h2>
-<p>Documentos como este são entregues a candidatos para pautar o debate e cobrar compromissos. Com a eleição de outubro de 2026 encerrada, o documento serve de referência para acompanhar se as propostas serão incorporadas pelos governos eleitos.</p>
+<p>Documentos como este são entregues a candidatos para pautar o debate e cobrar compromissos. Com a eleição de outubro de 2026 encerrada, o documento serve de referência para acompanhar se as propostas serão incorporadas pelos governos eleitos.</p><p>Uma das políticas federais em curso é a <a href="/artigo/brasil-libera-140-bilhoes-reindustrializacao-nib-ia">Nova Indústria Brasil</a>, que recebeu reforço de R$ 140 bilhões em 2026. A regulação da inteligência artificial, tema ligado à agenda de soberania tecnológica, está em discussão no <a href="/artigo/brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21">marco legal da IA</a>.</p>
 ```

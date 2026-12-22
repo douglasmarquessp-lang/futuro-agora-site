@@ -2,6 +2,19 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 206 palavras · texto 5.2: 319 palavras · original: 1252 palavras.
+
+- Resolve a pendência e mostra que a previsão se cumpriu.
+- Link interno para a missão do Swift.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Plano de repetir a manobra na Voyager 1 | Confirmado: executada cerca de seis semanas depois, segundo o JPL. |
+
 ## Recomendação final
 
 **corrigir** — O conteúdo está confirmado pelo JPL; falta o link do comunicado, um link interno ficou desatualizado (resgate do Swift) e o crédito da imagem cita a hospedagem.
@@ -31,7 +44,7 @@
 | Resumo | Quase 49 anos depois de deixar a Terra, a sonda Voyager 2 ganhou uma sobrevida. Engenheiros do Jet Propulsion Laboratory (JPL), da NASA, confirmaram que conseguiram liberar energia elétrica extra na espaçonave por meio de uma manobra batizada de "Big Bang", evitando o desligamento de mais um instrumento no espaço interestelar. | Engenheiros do JPL, da NASA, executaram uma manobra apelidada de "Big Bang" que liberou energia na Voyager 2 e evitou o desligamento de mais um instrumento em 2026. Os três instrumentos restantes devem funcionar por pelo menos mais um ano. |
 | Meta description | A NASA conseguiu economizar energia na sonda Voyager 2 com uma manobra batizada de "Big Bang", garantindo mais um ano de ciência no espaço interestelar. | Com a manobra "Big Bang", a NASA liberou energia na Voyager 2 e manteve seus três instrumentos científicos por pelo menos mais um ano. Entenda. (143 caracteres) |
 | Tags | _(nenhuma)_ | Voyager 2, NASA, JPL, espaço interestelar, exploração espacial |
-| Estrutura | 1252 palavras; seções: Por que a energia da Voyager 2 está se esgotando \| O que foi, na prática, a manobra "Big Bang" \| O próximo desafio: repetir a manobra na Voyager 1 \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 206 palavras; seções: Por que falta energia \| O que foi a manobra \| Por que importa |
+| Estrutura | 1252 palavras; seções: Por que a energia da Voyager 2 está se esgotando \| O que foi, na prática, a manobra "Big Bang" \| O próximo desafio: repetir a manobra na Voyager 1 \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 319 palavras; seções: Por que falta energia \| O que foi a manobra \| A vez da Voyager 1 \| Por que importa |
 | Imagens no corpo | 3; créditos: NASA/JPL-Caltech / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -41,10 +54,11 @@
 - Link interno do Swift atualizado com o cancelamento do resgate em 19/08/2026 (lote 03).
 - Retirados detalhes técnicos da manobra e planos para a Voyager 1 não conferidos nesta revisão.
 - Crédito corrigido para NASA/JPL-Caltech, sem a hospedagem.
+- Manobra repetida na Voyager 1 cerca de seis semanas depois da Voyager 2 (comunicado do JPL, outubro de 2026).
 
 ## Informações não verificadas
 
-- Plano de repetir a manobra na Voyager 1 (retirado; conferir no comunicado).
+- Nenhuma informação não verificada foi mantida no texto proposto.
 
 ## Fontes verificadas
 
@@ -53,10 +67,12 @@
 | <https://www.jpl.nasa.gov/news/nasa-engineers-help-prolong-voyager-2s-science-mission/> | primária (NASA/JPL) | Manobra "Big Bang"; instrumento preservado; mais um ano de operação. |
 | <https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/> | primária (NASA) | Data do anúncio (04/08/2026); perda de cerca de 4 W por ano. |
 | <https://www.scientificamerican.com/article/nasas-voyager-2-survives-daring-big-bang-maneuver/> | divulgação científica | Riscos e descrição da manobra. |
+| <https://sciencedaily.com/releases/2026/11/261103003152.htm> | divulgação científica | Reproduz comunicado do JPL sobre a manobra na Voyager 1. |
+| <https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/> | primária (NASA) | Desligamento de instrumento da Voyager 1 em abril de 2026. |
 
 ## Nota pública de correção (exibida ao fim do artigo)
 
-> Atualização: incluímos o link para o comunicado da NASA de 4 de agosto de 2026, atualizamos a referência à missão de resgate do telescópio Swift, cancelada em agosto, e corrigimos o crédito de uma imagem, que citava o serviço de hospedagem.
+> Atualização: incluímos o link para o comunicado da NASA de 4 de agosto de 2026, atualizamos a referência à missão de resgate do telescópio Swift, cancelada em agosto, e corrigimos o crédito de uma imagem, que citava o serviço de hospedagem. Atualização: incluímos a repetição da manobra na Voyager 1.
 
 ## Imagem de capa
 
@@ -79,7 +95,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o cometa interestelar 3I/ATLAS](/artigo/cometa-interestelar-3i-atlas-descoberta-nasa)
 - [a cratera do Falcon 9 na Lua](/artigo/nasa-fotografa-cratera-falcon-9-lua)
 
-## Texto integral revisado (206 palavras)
+## Texto integral revisado (319 palavras)
 
 ```html
 <p>Engenheiros do Laboratório de Propulsão a Jato (JPL), da NASA, executaram na Voyager 2 uma manobra apelidada de "Big Bang", que liberou energia elétrica e evitou o desligamento de mais um instrumento científico antes do fim de 2026. O resultado foi anunciado em 4 de agosto de 2026 pelo <a href="https://www.jpl.nasa.gov/news/nasa-engineers-help-prolong-voyager-2s-science-mission/" rel="noopener noreferrer">JPL</a> e no <a href="https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/" rel="noopener noreferrer">blog da missão</a>.</p>
@@ -87,6 +103,6 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <p>A Voyager 2, lançada em 1977, é alimentada por geradores que convertem em eletricidade o calor do decaimento do plutônio. A produção cai cerca de 4 watts por ano, o que obriga a equipe a desligar sistemas e instrumentos para manter a sonda funcionando.</p>
 <h2>O que foi a manobra</h2>
 <p>A manobra reorganizou o uso de energia a bordo para liberar a margem necessária; os detalhes técnicos estão no comunicado do JPL. Segundo a NASA, os três instrumentos científicos restantes devem continuar operando por pelo menos mais um ano. A <a href="https://www.scientificamerican.com/article/nasas-voyager-2-survives-daring-big-bang-maneuver/" rel="noopener noreferrer">Scientific American</a> detalhou os riscos da operação, feita com comandos que levam horas para chegar à sonda.</p>
-<h2>Por que importa</h2>
-<p>A Voyager 2 é, com a Voyager 1, uma das duas únicas sondas a enviar dados diretamente do espaço interestelar. Cada ano extra de operação amplia o registro das condições fora da bolha de influência do Sol.</p>
+<h2>A vez da Voyager 1</h2><p>Testada primeiro na Voyager 2, que tinha um pouco mais de margem de energia, a manobra foi repetida na Voyager 1 cerca de seis semanas depois, segundo comunicado do JPL de outubro de 2026 reproduzido pelo <a href="https://sciencedaily.com/releases/2026/11/261103003152.htm" rel="noopener noreferrer">ScienceDaily</a>. Sem ela, a missão teria de desligar outro instrumento da Voyager 1 já no meio de 2027. Em abril, a equipe havia desligado o experimento de partículas carregadas de baixa energia da sonda para economizar energia (<a href="https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/" rel="noopener noreferrer">blog da NASA</a>).</p><h2>Por que importa</h2>
+<p>A Voyager 2 é, com a Voyager 1, uma das duas únicas sondas a enviar dados diretamente do espaço interestelar. Cada ano extra de operação amplia o registro das condições fora da bolha de influência do Sol.</p><p>Outra missão da NASA que lutou contra o tempo em 2026 foi a de resgate do telescópio Swift, contada em <a href="/artigo/nasa-missao-resgate-telescopio-swift-robo-link">missão para salvar o Swift termina sem captura</a>.</p>
 ```

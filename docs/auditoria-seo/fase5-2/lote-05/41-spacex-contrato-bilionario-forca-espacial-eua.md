@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 212 palavras · texto 5.2: 240 palavras · original: 1026 palavras.
+
+- Texto adequado ao porte da notícia; acrescentados links internos.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Lançamento de satélites da SDA em 16/07/2026 e total de contratos de 2026 | Continuam sem fonte primária; fora do texto. |
+
 ## Recomendação final
 
 **corrigir** — O contrato está confirmado pelo comando da Força Espacial; falta a data, um lançamento citado não foi localizado e a legenda da foto afirma um local que a imagem de banco não comprova.
@@ -31,7 +43,7 @@
 | Resumo | A SpaceX recebeu um novo contrato de US$ 1,6 bilhão da Força Espacial dos Estados Unidos para realizar 18 lançamentos do foguete Falcon 9 até 2027. O acordo é o mais recente de uma série de contratos bilionários que já ultrapassam US$ 7 bilhões em negócios entre a empresa de Elon Musk e o Pentágono só este ano. | Em 29 de julho de 2026, o Comando de Sistemas Espaciais dos EUA atribuiu à SpaceX duas ordens de serviço, no total de US$ 1,6 bilhão, para 18 lançamentos do Falcon 9 a partir de Vandenberg até o fim de 2027. |
 | Meta description | Entenda o novo contrato de US$ 1,6 bilhão da Força Espacial dos EUA com a SpaceX de Elon Musk para 18 lançamentos e rastreamento de mísseis hipersônicos. | Em 29/07/2026, a Força Espacial dos EUA atribuiu à SpaceX US$ 1,6 bi para 18 lançamentos do Falcon 9 até 2027, levando satélites de sensoriamento. (146 caracteres) |
 | Tags | _(nenhuma)_ | SpaceX, Força Espacial, Falcon 9, defesa, lançamentos |
-| Estrutura | 1026 palavras; seções: Não é a primeira, nem deve ser a última \| Um ano recorde de contratos militares \| O contexto maior: um mercado de defesa espacial em expansão \| Por que isso importa além da geopolítica militar \| O que vem a seguir | 212 palavras; seções: O programa \| O contexto \| Por que importa |
+| Estrutura | 1026 palavras; seções: Não é a primeira, nem deve ser a última \| Um ano recorde de contratos militares \| O contexto maior: um mercado de defesa espacial em expansão \| Por que isso importa além da geopolítica militar \| O que vem a seguir | 240 palavras; seções: O programa \| O contexto \| Por que importa |
 | Imagens no corpo | 3; créditos: Unsplash / CC0 \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -80,7 +92,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a cratera deixada por um Falcon 9 na Lua](/artigo/nasa-fotografa-cratera-falcon-9-lua)
 - [os primeiros raios-X feitos em órbita, na missão Fram2](/artigo/medicina-espacial-astronautas-realizam-exame-raio-x-orbita)
 
-## Texto integral revisado (212 palavras)
+## Texto integral revisado (240 palavras)
 
 ```html
 <p>O Comando de Sistemas Espaciais (SSC) da Força Espacial dos Estados Unidos anunciou em 29 de julho de 2026 duas ordens de serviço para a SpaceX, que somam US$ 1,6 bilhão, para 18 lançamentos do foguete Falcon 9. Segundo o <a href="https://www.ssc.spaceforce.mil/Newsroom/Article/4559276/space-force-awards-task-orders-to-launch-space-based-sensing-and-targeting-capa" rel="noopener noreferrer">comunicado oficial</a>, os voos partirão da Base de Vandenberg, na Califórnia, até o fim de 2027 e levarão satélites de sensoriamento e de direcionamento de alvos.</p>
@@ -89,5 +101,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>O contexto</h2>
 <p>A SpaceX se tornou a principal fornecedora de lançamentos do governo americano, graças à reutilização do primeiro estágio do Falcon 9 e à alta cadência de voos. O programa NSSL também tem outras empresas habilitadas, como a United Launch Alliance e a Blue Origin.</p>
 <h2>Por que importa</h2>
-<p>Os satélites de sensoriamento e direcionamento fazem parte de uma rede militar em órbita baixa que os EUA vêm montando para detectar ameaças e transmitir dados com rapidez. O ritmo dos lançamentos determina a velocidade com que essa rede entra em operação.</p>
+<p>Os satélites de sensoriamento e direcionamento fazem parte de uma rede militar em órbita baixa que os EUA vêm montando para detectar ameaças e transmitir dados com rapidez. O ritmo dos lançamentos determina a velocidade com que essa rede entra em operação.</p><p>A SpaceX também aparece em outras frentes de 2026, como a <a href="/artigo/ia-elimina-empregos">compra da Cursor</a>, e concorre no mercado de internet por satélite com a <a href="/artigo/amazon-leo-lancamento-comercial-satelites-starlink">Amazon Leo</a>.</p>
 ```

@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 252 palavras · texto 5.2: 301 palavras · original: 1079 palavras.
+
+- Texto adequado; acrescentados links internos sobre o custo da infraestrutura de IA.
+
 ## Recomendação final
 
 **corrigir** — O anúncio está confirmado, mas os US$ 500 bilhões são uma meta de captação em memorandos não vinculantes, não um acordo fechado; o título e a meta description exageram.
@@ -31,7 +37,7 @@
 | Resumo | A Nvidia anunciou uma parceria com seis dos maiores nomes de Wall Street para mobilizar mais de US$ 500 bilhões em financiamento voltado à construção de infraestrutura de inteligência artificial, transformando chips de IA em ativos financeiros de longo prazo, comparáveis a imóveis. | Em 10 de agosto de 2026, a Nvidia assinou memorandos de entendimento com Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs e KKR para criar plataformas de financiamento de infraestrutura de IA, com meta de mobilizar mais de US$ 500 bilhões. |
 | Meta description | Entenda o histórico acordo de US$ 500 bilhões da Nvidia com a BlackRock, Goldman Sachs e KKR para financiar data centers de IA como ativos imobiliários. | Nvidia e seis gestoras assinaram em 10/08/2026 memorandos para mobilizar mais de US$ 500 bi em infraestrutura de IA. Veja o que foi acertado e as críticas. (155 caracteres) |
 | Tags | _(nenhuma)_ | Nvidia, data centers, investimentos, Wall Street, infraestrutura de IA |
-| Estrutura | 1079 palavras; seções: Quem está na mesa e o que foi anunciado \| A ideia central: transformar chip em ativo financeiro \| Um paralelo que já levanta sobrancelhas \| Por que isso está acontecendo agora \| As dúvidas que ainda pairam sobre o acordo \| O que isso significa para o mercado de IA | 252 palavras; seções: Como funcionaria \| O que ainda não está definido \| As críticas \| Por que importa |
+| Estrutura | 1079 palavras; seções: Quem está na mesa e o que foi anunciado \| A ideia central: transformar chip em ativo financeiro \| Um paralelo que já levanta sobrancelhas \| Por que isso está acontecendo agora \| As dúvidas que ainda pairam sobre o acordo \| O que isso significa para o mercado de IA | 301 palavras; seções: Como funcionaria \| O que ainda não está definido \| As críticas \| Por que importa |
 | Imagens no corpo | 3; créditos: Unsplash / CC0 \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -81,7 +87,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o investimento da Intel na Irlanda](/artigo/intel-investimento-irlanda-baratear-ia)
 - [a corrida por data centers de IA](/artigo/ia-data-center)
 
-## Texto integral revisado (252 palavras)
+## Texto integral revisado (301 palavras)
 
 ```html
 <p>A Nvidia anunciou em 10 de agosto de 2026 memorandos de entendimento com seis grandes gestoras e bancos (Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs e KKR) para criar plataformas de financiamento de infraestrutura de inteligência artificial. A meta é mobilizar mais de US$ 500 bilhões de capital de terceiros, segundo a <a href="https://fortune.com/2026/08/11/nvidia-500-billion-ai-financing/" rel="noopener noreferrer">Fortune</a> e o <a href="https://thenextweb.com/news/nvidia-500bn-compute-financing-platforms" rel="noopener noreferrer">The Next Web</a>.</p>
@@ -92,5 +98,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>As críticas</h2>
 <p>Analistas apontam o risco de "financiamento circular": a fornecedora dos chips ajuda a financiar a compra dos próprios chips, o que pode inflar a demanda. A preocupação se soma às dúvidas sobre o retorno dos investimentos bilionários em IA e sobre a rapidez com que os chips perdem valor com o lançamento de novas gerações.</p>
 <h2>Por que importa</h2>
-<p>A construção de data centers de IA exige volumes de capital que superam o caixa das próprias empresas de tecnologia. A entrada de gestoras de investimentos amplia as fontes de recursos, mas também espalha o risco pelo sistema financeiro.</p>
+<p>A construção de data centers de IA exige volumes de capital que superam o caixa das próprias empresas de tecnologia. A entrada de gestoras de investimentos amplia as fontes de recursos, mas também espalha o risco pelo sistema financeiro.</p><p>O tamanho dos contratos de energia e computação das empresas de IA está detalhado em <a href="/artigo/ia-data-center">data centers de IA e energia</a>; a Oracle, que investe pesado em data centers, fechou o ano fiscal com fluxo de caixa negativo, como mostra a reportagem sobre <a href="/artigo/oracle-demite-funcionarios-por-ia">os cortes da Oracle</a>.</p>
 ```
