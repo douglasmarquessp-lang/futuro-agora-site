@@ -231,6 +231,7 @@ export function aplicarAprimoramento(art, ap) {
     ...Object.fromEntries(campos.filter((campo) => ap[campo] !== undefined).map((campo) => [campo, ap[campo]])),
     content: typeof ap.content === 'function' ? ap.content(art.content) : ap.content,
     conteudo51: art.content,
+    ...(ap.notaAcrescimo ? { nota: `${ap.nota ?? art.nota} ${ap.notaAcrescimo}` } : {}),
     fontes,
     evidencias: [...art.evidencias, ...(ap.evidenciasNovas ?? [])],
     naoVerificadas: ap.naoVerificadas ?? art.naoVerificadas,

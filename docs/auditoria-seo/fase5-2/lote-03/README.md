@@ -4,7 +4,7 @@ Propostas para aprovação do responsável editorial, Douglas Marques. **Nenhum 
 
 | # | Slug | Título revisado | Recomendação | Imagem de capa | Proposta |
 |---|---|---|---|---|---|
-| 21 | `gta-6-data-lancamento-preco-tudo-que-se-sabe` | GTA 6: data de lançamento, preço e edições do jogo da Rockstar | reescrever | Licença não verificada | [ver](21-gta-6-data-lancamento-preco-tudo-que-se-sabe.md) |
+| 21 | `gta-6-data-lancamento-preco-tudo-que-se-sabe` | GTA 6: lançamento, preço, edições e vendas do jogo da Rockstar | reescrever | Licença não verificada | [ver](21-gta-6-data-lancamento-preco-tudo-que-se-sabe.md) |
 | 22 | `nasa-missao-resgate-telescopio-swift-robo-link` | Missão privada para salvar o telescópio Swift, da NASA, termina sem captura | corrigir | Licença não verificada | [ver](22-nasa-missao-resgate-telescopio-swift-robo-link.md) |
 | 23 | `fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz` | Experimento com luz em fibra óptica mede o "recuo" previsto na radiação Hawking | corrigir | Substituição recomendada | [ver](23-fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz.md) |
 | 24 | `brasil-polo-mundial-data-centers-ia-investimentos-energia` | Data centers de IA no Brasil: o projeto do Pecém, a energia e as dúvidas | reescrever | Licença não verificada | [ver](24-brasil-polo-mundial-data-centers-ia-investimentos-energia.md) |

@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 339 palavras · texto 5.2: 378 palavras · original: 1288 palavras.
+
+- Texto da 5.1 já atualizado com o desfecho; acrescentados links internos.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Previsão de captura do Swift | Não se confirmou: tentativa cancelada em 19/08/2026; LINK reentrou em 25/09/2026. |
+
 ## Recomendação final
 
 **corrigir** — A reportagem sobre o lançamento está correta no essencial, mas o horário estava errado e o desfecho mudou: o resgate foi cancelado em agosto e o LINK reentrou na atmosfera em setembro. A proposta mantém o relato do lançamento e acrescenta a atualização.
@@ -31,7 +43,7 @@
 | Resumo | Um telescópio da NASA em órbita há mais de duas décadas está caindo em direção à Terra mais rápido do que o previsto — e, pela primeira vez, uma empresa privada foi contratada para tentar resgatá-lo no espaço. Lançada na madrugada de sexta-feira, 3 de julho de 2026, a missão usa um robô batizado de LINK, construído em menos de um ano, e marca também o último voo da história de um foguete lendário. | A espaçonave LINK, da Katalyst, foi lançada em 3 de julho de 2026 no último voo do foguete Pegasus para elevar a órbita do telescópio Swift. Em agosto, a NASA cancelou a captura por falha no controle de atitude. |
 | Meta description | NASA lança missão inédita para resgatar o telescópio Swift antes que ele caia na Terra, usando o robô LINK e o último voo do foguete Pegasus. | A LINK, da Katalyst, foi lançada em 3/07/2026 para salvar o telescópio Swift. A captura foi cancelada em 19/08 e a nave reentrou na atmosfera em 25/09. (151 caracteres) |
 | Tags | _(nenhuma)_ | NASA, telescópio Swift, Katalyst, Pegasus, exploração espacial |
-| Estrutura | 1288 palavras; seções: O telescópio que está caindo \| Conheça o LINK, o robô que vai tentar o resgate \| O último voo do lendário foguete Pegasus \| Por que a NASA está apostando tanto nisso \| O que vem a seguir | 339 palavras; seções: O telescópio \| O lançamento \| O que deu errado \| Por que importa |
+| Estrutura | 1288 palavras; seções: O telescópio que está caindo \| Conheça o LINK, o robô que vai tentar o resgate \| O último voo do lendário foguete Pegasus \| Por que a NASA está apostando tanto nisso \| O que vem a seguir | 378 palavras; seções: O telescópio \| O lançamento \| O que deu errado \| Por que importa |
 | Imagens no corpo | 3; créditos: NASA/Goddard Space Flight Center/Chris Smith \| NASA/Scott Wiessinger \| Northrop Grumman | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://www.nasa.gov/wp-content/uploads/2026/06/gsfc-20260616-swiftboost-001.jpg | Ver "Imagem de capa" |
 
@@ -82,7 +94,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a manobra que prolongou a vida da Voyager 2](/artigo/nasa-voyager-2-big-bang-energia)
 - [o contrato da Força Espacial com a SpaceX](/artigo/spacex-contrato-bilionario-forca-espacial-eua)
 
-## Texto integral revisado (339 palavras)
+## Texto integral revisado (378 palavras)
 
 ```html
 <p><strong>Atualização:</strong> em 19 de agosto de 2026, a NASA e a Katalyst desistiram da captura do telescópio Swift depois de uma falha no controle de atitude da espaçonave LINK. A LINK reentrou na atmosfera em 25 de setembro de 2026. O relato do lançamento, abaixo, foi mantido e corrigido.</p>
@@ -94,5 +106,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>O que deu errado</h2>
 <p>Depois do lançamento, a LINK apresentou problemas no controle de atitude, o sistema que orienta a nave. Em 19 de agosto, a NASA e a Katalyst anunciaram o cancelamento da tentativa de captura, segundo o <a href="https://www.space.com/space-exploration/missions/private-mission-to-save-nasas-swift-space-telescope-fails" rel="noopener noreferrer">Space.com</a> e a <a href="https://www.scientificamerican.com/article/nasa-calls-off-rescue-mission-for-its-falling-swift-space-telescope/" rel="noopener noreferrer">Scientific American</a>. A LINK reentrou na atmosfera em 25 de setembro, de acordo com a <a href="https://abcnews.com/Technology/wireStory/private-spacecraft-falls-back-earth-after-failing-rescue-136750847" rel="noopener noreferrer">Associated Press, via ABC News</a>.</p>
 <h2>Por que importa</h2>
-<p>A tentativa testou, com prazo curto, um modelo em que empresas privadas fazem serviços em satélites já em órbita. O resultado mostra que a tecnologia ainda tem riscos e que a perda de altitude de satélites antigos continua sendo um problema sem solução simples.</p>
+<p>A tentativa testou, com prazo curto, um modelo em que empresas privadas fazem serviços em satélites já em órbita. O resultado mostra que a tecnologia ainda tem riscos e que a perda de altitude de satélites antigos continua sendo um problema sem solução simples.</p><p>O Swift também aparece em descobertas recentes, como a do <a href="/artigo/telescopio-swift-nasa-captura-buraco-negro-errante">buraco negro errante registrado pelo telescópio</a>. Contratos de empresas privadas com o governo americano no espaço são tema da reportagem sobre a <a href="/artigo/spacex-contrato-bilionario-forca-espacial-eua">SpaceX e a Força Espacial</a>.</p>
 ```

@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 227 palavras · texto 5.2: 249 palavras · original: 1041 palavras.
+
+- Texto adequado ao porte da notícia; acrescentado link interno.
+
 ## Recomendação final
 
 **corrigir** — O investimento está confirmado em comunicado oficial (inclusive em português), mas o título interpreta o objetivo e o texto traz um "apelido interno" sem fonte.
@@ -31,7 +37,7 @@
 | Resumo | Enquanto o mundo inteiro brigava por GPUs da Nvidia, a Intel investiu de forma discreta e estratégica € 5 bilhões para ampliar sua fábrica na Irlanda. O objetivo é acelerar a produção de processadores Xeon com inteligência artificial embutida no próprio silício, prometendo baratear o custo computacional de IA nas empresas e reduzir a dependência de placas de vídeo caríssimas. | A Intel anunciou em 13 de julho de 2026 um investimento de € 5 bilhões para ampliar a produção no processo Intel 3 em Leixlip, na Irlanda, base dos processadores Xeon 6. Veja o que foi anunciado e o que ainda é projeção. |
 | Meta description | Entenda o investimento bilionário da Intel na Irlanda para acelerar o chip Xeon 6 e Diamond Rapids, prometendo baratear a inteligência artificial corporativa. | A Intel anunciou em 13/07/2026 € 5 bilhões para ampliar a produção Intel 3 em Leixlip, na Irlanda, base dos Xeon 6. Veja o que foi confirmado. (142 caracteres) |
 | Tags | _(nenhuma)_ | Intel, semicondutores, Irlanda, Xeon, data centers |
-| Estrutura | 1041 palavras; seções: Por que logo a Irlanda? \| O que muda de verdade no chip? \| Isso mata a Nvidia? Não. Mas incomoda. \| Um exemplo prático de aplicação \| E os concorrentes, ficam parados? \| O que fica de recado | 227 palavras; seções: O que foi anunciado \| O papel dos processadores em IA \| O que ainda é projeção |
+| Estrutura | 1041 palavras; seções: Por que logo a Irlanda? \| O que muda de verdade no chip? \| Isso mata a Nvidia? Não. Mas incomoda. \| Um exemplo prático de aplicação \| E os concorrentes, ficam parados? \| O que fica de recado | 249 palavras; seções: O que foi anunciado \| O papel dos processadores em IA \| O que ainda é projeção |
 | Imagens no corpo | 3; créditos: Unsplash / CC0 \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -79,7 +85,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [os data centers de IA no Brasil](/artigo/brasil-polo-mundial-data-centers-ia-investimentos-energia)
 - [o chip Tensor G6 do Pixel 11](/artigo/google-lanca-pixel-11-tensor-g6-gemini)
 
-## Texto integral revisado (227 palavras)
+## Texto integral revisado (249 palavras)
 
 ```html
 <p>A Intel anunciou em 13 de julho de 2026 um investimento de € 5 bilhões para ampliar sua capacidade de fabricação em Leixlip, na Irlanda. Segundo o <a href="https://newsroom.intel.com/intel-foundry/intel-invests-5-billion-euro-to-expand-manufacturing-in-europe" rel="noopener noreferrer">comunicado da empresa</a>, que tem <a href="https://newsroom.intel.com/pt/intel-foundry/intel-investe-5-bilhoes-euros-para-expandir-producao-na-europa" rel="noopener noreferrer">versão em português</a>, o dinheiro amplia a produção no processo Intel 3, usado nos processadores Xeon 6 e na geração seguinte.</p>
@@ -88,5 +94,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>O papel dos processadores em IA</h2>
 <p>O treinamento dos maiores modelos de IA é feito principalmente em aceleradores gráficos (GPUs), mercado liderado pela Nvidia. Processadores de servidor como o Xeon, porém, também executam tarefas de IA, especialmente inferência de modelos menores e trabalhos que combinam IA com outras aplicações. É nesse espaço que a Intel busca competir, ao lado da AMD e de chips próprios das grandes empresas de nuvem.</p>
 <h2>O que ainda é projeção</h2>
-<p>O comunicado não informa quanto o investimento reduzirá o custo de IA para as empresas. Esse efeito depende de preço, desempenho e adoção dos chips, que só poderão ser avaliados depois que a nova capacidade entrar em operação.</p>
+<p>O comunicado não informa quanto o investimento reduzirá o custo de IA para as empresas. Esse efeito depende de preço, desempenho e adoção dos chips, que só poderão ser avaliados depois que a nova capacidade entrar em operação.</p><p>Outras empresas apostam em chips próprios para reduzir custos de IA, como mostra a reportagem sobre o <a href="/artigo/openai-lanca-jalapeno">Jalapeño, chip da OpenAI</a>.</p>
 ```
