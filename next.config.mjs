@@ -6,10 +6,12 @@ const OFFICIAL_URL = /^https:\/\/(?:www\.)?futuroagora\.tech\/?$/;
 const NETLIFY_BUILD = process.env.NETLIFY === 'true';
 
 // Modo homologação decidido no build e fixado no código: Preview da Vercel, variável explícita ou
-// build na Netlify cujo endereço principal (URL) não é o domínio oficial, mesmo no contexto Production.
+// build na Netlify que não seja do contexto Production com o domínio oficial como endereço principal.
+// Na Netlify, URL é o endereço principal do projeto também nos deploy previews e branch deploys; por isso
+// o contexto (CONTEXT) também é exigido.
 export const HOMOLOGACAO_BUILD = process.env.VERCEL_ENV === 'preview'
   || process.env.FUTURO_AGORA_HOMOLOGACAO === '1'
-  || (NETLIFY_BUILD && !OFFICIAL_URL.test(process.env.URL ?? ''));
+  || (NETLIFY_BUILD && (process.env.CONTEXT !== 'production' || !OFFICIAL_URL.test(process.env.URL ?? '')));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

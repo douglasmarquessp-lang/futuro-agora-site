@@ -20,7 +20,7 @@ import { formatEditorialDate, formatEditorialDateTime } from '../../../lib/edito
 
 // Artigo em cache (ISR). O painel invalida todos os artigos ao salvar, publicar, despublicar ou excluir;
 // o tempo abaixo é só uma rede de segurança. As visualizações são contadas pelo navegador (ArticleViews).
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 // Lista vazia: nenhum artigo é gerado no build (os previews não têm banco); cada um entra no cache no primeiro acesso.
 export function generateStaticParams() {

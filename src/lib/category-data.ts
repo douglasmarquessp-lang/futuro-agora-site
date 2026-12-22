@@ -7,7 +7,7 @@ import { db } from './db';
 export const loadPublishedCategoryValues = unstable_cache(async () => {
   const rows = await db.article.groupBy({ by: ['category'], where: { published: true }, _count: { _all: true } });
   return rows.map((row) => ({ value: row.category, count: row._count._all }));
-}, ['published-category-values'], { tags: [ARTICLE_LIST_TAG], revalidate: 300 });
+}, ['published-category-values'], { tags: [ARTICLE_LIST_TAG], revalidate: 3600 });
 
 // Valores exatos do banco que pertencem à categoria. Usados em um filtro "in", nunca por trecho.
 export async function storedValuesForCategory(slug: string) {

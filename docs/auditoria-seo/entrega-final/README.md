@@ -30,7 +30,9 @@
 | 15 | **Fase 7.1: homologação real isolada (branch Neon, testes reais, preview, hospedagem)** | `fase7-1/README.md` |
 | 16 | **Procedimento definitivo da implantação (Fase 7.2, não executado)** | `fase7-1/procedimento-implantacao.md` |
 | 17 | **Fase 7.2: homologação e compatibilidade com a Netlify, comparativo e créditos** | `fase7-2/README.md` |
-| 18 | **Plano de transferência do domínio para a Netlify e rollback (não executado)** | `fase7-2/transferencia-dominio-e-rollback.md` |
+| 18 | **Plano de transferência do domínio para a Netlify e rollback (não executado; substituído pelo item 20)** | `fase7-2/transferencia-dominio-e-rollback.md` |
+| 19 | **Fase 7.3: custos, desempenho e segurança (cache, CLS, credenciais, medições)** | `fase7-3/README.md` |
+| 20 | **Plano definitivo de migração e rollback (não executado)** | `fase7-3/plano-migracao-definitiva.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 

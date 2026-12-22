@@ -10,7 +10,7 @@ import { serializeJsonLd } from '../lib/json-ld';
 
 // Home em cache (ISR), invalidada pelo painel ao salvar; o tempo é só uma rede de segurança.
 // URLs antigas com ?cat= ou ?page= são reescritas no next.config.mjs para /inicio-legado.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata = websiteMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 

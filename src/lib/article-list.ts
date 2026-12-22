@@ -61,8 +61,8 @@ export const loadHomeArticles = unstable_cache(async () => {
   ]);
 
   return { featured: highlight ?? recent[0], recent, trending };
-}, ['homepage-articles-v2'], { tags: [ARTICLE_LIST_TAG], revalidate: 300 });
+}, ['homepage-articles-v2'], { tags: [ARTICLE_LIST_TAG], revalidate: 3600 });
 
 export const loadTickerArticles = unstable_cache(() => db.article.findMany({
   where: published, take: 5, orderBy: recentOrder, select: { title: true },
-}), ['ticker-articles'], { tags: [ARTICLE_LIST_TAG], revalidate: 3600 });
+}), ['ticker-articles'], { tags: [ARTICLE_LIST_TAG], revalidate: 86400 });

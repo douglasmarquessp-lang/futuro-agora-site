@@ -54,6 +54,12 @@ test('modo homologação fixado no build: Netlify fora do domínio oficial liga,
     assert.equal(oficial.regras, netlifyHomolog.regras - 1, url);
   }
   assert.equal(ler({ NETLIFY: 'true', URL: 'https://www.futuroagora.tech.exemplo.com' }).env.FUTURO_AGORA_HOMOLOGACAO, '1');
+  // No projeto de produção, deploy previews e branch deploys têm URL = domínio oficial: o contexto decide.
+  for (const CONTEXT of ['deploy-preview', 'branch-deploy', 'dev', undefined]) {
+    assert.equal(ler({ NETLIFY: 'true', CONTEXT, URL: 'https://www.futuroagora.tech' }).env.FUTURO_AGORA_HOMOLOGACAO, '1', String(CONTEXT));
+  }
+  // Projeto de homologação com o domínio oficial ligado por engano: a variável mantém o modo homologação.
+  assert.equal(ler({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://www.futuroagora.tech', FUTURO_AGORA_HOMOLOGACAO: '1' }).env.FUTURO_AGORA_HOMOLOGACAO, '1');
   const vercelProd = ler({ VERCEL: '1', VERCEL_ENV: 'production' });
   assert.equal(vercelProd.env.FUTURO_AGORA_HOMOLOGACAO, '0');
   assert.equal(vercelProd.env.FUTURO_AGORA_PLATAFORMA, 'vercel');
