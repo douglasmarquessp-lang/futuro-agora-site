@@ -23,8 +23,9 @@ const loadCategoryPage = cache(async (slug: string, requestedPage: string | stri
     if (lower) permanentRedirect(categoryPath(lower.slug, parsed === 'canonical' ? 1 : parsed));
     notFound();
   }
-  if (parsed === 'canonical') permanentRedirect(categoryPath(category.slug));
-  const page = parsed;
+  // ?page=1 mostra a página 1 com canonical na URL limpa. Não redireciona: a Netlify reanexa a query
+  // original a todo redirect sem query própria, e /categoria/x?page=1 voltaria para si mesmo.
+  const page = parsed === 'canonical' ? 1 : parsed;
 
   const values = await storedValuesForCategory(category.slug);
   const { articles, total } = values.length

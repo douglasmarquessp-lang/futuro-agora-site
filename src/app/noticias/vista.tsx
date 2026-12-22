@@ -3,15 +3,16 @@ import { EditorialAds } from '../../components/editorial-ads';
 import { ARTICLE_PAGE_SIZE, loadArticlePage, pageHref, pageParam } from '../../lib/article-list';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { websiteMetadata } from '../../lib/site-seo';
 import { semBancoNoBuild } from '../../lib/build-sem-banco';
 
-// Mesmas regras das categorias: ?page=1 vai para a URL limpa; valores inválidos respondem 404.
+// Mesmas regras das categorias: ?page=1 mostra a página 1 (canonical limpo); valores inválidos respondem 404.
 function requestedPage(value?: string | string[]) {
   const page = pageParam(value);
-  if (page === 'canonical') permanentRedirect('/noticias');
+  // ?page=1: página 1 com canonical limpo, sem redirect (a Netlify reanexaria a query e criaria um laço).
+  if (page === 'canonical') return 1;
   if (page === 'invalid') notFound();
   return page;
 }

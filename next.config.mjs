@@ -40,7 +40,12 @@ const nextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://assets.mailerlite.com https://preview.mailerlite.io" },
       ],
-    }, {
+    }, ...(NETLIFY_BUILD ? ['/', '/noticias', '/categoria/:slug'].map((source) => ({
+      // Na Netlify, o adaptador só inclui _rsc na chave do cache das páginas em cache: sem isto,
+      // /categoria/x?page=2 receberia a página 1 guardada na CDN em vez de chegar ao rewrite acima.
+      source,
+      headers: [{ key: 'Netlify-Vary', value: 'query=page|cat' }],
+    })) : []), {
       source: '/admin/:path*',
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     }, {

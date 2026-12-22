@@ -91,10 +91,8 @@ export async function checkCategoryPages({ page, request, origin, path, category
     ['/?cat=Ci%C3%AAncia', `/categoria/${categorySlug}`],
     ['/?cat=%F0%9F%8C%8CCi%C3%AAncia%20e%20Espa%C3%A7o%20', `/categoria/${categorySlug}`],
     ['/?cat=ci%C3%AAncia%20e%20espa%C3%A7o&page=2', `/categoria/${categorySlug}?page=2`],
-    [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
     [`/categoria/${categorySlug.toUpperCase()}`, `/categoria/${categorySlug}`],
     [`/categoria/${categorySlug.toUpperCase()}?page=2`, `/categoria/${categorySlug}?page=2`],
-    ['/noticias?page=1', '/noticias'],
   ]) {
     const { status, location } = await redirect(route);
     assert.equal(status, 308, route);
@@ -103,8 +101,13 @@ export async function checkCategoryPages({ page, request, origin, path, category
 
   // Parâmetro vazio não chega às rotas dinâmicas (o Next não casa valor vazio nos rewrites): a página em cache
   // responde normalmente, com canonical na URL limpa, sem conteúdo duplicado indexável.
-  for (const [route, canonical] of [['/?cat=', '/'], [`/categoria/${categorySlug}?page=`, `/categoria/${categorySlug}`], ['/noticias?page=', '/noticias']]) {
-    await page.goto(origin + route);
+  // ?page=1 também responde 200 com canonical limpo: um redirect para a URL sem query entraria em laço na
+  // Netlify, que reanexa a query original a todo redirect sem query própria.
+  for (const [route, canonical] of [['/?cat=', '/'], ['/?cat=%20', '/'], ['/?page=1', '/'], ['/?page=abc', '/'],
+    [`/categoria/${categorySlug}?page=`, `/categoria/${categorySlug}`], [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
+    ['/noticias?page=', '/noticias'], ['/noticias?page=1', '/noticias']]) {
+    const response = await page.goto(origin + route);
+    assert.equal(response.status(), 200, route);
     assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname, canonical, route);
   }
 

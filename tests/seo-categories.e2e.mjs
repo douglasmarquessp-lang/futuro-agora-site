@@ -40,7 +40,12 @@ assert.equal((await get('/categoria/games')).page.robots, 'noindex, follow');
 assert.equal((await get('/?cat=Tecnologia&page=2')).location.replace(/^https?:\/\/[^/]+/, ''), '/categoria/tecnologia?page=2');
 assert.equal((await get('/categoria/TECNOLOGIA?page=2')).location.replace(/^https?:\/\/[^/]+/, ''), '/categoria/tecnologia?page=2');
 assert.equal((await get('/categoria/tecnologia?page=02')).status, 404);
-assert.equal((await get('/noticias?page=1')).location.replace(/^https?:\/\/[^/]+/, ''), '/noticias');
+// ?page=1 responde 200 com canonical na URL limpa (redirect entraria em laço na Netlify).
+{
+  const pagina1 = await get('/noticias?page=1');
+  assert.equal(pagina1.status, 200);
+  assert.deepEqual(pagina1.page.canonicals.map((url) => new URL(url).pathname), ['/noticias']);
+}
 assert.equal((await get('/noticias?page=abc')).status, 404);
 console.log('OK grafias equivalentes, intervalo de páginas, categoria vazia e redirect com paginação');
 

@@ -110,5 +110,10 @@ assert.doesNotMatch(home.body, /GOOGLE NEWS/i);
 for (const fake of ['Google I/O 2026', 'Microsoft lança 3 modelos', 'R$ 23 bilhões']) assert.ok(!home.body.includes(fake), fake);
 // A home não pagina.
 assert.equal((await get('/?page=2')).location.replace(/^https?:\/\/[^/]+/, ''), '/noticias?page=2');
-assert.equal((await get('/?page=1')).location.replace(/^https?:\/\/[^/]+/, ''), '/');
+// ?page=1 responde 200 com canonical na URL limpa (redirect entraria em laço na Netlify).
+{
+  const pagina1 = await get('/?page=1');
+  assert.equal(pagina1.status, 200);
+  assert.deepEqual(pagina1.page.canonicals.map((url) => new URL(url).pathname), ['/']);
+}
 console.log('OK sem selo do Google News, sem manchetes fictícias e /?page redirecionado');
