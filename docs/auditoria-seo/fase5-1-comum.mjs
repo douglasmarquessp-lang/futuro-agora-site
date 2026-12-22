@@ -48,16 +48,22 @@ function check(art, numero) {
   for (const link of art.linksInternos) if (!ORDEM.includes(link.slug) || link.slug === art.slug) throw new Error(`${where}: link interno inválido (${link.slug})`);
   const hrefs = [...art.content.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
   const listed = new Set(art.fontes.map((fonte) => fonte.url));
-  for (const href of hrefs) if (!listed.has(href)) throw new Error(`${where}: link no texto sem fonte listada (${href})`);
+  for (const href of hrefs) {
+    const interno = href.match(/^\/artigo\/([a-z0-9-]+)$/);
+    if (interno) {
+      if (!ORDEM.includes(interno[1]) || interno[1] === art.slug) throw new Error(`${where}: link interno no texto inválido (${href})`);
+    } else if (!listed.has(href)) throw new Error(`${where}: link no texto sem fonte listada (${href})`);
+  }
+  if (art.conteudo51 !== undefined && !hrefs.some((href) => href.startsWith('/artigo/'))) throw new Error(`${where}: texto da Fase 5.2 sem link interno`);
   if (/\bCC0\b/.test(art.content + art.imagem.credito)) throw new Error(`${where}: crédito CC0 indevido`);
 }
 
 /** Gera os documentos e o plano de um lote. */
-export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto }) {
+export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto, fase = '5.1' }) {
   artigos.forEach((art, i) => check(art, primeiro + i));
   const plano = {
     formato: PLAN_FORMAT,
-    lote: `fase5-1-lote-${lote}`,
+    lote: `fase${fase.replace('.', '-')}-lote-${lote}`,
     entradas: artigos.map((art) => ({
       slug: art.slug,
       hashAntes: HASH_PRODUCAO[art.slug],
@@ -84,6 +90,22 @@ export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto })
       '',
       '> Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.',
       '',
+      ...(art.conteudo51 !== undefined ? [
+        '## Aprimoramento da Fase 5.2',
+        '',
+        `Texto 5.1: ${words(art.conteudo51)} palavras · texto 5.2: ${words(art.content)} palavras · original: ${o.palavras} palavras.`,
+        '',
+        ...art.aprimoramento.map((item) => `- ${item}`),
+        '',
+        ...(art.rechecagem.length ? [
+          '### Pendências e previsões reconferidas',
+          '',
+          '| Item | Situação em 22/12/2026 |',
+          '|---|---|',
+          ...art.rechecagem.map(([item, situacao]) => `| ${cell(item)} | ${cell(situacao)} |`),
+          '',
+        ] : []),
+      ] : []),
       '## Recomendação final',
       '',
       `**${art.recomendacao}** — ${art.justificativa}`,
@@ -163,7 +185,7 @@ export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto })
   });
 
   const readme = [
-    `# Fase 5.1 — Lote ${lote}: propostas de revisão editorial (artigos ${primeiro} a ${primeiro + artigos.length - 1})`,
+    `# Fase ${fase} — Lote ${lote}: propostas de revisão editorial (artigos ${primeiro} a ${primeiro + artigos.length - 1})`,
     '',
     'Propostas para aprovação do responsável editorial, Douglas Marques. **Nenhum artigo real foi alterado e nenhum foi despublicado.**',
     '',
@@ -188,9 +210,33 @@ export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto })
     '',
     `\`lote-${lote}.plano.json\` está no formato \`futuroagora/correcoes@4\` e passa na validação de \`scripts/editorial-corrections/apply.mjs\`. Cada entrada traz o hash \`estado@4\` do artigo em produção (lido com SELECT em 22/12/2026). Qualquer alteração no artigo entre a aprovação e a aplicação faz o lote inteiro ser recusado. Procedimento de aplicação, recuperação e reversão: \`docs/auditoria-seo/correcoes-operacao.md\`. Gravar exige migrações que não existem em produção e autorização expressa; nada foi aplicado.`,
     '',
-    `Para regenerar estes arquivos: \`node docs/auditoria-seo/fase5-1-lote-${lote}/gerar.mjs\`.`,
+    fase === '5.1' ? `Para regenerar estes arquivos: \`node docs/auditoria-seo/fase5-1-lote-${lote}/gerar.mjs\`.` : 'Para regenerar estes arquivos: `node docs/auditoria-seo/fase5-2/gerar.mjs`.',
     '',
   ];
   writeFileSync(join(dir, 'README.md'), readme.join('\n'));
   return { plano, artigos };
+}
+
+/**
+ * Fase 5.2: aplica o aprimoramento editorial sobre a proposta 5.1, que fica preservada em conteudo51.
+ * O aprimoramento substitui o corpo e pode revisar título, resumo, SEO, tags, nota, recomendação e links;
+ * fontes e evidências são acumuladas; as pendências passam a ser as que restaram após a reconferência.
+ */
+export function aplicarAprimoramento(art, ap) {
+  const fontes = [...art.fontes.filter((fonte) => !(ap.fontesRemover ?? []).includes(fonte.url))];
+  for (const fonte of ap.fontesNovas ?? []) if (!fontes.some((f) => f.url === fonte.url)) fontes.push(fonte);
+  const campos = ['title', 'excerpt', 'metaDescription', 'seoTitle', 'tags', 'nota', 'recomendacao', 'justificativa', 'linksInternos'];
+  return {
+    ...art,
+    ...Object.fromEntries(campos.filter((campo) => ap[campo] !== undefined).map((campo) => [campo, ap[campo]])),
+    content: typeof ap.content === 'function' ? ap.content(art.content) : ap.content,
+    conteudo51: art.content,
+    fontes,
+    evidencias: [...art.evidencias, ...(ap.evidenciasNovas ?? [])],
+    naoVerificadas: ap.naoVerificadas ?? art.naoVerificadas,
+    diagnostico: [...art.diagnostico, ...(ap.diagnosticoNovo ?? [])],
+    rechecagem: ap.rechecagem ?? [],
+    aprimoramento: ap.resumo,
+    imagem: ap.imagem ? { ...art.imagem, ...ap.imagem } : art.imagem,
+  };
 }
