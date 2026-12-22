@@ -76,3 +76,14 @@ Conferência manual sugerida, depois do deploy, no artigo do GPT-Ada:
 1. home no celular e no computador;
 2. matéria no celular e no computador;
 3. uma categoria (miniatura).
+
+## 7. Deploy autorizado (22/12/2026)
+
+| Item | Resultado |
+|---|---|
+| Deploy | `6b2aaaac74074af06bdb3c1e`, só no projeto `futuroagora-tech-homologacao`. Código do commit `7a60ba1`, com árvore limpa. Inclui `7cb2686`: cabeçalhos de segurança na resposta 401. Estado `ready`, build em 63 s, 15 créditos |
+| Verificação de segredos da Netlify | 462 arquivos, 0 ocorrências |
+| Privacidade | Login da equipe Netlify obrigatório (`requiresSSOTeamLogin: true`). Home, `/media/0b842ed6…`, matéria e `/admin` respondem 401 "Login Redirect" sem login. Nenhuma proteção foi desligada |
+| Funções | Nenhuma resposta 5xx desde o deploy. As únicas requisições foram os 7 acessos sem login, barrados pela proteção (401) |
+| Banco de homologação (só leitura) | 70 artigos, 0 artigos de teste. O artigo do GPT-Ada continua publicado com a capa `/media/0b842ed6…`. A mídia existe: 240.430 bytes, hash conferido |
+| `/media` no ar | Sem login, a proteção barra o acesso antes da rota. O funcionamento com login fica para a sua conferência visual; depois dela, os registros de acesso mostram o status de cada `/media` |
