@@ -10,7 +10,7 @@ export const metadata = websiteMetadata(
 export default function LgpdPage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       
@@ -23,7 +23,7 @@ export default function LgpdPage() {
           Última revisão: dezembro de 2026
         </p>
         <p style={{ marginBottom: '15px' }}>
-          A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) prevê direitos em relação ao tratamento de dados pessoais. A <Link href="/politica-de-privacidade">Política de Privacidade</Link> descreve como o portal usa dados de contato e da newsletter e quais serviços participam da hospedagem e da publicidade.
+          A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) prevê direitos em relação ao tratamento de dados pessoais. A <Link prefetch={false} href="/politica-de-privacidade">Política de Privacidade</Link> descreve como o portal usa dados de contato e da newsletter e quais serviços participam da hospedagem e da publicidade.
         </p>
         <h2 style={{ fontSize: '1.2rem' }}>Controlador</h2>
         <p style={{ marginBottom: '15px' }}>

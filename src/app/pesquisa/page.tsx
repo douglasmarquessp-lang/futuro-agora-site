@@ -22,7 +22,7 @@ export default async function PesquisaPage({ searchParams }: {
 
   return (
     <div className="page" style={{ marginTop: '40px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       

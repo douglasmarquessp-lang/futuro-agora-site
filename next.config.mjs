@@ -18,6 +18,18 @@ const nextConfig = {
     FUTURO_AGORA_HOMOLOGACAO: HOMOLOGACAO_BUILD ? '1' : '0',
     FUTURO_AGORA_PLATAFORMA: NETLIFY_BUILD ? 'netlify' : process.env.VERCEL === '1' ? 'vercel' : 'local',
   },
+  // Páginas públicas em cache (ISR) não leem a query. As variações com parâmetro vão para rotas
+  // dinâmicas próprias, com as mesmas regras de antes (redirects 308 e 404 para valores inválidos).
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', has: [{ type: 'query', key: 'cat' }], destination: '/inicio-legado' },
+        { source: '/', has: [{ type: 'query', key: 'page' }], destination: '/inicio-legado' },
+        { source: '/noticias', has: [{ type: 'query', key: 'page' }], destination: '/noticias/pagina' },
+        { source: '/categoria/:slug', has: [{ type: 'query', key: 'page' }], destination: '/categoria/:slug/pagina' },
+      ],
+    };
+  },
   async headers() {
     return [{
       source: '/:path*',

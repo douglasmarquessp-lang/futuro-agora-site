@@ -12,12 +12,20 @@ import { articleUrl, imageAppearsInContent, INDEXABLE_ROBOTS, ORGANIZATION_ID, R
 import { articleDescription } from '../../../lib/article-summary';
 import { authorJsonLd, authorProfile } from '../../../lib/authors';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
-import { getArticleEditorialDates, recordArticleView } from '../../../lib/article-editorial';
+import { getArticleEditorialDates } from '../../../lib/article-editorial';
+import { ArticleViews } from '../../../components/article-views';
 import { serializeJsonLd } from '../../../lib/json-ld';
 import { categoryForName, categoryPath } from '../../../lib/categories';
 import { formatEditorialDate, formatEditorialDateTime } from '../../../lib/editorial-dates';
 
-export const dynamic = 'force-dynamic';
+// Artigo em cache (ISR). O painel invalida todos os artigos ao salvar, publicar, despublicar ou excluir;
+// o tempo abaixo é só uma rede de segurança. As visualizações são contadas pelo navegador (ArticleViews).
+export const revalidate = 3600;
+
+// Lista vazia: nenhum artigo é gerado no build (os previews não têm banco); cada um entra no cache no primeiro acesso.
+export function generateStaticParams() {
+  return [];
+}
 
 function formatArticleContent(content: string, articleTitle: string): string {
   // 1. Processar tags <img> para garantir alt descritivo
@@ -149,10 +157,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { profile: author } = authorProfile(article.authorName);
   const authorName = author.name;
 
-  const [views, recent] = await Promise.all([
-    recordArticleView(article.id).catch(() => undefined),
-    relatedArticles(article, cms?.tags ?? []),
-  ]);
+  const recent = await relatedArticles(article, cms?.tags ?? []);
 
   // Geração de dados estruturados JSON-LD do tipo NewsArticle com dados 100% reais do banco
   const canonicalUrl = articleUrl(article.slug);
@@ -252,9 +257,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       />
 
       <div style={{ marginBottom: '25px', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', display: 'flex', gap: '8px', alignItems: 'center', color: 'var(--muted)', flexWrap: 'wrap', letterSpacing: '0.5px' }}>
-        <Link href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Home</Link>
+        <Link prefetch={false} href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Home</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
-        <Link href={categoryHref} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{categoryName}</Link>
+        <Link prefetch={false} href={categoryHref} style={{ color: 'var(--muted)', textDecoration: 'none' }}>{categoryName}</Link>
         <span style={{ color: 'var(--red)' }}>/</span>
         <span style={{ color: 'var(--ink)' }}>Artigo</span>
       </div>
@@ -278,7 +283,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           {sponsor && <p className="sponsored-label" role="note" style={{ border: '2px solid var(--ink)', background: 'var(--gold)', padding: '10px 14px', fontWeight: 800, marginBottom: '20px' }}>
-            Conteúdo patrocinado por {sponsor}. <Link href="/politica-editorial">Saiba como tratamos conteúdo patrocinado</Link>.
+            Conteúdo patrocinado por {sponsor}. <Link prefetch={false} href="/politica-editorial">Saiba como tratamos conteúdo patrocinado</Link>.
           </p>}
           {/* Sem resumo cadastrado, o bloco não é exibido (nenhum texto é criado no lugar). */}
           {article.excerpt.trim() && <p className="article-excerpt" style={{ fontFamily: 'var(--font-lora)', fontStyle: 'italic', color: 'var(--muted)', marginBottom: '30px', borderLeft: '3px solid var(--red)', paddingLeft: '15px' }}>
@@ -290,7 +295,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {coverCaption && <figcaption>{coverCaption}</figcaption>}
           </figure>}
           {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (
-            <Link key={tag} href={`/pesquisa?q=${encodeURIComponent(tag)}`}>{tag}</Link>
+            <Link prefetch={false} key={tag} href={`/pesquisa?q=${encodeURIComponent(tag)}`}>{tag}</Link>
           ))}</p>}
 
           <div
@@ -351,7 +356,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 )}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 12px', whiteSpace: 'nowrap', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {author.aboutUrl && (
-                    <Link href={author.aboutUrl} style={{ color: 'var(--red)', textDecoration: 'none' }}>
+                    <Link prefetch={false} href={author.aboutUrl} style={{ color: 'var(--red)', textDecoration: 'none' }}>
                       Sobre o Autor
                     </Link>
                   )}
@@ -378,7 +383,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div>✍️ Autor: {authorName}</div>
               <div>📅 {dateLabel}: {dateText}</div>
               {editedAt && <div>🔄 Atualizado em: <time dateTime={editedAt.toISOString()}>{formatEditorialDateTime(editedAt)}</time></div>}
-              <div>👁️ Visualizações: {views ?? article.views}</div>
+              <div>👁️ Visualizações: <ArticleViews articleId={article.id} initial={article.views} /></div>
               <div>⏱️ Tempo de leitura: {article.readTime}</div>
             </div>
           </div>

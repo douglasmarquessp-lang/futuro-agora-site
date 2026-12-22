@@ -64,7 +64,8 @@ test('Edge Function da Netlify: login Basic fora do domínio oficial, falha fech
   const { default: acesso } = await import('../netlify/edge-functions/acesso-homologacao.js');
   const credencial = 'homologacao:senha-sintetica-de-teste-123';
   let valor = credencial;
-  globalThis.Netlify = { env: { get: () => valor } };
+  let marcada;
+  globalThis.Netlify = { env: { get: (nome) => (nome === 'FUTURO_AGORA_HOMOLOGACAO' ? marcada : valor) } };
   const contexto = { next: async () => new Response('ok', { status: 200 }) };
   const pedir = (url, auth) => acesso(new Request(url, { headers: auth ? { authorization: auth } : {} }), contexto);
   const basic = (c) => `Basic ${btoa(c)}`;
@@ -72,6 +73,11 @@ test('Edge Function da Netlify: login Basic fora do domínio oficial, falha fech
     const oficial = await pedir('https://www.futuroagora.tech/');
     assert.equal(oficial.status, 200);
     assert.equal(oficial.headers.get('x-robots-tag'), null);
+    // Projeto marcado como homologação: o domínio oficial ligado por engano também exige login.
+    marcada = '1';
+    assert.equal((await pedir('https://www.futuroagora.tech/')).status, 401);
+    assert.equal((await pedir('https://futuroagora.tech/', basic(credencial))).status, 200);
+    marcada = undefined;
     const semLogin = await pedir('https://futuroagora-tech-homologacao.netlify.app/');
     assert.equal(semLogin.status, 401);
     assert.match(semLogin.headers.get('www-authenticate'), /^Basic /);

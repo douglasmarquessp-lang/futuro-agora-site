@@ -1319,7 +1319,7 @@ footer {
 .cms-admin form > div { flex-wrap: wrap; }
 @media (max-width: 760px) { .cms-admin { display: flex; flex-direction: column; } }
 .cms-article-cover { margin-block: 20px; }
-.cms-article-cover img { display: block; width: 100%; height: auto; }
+.cms-article-cover img { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; } /* reserva o espaço até a imagem chegar; depois vale a proporção real */
 .cms-article-cover figcaption { color: var(--muted); font-size: .8rem; }
 .cms-article-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 12px; }
 .cms-article-tags a { color: var(--red-dark); }
@@ -1333,3 +1333,11 @@ footer {
 
 /* Números decorativos da home: desenhados pelo CSS, fora da leitura por tecnologias assistivas */
 .side-num::before, .t-num::before { content: attr(data-num); }
+
+/* Reservas das fontes da marca, com as métricas calculadas pelo next/font (capsize). Arimo, Liberation e
+   Roboto têm a largura média da Arial; Tinos e Liberation Serif, a da Times New Roman. A Noto Serif
+   (Android) tem métricas próprias. Só aparecem até as fontes da marca carregarem. */
+@font-face { font-family: 'Bebas Neue Reserva'; src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('LiberationSans'), local('Roboto'), local('Roboto-Regular'); ascent-override: 117.32%; descent-override: 39.11%; line-gap-override: 0%; size-adjust: 76.72%; }
+@font-face { font-family: 'Plus Jakarta Sans Reserva'; src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('LiberationSans'), local('Roboto'), local('Roboto-Regular'); ascent-override: 98.88%; descent-override: 21.15%; line-gap-override: 0%; size-adjust: 104.98%; }
+@font-face { font-family: 'Lora Reserva'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Tinos'), local('Liberation Serif'), local('LiberationSerif'); ascent-override: 87.33%; descent-override: 23.78%; line-gap-override: 0%; size-adjust: 115.2%; }
+@font-face { font-family: 'Lora Reserva Android'; src: local('Noto Serif'), local('NotoSerif'), local('NotoSerif-Regular'); ascent-override: 103.39%; descent-override: 28.16%; line-gap-override: 0%; size-adjust: 97.3%; }

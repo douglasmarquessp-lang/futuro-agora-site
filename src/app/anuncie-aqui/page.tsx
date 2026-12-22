@@ -10,7 +10,7 @@ export const metadata = websiteMetadata(
 export default function AnuncieAquiPage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       
@@ -39,7 +39,7 @@ export default function AnuncieAquiPage() {
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
             <h3 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📝 Conteúdo patrocinado</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
-              Artigos, análises de ferramentas ou estudos de caso pagos por uma empresa ou instituição. São publicados com o rótulo “Conteúdo patrocinado” no topo, o nome de quem patrocinou e links marcados como patrocinados (rel="sponsored"), conforme a <Link href="/politica-editorial">Política Editorial</Link>. O conteúdo patrocinado não é apresentado como reportagem independente.
+              Artigos, análises de ferramentas ou estudos de caso pagos por uma empresa ou instituição. São publicados com o rótulo “Conteúdo patrocinado” no topo, o nome de quem patrocinou e links marcados como patrocinados (rel="sponsored"), conforme a <Link prefetch={false} href="/politica-editorial">Política Editorial</Link>. O conteúdo patrocinado não é apresentado como reportagem independente.
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export default function AnuncieAquiPage() {
           <p style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '20px' }}>
             📧 contato@futuroagora.tech
           </p>
-          <Link href="/contato" style={{ background: 'var(--ink)', color: 'var(--paper)', textDecoration: 'none', padding: '10px 20px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', display: 'inline-block', border: '2px solid var(--ink)' }}>
+          <Link prefetch={false} href="/contato" style={{ background: 'var(--ink)', color: 'var(--paper)', textDecoration: 'none', padding: '10px 20px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', display: 'inline-block', border: '2px solid var(--ink)' }}>
             Ir para Formulário de Contato →
           </Link>
         </div>

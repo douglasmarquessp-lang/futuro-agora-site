@@ -59,14 +59,14 @@ let desafios = 0;
 // Leitura direta (sem navegador). No modo remoto usa o fetch do Node (que respeita o proxy da máquina)
 // com o login HTTP Basic, como faria um visitante sem sessão no painel.
 async function buscar(url) {
-  if (!remoto) {
-    const r = await fetch(url);
-    return { status: () => r.status, headers: () => Object.fromEntries(r.headers) };
-  }
-  const r = await fetch(url, { headers: { authorization: `Basic ${Buffer.from(acesso).toString('base64')}` } });
-  await r.arrayBuffer();
-  return { status: () => r.status, headers: () => Object.fromEntries(r.headers) };
+  if (remoto) await delay(500);
+  const r = await fetch(url, remoto ? { headers: { authorization: `Basic ${Buffer.from(acesso).toString('base64')}` } } : {});
+  const texto = await r.text();
+  return { status: () => r.status, headers: () => Object.fromEntries(r.headers), texto };
 }
+// Leitura servida do cache: x-nextjs-cache (servidor local) ou cache-status (CDN da Netlify).
+const doCache = (res) => /hit/i.test(res.headers()['x-nextjs-cache'] ?? '') || /hit/i.test(res.headers()['cache-status'] ?? '');
+const origemCache = (res) => res.headers()['cache-status'] ?? res.headers()['x-nextjs-cache'] ?? '(sem indicação)';
 async function ir(pagina, url) {
   if (remoto) await delay(1500);
   let res = await pagina.goto(url);
@@ -146,6 +146,21 @@ try {
     await desk.close();
   }
 
+  // Listagens em cache antes de criar o artigo: a publicação precisa invalidá-las.
+  const listas = ['/', '/categoria/ciencia-e-espaco', '/noticias'];
+  for (const rota of listas) {
+    await buscar(origin + rota);
+    const segunda = await buscar(origin + rota);
+    assert.equal(segunda.status(), 200, rota);
+    console.log(`   ${rota}: ${origemCache(segunda)}`);
+  }
+  // Áreas privadas nunca em cache público.
+  for (const rota of ['/admin']) {
+    const res = await buscar(origin + rota);
+    assert.doesNotMatch(res.headers()['cache-control'] ?? '', /public|s-maxage/, rota);
+    assert.ok(!doCache(res), rota);
+  }
+
   // 3. Painel: login, upload de imagem de teste, rascunho, edição, publicação e nota de correção.
   await ir(page, origin + '/admin');
   await page.getByLabel('Senha de Acesso').fill(adminPassword);
@@ -199,10 +214,23 @@ try {
   await page.getByRole('button', { name: /Salvar Alterações/ }).click();
   await page.getByText(title, { exact: true }).locator('..').getByText('Publicado', { exact: true }).waitFor();
   const publico = await context.newPage();
+  const contagem = publico.waitForResponse((r) => r.url().endsWith('/api/visualizacao') && r.request().method() === 'POST');
   assert.equal((await ir(publico, `${origin}/artigo/${slug}`)).status(), 200);
   await publico.getByRole('heading', { name: 'Seção de teste' }).waitFor();
   assert.match(await publico.locator('meta[name=robots]').getAttribute('content'), /noindex/);
-  console.log('OK edição e publicação do artigo de teste');
+  console.log('OK edição e publicação do artigo de teste (o 404 do rascunho não ficou no cache)');
+  const visita = await contagem;
+  assert.equal(visita.status(), 200);
+  assert.match(visita.headers()['cache-control'] ?? '', /no-store/);
+  assert.ok((await db.article.findUnique({ where: { slug } })).views >= 1, 'a visita contou uma visualização');
+  console.log('OK visualização contada pelo navegador, com resposta privada (no-store)');
+  for (const rota of listas) {
+    assert.ok((await buscar(origin + rota)).texto.includes(slug), `${rota} mostra o artigo recém-publicado`);
+  }
+  await buscar(`${origin}/artigo/${slug}`);
+  const emCache = await buscar(`${origin}/artigo/${slug}`);
+  assert.ok(doCache(emCache), `segunda leitura do artigo deveria vir do cache (${origemCache(emCache)})`);
+  console.log(`OK listagens invalidadas pela publicação; artigo servido do cache na segunda leitura (${origemCache(emCache)})`);
 
   await page.getByText(title, { exact: true }).locator('..').getByRole('link', { name: 'Editar' }).click();
   await page.getByLabel(/Nova nota/).fill('Atualização: nota criada no teste de homologação, sem efeito no site real.');
@@ -211,6 +239,21 @@ try {
   await ir(publico, `${origin}/artigo/${slug}`);
   await publico.locator('section.article-corrections').getByRole('heading', { name: 'Correções e atualizações' }).waitFor();
   console.log('OK nota pública de correção pelo painel');
+
+  // Despublicação: o artigo sai do ar e das listagens imediatamente, mesmo estando em cache.
+  await ir(page, origin + '/admin');
+  await page.getByText(title, { exact: true }).locator('..').getByRole('link', { name: 'Editar' }).click();
+  await page.getByRole('heading', { name: `Editando: ${title}` }).waitFor();
+  await page.getByRole('checkbox', { name: /Publicar Artigo Oficialmente/ }).uncheck();
+  await page.getByRole('button', { name: /Salvar Alterações/ }).click();
+  await page.waitForURL(/[?&](sucesso|erro)=/);
+  assert.match(page.url(), /sucesso=/, `despublicação recusada: ${page.url()}`);
+  assert.equal(await db.article.count({ where: { slug, published: false } }), 1);
+  assert.equal((await buscar(`${origin}/artigo/${slug}`)).status(), 404, 'artigo despublicado ainda servido');
+  for (const rota of listas) {
+    assert.ok(!(await buscar(origin + rota)).texto.includes(slug), `${rota} ainda mostra o artigo despublicado`);
+  }
+  console.log('OK despublicação removeu o artigo do cache da página e das listagens');
 
   await ir(page, origin + '/admin');
   await page.getByRole('button', { name: /Sair \(Logout\)/ }).click();

@@ -10,7 +10,7 @@ export const metadata = websiteMetadata(
 export default function PoliticaPrivacidadePage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginTop: '20px', marginBottom: '20px' }}>
@@ -39,11 +39,11 @@ export default function PoliticaPrivacidadePage() {
         </ul>
         <h2 style={{ fontSize: '1.2rem' }}>Serviços de terceiros</h2>
         <p style={{ marginBottom: '15px' }}>
-          Os serviços de hospedagem, inscrição por e-mail e publicidade processam dados para as finalidades acima. Veja as políticas do <a href="https://www.mailerlite.com/legal/privacy-policy">MailerLite</a> e do <a href="https://policies.google.com/privacy?hl=pt-BR">Google</a>. Consulte a <Link href="/politica-de-cookies">Política de Cookies</Link> para conhecer os controles disponíveis.
+          Os serviços de hospedagem, inscrição por e-mail e publicidade processam dados para as finalidades acima. Veja as políticas do <a href="https://www.mailerlite.com/legal/privacy-policy">MailerLite</a> e do <a href="https://policies.google.com/privacy?hl=pt-BR">Google</a>. Consulte a <Link prefetch={false} href="/politica-de-cookies">Política de Cookies</Link> para conhecer os controles disponíveis.
         </p>
         <h2 style={{ fontSize: '1.2rem' }}>Direitos e contato</h2>
         <p style={{ marginBottom: '15px' }}>
-          Para saber como solicitar informações, corrigir dados ou pedir a revogação de consentimento quando aplicável, consulte a <Link href="/lgpd">página sobre a LGPD</Link> ou escreva para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
+          Para saber como solicitar informações, corrigir dados ou pedir a revogação de consentimento quando aplicável, consulte a <Link prefetch={false} href="/lgpd">página sobre a LGPD</Link> ou escreva para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
         </p>
       </div>
     </div>

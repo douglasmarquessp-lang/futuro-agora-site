@@ -1,16 +1,16 @@
 import { ArticleDate } from '../components/article-date';
 import { EditorialAds } from '../components/editorial-ads';
 import { HOMOLOGACAO } from '../lib/homologacao';
-import { loadHomeArticles, pageNumber } from '../lib/article-list';
+import { loadHomeArticles } from '../lib/article-list';
+import { semBancoNoBuild } from '../lib/build-sem-banco';
 import { ArticleThumbnail } from '../components/article-thumbnail';
-import { categoryForName, categoryPath } from '../lib/categories';
-import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { normalizeImageUrl, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
-import { pageParam } from '../lib/pagination';
 import { serializeJsonLd } from '../lib/json-ld';
 
-export const dynamic = 'force-dynamic';
+// Home em cache (ISR), invalidada pelo painel ao salvar; o tempo é só uma rede de segurança.
+// URLs antigas com ?cat= ou ?page= são reescritas no next.config.mjs para /inicio-legado.
+export const revalidate = 300;
 
 export const metadata = websiteMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 
@@ -39,21 +39,8 @@ const websiteJsonLd = {
   publisher: { '@id': ORGANIZATION_ID },
 };
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[]; page?: string | string[] }> }) {
-  const { cat, page: requestedPage } = await searchParams;
-  // URLs antigas de categoria (/?cat=) redirecionam permanentemente para /categoria/[slug].
-  if (cat !== undefined) {
-    if (typeof cat === 'string' && !cat.trim()) permanentRedirect('/');
-    const category = typeof cat === 'string' ? categoryForName(cat) : undefined;
-    if (!category) notFound();
-    permanentRedirect(categoryPath(category.slug, pageNumber(requestedPage)));
-  }
-  // A home não pagina: /?page=N leva à página N de /noticias; valores inválidos ou 1 voltam à home.
-  if (requestedPage !== undefined) {
-    const page = pageParam(requestedPage);
-    permanentRedirect(typeof page === 'number' && page > 1 ? `/noticias?page=${page}` : '/');
-  }
-  const { featured, recent, trending: trendingArticles } = await loadHomeArticles();
+export default async function HomePage() {
+  const { featured, recent, trending: trendingArticles } = await semBancoNoBuild(loadHomeArticles);
   const hasArticles = Boolean(featured) || recent.length > 0;
   const otherArticles = recent.filter((article) => article.id !== featured?.id);
   const sideArticles = otherArticles.slice(0, 3);
@@ -155,7 +142,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div className="sec-head">
             <div className="sec-title" style={{ fontFamily: 'var(--font-bebas)' }}>ÚLTIMAS NOTÍCIAS</div>
             <div className="sec-line"></div>
-            <Link href="/noticias" className="sec-more" style={{ textDecoration: 'none' }}>Ver todas →</Link>
+            <Link prefetch={false} href="/noticias" className="sec-more" style={{ textDecoration: 'none' }}>Ver todas →</Link>
           </div>
 
           <div className="two-col">

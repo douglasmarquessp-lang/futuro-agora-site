@@ -18,7 +18,7 @@ export default function PoliticaEditorialPage() {
         <P>
           O responsável editorial do FuturoAgora.tech é <strong>Douglas Marques</strong>, que assina os artigos publicados com
           seu nome e responde pelas decisões de publicação, correção e remoção de conteúdo. Contato da redação:{' '}
-          <strong>contato@futuroagora.tech</strong> ou pelo <Link href="/contato">formulário de contato</Link>.
+          <strong>contato@futuroagora.tech</strong> ou pelo <Link prefetch={false} href="/contato">formulário de contato</Link>.
         </P>
       </Section>
 
@@ -67,13 +67,13 @@ export default function PoliticaEditorialPage() {
           O site é mantido com publicidade exibida pelo Google AdSense. Os anúncios são escolhidos pelo sistema do Google e não
           interferem na pauta nem no conteúdo dos artigos. Conteúdo pago por uma empresa ou instituição só é publicado com o
           rótulo <strong>“Conteúdo patrocinado”</strong>, a identificação de quem patrocinou e links marcados como patrocinados.
-          Veja também <Link href="/anuncie-aqui">Anuncie aqui</Link>.
+          Veja também <Link prefetch={false} href="/anuncie-aqui">Anuncie aqui</Link>.
         </P>
       </Section>
 
       <Section title="Correções">
         <P>
-          Erros são corrigidos de forma visível, conforme a <Link href="/politica-de-correcoes">Política de Correções</Link>.
+          Erros são corrigidos de forma visível, conforme a <Link prefetch={false} href="/politica-de-correcoes">Política de Correções</Link>.
         </P>
       </Section>
     </InstitutionalPage>

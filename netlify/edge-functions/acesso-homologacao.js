@@ -2,7 +2,9 @@
 // Em qualquer host que não seja o domínio oficial (endereços *.netlify.app, deploys de teste, domínios
 // ligados por engano), exige login HTTP Basic com a credencial da variável secreta HOMOLOGACAO_ACESSO
 // ("usuario:senha"). Sem a variável, nega tudo (falha fechada). Toda resposta leva noindex, nofollow.
-// No domínio oficial não faz nada, para que uma futura produção na Netlify não seja afetada.
+// No domínio oficial não faz nada, para que uma futura produção na Netlify não seja afetada, exceto quando
+// o projeto está marcado como homologação (FUTURO_AGORA_HOMOLOGACAO=1): aí o domínio oficial ligado por
+// engano ao projeto de homologação também exige o login.
 
 const OFICIAIS = new Set(['futuroagora.tech', 'www.futuroagora.tech']);
 const NOINDEX = 'noindex, nofollow, noarchive';
@@ -27,7 +29,8 @@ function negar(status, texto, comDesafio) {
 }
 
 export default async function acessoHomologacao(request, context) {
-  if (OFICIAIS.has(new URL(request.url).hostname)) return context.next();
+  const homologacao = Netlify.env.get('FUTURO_AGORA_HOMOLOGACAO') === '1';
+  if (OFICIAIS.has(new URL(request.url).hostname) && !homologacao) return context.next();
 
   const esperada = Netlify.env.get('HOMOLOGACAO_ACESSO') ?? '';
   if (esperada.length < 20 || !esperada.includes(':')) return negar(503, 'Homologação sem credencial de acesso configurada.', false);

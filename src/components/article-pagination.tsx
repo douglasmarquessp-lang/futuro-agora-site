@@ -12,8 +12,8 @@ export function ArticlePagination({ path, page, total, filters }: {
 
   return (
     <nav aria-label="Paginação de artigos" className="article-pagination">
-      {page > 1 && <Link className="sec-more" href={pageHref(path, page - 1, filters)}>← Anterior</Link>}
-      {hasNext && <Link className="sec-more" href={pageHref(path, page + 1, filters)}>Próxima →</Link>}
+      {page > 1 && <Link prefetch={false} className="sec-more" href={pageHref(path, page - 1, filters)}>← Anterior</Link>}
+      {hasNext && <Link prefetch={false} className="sec-more" href={pageHref(path, page + 1, filters)}>Próxima →</Link>}
     </nav>
   );
 }

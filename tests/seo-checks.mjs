@@ -91,7 +91,6 @@ export async function checkCategoryPages({ page, request, origin, path, category
     ['/?cat=Ci%C3%AAncia', `/categoria/${categorySlug}`],
     ['/?cat=%F0%9F%8C%8CCi%C3%AAncia%20e%20Espa%C3%A7o%20', `/categoria/${categorySlug}`],
     ['/?cat=ci%C3%AAncia%20e%20espa%C3%A7o&page=2', `/categoria/${categorySlug}?page=2`],
-    ['/?cat=', '/'],
     [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
     [`/categoria/${categorySlug.toUpperCase()}`, `/categoria/${categorySlug}`],
     [`/categoria/${categorySlug.toUpperCase()}?page=2`, `/categoria/${categorySlug}?page=2`],
@@ -100,6 +99,13 @@ export async function checkCategoryPages({ page, request, origin, path, category
     const { status, location } = await redirect(route);
     assert.equal(status, 308, route);
     assert.equal(new URL(location, origin).pathname + new URL(location, origin).search, target, route);
+  }
+
+  // Parâmetro vazio não chega às rotas dinâmicas (o Next não casa valor vazio nos rewrites): a página em cache
+  // responde normalmente, com canonical na URL limpa, sem conteúdo duplicado indexável.
+  for (const [route, canonical] of [['/?cat=', '/'], [`/categoria/${categorySlug}?page=`, `/categoria/${categorySlug}`], ['/noticias?page=', '/noticias']]) {
+    await page.goto(origin + route);
+    assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname, canonical, route);
   }
 
   for (const route of ['/?cat=IA', '/?cat=Categoria%20Inexistente', '/categoria/inexistente',

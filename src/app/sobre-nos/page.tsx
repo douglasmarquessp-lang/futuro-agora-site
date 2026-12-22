@@ -13,7 +13,7 @@ export default function SobreNosPage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd('Douglas Marques')) }} />
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       
@@ -56,7 +56,7 @@ export default function SobreNosPage() {
           Nossos Compromissos
         </h2>
         <p style={{ marginBottom: '25px' }}>
-          Buscamos informar com base em fontes primárias, citadas com link, e escrever de forma clara, sem jargões desnecessários. Quando erramos, corrigimos de forma visível. As regras estão na <Link href="/politica-editorial">Política Editorial</Link> e na <Link href="/politica-de-correcoes">Política de Correções</Link>.
+          Buscamos informar com base em fontes primárias, citadas com link, e escrever de forma clara, sem jargões desnecessários. Quando erramos, corrigimos de forma visível. As regras estão na <Link prefetch={false} href="/politica-editorial">Política Editorial</Link> e na <Link prefetch={false} href="/politica-de-correcoes">Política de Correções</Link>.
         </p>
         
         <p style={{ fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '30px', borderLeft: '4px solid var(--red)', paddingLeft: '15px' }}>
@@ -80,7 +80,7 @@ export default function SobreNosPage() {
           📧 E-mail: <strong>contato@futuroagora.tech</strong>
         </p>
         <p>
-          Também é possível usar o <Link href="/contato">formulário de contato</Link>. Informações sobre anúncios e conteúdo patrocinado estão em <Link href="/anuncie-aqui">Anuncie aqui</Link>.
+          Também é possível usar o <Link prefetch={false} href="/contato">formulário de contato</Link>. Informações sobre anúncios e conteúdo patrocinado estão em <Link prefetch={false} href="/anuncie-aqui">Anuncie aqui</Link>.
         </p>
       </div>
     </div>

@@ -16,7 +16,7 @@ export default function PoliticaDeCorrecoesPage() {
     >
       <Section title="Como pedir uma correção">
         <P>
-          Envie um e-mail para <strong>contato@futuroagora.tech</strong> ou use o <Link href="/contato">formulário de contato</Link>,
+          Envie um e-mail para <strong>contato@futuroagora.tech</strong> ou use o <Link prefetch={false} href="/contato">formulário de contato</Link>,
           informando o endereço do artigo, o trecho que considera incorreto e, se possível, a fonte que mostra a informação correta.
           Todo pedido é analisado pelo responsável editorial.
         </P>
@@ -50,7 +50,7 @@ export default function PoliticaDeCorrecoesPage() {
 
       <Section title="Veja também">
         <P>
-          <Link href="/politica-editorial">Política Editorial</Link>
+          <Link prefetch={false} href="/politica-editorial">Política Editorial</Link>
         </P>
       </Section>
     </InstitutionalPage>

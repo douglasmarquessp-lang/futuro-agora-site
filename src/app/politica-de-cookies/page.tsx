@@ -10,7 +10,7 @@ export const metadata = websiteMetadata(
 export default function PoliticaCookiesPage() {
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       
@@ -39,7 +39,7 @@ export default function PoliticaCookiesPage() {
           Você pode bloquear ou apagar cookies nas configurações do navegador. Para entender o uso de dados na publicidade, consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa dados de sites parceiros</a> e as <a href="https://myadcenter.google.com/">configurações de anúncios do Google</a>, onde é possível desativar a publicidade personalizada. Cookies de publicidade personalizada de fornecedores terceiros podem ser desativados em <a href="https://www.aboutads.info/">www.aboutads.info</a>.
         </p>
         <p style={{ marginBottom: '15px' }}>
-          Consulte a <Link href="/politica-de-privacidade">Política de Privacidade</Link> ou envie dúvidas para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
+          Consulte a <Link prefetch={false} href="/politica-de-privacidade">Política de Privacidade</Link> ou envie dúvidas para <a href="mailto:contato@futuroagora.tech">contato@futuroagora.tech</a>.
         </p>
       </div>
     </div>

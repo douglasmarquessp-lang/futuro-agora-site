@@ -7,17 +7,23 @@ import { CATEGORIES, categoryPath } from '../lib/categories';
 import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
 import { HOMOLOGACAO, HOMOLOGACAO_AVISO } from '../lib/homologacao';
 
+// As reservas ajustadas que o next/font gera usam só local("Arial") e local("Times New Roman"), ausentes no
+// Android e no Linux. Lá o texto aparecia na fonte padrão, com outra largura, e a página pulava quando a fonte
+// carregava (CLS 0,47 no artigo piloto). As faces "Reserva" (globals.css) repetem as mesmas métricas sobre
+// fontes equivalentes de cada sistema.
 const bebasNeue = Bebas_Neue({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-bebas',
   display: 'swap',
+  fallback: ['Bebas Neue Reserva'],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-jakarta',
   display: 'swap',
+  fallback: ['Plus Jakarta Sans Reserva'],
 });
 
 const lora = Lora({
@@ -25,6 +31,7 @@ const lora = Lora({
   style: ['normal', 'italic'],
   variable: '--font-lora',
   display: 'swap',
+  fallback: ['Lora Reserva', 'Lora Reserva Android'],
 });
 
 export const metadata = {
@@ -90,9 +97,9 @@ export default async function RootLayout({
             </div>
             
             <ul className="nav-links">
-              <li><Link href="/">Início</Link></li>
+              <li><Link prefetch={false} href="/">Início</Link></li>
               {CATEGORIES.map((category) => (
-                <li key={category.slug}><Link href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+                <li key={category.slug}><Link prefetch={false} href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
               ))}
             </ul>
 
@@ -110,9 +117,9 @@ export default async function RootLayout({
         {/* BARRA DESLIZANTE DO CELULAR */}
         <div className="cat-strip">
           <div className="cat-inner">
-            <Link href="/" className="cat-pill fire">🔥 Em Alta</Link>
+            <Link prefetch={false} href="/" className="cat-pill fire">🔥 Em Alta</Link>
             {CATEGORIES.map((category) => (
-              <Link key={category.slug} href={categoryPath(category.slug)} className="cat-pill">{category.emoji} {category.name}</Link>
+              <Link prefetch={false} key={category.slug} href={categoryPath(category.slug)} className="cat-pill">{category.emoji} {category.name}</Link>
             ))}
           </div>
         </div>
@@ -142,7 +149,7 @@ export default async function RootLayout({
               <div className="f-col-ttl">Categorias</div>
               <ul className="f-links">
                 {CATEGORIES.map((category) => (
-                  <li key={category.slug}><Link href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+                  <li key={category.slug}><Link prefetch={false} href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
                 ))}
               </ul>
             </div>
