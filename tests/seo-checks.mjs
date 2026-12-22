@@ -122,13 +122,18 @@ export async function checkCategoryPages({ page, request, origin, path, category
   assert.equal(structured.find((data) => data['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, categoryUrl);
   assert.equal(structured.find((data) => data['@type'] === 'CollectionPage').url, categoryUrl);
 
+  // Categoria vazia: noindex e fora do sitemap. Num acervo real (homologação), a categoria pode ter artigos:
+  // aí ela precisa ser indexável e constar do sitemap.
   const empty = await page.goto(`${origin}/categoria/${emptySlug}`);
   assert.equal(empty.status(), 200);
-  assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
+  const emptyHasArticles = await page.locator('a[href^="/artigo/"]').count() > 0;
+  const emptyRobots = await page.locator('meta[name=robots]').getAttribute('content');
+  if (emptyHasArticles) assert.doesNotMatch(emptyRobots, /noindex/);
+  else assert.match(emptyRobots, /noindex/);
 
   const sitemap = await (await request.get(origin + '/sitemap.xml')).text();
   assert.ok(sitemap.includes(`<loc>${categoryUrl}</loc>`));
-  assert.ok(!sitemap.includes(`/categoria/${emptySlug}<`));
+  assert.equal(sitemap.includes(`/categoria/${emptySlug}<`), emptyHasArticles);
   assert.ok(!sitemap.includes('?cat='));
 
   await page.goto(origin + path);

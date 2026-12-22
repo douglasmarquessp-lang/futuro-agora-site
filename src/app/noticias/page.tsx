@@ -50,7 +50,7 @@ export default async function NoticiasPage({ searchParams }: NewsProps) {
             
             <div className="art-info">
               <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
+              <h2 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h2>
               <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
                 <ArticleDate article={art} /> · {art.readTime} · 👁 {art.views} views
               </p>

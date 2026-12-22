@@ -1,5 +1,6 @@
 import { ArticleDate } from '../components/article-date';
 import { EditorialAds } from '../components/editorial-ads';
+import { HOMOLOGACAO } from '../lib/homologacao';
 import { loadHomeArticles, pageNumber } from '../lib/article-list';
 import { ArticleThumbnail } from '../components/article-thumbnail';
 import { categoryForName, categoryPath } from '../lib/categories';
@@ -115,7 +116,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <div className="hero-side">
               {sideArticles.map((art, index) => (
                 <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="side-item">
-                  <div className="side-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${index + 2}`}</div>
+                  <div className="side-num" aria-hidden="true" data-num={`0${index + 2}`} style={{ fontFamily: 'var(--font-bebas)' }} />
                   <div className="side-cat">{art.category}</div>
                   <div className="side-title">{art.title}</div>
                   <div className="side-meta">
@@ -140,7 +141,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <div className="trending-row">
                   {trendingArticles.map((art, idx) => (
                     <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="t-card">
-                      <div className="t-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${idx + 1}`}</div>
+                      <div className="t-num" aria-hidden="true" data-num={`0${idx + 1}`} style={{ fontFamily: 'var(--font-bebas)' }} />
                       <div className="t-cat">{art.category}</div>
                       <div className="t-title">{art.title}</div>
                       <div className="t-views">👁 {art.views} visualizações</div>
@@ -184,9 +185,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <div className="wid-nl">
                   <h3>📬 NEWSLETTER</h3>
                   <p>Receba as principais notícias de IA e tecnologia todo dia. Grátis.</p>
-                  <form action="https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe" method="POST" target="_blank" rel="noopener">
-                    <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" aria-label="E-mail para a newsletter" aria-describedby="newsletter-privacy" required />
-                    <button type="submit" className="nl-btn">Quero receber ⚡</button>
+                  {/* Homologação: o formulário aparece, mas não envia nada ao MailerLite. */}
+                  <form id="newsletter-desativada" action={HOMOLOGACAO ? undefined : 'https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe'} method="POST" target="_blank" rel="noopener">
+                    <fieldset disabled={HOMOLOGACAO} style={{ border: 0, padding: 0, margin: 0 }}>
+                      <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" aria-label="E-mail para a newsletter" aria-describedby="newsletter-privacy" required />
+                      <button type="submit" className="nl-btn">{HOMOLOGACAO ? 'Desativado na homologação' : 'Quero receber ⚡'}</button>
+                    </fieldset>
                   </form>
                   <p id="newsletter-privacy" className="newsletter-privacy">
                     O cadastro é feito pelo MailerLite. Você pode cancelar pelos e-mails. <a href="/politica-de-privacidade">Política de Privacidade</a>

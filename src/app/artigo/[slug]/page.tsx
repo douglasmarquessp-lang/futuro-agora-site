@@ -349,7 +349,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     {author.bio}
                   </p>
                 )}
-                <div style={{ display: 'flex', gap: '12px', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 12px', whiteSpace: 'nowrap', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {author.aboutUrl && (
                     <Link href={author.aboutUrl} style={{ color: 'var(--red)', textDecoration: 'none' }}>
                       Sobre o Autor

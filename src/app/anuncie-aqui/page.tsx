@@ -37,21 +37,21 @@ export default function AnuncieAquiPage() {
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '15px' }}>
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📝 Conteúdo patrocinado</h4>
+            <h3 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📝 Conteúdo patrocinado</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
               Artigos, análises de ferramentas ou estudos de caso pagos por uma empresa ou instituição. São publicados com o rótulo “Conteúdo patrocinado” no topo, o nome de quem patrocinou e links marcados como patrocinados (rel="sponsored"), conforme a <Link href="/politica-editorial">Política Editorial</Link>. O conteúdo patrocinado não é apresentado como reportagem independente.
             </p>
           </div>
 
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>🖼️ Banners publicitários</h4>
+            <h3 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>🖼️ Banners publicitários</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
               Espaços no topo do site ou na barra lateral, identificados com o rótulo “Publicidade” e separados do conteúdo editorial.
             </p>
           </div>
 
           <div style={{ padding: '15px', background: 'var(--warm)', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h4 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📬 Patrocínio de Newsletter</h4>
+            <h3 style={{ fontWeight: 'bold', fontSize: '1.05rem', marginBottom: '5px' }}>📬 Patrocínio de Newsletter</h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
               Quando houver envio do boletim por e-mail, inserção de banner ou texto promocional para os leitores cadastrados, sempre identificada como publicidade.
             </p>

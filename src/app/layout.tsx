@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { INDEXABLE_ROBOTS, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 import { CATEGORIES, categoryPath } from '../lib/categories';
 import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
+import { HOMOLOGACAO, HOMOLOGACAO_AVISO } from '../lib/homologacao';
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -56,6 +57,7 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>
       <body style={{ fontFamily: 'var(--font-jakarta)' }}>
+        {HOMOLOGACAO && <div className="homolog-banner" role="note">{HOMOLOGACAO_AVISO}</div>}
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
         <div className="topbar">
@@ -98,7 +100,7 @@ export default async function RootLayout({
               <a href="/pesquisa" aria-label="Pesquisar" className="btn-srch" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
                 🔍
               </a>
-              <a href={newsletterUrl} target="_blank" className="btn-nl" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+              <a href={HOMOLOGACAO ? '#newsletter-desativada' : newsletterUrl} target={HOMOLOGACAO ? undefined : '_blank'} title={HOMOLOGACAO ? 'Newsletter desativada na homologação' : undefined} className="btn-nl" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 Newsletter
               </a>
             </div>

@@ -24,3 +24,17 @@ test('a regra de preview é a última e nenhuma regra posterior redefine X-Robot
     assert.deepEqual(rule.has, [{ type: 'host', value: INDEXABLE_HOSTS }], rule.source);
   }
 });
+
+test('modo homologação: noindex nas páginas e desligado fora do preview', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const ler = (env) => spawnSync(process.execPath, ['--input-type=module', '-e',
+    "const m = await import('./src/lib/site-seo.ts'); const h = await import('./src/lib/homologacao.ts'); console.log(JSON.stringify([h.HOMOLOGACAO, m.INDEXABLE_ROBOTS]))"],
+  { encoding: 'utf8', env: { PATH: process.env.PATH, ...env } });
+  const [prodH, prodR] = JSON.parse(ler({ VERCEL_ENV: 'production' }).stdout);
+  assert.equal(prodH, false);
+  assert.equal(prodR.index, true);
+  const [prevH, prevR] = JSON.parse(ler({ VERCEL_ENV: 'preview' }).stdout);
+  assert.equal(prevH, true);
+  assert.deepEqual(prevR, { index: false, follow: false });
+  assert.equal(JSON.parse(ler({ FUTURO_AGORA_HOMOLOGACAO: '1' }).stdout)[0], true);
+});

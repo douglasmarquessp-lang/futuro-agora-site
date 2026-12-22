@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HOMOLOGACAO } from './homologacao.ts';
 
 export const SITE_URL = 'https://www.futuroagora.tech';
 export const SITE_NAME = 'FuturoAgora.tech';
@@ -9,7 +10,10 @@ export const RSS_ALTERNATE = { 'application/rss+xml': `${SITE_URL}/rss.xml` };
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const SITE_LOGO_SIZE = 512;
 // Permissão para prévias grandes de imagem (Discover) e trechos sem limite nas páginas indexáveis.
-export const INDEXABLE_ROBOTS = { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } as const;
+// Na homologação (preview), nenhuma página é indexável, além do X-Robots-Tag enviado por host.
+export const INDEXABLE_ROBOTS = HOMOLOGACAO
+  ? ({ index: false, follow: false } as const)
+  : ({ index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } as const);
 
 export function articleUrl(slug: string) {
   return `${SITE_URL}/artigo/${encodeURIComponent(slug)}`;

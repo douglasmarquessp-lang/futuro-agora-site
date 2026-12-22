@@ -412,7 +412,7 @@ nav {
   gap: 10px;
   margin-top: 14px;
   font-size: .68rem;
-  color: rgba(245,243,239,.35);
+  color: rgba(245,243,239,.5); /* contraste AA (4,9:1 sobre a tinta) */
   font-weight: 600;
 }
 
@@ -486,6 +486,7 @@ nav {
 }
 
 .read-badge {
+  color: #636379; /* contraste AA sobre o fundo do selo */
   background: rgba(8,8,16,.06);
   padding: 2px 8px;
   border-radius: 100px;
@@ -668,7 +669,7 @@ nav {
 
 .t-views {
   font-size: .65rem;
-  color: rgba(245,243,239,.28);
+  color: rgba(245,243,239,.5); /* contraste AA */
   margin-top: auto;
 }
 
@@ -997,7 +998,7 @@ nav {
 }
 
 .nl-in::placeholder {
-  color: rgba(245,243,239,.3);
+  color: rgba(245,243,239,.5); /* contraste AA */
 }
 
 .nl-in:focus {
@@ -1083,7 +1084,7 @@ footer {
 .f-desc {
   font-size: .83rem;
   line-height: 1.7;
-  color: rgba(245,243,239,.38);
+  color: rgba(245,243,239,.5); /* contraste AA */
   font-weight: 300;
   margin-bottom: 18px;
 }
@@ -1116,7 +1117,7 @@ footer {
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(245,243,239,.28);
+  color: rgba(245,243,239,.5); /* contraste AA */
   margin-bottom: 16px;
 }
 
@@ -1144,7 +1145,7 @@ footer {
   justify-content: space-between;
   padding: 16px 28px;
   font-size: .68rem;
-  color: rgba(245,243,239,.2);
+  color: rgba(245,243,239,.5); /* contraste AA, também nos selos */
   font-weight: 600;
   letter-spacing: .4px;
 }
@@ -1322,3 +1323,13 @@ footer {
 .cms-article-cover figcaption { color: var(--muted); font-size: .8rem; }
 .cms-article-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 12px; }
 .cms-article-tags a { color: var(--red-dark); }
+
+/* Lista de fontes do artigo: alvos de toque com pelo menos 24 px de altura */
+.article-sources li { margin: 8px 0; }
+.article-sources li a { padding: 4px 0; }
+
+/* Aviso exibido só no ambiente de homologação (preview) */
+.homolog-banner { background: #fff4c2; color: #3d3000; text-align: center; font-size: .78rem; font-weight: 600; padding: 6px 12px; border-bottom: 1px solid #e6d27a; }
+
+/* Números decorativos da home: desenhados pelo CSS, fora da leitura por tecnologias assistivas */
+.side-num::before, .t-num::before { content: attr(data-num); }
