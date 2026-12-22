@@ -88,6 +88,10 @@ test('Edge Function da Netlify: login Basic fora do domínio oficial, falha fech
     assert.equal(semLogin.status, 401);
     assert.match(semLogin.headers.get('www-authenticate'), /^Basic /);
     assert.match(semLogin.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(semLogin.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(semLogin.headers.get('x-frame-options'), 'DENY');
+    assert.equal(semLogin.headers.get('referrer-policy'), 'no-referrer');
+    assert.match(semLogin.headers.get('content-security-policy'), /default-src 'none'/);
     assert.equal((await pedir('https://futuroagora-tech-homologacao.netlify.app/', basic('homologacao:errada'))).status, 401);
     assert.equal((await pedir('https://x--futuroagora-tech-homologacao.netlify.app/media/a', 'Bearer abc')).status, 401);
     const certo = await pedir('https://futuroagora-tech-homologacao.netlify.app/admin', basic(credencial));

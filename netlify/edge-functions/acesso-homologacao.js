@@ -23,7 +23,12 @@ async function credencialConfere(recebida, esperada) {
 }
 
 function negar(status, texto, comDesafio) {
-  const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': NOINDEX, 'Cache-Control': 'no-store' };
+  // A resposta de recusa é texto puro e não carrega nada: política que bloqueia tudo e cabeçalhos de segurança.
+  const headers = {
+    'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': NOINDEX, 'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  };
   if (comDesafio) headers['WWW-Authenticate'] = 'Basic realm="Homologacao FuturoAgora", charset="UTF-8"';
   return new Response(texto, { status, headers });
 }

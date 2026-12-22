@@ -33,6 +33,8 @@
 | 18 | **Plano de transferência do domínio para a Netlify e rollback (não executado; substituído pelo item 20)** | `fase7-2/transferencia-dominio-e-rollback.md` |
 | 19 | **Fase 7.3: custos, desempenho e segurança (cache, CLS, credenciais, medições)** | `fase7-3/README.md` |
 | 20 | **Plano definitivo de migração e rollback (não executado)** | `fase7-3/plano-migracao-definitiva.md` |
+| 21 | **Fase 7.4: contador protegido, revalidação editorial, deploy final da homologação e prontidão** | `fase7-4/README.md` |
+| 22 | **Checklist manual da homologação no celular** | `fase7-4/checklist-manual-celular.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 
