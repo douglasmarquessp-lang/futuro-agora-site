@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-04",
  "entradas": [
   {
    "slug": "cientistas-confirmam-atmosfera-exoplaneta-habitavel",
-   "hashAntes": "a4508d38e3b8a594a2eb7cbdb00dc5261189799bab148c2e86365cd80633ac77",
+   "hashAntes": "30899653527ccf29cda407e7c46c7ce606305961a0e3920b00cd3f2d254a4d1b",
    "evidencias": "\"Confirmam\" e \"pela 1ª vez\" eram incorretos (checagem da Fase 5): os estudos indicam possibilidade, não confirmação. | Descoberta de 2017 confirmada (Nature 544). | Retirada a atribuição a \"astrônomos de Harvard\", sem fonte conferida. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://www.nature.com/articles/nature22055",
@@ -30,7 +30,7 @@
   },
   {
    "slug": "gpt-live-openai-voz-tempo-real-dependencia-emocional",
-   "hashAntes": "914832d01dc82e6a2815e403e5111c5f1949c8b147bbef31b93cc35c3a750fa4",
+   "hashAntes": "beeb66da7a70f07573feebaaff375b8d5a74f3e15e0bd54e9ca07a35f5973da3",
    "evidencias": "Removido o parágrafo de abertura que tratava do Diálogo Global da ONU (outra pauta). | Data de lançamento (08/07/2026) e números do BrowseComp confirmados no anúncio e no system card. | Estudo OpenAI/MIT Media Lab de março de 2025 confirmado. | Retiradas por falta de fonte conferida: seção sobre o caso \"Sky\" e comparações com concorrentes. | Incluída orientação de apoio (CVV 188), serviço público gratuito.",
    "fontes": [
     "https://openai.com/index/introducing-gpt-live",
@@ -56,7 +56,7 @@
   },
   {
    "slug": "china-cria-waico-brasil-membro-fundador-geopolitica-ia",
-   "hashAntes": "e38aa7392f126b44676096f3e0f16a65d2a79432337b2584a154cb24ae0c39b0",
+   "hashAntes": "1288014561028576931b1cb78c88d21399de2f3e988d5c8850d9bf8af3fc804d",
    "evidencias": "Data, local, número de países e adesão brasileira confirmados (governo de Xangai, Caixin, The Next Web). | Retirado o número do AI Index (US$ 285,9 bi), não conferido. | Retiradas comparações de capacidade tecnológica entre EUA e China sem fonte. | Crédito \"Postimages\" e imagem do corpo com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://english.shanghai.gov.cn/en-WAICHighlights/20260717/bf06ab51a50a43a58e1d1c63855df461.html",
@@ -81,7 +81,7 @@
   },
   {
    "slug": "medicina-espacial-astronautas-realizam-exame-raio-x-orbita",
-   "hashAntes": "3e257b633accf40a0d361b63c4285c185d1f92a4a807cd459a0fdacebd3ecf3c",
+   "hashAntes": "ac2d426708b6e164948f81c4369c1e6a8a3756fa2e198ca2cf0d22c2c984d80b",
    "evidencias": "Estudo, revista, data de divulgação e liderança confirmados (RSNA). | Missão Fram2 lançada em 31/03/2025 (checagem da Fase 5). | Instituições corrigidas: Stanford, UC San Diego, MIT e Mayo Clinic; retirada a menção a pesquisadores canadenses. | Retirada a seção sobre o papel futuro da IA, sem fonte. | Capa do Postimages e imagens com \"Unsplash / CC0\" retiradas da proposta.",
    "fontes": [
     "https://www.rsna.org/media/press/2026/2663",
@@ -105,7 +105,7 @@
   },
   {
    "slug": "android-12-novas-armas-golpes-roubo-celular-pix",
-   "hashAntes": "6da0117eb6e2b2ccbee5e2e30f8e0ea978b008a9bfea46c62f37e04f79e46421",
+   "hashAntes": "b0b553d509a97e6990c3d917c77db5cab1aff36d38480d3a78c6ebbe1157b81c",
    "evidencias": "Proteções e piloto no Brasil confirmados nos posts do Google (maio de 2026). | Título sem \"12 armas\"; retirada a menção a \"Pix falso\", que o Google não fez. | Recurso das três horas atribuído à Help Net Security e marcado como não confirmado em fonte oficial. | Retiradas seções com detalhes técnicos não conferidos nesta revisão (criptografia pós-quântica, selo de autenticidade, isolamento por hardware, tempos de espera de senha); o texto remete à lista oficial. | URL da capa com \"&amp;\" e imagens com \"Unsplash / CC0\" a corrigir.",
    "fontes": [
     "https://blog.google/security/whats-new-in-android-security-privacy-2026/",
@@ -131,7 +131,7 @@
   },
   {
    "slug": "cometa-interestelar-3i-atlas-descoberta-nasa",
-   "hashAntes": "d16c2003d3a86fe6a9e53a7d0232f7fc4ce304dd0db8b309e6b6cdd86fb071f5",
+   "hashAntes": "b8ce813a339220ff9f701d7c6a32597d8f893da9a1639353cc4a5f14142db54e",
    "evidencias": "Descoberta e classificação confirmadas pela NASA. | Estudo na Nature com título, DOI e data confirmados. | Dica de observação (julho de 2026) retirada por estar vencida. | Retiradas citações e detalhes de velocidade e trajetória não conferidos nesta revisão. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://science.nasa.gov/solar-system/comets/3i-atlas/",
@@ -156,7 +156,7 @@
   },
   {
    "slug": "xbox-demissoes-3200-cortes-ocultos-estudios-vendidos",
-   "hashAntes": "5b6df5d4bb3e508cb2579c93991fa986d5d92de110506e6a11329b51d2e93df6",
+   "hashAntes": "0d0173e65e021537fb8556007b071a423ca17020b8a5d1c402edce585a803030",
    "evidencias": "Números, data e destino dos estúdios confirmados (Axios, PC Gamer, Variety). | Superlativo substituído pela formulação da Microsoft (\"maior reestruturação da história do Xbox\"). | Retirados: economia de US$ 450 milhões e \"cortes ocultos\" em parceiros, sem fonte. | Resumo preenchido (estava vazio). | O slug contém \"cortes-ocultos\" e é preservado por regra; o título e o texto não usam mais a expressão.",
    "fontes": [
     "https://axios.com/2026/07/06/microsoft-xbox-job-cuts-gaming-ai",
@@ -181,7 +181,7 @@
   },
   {
    "slug": "corrida-alucinante-7-novos-modelos-ia-uma-semana",
-   "hashAntes": "fff80f32ab2502562e07bd33a9ce8db00bcd503ec7b2f86d0b8099eadd197895",
+   "hashAntes": "63e57aea750453ba0617e88fd75a89108f75e78a6fa4a1e14f456b0da74d5d19",
    "evidencias": "Kimi K3: data corrigida para 16/07/2026; 2,8 trilhões de parâmetros confirmados. | Gemini 3.6 Flash confirmado indiretamente pelo anúncio do 3.7 Flash (checagem da Fase 5, lote 06). | Não localizados: levantamento da Digital Applied, Qwen3.8-Max-Preview, lançamento da Black Forest Labs na semana citada e testes da Cursor. | Título sem \"alucinante\" e \"crise de confiança\". | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html",
@@ -206,7 +206,7 @@
   },
   {
    "slug": "brasil-libera-140-bilhoes-reindustrializacao-nib-ia",
-   "hashAntes": "ef02ee19cc1d101d3421224f2005173825e8e484a905c4e1a7258a9e731f9e37",
+   "hashAntes": "878e87a4b91a3e5bfc5fe566cd14bb1cd95d7c40187616bad56d6d4e3c79e475",
    "evidencias": "Valor, data, divisão e prazo confirmados pela Agência Gov. | Título não afirma mais que a IA virou prioridade, o que não consta das fontes oficiais. | Retirados por falta de fonte: 85 mil bicicletas elétricas, 187 milhões de toneladas de CO2, portal para investidores e detalhes da estratégia até 2034. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://agenciagov.ebc.com.br/noticias/202606/governo-do-brasil-anuncia-reforco-de-r-140-bilhoes-para-a-nova-industria-brasil",
@@ -230,7 +230,7 @@
   },
   {
    "slug": "telescopio-swift-nasa-captura-buraco-negro-errante",
-   "hashAntes": "b57b92f5311839c613c35db860815fa0a98bac474c404e027dfabe0a74dc4390",
+   "hashAntes": "f83ef406df7f4ee9425ea99add7eec12223298c85023698b192dc2c087f4b9d6",
    "evidencias": "Evento, detecção e publicação confirmados (NASA, ZTF). | Título sem \"Alerta cósmico\". | Retirados números divergentes (distância ao centro, temperatura de 30 mil °C, brilho de \"10 bilhões de sóis\") até a conferência no artigo. | Crédito da imagem deve ser NASA/JPL-Caltech, sem a hospedagem.",
    "fontes": [
     "https://science.nasa.gov/missions/swift/nasas-swift-sees-wandering-mega-black-hole-shredding-star/",

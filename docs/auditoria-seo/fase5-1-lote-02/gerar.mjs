@@ -1,7 +1,7 @@
 // Gera os documentos de revisão do lote 02 e o plano de correções (somente para dry-run).
 // Uso: node docs/auditoria-seo/fase5-1-lote-02/gerar.mjs
 // Não acessa banco de dados. Os hashes "hashAntes" foram calculados em produção por consulta
-// SELECT (STATE_HASH_SQL_LEGADO, formato estado@3, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
+// SELECT (STATE_HASH_SQL_LEGADO, formato estado@4, esquema atual de produção) e garantem que o plano só se aplica se o artigo não mudou desde a leitura.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,8 +17,8 @@ const artigos = [...artigos1, ...artigos2].map((art) => {
   return { ...art, categoria: o.categoria.trim(), original: o };
 });
 
-// Estado estado@3 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 22/12/2026.
-const HASH_ANTES = Object.fromEntries(JSON.parse(readFileSync(join(dir, '..', 'estado-producao-estado3.json'), 'utf8')).artigos);
+// Estado estado@4 lido do Neon de produção (somente SELECT, STATE_HASH_SQL_LEGADO) em 22/12/2026.
+const HASH_ANTES = Object.fromEntries(JSON.parse(readFileSync(join(dir, '..', 'estado-producao-estado4.json'), 'utf8')).artigos);
 
 const words = (html) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const show = (v) => (v === null ? '_(vazio no banco)_' : v === '' ? '_(texto vazio)_' : v);
@@ -152,7 +152,7 @@ const readme = [
   '',
   '## Plano de aplicação futura',
   '',
-  '`lote-02.plano.json` está no formato `futuroagora/correcoes@3` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@3` do artigo em produção (codificação canônica com prefixo de tamanho), que cobre identidade, textos, SEO, tags, dados da capa (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), slug, categoria, status, autor, datas de publicação e de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção com seus metadados. Se qualquer item mudar entre a aprovação e a aplicação, o lote inteiro é recusado; um artigo só pode ficar de fora por exclusão explícita (`--excluir`), que exige novo dry-run.',
+  '`lote-02.plano.json` está no formato `futuroagora/correcoes@4` e passa na validação do script `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@4` do artigo em produção (codificação canônica com prefixo de tamanho), que cobre identidade, textos, SEO, tags, dados da capa (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), slug, categoria, status, autor, datas de publicação e de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção com seus metadados. Se qualquer item mudar entre a aprovação e a aplicação, o lote inteiro é recusado; um artigo só pode ficar de fora por exclusão explícita (`--excluir`), que exige novo dry-run.',
   '',
   'Antes de gravar, o script exige as quatro tabelas e grava e relê um backup selado. Na reversão, um artigo editado depois no painel vai para revisão manual sem nenhuma alteração (texto, fontes e nota pública ficam); fontes citadas pelo texto restaurado ou acrescentadas pelo editor são mantidas; a data real da reversão é registrada. Procedimento completo em `docs/auditoria-seo/correcoes-operacao.md`.',
   '',

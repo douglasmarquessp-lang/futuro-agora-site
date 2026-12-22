@@ -29,6 +29,6 @@ Nenhuma licença foi dada como comprovada. Unsplash, Postimages, Wikimedia Commo
 
 ## Plano de aplicação futura
 
-`lote-03.plano.json` está no formato `futuroagora/correcoes@3` e passa na validação de `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@3` do artigo em produção (lido com SELECT em 22/12/2026). Qualquer alteração no artigo entre a aprovação e a aplicação faz o lote inteiro ser recusado. Procedimento de aplicação, recuperação e reversão: `docs/auditoria-seo/correcoes-operacao.md`. Gravar exige migrações que não existem em produção e autorização expressa; nada foi aplicado.
+`lote-03.plano.json` está no formato `futuroagora/correcoes@4` e passa na validação de `scripts/editorial-corrections/apply.mjs`. Cada entrada traz o hash `estado@4` do artigo em produção (lido com SELECT em 22/12/2026). Qualquer alteração no artigo entre a aprovação e a aplicação faz o lote inteiro ser recusado. Procedimento de aplicação, recuperação e reversão: `docs/auditoria-seo/correcoes-operacao.md`. Gravar exige migrações que não existem em produção e autorização expressa; nada foi aplicado.
 
 Para regenerar estes arquivos: `node docs/auditoria-seo/fase5-1-lote-03/gerar.mjs`.

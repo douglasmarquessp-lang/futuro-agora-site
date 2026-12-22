@@ -1,4 +1,4 @@
-// Aplicação de correções editoriais (formato 3): codificação canônica sem colisões, paridade SQL × JavaScript,
+// Aplicação de correções editoriais (formato 4): codificação canônica sem colisões, paridade SQL × JavaScript,
 // hash ampliado (imagem, checklist, evidências, notas, datas e identidade), tabelas obrigatórias, backup obrigatório,
 // lote sem aplicação parcial silenciosa, integridade, e reversão segura, idempotente e com data real.
 // Só em banco descartável com todos os SQL de prisma/sql aplicados (inclusive 20261223 a 20261225).
@@ -45,12 +45,21 @@ try {
     [{ ...okEntry, nota: 'curta' }, /nota de correção/],
     [{ ...okEntry, alteracoes: { content: '<script>x</script>' } }, /vazio após sanitização/],
     [{ ...okEntry, alteracoes: { imageUrl: 'http://inseguro.example/a.jpg' } }, /HTTPS/],
+    [{ ...okEntry, alteracoes: { readTime: '9 min' } }, /campos não permitidos/],
+    [{ ...okEntry, nota: 'Correção: texto revisado.', alteracoes: { content: '<p>Novo texto.</p>' } }, /revisar também title, excerpt, metaDescription/],
+    [{ ...okEntry, alteracoes: { title: 'T', excerpt: 'R', metaDescription: 'M', content: '<p>Novo texto.</p>' } }, /exige nota pública/],
+    [{ ...okEntry, nota: 'Correção: texto revisado.', alteracoes: { title: 'T', excerpt: 'R', metaDescription: 'M', content: '<p><a href="https://example.com/nao-listada">x</a></p>' } }, /ausentes das fontes/],
+    [{ ...okEntry, alteracoes: { excerpt: '   ' } }, /excerpt não pode ficar vazio/],
   ]) assert.throws(() => validatePlan(plan([entry])), message);
+  const texto = `<p>${'palavra '.repeat(401)}</p>`;
+  const coerente = validatePlan(plan([{ ...okEntry, nota: 'Correção: texto revisado.', alteracoes: { title: 'T', excerpt: 'R', metaDescription: 'M', content: texto } }]));
+  assert.equal(coerente.entries[0].changes.readTime, '3 min', 'tempo de leitura recalculado (401 palavras, 200 por minuto)');
+  assert.equal(validatePlan(plan([okEntry])).entries[0].changes.readTime, undefined, 'sem troca de corpo, o tempo de leitura não muda');
   assert.throws(() => validatePlan(plan(Array.from({ length: 11 }, (_, i) => ({ ...okEntry, slug: `s${i}` })))), /de 1 a 10/);
   assert.throws(() => validatePlan({ ...plan([okEntry]), formato: 'futuroagora/correcoes@2' }), /Plano inválido/);
   assert.throws(() => requireConfirmation({ DATABASE_URL: process.env.DATABASE_URL }), /EDITORIAL_CORRECTIONS_CONFIRM/);
   assert.throws(() => requireConfirmation({ DATABASE_URL: 'postgresql://u@db.neon.tech/neondb', EDITORIAL_CORRECTIONS_CONFIRM: 'aplicar-correcoes-aprovadas' }), /fora do loopback/);
-  console.log('OK plano recusa identidade, slug, autor, datas, categoria, publicação, conteúdo vazio, lote grande, falta de evidência e fontes inválidas');
+  console.log('OK plano recusa identidade, slug, autor, datas, categoria, publicação, conteúdo vazio, lote grande, falta de evidência, fontes inválidas e incoerência entre corpo, título, resumo, SEO, fontes e nota; recalcula o tempo de leitura');
 
   // 2. Codificação canônica: conteúdos que colidiriam com separadores geram representações diferentes.
   const base = {
@@ -65,13 +74,14 @@ try {
     [{ ...base, tags: ['ab'] }, { ...base, tags: ['a', 'b'] }],
     [{ ...base, metaDescription: null }, { ...base, metaDescription: '' }],
     [{ ...base, metaDescription: '\u0001' }, { ...base, metaDescription: null }],
-    [{ ...base, notes: null }, { ...base, notes: [] }],
     [{ ...base, title: 'N' }, { ...base, title: null }],
   ];
   for (const [left, right] of pairs) {
     assert.notEqual(canonicalState(left), canonicalState(right));
     assert.notEqual(stateHash(left), stateHash(right));
   }
+  // Sem tabela de notas e tabela sem notas do artigo são o mesmo estado: as migrações não invalidam os planos.
+  assert.equal(stateHash({ ...base, notes: null }), stateHash({ ...base, notes: [] }));
   console.log('OK codificação canônica com prefixo de tamanho: separadores, nulos, listas e textos vazios não colidem');
 
   // 3. Artigos de teste.
@@ -94,7 +104,7 @@ try {
   for (const name of names) {
     const state = await stateOf(slug(name));
     assert.equal(full.get(slug(name)), stateHash(state), `hash SQL = hash do script (${name})`);
-    assert.equal(legacy.get(slug(name)), stateHash({ ...state, review: null, notes: null }), `SQL legado = script sem revisão e sem tabela de notas (${name})`);
+    assert.equal(legacy.get(slug(name)), stateHash({ ...state, review: null, notes: [] }), `SQL legado = script sem revisão e sem notas (${name})`);
   }
   console.log('OK hash idêntico no PostgreSQL e no JavaScript, com Unicode, CRLF, emoji, separadores, nulos, revisão completa e notas');
 
@@ -156,7 +166,7 @@ try {
       nota: 'Correção: data e crédito corrigidos.',
       fontes: ['https://example.com/comunicado-oficial', 'https://example.com/fonte-anterior', 'https://example.com/citada-no-texto-antigo'],
       alteracoes: {
-        title: 'Título corrigido', content: '<p>Texto corrigido.</p><script>alert(1)</script>',
+        title: 'Título corrigido', excerpt: 'Resumo antigo', content: '<p>Texto corrigido.</p><script>alert(1)</script>',
         metaDescription: 'Descrição revisada', credit: 'Foto: NASA/JPL-Caltech', imageAlt: 'Sonda no espaço', tags: ['IA', 'Espaço'],
       },
     }),
@@ -197,6 +207,7 @@ try {
   verifyBackup(backup);
   const after = await db.article.findUnique({ where: { slug: slug('alvo') }, include: { cms: true, publication: true, editorialEdit: true, editorialReview: true, correctionNotes: true } });
   assert.equal(after.title, 'Título corrigido');
+  assert.equal(after.readTime, '1 min', 'tempo de leitura recalculado a partir do novo corpo');
   assert.doesNotMatch(after.content, /<script/);
   assert.equal(after.cms.credit, 'Foto: NASA/JPL-Caltech');
   assert.deepEqual(after.cms.tags, ['ia', 'espaço']);

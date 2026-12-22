@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-05",
  "entradas": [
   {
    "slug": "spacex-contrato-bilionario-forca-espacial-eua",
-   "hashAntes": "f7904371b63eb1bed7874993e53fbab7657c62df628fd38b36db7ad9d2e31fbf",
+   "hashAntes": "617eab4117ab7f34219220448f270728d447630a1a1907c1206782c3e056ae4b",
    "evidencias": "Contrato, valor, número de voos, local e data confirmados no comunicado do SSC. | Retirado o lançamento de 21 satélites da SDA em 16/07, não localizado. | Retiradas a soma \"US$ 7 bilhões em contratos no ano\" e a menção a mísseis hipersônicos, sem fonte conferida. | Legenda que afirmava \"Vandenberg\" em foto de banco e crédito \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://www.ssc.spaceforce.mil/Newsroom/Article/4559276/space-force-awards-task-orders-to-launch-space-based-sensing-and-targeting-capa",
@@ -29,7 +29,7 @@
   },
   {
    "slug": "estigma-ia-games-steam-30-por-cento-rejeicao",
-   "hashAntes": "f0ceb30d1e4bf140f28c7a1a0a46f140f8739ef760239296a15e99030ab16b18",
+   "hashAntes": "ca5993a31f38da94e769ff25f1f994b94ebaf2c3232a485d604ec3835be2542e",
    "evidencias": "Números do censo confirmados (Substack do autor e GamesRadar). | Título: \"conteúdo artificial\" substituído por \"declaram uso de IA\". | Retirada a polêmica com o estúdio de Stellar Blade, sem fonte localizada. | Retiradas listas de publishers e números de rejeição sem fonte conferida. | Corrigido \"La curva\" (erro de digitação); imagens com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://fragwyz.substack.com/p/three-years-of-ai-on-steam",
@@ -54,7 +54,7 @@
   },
   {
    "slug": "academia-brasileira-ciencias-roteiro-investimentos-atraso-tecnologico",
-   "hashAntes": "cc831bfa74a84ad26bb0730264527d8093eca546780fb023cd880e8f7d51a5cc",
+   "hashAntes": "a175211495331ecf3ec0047ac2e009cd7e407769f6785edd57ac0b28a21aea73",
    "evidencias": "Documento, título e destinatários confirmados (PDF da ABC hospedado pela Apufsc; imprensa). | Contexto eleitoral incluído, com a eleição de outubro de 2026 já encerrada. | Percentuais do PIB por país retirados até conferência nos indicadores do MCTI e da OCDE. | Título sem \"Manifesto\" e \"atraso tecnológico\". | O PDF está hospedado pela Apufsc; preferir o link no site da ABC, se disponível.",
    "fontes": [
     "https://www.apufsc.org.br/wp-content/uploads/2026/07/Documento-da-ABC-aos-Candidatos-nas-Eleicoes-de-2026.pdf",
@@ -79,7 +79,7 @@
   },
   {
    "slug": "fisicos-medem-tempo-negativo-fotons-nuvem-atomica",
-   "hashAntes": "f3983c89213099b8c760fb1c69fa077ad7b9944ccdc91634b401ed8aa84e207c",
+   "hashAntes": "651effb542844c608aeaaff6955d07b638103eb58963bf92dabbf08363c6dac5",
    "evidencias": "Experimento, instituições e autores confirmados (arXiv:2409.03680). | Título sem a afirmação literal de que fótons \"saem antes de entrar\". | Temperatura de 60 a 70 microkelvins retirada até conferência no artigo. | Nome da revista em que o artigo foi publicado em 2026 não identificado nas fontes consultadas. | Capa: imagem do NIST de outro experimento; crédito \"Postimages\" incorreto.",
    "fontes": [
     "https://arxiv.org/pdf/2409.03680",
@@ -105,7 +105,7 @@
   },
   {
    "slug": "modelos-ia-openai-anthropic-escapam-testes-seguranca",
-   "hashAntes": "ae62f86c26f80abed04276d5ea6afec1f5f81a80de54b44a3dcc3841e45409be",
+   "hashAntes": "47fcba10c5d6ec441847333567311a8aa74bbaa09b3cae268e352e4423087cec",
    "evidencias": "Relatório do AISI de 04/08/2026 confirmado com números. | Título corrigido: órgão britânico, não \"Washington\"; retirada a afirmação de \"ataques no mundo real\". | Retirada a menção à Meta, sem fonte no relatório. | Respostas das empresas não incluídas por não terem sido localizadas em fonte primária nesta revisão. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
@@ -130,7 +130,7 @@
   },
   {
    "slug": "big-walk-fenomeno-coop-melhor-jogo-2026-steam",
-   "hashAntes": "d85d1e1d0133ff4f542ba050739bb4a12a8ad7580ec21064b1f7f894128374f8",
+   "hashAntes": "52a8495052b736d3ef5b297c315914868a85f807b106b87c351c0de8a0fc8029",
    "evidencias": "Data e plataformas confirmadas (NME). | Nota de 94 restrita à versão de PC; PS5 com 86; Sektori com a mesma nota (Notebookcheck, Tech Times). | Título sem \"o mais bem avaliado de 2026\". | Retirados o número máximo de jogadores (12) e números de vendas sem fonte conferida. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://www.nme.com/news/gaming-news/big-walk-best-reviewed-game-2026-untitled-goose-game-3960657",
@@ -156,7 +156,7 @@
   },
   {
    "slug": "nvidia-parceria-wall-street-500-bilhoes-ia",
-   "hashAntes": "2ad92a5581ee42a8055f147658986474f5fcfe80db29741329fba852abb0b0dc",
+   "hashAntes": "282c3d13eddf7659125dfe14568ab1e39786aacbaef58e7b92f74af71a9aa4db",
    "evidencias": "Data, parceiros, meta e garantia confirmados (Fortune, The Next Web). | Caráter não vinculante e ausência de termos confirmados (The National). | Título sem \"aliança\" e meta description sem \"acordo histórico\". | Críticas de financiamento circular registradas (checagem da Fase 5). | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://fortune.com/2026/08/11/nvidia-500-billion-ai-financing/",
@@ -181,7 +181,7 @@
   },
   {
    "slug": "anthropic-restabelece-fable-5-mythos-5",
-   "hashAntes": "3a22a39dd9c2aa34bd571b45ea99e0ea669d7ace1f06d1bdec67cad8d5f965c4",
+   "hashAntes": "b2eda543d38b841ddd0a3c5d6e9d9a80face1e67533195f36d4bc224659b2e73",
    "evidencias": "Datas da diretiva (12/06), liberação parcial (27/06) e restabelecimento (01/07/2026) confirmadas. | Retirado o relatório da Amazon como origem, sem fonte localizada. | Retiradas seções técnicas sobre proteções e classificação de jailbreaks sem fonte conferida. | O comunicado da própria Anthropic não foi localizado nesta revisão; a matéria se apoia em imprensa. | Crédito \"Postimages\" retirado.",
    "fontes": [
     "https://techcrunch.com/2026/06/30/trump-drops-restrictions-on-anthropics-mythos-and-fable-models/",
@@ -208,7 +208,7 @@
   },
   {
    "slug": "google-lanca-pixel-11-tensor-g6-gemini",
-   "hashAntes": "9d75ade8635f781dec2e8814aa6f68dde46393bd5af12a174ee6c458d126fb11",
+   "hashAntes": "9054c4fd6022d38fe04f6c2538f3c9d0099796571413f84671d31178045621e0",
    "evidencias": "Evento, modelos, data e chegada confirmados (Google, 9to5Google). | Preço corrigido: US$ 899 é o Pixel 11 básico; Pro US$ 1.099; Pro XL US$ 1.299. | Retirada a barra de câmera \"40% mais fina\", não localizada no comunicado. | Retirados detalhes do LED \"HiLight\" e de carregamento sem fonte conferida nesta revisão. | Preço do Pixel 11 Pro Fold não incluído por não constar das fontes consultadas.",
    "fontes": [
     "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
@@ -234,7 +234,7 @@
   },
   {
    "slug": "nasa-voyager-2-big-bang-energia",
-   "hashAntes": "5d10d4695288d3fae0d5bf74ae8d6379a08fbc1a288eb2e6fb7af190427a16b5",
+   "hashAntes": "fb7992ae430f3887511b0f760fd485abf78d0f37ff1818ca3952a9903a3851ec",
    "evidencias": "Manobra, data e prazos confirmados pelo JPL e pela NASA. | Link interno do Swift atualizado com o cancelamento do resgate em 19/08/2026 (lote 03). | Retirados detalhes técnicos da manobra e planos para a Voyager 1 não conferidos nesta revisão. | Crédito corrigido para NASA/JPL-Caltech, sem a hospedagem.",
    "fontes": [
     "https://www.jpl.nasa.gov/news/nasa-engineers-help-prolong-voyager-2s-science-mission/",

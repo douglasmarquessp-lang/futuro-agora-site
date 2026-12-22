@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-03",
  "entradas": [
   {
    "slug": "gta-6-data-lancamento-preco-tudo-que-se-sabe",
-   "hashAntes": "0de7b676a06b917afebea28f073e1679e94c53e2d7d5d81fc6b8e48e50799aa4",
+   "hashAntes": "99dd9a80930a3b8c34e9b35045913523d44b5440610698a87db845aa2386a59c",
    "evidencias": "Data e plataformas: confirmadas (checagem da Fase 5, lote 03). | Preço em dólares: confirmado pela Reuters (24/06/2026). | Lançamento efetivo em 19/11/2026 e prêmio de jogo do ano: ver matéria gta-6-jogo-do-ano-the-game-awards-2026 e a lista oficial de vencedores (lote 07). | Retirados por falta de fonte: estimativa de preço em reais, projeção de 40 milhões de cópias, data provável do trailer 3, \"rumores\" de atualização do GTA Online, easter egg com ator, caixa física sem disco e a frase sobre a ausência de multiplayer. | Título sem \"Confirmada\" e sem superlativo; texto passado para o pretérito com nota de atualização.",
    "fontes": [
     "https://www.khaleejtimes.com/business/tech/gta-6-release-date-locked-take-two-ceo-shuts-down-delay-rumours",
@@ -29,7 +29,7 @@
   },
   {
    "slug": "nasa-missao-resgate-telescopio-swift-robo-link",
-   "hashAntes": "bd22c03246a5c19b96779b1a62ccce1da883955a43a8a9593f8b469b6f46193d",
+   "hashAntes": "579a8a010c91403c32bb9f6b023938997934d613f924916a8ca351b67b2a9fbe",
    "evidencias": "Horário corrigido: 4h36 EDT = 5h36 em Brasília (Space.com). | Desfecho incluído: cancelamento em 19/08/2026 e reentrada em 25/09/2026 (Space.com, Scientific American, AP). | Retirados por falta de fonte: reforço do Hubble \"já em 2028\", custo futuro \"de poucos milhões\", plano de nave maior \"no próximo ano\" e detalhes técnicos não conferidos (massa, envergadura, 16 propulsores). | Imagens do corpo retiradas da proposta até a conferência dos termos de cada uma.",
    "fontes": [
     "https://science.nasa.gov/mission/swift/swift-boost-mission/timeline/",
@@ -56,7 +56,7 @@
   },
   {
    "slug": "fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz",
-   "hashAntes": "e47bc8c9b5880e948f73c69ed85c3be5e799afbf53913dcf7474c9dc820a48cb",
+   "hashAntes": "791bb10f98156ae86aea992098b1dff0b18a5525b9be688003b4f9a79d31a81e",
    "evidencias": "Artigo, autores e natureza do experimento confirmados (Paderborn, arXiv, ScienceAlert). | Título e abertura deixam claro que se trata de análogo óptico (checagem da Fase 5). | Removida a referência à \"Katalyst\", que pertence à matéria do telescópio Swift. | Removidos \"nesta semana\" e a atribuição de liderança a uma pessoa, não confirmada. | DOI do artigo na Nature não foi localizado nesta revisão; o link aponta para o registro institucional e o preprint.",
    "fontes": [
     "https://www.nature.com/articles/248030a0",
@@ -82,7 +82,7 @@
   },
   {
    "slug": "brasil-polo-mundial-data-centers-ia-investimentos-energia",
-   "hashAntes": "2918481ec156aa8b5520fd2a1ad50ba820f71ad2e7f716d7796977b71a39047b",
+   "hashAntes": "50103464373703623b051d2306a0a0f94f9a3d08c8972cbf291ac3ca77dc7f06",
    "evidencias": "Projeto do Pecém, valor, cliente e acordo de energia confirmados (Reuters, Forbes Brasil, DCD). | Retirados por falta de fonte: 12ª posição em ranking, US$ 33 bi até 2030, US$ 3 tri (Moody's), 20 mil empregos, obra iniciada em janeiro, projetos RT-One (Maringá/Uberlândia) e Ascenty (US$ 1 bi, SPO05), dados da Microsoft (R$ 14,7 bi, data halls, ConectAI) e declarações atribuídas ao ministro da Fazenda sobre o Redata. | Título sem \"Polo Mundial\" e \"Que Poucos Comentam\". | Imagens do corpo com crédito \"Unsplash / CC0\" retiradas (licença Unsplash não é CC0).",
    "fontes": [
     "https://finance.yahoo.com/news/patria-backed-omnia-joins-9-001053754.html",
@@ -107,7 +107,7 @@
   },
   {
    "slug": "onu-dialogo-global-governanca-ia-genebra-brasil",
-   "hashAntes": "8c79c1f127b9576b0f2ad5c261dad4fe4fd3011434480aa1a7a4bc2a8501c691",
+   "hashAntes": "4cb3c808c6fcad3d6f89cd1426efb52f907a6ea3ba73fad6ca7b041c89ea3433",
    "evidencias": "Datas (6 e 7/07/2026), local (Palexpo) e 163 delegações confirmados pela UIT. | Fala de Doreen Bogdan-Martin sobre 2,2 bilhões sem internet confirmada pela UIT. | Retirados por falta de fonte conferida: falas de Maria Ressa e Yoshua Bengio, composição do painel (40 especialistas de 37 países), fala de Annalena Baerbock, fala de Khaled El-Enany e participantes brasileiros nomeados. | Título sem a promessa de protagonismo brasileiro.",
    "fontes": [
     "https://www.itu.int/en/mediacentre/Pages/PR-2026-07-06-Global-Dialogue.aspx",
@@ -132,7 +132,7 @@
   },
   {
    "slug": "gpt-5-6-lancamento-publico-aprovacao-governo-eua-chatgpt-work",
-   "hashAntes": "e441d1f34afa76d109621a8f3a1dd6ee814b5e36e232079cd1a57ee2d0649fe8",
+   "hashAntes": "8c5eed475d48dbd46ab8d86abb90454248f16e87a3dae9df94394fb298c66664",
    "evidencias": "Restrição, aprovação e lançamento datados e confirmados (TechCrunch, Axios, Engadget; checagem da Fase 5). | Título sem \"Finalmente\". | Preços remetidos à matéria sol-terra-luna (lote 02), já revisada com fontes. | Imagens do corpo com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
@@ -158,7 +158,7 @@
   },
   {
    "slug": "instagram-suspende-recurso-ia-rosto-usuarios",
-   "hashAntes": "f72cfce03d81710160fedf38bebd34b16fbe66f9a30413315498680ad62dfa17",
+   "hashAntes": "826dfff59e1eab63fdfe32fa1efc566cd2fac1cf70e95bf768faaacad5bc23bb",
    "evidencias": "Data da retirada e manutenção em outros apps confirmadas (TechCrunch, Android Central). | Retiradas por falta de fonte: exclusão de contas privadas e de menores, reação de Hollywood e citações de veículos sem link. | \"Deepfakes\" retirado da meta description; o texto descreve o risco sem rotular. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://techcrunch.com/2026/07/10/meta-removes-controversial-ai-feature-on-instagram-after-backlash/",
@@ -182,7 +182,7 @@
   },
   {
    "slug": "cientistas-criam-material-muda-cor-toque-tato-robos",
-   "hashAntes": "bd4a495668a6cc59285c2fde906a25a286f9d0daad15b381128df6c1ad8eaf9a",
+   "hashAntes": "a3d6df79484ee8ee19ba40b9c38d08583139d2509124f30359d655aaf1c95066",
    "evidencias": "Instituições, revista e funcionamento confirmados (QMUL, EurekAlert!). | Retirados por falta de confirmação: resolução de cerca de 100 micrômetros e leitura de impressão digital. | Linguagem de \"revolução\" retirada. | Imagens com crédito \"Unsplash / CC0\" retiradas. | DOI do artigo na Science Advances não localizado nesta revisão.",
    "fontes": [
     "https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/robots-can-now-see-touch-thanks-to-a-new-colour-changing-tactile-sensor.html",
@@ -206,7 +206,7 @@
   },
   {
    "slug": "intel-investimento-irlanda-baratear-ia",
-   "hashAntes": "ae25cb5406dbfd7bc329ae2c8ae9b4ccba1b6ff4e1a7d73728fee3c28ad3d439",
+   "hashAntes": "bcc18753451e96ac33605ad5b571618f72ce40b8b2d5a14ca04d119932c72685",
    "evidencias": "Investimento, local, processo e data confirmados no comunicado da Intel (13/07/2026). | Lip-Bu Tan CEO desde março de 2025 (comunicado). | Retirados: apelido \"Xeon IA\" sem fonte, comparações de desempenho e o \"exemplo prático\" sem fonte, além da seção opinativa sobre a Nvidia. | Título deixa de atribuir à Intel a intenção de \"baratear a IA\". | Imagens com crédito \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://newsroom.intel.com/intel-foundry/intel-invests-5-billion-euro-to-expand-manufacturing-in-europe",
@@ -230,7 +230,7 @@
   },
   {
    "slug": "assassins-creed-black-flag-remake",
-   "hashAntes": "7ede9f92353eaa3fde4f080155678d95a30a0d7caf7be44639fdfa3a303a06b5",
+   "hashAntes": "c36281c6e70639eed8ae901bc89d8d539e582b9bd98024735684700d3dee6db2",
    "evidencias": "Vendas e datas confirmadas no comunicado da Ubisoft (10/07/2026). | Notas da crítica confirmadas (PC Gamer). | Valor das microtransações atribuído à fonte e marcado como não oficial. | Nome oficial \"Resynced\" no título. | Imagens com crédito \"Unsplash / CC0\" e capa do Postimages retiradas da proposta.",
    "fontes": [
     "https://news.ubisoft.com/en-us/article/49sRbVwK5ZaLki1KgqwBiG/assassins-creed-black-flag-resynced-launches-with-2-million-copies-sold",

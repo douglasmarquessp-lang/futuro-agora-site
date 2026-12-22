@@ -1,7 +1,7 @@
 # Correções editoriais em lote — aplicação, recuperação e reversão
 
-Script: `scripts/editorial-corrections/apply.mjs` (formato de plano `futuroagora/correcoes@3`, hash `estado@3`, backup `futuroagora/correcoes-backup@3`).
-Testes: `tests/editorial-corrections.e2e.mjs` (esquema completo) e `tests/admin-legacy-db.e2e.mjs` (esquema atual de produção).
+Script: `scripts/editorial-corrections/apply.mjs` (formato de plano `futuroagora/correcoes@4`, hash `estado@4`, backup `futuroagora/correcoes-backup@4`).
+Testes: `tests/editorial-corrections.e2e.mjs` (esquema completo), `tests/admin-legacy-db.e2e.mjs` (esquema atual de produção) e `tests/editorial-migration.e2e.mjs` (plano gerado no esquema de produção, quatro migrações, dry-run, aplicação e reversão).
 
 > **Nenhum passo deste documento foi executado em produção.** Gravar em produção depende de autorização expressa do responsável editorial (Douglas Marques) e das migrações listadas abaixo, que também não foram aplicadas.
 
@@ -10,9 +10,12 @@ Testes: `tests/editorial-corrections.e2e.mjs` (esquema completo) e `tests/admin-
 | Garantia | Como |
 |---|---|
 | Só altera texto e SEO | Campos permitidos: `title`, `excerpt`, `content`, `metaDescription`, `imageUrl`, `seoTitle`, `imageAlt`, `credit`, `caption`, `tags`. Identidade, slug, categoria, autor, datas de publicação, visualizações e status são recusados na validação do plano. |
-| O artigo é o mesmo que foi aprovado | `hashAntes` (estado@3) cobre id, slug, textos, SEO, tags, capa (endereço, alt, crédito, legenda, autor da imagem, licença, origem, identificação sintética), categoria, emoji, tempo de leitura, status, autor, data de publicação, data de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção (texto, data, origem e plano). |
+| Tempo de leitura coerente | `readTime` nunca vem do plano: quando o corpo muda, é recalculado com a mesma regra do painel (200 palavras por minuto, mínimo de 1 minuto), gravado, coberto pelo hash e restaurado na reversão. |
+| Texto, título, resumo, SEO, fontes e nota coerentes | Quem altera o corpo precisa revisar no mesmo plano o título, o resumo e a meta description e registrar uma nota pública; todo link externo do texto precisa estar entre as fontes verificadas; resumo, meta description e título SEO não podem ficar vazios. |
+| O artigo é o mesmo que foi aprovado | `hashAntes` (estado@4) cobre id, slug, textos, SEO, tags, capa (endereço, alt, crédito, legenda, autor da imagem, licença, origem, identificação sintética), categoria, emoji, tempo de leitura, status, autor, data de publicação, data de atualização, patrocínio, checklist, fontes, evidências internas e notas de correção (texto, data, origem e plano). |
 | Hash sem colisões | Codificação canônica com prefixo de tamanho: texto `S<n>:<valor>` (n em caracteres Unicode), nulo `N`, booleano `T`/`F`, lista `L<n>:`, registro `R<n>:`. Nenhum caractere do conteúdo funciona como separador. |
 | Mesmo hash em SQL e em JavaScript | `STATE_HASH_SQL` (esquema completo) e `STATE_HASH_SQL_LEGADO` (produção atual, sem revisão e sem tabela de notas). Paridade testada com Unicode, emoji, CRLF, separadores ASCII e nulos. |
+| Migrações não invalidam planos | No formato 4, "tabela de notas inexistente" e "tabela de notas sem registros do artigo" têm a mesma representação canônica (lista vazia); "tabela de revisão inexistente" e "sem linha de revisão" também (`N`). Assim, os SQL 20261222 a 20261225 não mudam o hash de nenhum artigo e o hash do plano aprovado antes da migração continua válido depois dela (teste `test:migration`). O formato 3 tratava os dois estados das notas como diferentes e invalidaria todos os planos após a migração. |
 | Nada de aplicação parcial silenciosa | Um único conflito (artigo alterado, ausente ou já corrigido) recusa o lote inteiro. Para seguir sem um artigo, é preciso excluí-lo explicitamente (`--excluir slug`), o que muda o hash do plano e obriga a um novo dry-run. |
 | Tabelas conferidas antes | `ArticleEditorialEdit`, `ArticleEditorialReview`, `ArticleCorrectionNote` e `ArticleCorrectionAudit` precisam existir; caso contrário nada é gravado. O dry-run informa as ausentes. |
 | Backup obrigatório | Sem destino de backup, a aplicação é recusada. O arquivo é criado sem sobrescrever outro (`wx`), relido e conferido (checksum e hashes) antes da primeira escrita. Se a gravação falhar, nada é aplicado. |
@@ -23,7 +26,7 @@ Testes: `tests/editorial-corrections.e2e.mjs` (esquema completo) e `tests/admin-
 ## 2. Pré-requisitos para gravar (não cumpridos em produção hoje)
 
 1. Backup do Neon (snapshot ou branch de restauração) criado e com restauração ensaiada (ver plano da Fase 6).
-2. Migrações aditivas, nesta ordem: `20261223` (revisão editorial), `20261224` (auditoria de correções), `20261225` (notas de correção). `20261212` (data de atualização) já existe em produção.
+2. Migrações aditivas, nesta ordem: `20261222` (auditoria de datas), `20261223` (revisão editorial), `20261224` (auditoria de correções), `20261225` (notas de correção). `20261212` (data de atualização) já existe em produção.
 3. Deploy da versão do site que exibe fontes e notas de correção.
 4. Autorização expressa, por lote.
 

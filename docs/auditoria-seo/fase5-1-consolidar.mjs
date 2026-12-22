@@ -83,7 +83,7 @@ for (const { lote, plano } of planos) {
   try { validatePlan(plano); } catch (e) { valido = false; msg = e.message; }
   ok(`Plano do lote ${lote} válido (${PLAN_FORMAT})`, valido && plano.formato === PLAN_FORMAT, msg || `${plano.entradas.length} entradas`);
   const divergentes = plano.entradas.filter((e) => e.hashAntes !== HASH_PRODUCAO[e.slug]).map((e) => e.slug);
-  ok(`Lote ${lote}: hashAntes iguais ao retrato estado@3 de produção`, divergentes.length === 0, divergentes.join(', ') || 'todos iguais');
+  ok(`Lote ${lote}: hashAntes iguais ao retrato estado@4 de produção`, divergentes.length === 0, divergentes.join(', ') || 'todos iguais');
 }
 const dup = slugsPlanos.filter((s, i) => slugsPlanos.indexOf(s) !== i);
 ok('Nenhum slug duplicado entre os planos', dup.length === 0, dup.join(', ') || `${slugsPlanos.length} slugs únicos`);

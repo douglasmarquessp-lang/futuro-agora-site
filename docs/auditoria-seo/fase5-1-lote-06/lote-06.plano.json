@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-06",
  "entradas": [
   {
    "slug": "elden-ring-tarnished-edition-switch-2-lancamento",
-   "hashAntes": "a170398e41a9873aae384a88b7986efbfe1ff2f6dc5bda8782eb8f83a777c87d",
+   "hashAntes": "76bc62b4ac2bf36bd90ad4224272c8a48915b9ac8518a70af838ae4d76bbb835",
    "evidencias": "Lançamento em 28/08/2026 confirmado; texto passou ao pretérito. | Adiamento por desempenho confirmado; o mês do anúncio não foi conferido e não é citado. | Retirados detalhes não conferidos nesta revisão: preço de US$ 79,99, tamanho de 50 GB citado pela Amazon, formato Game-Key Card e relatos da PAX West. | Crédito com a hospedagem e imagens com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://www.videogameschronicle.com/news/elden-ring-tarnished-edition-on-switch-2-finally-has-a-confirmed-release-date/",
@@ -30,7 +30,7 @@
   },
   {
    "slug": "agente-ia-openai-invade-hugging-face",
-   "hashAntes": "f3d33ef37df8f09d929fbf086cebd7f51c242ab65371a9543783e67cc3971e6d",
+   "hashAntes": "9c23579ccf3dcca2b77f0905f12cca19728ce42655941bb43c0bc6cdd23d6fd8",
    "evidencias": "Datas da intrusão e das divulgações confirmadas (OpenAI, Hugging Face). | Dados acessados (cinco conjuntos de dados de clientes e credenciais) citados conforme a checagem da Fase 5. | Frase de transição incoerente (\"lançamento polêmico\") e link para a \"corrida alucinante\" retirados. | Retirada a seção sobre \"outros serviços afetados\" e detalhes técnicos não conferidos nesta revisão. | Legenda que afirmava imagem \"oficial sobre o incidente\" retirada até comprovação.",
    "fontes": [
     "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
@@ -56,7 +56,7 @@
   },
   {
    "slug": "mit-ia-eletrolito-bateria-sodio-metal",
-   "hashAntes": "5990546e4fef5a6a6a0c5918adb152a4962a3f3d699f989481ec76ce323f6ce0",
+   "hashAntes": "c17ec309561714eb381b7891c426887789e99deb87468b49dc3d4b470094a050",
    "evidencias": "Estudo, grupo, revista, funil e solvente confirmados no MIT News (04/08/2026). | Retirados: \"edição desta semana\", prazo de 24 horas, número de autores e comparações de abundância e preço do sódio sem fonte conferida. | Crédito sem a hospedagem; imagens com \"Unsplash / CC0\" retiradas. | DOI do artigo na Joule não localizado nesta revisão.",
    "fontes": [
     "https://news.mit.edu/2026/solving-solvent-problem-sodium-metal-batteries-0804",
@@ -80,7 +80,7 @@
   },
   {
    "slug": "openai-private-safety-processing-zero-data-retention",
-   "hashAntes": "b9f1b57f17ce34d6ce71a18926daa5d85f2ffb0b8a7766d4e209d5523dae5468",
+   "hashAntes": "7b655957b863a9f633241a7933acb2d83263d87182caa4ca2f7d778249123cf2",
    "evidencias": "Sistema, funcionamento e exceção confirmados no post e no guia oficiais. | Retirada a ligação causal com o incidente da Hugging Face, sem fonte. | Status atualizado com a oferta em fases desde 22/09/2026. | A atualização de setembro foi localizada na versão em chinês tradicional do post (openai.com/zh-Hant/...); conferir na versão em inglês. | Imagens com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://openai.com/index/offering-zero-data-retention-for-frontier-models",
@@ -105,7 +105,7 @@
   },
   {
    "slug": "apple-corrige-falha-imageio-iphone-spyware",
-   "hashAntes": "3a710cbea244dafebf4171b15433af39b33f9a07483929f9651d4b0c486419c7",
+   "hashAntes": "096ff243d687641117197972b441e341be09579ac32ea74ca31a6d26a52feff4",
    "evidencias": "Atualização, componente e autoria confirmados no boletim da Apple. | Retirada a caracterização \"zero-click\" e a afirmação de que a falha \"podia liberar spyware\"; o risco é atribuído a analistas. | CVE retirado até confirmação no boletim vigente (as cópias divergem entre 65346 e 65339). | Retirada a seção sobre \"outras correções do pacote\" não conferida nesta revisão. | Crédito com hospedagem e imagens com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://support.apple.com/148282",
@@ -130,7 +130,7 @@
   },
   {
    "slug": "gta-6-vazamentos-gameplay-take-two-justica",
-   "hashAntes": "59472d38fb8db25e22c6087c5ccf90578501ee39b5eb3b11cb909d22e5738a9c",
+   "hashAntes": "4474643ea7137c494aa3d1c84ac760236d63502f13e5b70cea4eee7153d0bf6c",
    "evidencias": "Data, tribunal, empresas e prazo confirmados (VGC, Windows Central, GamesRadar). | Título deixa de dizer que a Take-Two foi \"à Justiça contra\" as empresas. | Lançamento em 19/11/2026 por US$ 79,99 conforme a checagem do lote 03. | Retirada a descrição do conteúdo dos vídeos vazados. | Erro de crase e link interno com preço desatualizado corrigidos.",
    "fontes": [
     "https://videogameschronicle.com/news/take-two-files-subpoenas-to-microsoft-and-discord-in-hunt-for-gta-6-leaker/",
@@ -155,7 +155,7 @@
   },
   {
    "slug": "nasa-fotografa-cratera-falcon-9-lua",
-   "hashAntes": "6ae310e96fa13178aef2a1f51bbf700c2a7977180a4c0fb48f0a2f3ecf5bd924",
+   "hashAntes": "d3747b191dcb9a021e1f7f6892ba8650f0a38ea89cd980d044ad9cf4705bc18e",
    "evidencias": "Datas, tamanho e origem do estágio confirmados pela NASA. | Crédito corrigido para NASA/Goddard/Arizona State University. | Retirados detalhes de uma \"caçada internacional\" não conferidos nesta revisão; mantida apenas a confirmação pela Danuri. | Imagens com \"Unsplash / CC0\" e crédito com hospedagem retirados.",
    "fontes": [
     "https://science.nasa.gov/solar-system/moon/nasas-lro-images-falcon-9-crater-on-moon-learns-new-details/",
@@ -179,7 +179,7 @@
   },
   {
    "slug": "nevada-aprova-robotaxis-tesla-waymo-uber-las-vegas",
-   "hashAntes": "b2c8059cb00fd8d3a2648b6d85c7399ce51b265c3a9de2cfc337ba6997c1b913",
+   "hashAntes": "5e4e5c156e6975c8619eef324d62922541e6b7e512738627a8c4474a2fd4fa64",
    "evidencias": "Aprovação, data, empresas e tetos confirmados (governo de Nevada, TechCrunch). | Ressalva da Tesla sobre o teto incluída (InsideEVs). | Título sem \"milhares de robotáxis\"; superlativo retirado. | Oposição dos taxistas mencionada conforme a checagem da Fase 5, sem citações não conferidas. | Imagens com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://www.business.nv.gov/news-media/press-releases/2026/ntata/nevada-transportation-authority-approves-autonomous-vehicle-network-applications-for-tesla-waymo-and-aviari/",
@@ -204,7 +204,7 @@
   },
   {
    "slug": "google-lanca-gemini-3-7-flash-codigo-agentes",
-   "hashAntes": "d3d78afcc6bcced9c53e7869b625fb641bd741d791fe2c95513ad3ab499f5d91",
+   "hashAntes": "d93e3bfbe9b16cc3969e9239e7bf38ea5e94f0dbea84d8f4e86ec079ce212cdb",
    "evidencias": "Lançamento, data e foco confirmados no blog do Google. | Prazo do preço promocional e valores seguintes incluídos (InfoWorld). | Retirados números de desempenho, a integração com o \"Gemini Spark\" e detalhes de salvaguardas não conferidos nesta revisão. | Imagens com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
@@ -230,7 +230,7 @@
   },
   {
    "slug": "fda-autoriza-robo-coleta-sangue-aletta-vitestro",
-   "hashAntes": "2c98940cf0b3a99ec161e0de0ffa1287f61378730dba887b0e35d62a184101fd",
+   "hashAntes": "6bc66ea454a901e04a1019c8fac4974cc4c7035fb8ca25968162d00411c2c31e",
    "evidencias": "Autorização, data e condições confirmadas no comunicado da FDA. | Título sem \"sem intervenção humana\". | Ressalva sobre dados clínicos não publicados incluída (checagem da Fase 5). | Retirados detalhes do histórico da Vitestro e números de testes não conferidos nesta revisão. | Crédito com hospedagem e imagens com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://fda.gov/news-events/press-announcements/fda-authorizes-first-its-kind-robotic-blood-draw-device",

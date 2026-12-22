@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-07",
  "entradas": [
   {
    "slug": "iceberg-manhattan-geleira-petermann-groenlandia",
-   "hashAntes": "a09a6b273ad334103daf2e12a029e2b83cbf5ad7a7af9f586b65cc7f0aa1aeec",
+   "hashAntes": "efc32dfe74a183f0518130d01c59aaa9c29276d566f0a2780eebe0ac4bbb65c7",
    "evidencias": "Data, área e monitoramento confirmados pela ESA. | Comparações históricas atribuídas a cada fonte, e não à ESA. | Espessura de até 150 metros retirada até conferência. | Crédito da capa mantido (dados Copernicus Sentinel modificados, processados pela ESA). | Imagens do corpo com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://www.esa.int/ESA_Multimedia/Images/2026/08/Petermann_Glacier_calves_huge_iceberg",
@@ -30,7 +30,7 @@
   },
   {
    "slug": "witcher-3-remastered-gratuito-switch-2-battlenet",
-   "hashAntes": "9ac9eee2bc615237d71136f882384fec85eb2054fd245c4c592e61baa56cbe1c",
+   "hashAntes": "f7775adacc07b1af22004a433795e028051f55bcf8bbcf1756c0b3dcc5ab4123",
    "evidencias": "Anúncio, data, gratuidade, plataformas e expansão confirmados (CD Projekt Red, Gematsu, Engadget). | Texto passou ao pretérito. | Retiradas listas de melhorias técnicas não conferidas nesta revisão. | Crédito com hospedagem e imagens com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://press.cdprojektred.com/en/news/1845/the-witcher-3-wild-hunt-remastered-for-nintendo-switch-2-featured-on-latest-nintendo-direct",
@@ -55,7 +55,7 @@
   },
   {
    "slug": "amazon-leo-lancamento-comercial-satelites-starlink",
-   "hashAntes": "f0bfe2330212bf072ac58185fceca7e0e6c1e5e5609b7a27fcb64219b21eba7c",
+   "hashAntes": "8c36ac515bad5a4e5f4595454ccc133ef3e5f65a40241d63ba4ec776c187520e",
    "evidencias": "Rebatização e previsão do serviço confirmadas. | Situação regulatória atualizada com a dispensa da FCC. | Retirado o número de \"mais de 10 mil satélites do Starlink\", sem reportagem localizada. | Retiradas legenda e foto atribuídas à Amazon sem origem comprovada. | Situação comercial em dezembro de 2026 não confirmada nesta revisão.",
    "fontes": [
     "https://aviationweek.com/space/satellites/amazon-rebrands-project-kuiper-amazon-leo",
@@ -81,7 +81,7 @@
   },
   {
    "slug": "estrela-s301-rotacao-buraco-negro-sagitario-a",
-   "hashAntes": "89c72bd9c541078ebfc7d5dc2259ea483ad10510973d192c4ffdd67631038791",
+   "hashAntes": "57093fab07fb93dcc8520beb28c241140983709aff317a92a9ed677dd53c1c7a",
    "evidencias": "Descoberta, publicação, data, período orbital, distância e velocidade confirmados. | Ressalva de pelo menos duas órbitas incluída (checagem da Fase 5). | Conversões: 25 mil km/s equivalem a cerca de 8,3% da velocidade da luz; 1,7 bilhão de km, a cerca de 11,4 vezes a distância Terra–Sol. | Retirada a seção sobre a origem da estrela (\"separação violenta\"), não conferida nesta revisão. | Crédito corrigido para o padrão do ESO, sem a hospedagem.",
    "fontes": [
     "https://www.eso.org/public/archives/releases/sciencepapers/eso2612/eso2612a.pdf",
@@ -106,7 +106,7 @@
   },
   {
    "slug": "implante-duplo-bypass-neural-tetraplegia-northwell",
-   "hashAntes": "e8d36ddde6a877322d3e7dbb2e26bf90c06e7bcd74202ef5a6acd07b77511ee2",
+   "hashAntes": "36f0ba0c902359bd1be609c269cfaee3a85bc28120be5c1f36ce7c83dfcd4a8b",
    "evidencias": "Data, participante, implante e ganhos duradouros confirmados (checagem da Fase 5). | Ressalva de participante único e ensaios futuros incluída. | Retirada a seção sobre \"sinais compartilhados entre duas pessoas\", não conferida nesta revisão. | Artigo na Nature Medicine e comunicado do Feinstein não localizados com URL nesta revisão; o texto cita a cobertura da imprensa. | Crédito com hospedagem e imagens com \"Unsplash / CC0\" retirados.",
    "fontes": [
     "https://thenextweb.com/news/feinstein-double-neural-bypass-bci-paralysis-nature-medicine",
@@ -131,7 +131,7 @@
   },
   {
    "slug": "detector-lz-evento-raro-materia-escura",
-   "hashAntes": "61c3d98a4d2e369f4a06802888f1a29a9e2023f8d10df79b5ed89eb4d58a1627",
+   "hashAntes": "25374df76dfd2a579ee6fb2cc051f7aa19fc234db88af4e1fdf36d0656cb0c09",
    "evidencias": "Data, local, significância e volume de dados confirmados (Berkeley Lab, Oxford). | Meta description sem \"primeiro indício direto\"; significância explicitada. | Energia de 248 keV citada na versão anterior retirada até conferência no comunicado. | Imagens com \"Unsplash / CC0\" retiradas.",
    "fontes": [
     "https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/",
@@ -156,7 +156,7 @@
   },
   {
    "slug": "gta-6-jogo-do-ano-the-game-awards-2026",
-   "hashAntes": "684a6c0da8ae48276e15f08c118ca591c0a7d80df46e220a728b8b1ae1dc1a2f",
+   "hashAntes": "31213bbd1f63bbed7e6a808eef763ee16b9c211c0d1e2eaf1f6daef24193c5ec",
    "evidencias": "Data, local e prêmios confirmados (VGC, NPR; checagem da Fase 5). | As fontes que o próprio artigo já citava foram mantidas, com a indicação de que não foram conferidas nesta revisão. | Vencedor de Melhor Direção de Arte retirado até conferência na lista oficial. | Declaração de Rob Nelson retirada por falta de link para a fonte. | O texto original trazia \"Publicado em 13 de dezembro de 2026\" no corpo; a data já está registrada no campo de publicação e é preservada.",
    "fontes": [
     "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners/",
@@ -185,7 +185,7 @@
   },
   {
    "slug": "hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo",
-   "hashAntes": "8a7814791654f23466d1ef5f4be1f1dfe98d87b6ae514fa1dfd978fcc6a8cbaa",
+   "hashAntes": "0ac3af9a570caa55d8a623362c5c77693cf31bd3eb30f1d5858befe42c11ed37",
    "evidencias": "Fatos confirmados na página da NASA (checagem da Fase 5). | Grafia corrigida para \"SN 2023ono\". | Texto do responsável editorial preservado, com ajustes mínimos e links. | O rodapé citava o \"Programa de observação 17410 do Hubble\" sem link; o número não foi conferido e não aparece no texto proposto.",
    "fontes": [
     "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
@@ -209,7 +209,7 @@
   },
   {
    "slug": "brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21",
-   "hashAntes": "6c1db9018bc0803a2c6413e2865d53cf3f738fb0427a0d225cf76dc1306d721c",
+   "hashAntes": "c2092fb825e78052c1694c6f7b265f5543d134cb7cfeb5795cf06e233c215cd5",
    "evidencias": "Urgência, placar, data da pauta e relator confirmados (checagem da Fase 5). | Título sem \"nesta segunda-feira (21)\"; slug preservado. | Desfecho da sessão de 21/12 NÃO incluído como fato: a única fonte localizada (Convergência Digital) informa adiamento para 2027, e outras matérias do mesmo dia ainda falavam em votação. | O parágrafo de atualização registra apenas o que se sabe na data da revisão (22/12/2026); antes de aplicar, conferir a tramitação e, se houver resultado oficial, substituí-lo por atualização datada com o desfecho. | Texto do responsável editorial preservado em essência e condensado.",
    "fontes": [
     "https://mobiletime.com.br/noticias/16/12/2026/camara-urgencia-votar-ia",

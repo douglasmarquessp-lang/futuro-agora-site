@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-01",
  "entradas": [
   {
    "slug": "bmw-m4-alto-desempenho",
-   "hashAntes": "db3cc588b59f616c7185e611160424dee3f309969919b4c55e06bc74d3309b97",
+   "hashAntes": "4379b3f25ccd08aa90d97fbf74161b27abca1cd67c7eb112b2b6a3d67745b4f7",
    "evidencias": "\"BMW M4 volta ao Brasil com preço acima de um milhão\" → incorreto: só a versão Track (R$ 1.015.950) passa de R$ 1 milhão; o Competition custa R$ 908.950. | \"530 cavalos\" → corrigido para 510 cv (comunicado BMW e Autoentusiastas). | \"Câmbio de dupla embreagem\" → removido: o modelo usa câmbio automático de 8 marchas. | \"Agora, em 2024 e 2025\" → removido; os fatos são de 2025 e 2026. | Texto original termina no meio de uma frase (\"carregador portátil na mochila\"); a proposta é um texto completo. | Tração: confirmada como traseira por Autoentusiastas, Webmotors, Car Blog e Revista Carro; a única fonte que cita xDrive (Portal de Prefeitura) também traz 530 cv e preço de R$ 850 mil, em desacordo com o comunicado oficial, e foi desconsiderada. O trecho disponível do comunicado da BMW não menciona a tração; por isso o texto atribui a informação à imprensa especializada. | Preço europeu do ID. Polo GTI omitido: depende de incentivo informado só por fontes secundárias.",
    "fontes": [
     "https://www.press.bmwgroup.com/brazil/article/detail/T0457470PT/bmw-m4-competition-tem-chegada-confirmada-ao-brasil-e-desembarca-no-primeiro-semestre",
@@ -33,7 +33,7 @@
   },
   {
    "slug": "5-funcoes-samsung",
-   "hashAntes": "c4bd9bb048996774cd38f5620221d6f09e9699d33f99108de176fcdc65f63ce0",
+   "hashAntes": "490d0474b2f723526cd44ba62bf8130e7af0f901cfa707385abd8b01d30f20b1",
    "evidencias": "App \"Ferramentas Samsung\" com bússola, régua e nível: não existe em documentação oficial; removido. | Analisador de Wi-Fi (Connectivity Labs) e bússola/régua do Edge Panel: só em reportagens, sem página oficial; não incluídos. | Atribuição das funções ao Android Authority removida; cada função cita a página oficial da Samsung. | Inconsistência corrigida: o resumo e a descrição SEO anteriores citavam funções que o texto não trazia (Medição Rápida e Edge Panel). Agora título, resumo, descrição e texto citam as mesmas cinco funções. | Versões: Modo de manutenção, One UI 5.0+ (Samsung Brasil); Bloqueador automático, ativado por padrão em aparelhos lançados com One UI 6.1.1 (Samsung Brasil); Proteção da bateria com três modos, One UI 6.1+, e limite de 85% antes disso (Samsung Portugal); Pasta Segura, Android 7+ e fora da One UI Core (Samsung Brasil e comunidade oficial); Bixby Vision sem versão mínima única informada. | Ressalva: as páginas de Proteção da bateria e Pasta Segura são do site português da Samsung (não há equivalente brasileiro localizado); a de Bixby Vision é dos EUA. Os menus foram adaptados para os nomes usados no Brasil. | Ressalva: a afirmação de que a One UI Core não tem Pasta Segura vem da comunidade oficial Samsung Members; confirmar com o modelo do leitor.",
    "fontes": [
     "https://www.samsung.com/br/support/apps-services/como-usar-o-modo-de-manutencao-em-seu-smartphone-ou-tablet-galaxy/",
@@ -62,7 +62,7 @@
   },
   {
    "slug": "o-esportivo-alemao",
-   "hashAntes": "9ad1cd12e68858e9f4e39a5b132168ab76daf222e0cc1bb20d44c7734e7d957f",
+   "hashAntes": "e6a7a598d7d2e762ff005b7c0c0e82aeba29c3c58459dd4ab058d5206d11aec2",
    "evidencias": "\"Fundada por Burkard Bovensiepen\" → incorreto: Burkard fundou a Alpina e já faleceu; a Bovensiepen é dirigida pelos filhos Andreas e Florian. | Texto original sem potência, preço, base técnica ou datas → acrescentados com fontes. | Expressões \"monstro mecânico\" e \"Esconde um Desempenho Impressionante\" retiradas do título e da descrição. | Velocidade máxima corrigida na proposta: 305 km/h, conforme a página oficial da Bovensiepen (a versão anterior desta proposta trazia 306 km/h, valor sem fonte). | Ressalva: produção de cerca de 100 unidades por ano e o modelo anterior (Zagato) vêm de imprensa especializada (BMWBlog, Auto Bild, Carscoops).",
    "fontes": [
     "https://www.bmwblog.com/2026/06/14/bovensiepen-05-gt-800-hp-m5-price-specs/",
@@ -88,7 +88,7 @@
   },
   {
    "slug": "doj-defende-turbinas-a-gas",
-   "hashAntes": "119d74c02352fe690ecb22f11c519d3ab67d2bcea160f2546d88e2d86074c3b9",
+   "hashAntes": "4732580482d05613813e802547ee96ea8f8df3c9eb7004024aade280e8677c85",
    "evidencias": "Atualização pedida pelo responsável editorial: decisões de outubro de 2026 (19/10, pedido do DOJ negado; 30/10, pedido da xAI negado). | \"Memphis, no Tennessee\" → a ação trata de Southaven (Mississippi), que abastece o Colossus 2. | \"Mais de 30 turbinas\" → a ação cita 27. Reportagens posteriores citam números maiores (até 69); não incluídos por divergirem. | Afirmações sobre posicionamentos da EPA e postagens de Musk no X → sem fonte; removidas. | Datas das decisões: algumas reportagens dão 20/10 para a primeira (data da divulgação); a Earthjustice indica 19/10. | Os links da Reuters e da Earthjustice indicados pelo responsável editorial não puderam ser abertos nesta sessão (rede restrita); o conteúdo foi conferido pelos resumos de busca e por outras fontes que relatam as mesmas decisões. | Pendência: confirmar no PACER/CourtListener se houve decisão sobre a liminar depois de outubro de 2026. | A licença estadual de março de 2026 (41 turbinas permanentes, segundo a imprensa) é mencionada sem o número, que não foi conferido em documento oficial.",
    "fontes": [
     "https://www.reuters.com/legal/government/us-judge-rejects-trump-administration-bid-block-naacp-lawsuit-against-musks-xai-2026-10-20/",
@@ -117,7 +117,7 @@
   },
   {
    "slug": "strictlyvc-los-angeles",
-   "hashAntes": "844b8c3a113cd583543f4b9382753bde89afeefdef50e1fe2ee146ddc38ba3a3",
+   "hashAntes": "76442fbcba5c7e1df76f6d07a489c948b698c4f63ebbd93783bb64ab4db4130c",
    "evidencias": "\"StrictlyVC Los Angeles 2025\" e \"18 de junho de 2025\" → o evento foi em 18/06/2026. | Texto em tempo futuro → reescrito no passado, pois o evento já ocorreu. | \"Maior Evento de Tech da Costa Oeste\" → exagero sem fonte; retirado. | Pipefy e Nuvemshop descritas como startups de IA → classificação incorreta e sem relação com o evento; retiradas. | Erro de digitação \"Discussions\" no texto → texto reescrito. | Ethan Thornton (Mach Industries) confirmado como palestrante de abertura na página oficial e na reportagem da TechCrunch de 21/06/2026.",
    "fontes": [
     "https://techcrunch.com/events/strictlyvc-los-angeles-2026/",
@@ -141,7 +141,7 @@
   },
   {
    "slug": "canada-proibir-empresas-usar-dados",
-   "hashAntes": "de74c521dfdc7b61ddfcfd9924459eee6f2c7833b09e5ab73e77b720cb20c730",
+   "hashAntes": "f86bee535e9a5cfed214e34a5a0420d05aaa33bc3b2dcc2a04286ff7659742db",
    "evidencias": "Nome \"Protecting Privacy and Correcting Harms Act\" → incorreto; o nome é Protecting Privacy and Consumer Data Act. | \"Canadá quer proibir\" → o projeto não proíbe toda precificação personalizada; a regra depende de regulamentação. | Multas de C$ 25 milhões ou 5% do faturamento → valores sem atribuição verificada; não incluídos. | Conteúdo original tinha títulos <h3> com estilos inline; a proposta usa <h2> sem estilos.",
    "fontes": [
     "https://www.parl.ca/legisinfo/en/bill/45-1/C-36",
@@ -169,7 +169,7 @@
   },
   {
    "slug": "anthropic-lanca-programa",
-   "hashAntes": "8303afcf8e5925cbbb943ef525bff5a97fbb4266a8cf7371434a47004c12c66f",
+   "hashAntes": "3000019db5a0178d23713bd0a4a4fed1132e2daa9b413c8711774a5dff4819ee",
    "evidencias": "\"13 de junho de 2026\" → o anúncio foi em 11 de junho. | Receita de US$ 26 bilhões → sem fonte; a receita anualizada já passava de US$ 30 bilhões em abril de 2026. Removido por não ser o tema. | Escritório da Anthropic em São Paulo em 2026 → sem anúncio oficial; em maio de 2026 a empresa indicou escritório só depois de 2027. Removido. | COLAI com 21 jovens e bairros específicos → números e locais não confirmados no comunicado da Microsoft; removidos. | \"R$ 490.000\" → sem fonte; removido. | 30 milhões de trabalhadores expostos → é de estudo complementar com metodologia da OIT; não incluído para evitar mistura de estudos. | Datas conferidas: inscrições até 17/07/2026 e primeira turma em outubro de 2026 (página oficial de participantes). As datas das turmas seguintes divergem entre as páginas oficiais (janeiro de 2027 na página de organizações; 8 de março de 2027 na de participantes); o texto diz apenas \"2027\". | Requisitos de experiência: a página oficial diz não haver limite de anos de experiência, ao contrário do que a imprensa informou; o texto não cita requisitos e remete à página oficial. | Título sem \"o Brasil Precisa Prestar Atenção\".",
    "fontes": [
     "https://www.anthropic.com/news/claude-corps",
@@ -201,7 +201,7 @@
   },
   {
    "slug": "ia-data-center",
-   "hashAntes": "d6f52f01d8a3bff7de26fac6e49693d259709a48d4a01d224cb1646ec46c008d",
+   "hashAntes": "989bbdc4991a5e0d7786aff7fd0e485eff1003950ed6adc65feebffbfa64ff9f",
    "evidencias": "\"Consumo deve passar de 1.000 TWh até o fim de 2026\" → mistura de relatórios; a AIE projeta ~945 TWh em 2030. | \"Anthropic, maior empresa de IA do mundo em faturamento\" → receita anualizada não é faturamento; a comparação com a OpenAI usa estimativas de analistas. Removido. | \"Um rack consome energia de 750 casas\" → sem fonte; removido. | Brookings 42%, PJM 49 GW, ABDC US$ 20 bi, ANEEL 2029, 60% fóssil, IPO de US$ 380 bi, 8 de 10 empresas da Fortune 10 → não verificados; removidos. | Microsoft/Constellation (Crane): prazo de 20 anos não confirmado; Amazon/Talen 1,92 GW com cobertura fraca; não incluídos. | EPE: números de pedidos de conexão divergem entre publicações; não incluídos. | Compra da Cursor pela SpaceX (US$ 60 bi, TechCrunch 16/06/2026): confirmada, mas sem relação direta com energia; retirada. | 9,3 trilhões de litros de água: aparece em uma única fonte; não incluído. | Linha final \"Fontes: Tech Startups\" removida; fontes passam a ser links no texto. | Título sem \"A IA Que Apaga as Luzes\" e \"crise global\".",
    "fontes": [
     "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
@@ -229,7 +229,7 @@
   },
   {
    "slug": "trump-assina-decreto-ia",
-   "hashAntes": "d0e48f207565f3bdff1a626b2ef74fee10810110b71e4f161a66f93d72d04aca",
+   "hashAntes": "ecb5bb9273c7e9b5f1ff08b261ea69bfadc36d7c15fa32d4a43a515466ba83b3",
    "evidencias": "O texto original descrevia o decreto de janeiro de 2025 (revogação da ordem de Biden, Musk como \"czar da eficiência\"), não a ordem de junho de 2026. Reescrito. | \"Assinou na noite de segunda-feira\" → 2 de junho de 2026 foi terça-feira; usada a data. | \"Especialistas ouvidos pela FuturoAgora.tech\" → entrevistas não documentadas; removido. | \"Finalmente\" retirado do título. | Janela de até 30 dias corridos e prazo de 60 dias (1º/08/2026) para o processo sigiloso de testes e o critério de modelo de fronteira: confirmados por Skadden, Norton Rose Fulbright, Tom's Hardware e TechTarget. O prazo de 30 dias (2/07/2026) refere-se a medidas de defesa cibernética, não à revisão dos modelos. | Ausência de licenciamento obrigatório: seção 3(c) da ordem, conforme o Federal Register. | Não foi localizada informação pública sobre o cumprimento do prazo de 1º de agosto; o texto não afirma que foi cumprido.",
    "fontes": [
     "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
@@ -260,7 +260,7 @@
   },
   {
    "slug": "ia-armas-biologicas",
-   "hashAntes": "5b3de5967d8419c1fec38b4327b899d418ead66194ce1757990e8ba1bc81cbe4",
+   "hashAntes": "f46968aec116f7169a32a7de669907c90b10f674d66d4bf54e7fa7fa900ed953",
    "evidencias": "Resumo vazio no original → resumo novo. | \"Riscos existenciais\" na descrição → a carta trata de risco biológico; retirado. | Título original citava só OpenAI e Anthropic; signatários incluem Google DeepMind e Microsoft AI. | Demis Hassabis e Alexandr Wang confirmados como signatários por Quartz e outras reportagens; organizadores FAI e IFP. | Situação do projeto de lei: fontes divergem; o texto não afirma o estágio.",
    "fontes": [
     "https://www.thefai.org/posts/in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping",

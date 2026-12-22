@@ -1,14 +1,14 @@
 // Gerador comum das propostas editoriais dos lotes 03 a 07 (Fase 5.1). Não acessa banco de dados.
 // Cada lote chama gerarLote() com as propostas, os originais (lidos do Neon de produção com SELECT)
-// e os hashes estado@3 de produção (estado-producao-estado3.json, também lidos com SELECT).
+// e os hashes estado@4 de produção (estado-producao-estado4.json, também lidos com SELECT).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAN_FORMAT, validatePlan } from '../../scripts/editorial-corrections/apply.mjs';
 
 const raiz = dirname(fileURLToPath(import.meta.url));
-export const HASH_PRODUCAO = Object.fromEntries(JSON.parse(readFileSync(join(raiz, 'estado-producao-estado3.json'), 'utf8')).artigos);
-export const ORDEM = JSON.parse(readFileSync(join(raiz, 'estado-producao-estado3.json'), 'utf8')).artigos.map(([slug]) => slug);
+export const HASH_PRODUCAO = Object.fromEntries(JSON.parse(readFileSync(join(raiz, 'estado-producao-estado4.json'), 'utf8')).artigos);
+export const ORDEM = JSON.parse(readFileSync(join(raiz, 'estado-producao-estado4.json'), 'utf8')).artigos.map(([slug]) => slug);
 
 export const a = (href, text) => `<a href="${href}" rel="noopener noreferrer">${text}</a>`;
 
@@ -186,7 +186,7 @@ export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto })
     '',
     '## Plano de aplicação futura',
     '',
-    `\`lote-${lote}.plano.json\` está no formato \`futuroagora/correcoes@3\` e passa na validação de \`scripts/editorial-corrections/apply.mjs\`. Cada entrada traz o hash \`estado@3\` do artigo em produção (lido com SELECT em 22/12/2026). Qualquer alteração no artigo entre a aprovação e a aplicação faz o lote inteiro ser recusado. Procedimento de aplicação, recuperação e reversão: \`docs/auditoria-seo/correcoes-operacao.md\`. Gravar exige migrações que não existem em produção e autorização expressa; nada foi aplicado.`,
+    `\`lote-${lote}.plano.json\` está no formato \`futuroagora/correcoes@4\` e passa na validação de \`scripts/editorial-corrections/apply.mjs\`. Cada entrada traz o hash \`estado@4\` do artigo em produção (lido com SELECT em 22/12/2026). Qualquer alteração no artigo entre a aprovação e a aplicação faz o lote inteiro ser recusado. Procedimento de aplicação, recuperação e reversão: \`docs/auditoria-seo/correcoes-operacao.md\`. Gravar exige migrações que não existem em produção e autorização expressa; nada foi aplicado.`,
     '',
     `Para regenerar estes arquivos: \`node docs/auditoria-seo/fase5-1-lote-${lote}/gerar.mjs\`.`,
     '',

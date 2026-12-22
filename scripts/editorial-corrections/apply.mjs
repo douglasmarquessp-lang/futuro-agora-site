@@ -1,4 +1,4 @@
-// Aplicação futura das correções editoriais aprovadas (lotes da Fase 5.1), formato 3.
+// Aplicação futura das correções editoriais aprovadas (lotes da Fase 5.1/5.2), formato 4.
 // Documentação completa: docs/auditoria-seo/correcoes-operacao.md
 //
 // Dry-run (padrão, não grava nada): confere cada artigo contra o hash do estado aprovado e imprime o hash do plano.
@@ -21,17 +21,20 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { PrismaClient } from '@prisma/client';
 import { sanitizeArticleHtml } from '../../src/lib/article-html.ts';
+import sanitizeHtml from 'sanitize-html';
 import { databaseIdentity } from '../editorial-dates/recover.mjs';
 
 export const CONFIRMATION = 'aplicar-correcoes-aprovadas';
 export const REMOTE_CONFIRMATION = 'producao-autorizada';
-export const PLAN_FORMAT = 'futuroagora/correcoes@3';
-export const BACKUP_FORMAT = 'futuroagora/correcoes-backup@3';
-export const STATE_VERSION = 'estado@3';
+export const PLAN_FORMAT = 'futuroagora/correcoes@4';
+export const BACKUP_FORMAT = 'futuroagora/correcoes-backup@4';
+export const STATE_VERSION = 'estado@4';
 
-const ARTICLE_FIELDS = ['title', 'excerpt', 'content', 'metaDescription', 'imageUrl'];
+// readTime é gravado, mas nunca vem do plano: é recalculado a partir do texto sempre que o corpo muda.
+const ARTICLE_FIELDS = ['title', 'excerpt', 'content', 'metaDescription', 'imageUrl', 'readTime'];
 const CMS_FIELDS = ['seoTitle', 'imageAlt', 'credit', 'caption', 'tags'];
-const EDITABLE = [...ARTICLE_FIELDS, ...CMS_FIELDS];
+const WRITABLE = [...ARTICLE_FIELDS, ...CMS_FIELDS];
+const EDITABLE = WRITABLE.filter((field) => field !== 'readTime');
 const LIMITS = { title: 200, excerpt: 1000, content: 250_000, metaDescription: 300, imageUrl: 2000, seoTitle: 500, imageAlt: 500, credit: 500, caption: 500 };
 const MAX_SOURCES = 30;
 const MAX_EVIDENCE = 5000;
@@ -48,7 +51,8 @@ const iso = (value) => (value ? new Date(value).toISOString() : null);
  * (endereço, alt, crédito, legenda, autor, licença, origem e identificação sintética), as datas editoriais
  * (publicação e atualização), autor, categoria, status, patrocínio, checklist, fontes, evidências internas
  * e as notas públicas de correção com seus metadados (texto, data, origem e plano).
- * `review` é null quando não há linha (ou tabela); `notes` é null quando não há tabela de notas.
+ * `review` é null quando não há linha (ou tabela). Notas: a ausência da tabela e a tabela sem registros do artigo
+ * são o mesmo estado canônico (lista vazia), para que as migrações aditivas não mudem o hash de nenhum artigo.
  */
 export function articleState(article, review = null, notes = null) {
   const cms = article.cms ?? {};
@@ -67,7 +71,7 @@ export function articleState(article, review = null, notes = null) {
       imageAiGenerated: Boolean(review.imageAiGenerated), sponsored: Boolean(review.sponsored), sponsorName: review.sponsorName ?? null,
       checklist: [...(review.checklist ?? [])],
     } : null,
-    notes: notes === null ? null : notes.map((note) => ({
+    notes: (notes ?? []).map((note) => ({
       note: note.note, correctedAt: iso(note.correctedAt), origin: note.origin, planHash: note.planHash ?? null,
     })),
   };
@@ -93,7 +97,7 @@ export function canonicalState(state) {
     ...['title', 'excerpt', 'content', 'metaDescription', 'imageUrl', 'seoTitle', 'imageAlt', 'credit', 'caption'].map((field) => encText(state[field])),
     encList(state.tags ?? [], encText), encText(state.category), encText(state.emoji), encText(state.readTime),
     encBool(state.published), encText(state.authorName), encText(state.publishedAt), encText(state.editedAt),
-    encReview(state.review), state.notes === null ? 'N' : encList(state.notes, encNote),
+    encReview(state.review), encList(state.notes ?? [], encNote),
   ]);
 }
 
@@ -127,8 +131,12 @@ FROM "Article" a LEFT JOIN "ArticleCms" c ON c."articleId" = a.id LEFT JOIN "Art
 
 /** Hash no banco com todas as tabelas (ambiente de teste ou produção após as migrações). */
 export const STATE_HASH_SQL = HASH_SELECT(SQL_REVIEW, SQL_NOTES);
-/** Mesmo hash no esquema atual de produção, sem as tabelas de revisão e de notas ("sem revisão" e "sem tabela de notas"). */
-export const STATE_HASH_SQL_LEGADO = HASH_SELECT(`'N'`, `'N'`);
+/**
+ * Mesmo hash no esquema atual de produção, sem as tabelas de revisão e de notas. "Sem tabela de revisão" equivale a
+ * "sem linha de revisão" ('N') e "sem tabela de notas" equivale a "nenhuma nota" (lista vazia 'L0:'): depois das
+ * migrações aditivas, STATE_HASH_SQL produz exatamente os mesmos hashes para artigos sem revisão e sem notas.
+ */
+export const STATE_HASH_SQL_LEGADO = HASH_SELECT(`'N'`, `'L0:'`);
 
 const ARTICLE_SELECT = {
   id: true, slug: true, title: true, excerpt: true, content: true, metaDescription: true, imageUrl: true,
@@ -161,7 +169,7 @@ export async function loadStates(client, where) {
     tables,
     states: new Map(articles.map((article) => [article.slug, {
       articleId: article.id,
-      state: articleState(article, reviewBy.get(article.id) ?? null, notes === null ? null : notes.filter((note) => note.articleId === article.id)),
+      state: articleState(article, reviewBy.get(article.id) ?? null, notes === null ? [] : notes.filter((note) => note.articleId === article.id)),
     }])),
   };
 }
@@ -196,6 +204,42 @@ function validSources(value, where) {
   }))];
 }
 
+/** Contagem de palavras igual à de src/lib/cms-content.ts (wordCount), usada pelo painel. */
+export function wordCount(html) {
+  const text = sanitizeHtml(String(html).replace(/<\/?(?:p|h[1-6]|li|td|th|div|br|blockquote)\b[^>]*>/gi, ' '), {
+    allowedTags: [], allowedAttributes: {},
+  }).replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, ' ');
+  return Array.from(new Intl.Segmenter('pt-BR', { granularity: 'word' }).segment(text)).filter((part) => part.isWordLike).length;
+}
+
+/** Tempo de leitura com a mesma regra do painel (200 palavras por minuto, mínimo de 1 minuto). */
+export function readingTime(html) {
+  return `${Math.max(1, Math.ceil(wordCount(html) / 200))} min`;
+}
+
+/** Links externos (http/https) citados no HTML. */
+export function externalLinks(html) {
+  return [...String(html ?? '').matchAll(/href\s*=\s*"([^"]+)"/gi)].map(([, href]) => href.replaceAll('&amp;', '&'))
+    .filter((href) => /^https?:\/\//i.test(href)).map((href) => { try { return new URL(href).href; } catch { return href; } });
+}
+
+/**
+ * Consistência editorial de uma entrada: quem troca o corpo revisa junto título, resumo e meta description e
+ * registra uma nota pública; todo link externo do texto está entre as fontes verificadas; textos de SEO não ficam vazios.
+ */
+function checkConsistency(changes, sources, note, where) {
+  if ('content' in changes) {
+    const missing = ['title', 'excerpt', 'metaDescription'].filter((field) => !(field in changes));
+    if (missing.length) throw new Error(`${where}: quem altera o corpo precisa revisar também ${missing.join(', ')} (mesmo que o valor seja mantido).`);
+    if (!note) throw new Error(`${where}: alteração do corpo exige nota pública de correção.`);
+    const unlisted = externalLinks(changes.content).filter((href) => !sources.includes(href));
+    if (unlisted.length) throw new Error(`${where}: links do texto ausentes das fontes: ${[...new Set(unlisted)].join(', ')}.`);
+  }
+  for (const field of ['excerpt', 'metaDescription', 'seoTitle']) {
+    if (field in changes && typeof changes[field] === 'string' && !changes[field]) throw new Error(`${where}: ${field} não pode ficar vazio.`);
+  }
+}
+
 /** Valida o plano aprovado. Campos fora da lista (identidade, slug, datas, categoria, autor, publicação) são recusados. */
 export function validatePlan(plan) {
   if (!plan || plan.formato !== PLAN_FORMAT || !Array.isArray(plan.entradas)) throw new Error(`Plano inválido: esperado { "formato": "${PLAN_FORMAT}", "lote", "entradas": [...] }.`);
@@ -216,13 +260,16 @@ export function validatePlan(plan) {
     const changes = entry.alteracoes;
     if (!changes || typeof changes !== 'object') throw new Error(`${where}: alteracoes ausente.`);
     const unknown = Object.keys(changes).filter((field) => !EDITABLE.includes(field));
-    if (unknown.length) throw new Error(`${where}: campos não permitidos (${unknown.join(', ')}). Slug, datas, categoria, autor e publicação nunca são alterados.`);
+    if (unknown.length) {
+      throw new Error(`${where}: campos não permitidos (${unknown.join(', ')}). Slug, datas, categoria, autor e publicação nunca são alterados; o tempo de leitura é calculado.`);
+    }
     const normalized = Object.fromEntries(Object.entries(changes).map(([field, value]) => [field, validText(field, value, where)]));
     if (!Object.keys(normalized).length) throw new Error(`${where}: nenhuma alteração.`);
-    return {
-      slug: entry.slug, hashAntes: entry.hashAntes, changes: normalized, sources: validSources(entry.fontes, where),
-      note: entry.nota?.trim() || null, evidence: entry.evidencias.trim(),
-    };
+    const sources = validSources(entry.fontes, where);
+    const note = entry.nota?.trim() || null;
+    checkConsistency(normalized, sources, note, where);
+    if ('content' in normalized) normalized.readTime = readingTime(normalized.content);
+    return { slug: entry.slug, hashAntes: entry.hashAntes, changes: normalized, sources, note, evidence: entry.evidencias.trim() };
   });
   return { batch: plan.lote, entries };
 }
@@ -263,7 +310,7 @@ export async function buildReport(client, { batch, entries }, now = new Date(), 
     }
     const { review, problem } = mergedReview(before.review, entry.sources, entry.evidence, batch);
     if (problem) return { ...entry, articleId: found.articleId, action: 'conflito', reason: problem };
-    const fields = EDITABLE.filter((field) => field in entry.changes && !same(before[field], entry.changes[field]));
+    const fields = WRITABLE.filter((field) => field in entry.changes && !same(before[field], entry.changes[field]));
     if (!same(before.review?.sources ?? [], review.sources)) fields.push('fontes');
     if (entry.note) fields.push('nota');
     if (!fields.length) return { ...entry, articleId: found.articleId, action: 'conflito', reason: 'sem diferença em relação ao banco (já aplicado?)' };
@@ -397,7 +444,7 @@ function linkedSources(html) {
  *   continua total ou parcialmente no conteúdo, nada é alterado: texto, fontes e nota pública ficam como estão.
  */
 function rollbackDecision(entry, current) {
-  const textFields = entry.fields.filter((name) => EDITABLE.includes(name));
+  const textFields = entry.fields.filter((name) => WRITABLE.includes(name));
   const changedLater = textFields.filter((field) => !same(current[field], entry.applied[field]));
   if (changedLater.length) {
     return { action: 'revisao-manual', reason: `campos editados depois da aplicação: ${changedLater.join(', ')}`, changedLater };

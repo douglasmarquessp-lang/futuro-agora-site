@@ -1,10 +1,10 @@
 {
- "formato": "futuroagora/correcoes@3",
+ "formato": "futuroagora/correcoes@4",
  "lote": "fase5-1-lote-02",
  "entradas": [
   {
    "slug": "revolucao-agentes-autonomo",
-   "hashAntes": "ef606997a6e8ac877a76adf2b7f69dbeac1a2e56f70675b181114a2d6319703b",
+   "hashAntes": "f48d0b361534c1464802997f00cf0a3024281154b620b653979ca51f92759bd2",
    "evidencias": "Texto reclassificado como explicativo: o original não citava empresas, números nem eventos. | Título original (\"Transformando as Empresas Brasileiras Agora\") não tinha fonte; incluído o único dado oficial localizado (IBGE, Pintec Semestral), com a ressalva de que mede o uso de IA em geral. | Removida do corpo do texto a imagem com crédito \"Unsplash / CC0\" (a licença Unsplash não é CC0). | Uma pesquisa privada sobre agentes no Brasil (citada em reportagem de agosto de 2026) não foi usada porque o autor da pesquisa não pôde ser confirmado. | Removida a frase final de chamada ao site.",
    "fontes": [
     "https://agenciagov.ebc.com.br/noticias/202509/de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9",
@@ -28,7 +28,7 @@
   },
   {
    "slug": "ia-elimina-empregos",
-   "hashAntes": "eb11c7e2f5212d4d0a0c4cc89617af8af5035b5fec8ad01be25ce850dc8a08bc",
+   "hashAntes": "d9aee5e49b482dfff5a17d187bd5124d5543cff64367d2e99db491f94f3cd37b",
    "evidencias": "\"Fable 5 saiu da janela gratuita na segunda-feira, 23 de junho\" → incorreta: 23/06/2026 foi terça-feira e o modelo estava suspenso desde 12/06; substituída pelos fatos documentados. | \"Mais de 152 mil demissões\" e \"podem ultrapassar 320 mil até dezembro\" → desatualizadas; substituídas pelo número do TrueUp de meados de novembro, com data. | \"IA aparece como justificativa em mais de 60% dos anúncios\", Challenger \"três meses consecutivos\", Workmonitor (60%), Goldman Sachs, \"7,1 milhões de vagas\", \"67% das empresas\", \"US$ 650 bi\", \"US$ 300 bi\", Morgan Stanley (US$ 570 bi) e Gemini 3.5 Pro com 2 milhões de tokens → sem fonte identificável no texto; removidos. | Cortes na Amazon (16 mil) e na Meta (8 mil), valor de mercado e alta das ações da SpaceX, receita, participação de mercado e margens da Cursor → não conferidos nesta revisão; removidos. | Pendência: conferir o número do TrueUp na data de aprovação (a página é atualizada continuamente) e ajustar a data no texto, se necessário. | Retirados trechos opinativos sem fonte (\"certeza brutal\", \"tsunami\", \"velocidade da luz\"). | União de SpaceX e xAI: as reportagens sobre o caso xAI (lote 01) já se referem à empresa como SpaceXAI.",
    "fontes": [
     "https://www.trueup.io/layoffs?year=2026",
@@ -56,7 +56,7 @@
   },
   {
    "slug": "oracle-demite-funcionarios-por-ia",
-   "hashAntes": "9e5557d9845bdb08c0b7bbe60e571ad560e58fadfee7e95033bdd075e0a1b1e3",
+   "hashAntes": "920113fa899ec9516f08c853e3048c70ec1c3505825d1351f8aa99495290b9cc",
    "evidencias": "Título \"demite 21 mil por IA\" e descrição \"admite que a IA substituiu milhares\" → o 10-K lista a IA entre vários fatores e não quantifica; título e descrição reescritos. | Citação do 10-K: as reportagens trazem pequenas diferenças de redação (\"adoption and deployment\"); o texto parafraseia em vez de citar entre aspas. | Layoffs.fyi (119.800 em 196 empresas) e \"97 mil cortes em maio\" → contagens parciais de junho, sem data; removidas. | Contrato de US$ 300 bilhões com a OpenAI e \"mais da metade da carteira\" → não conferidos nesta revisão; removidos. | Fórum Econômico Mundial (92 milhões de empregos), lista de \"profissões em risco\" e recomendações de carreira genéricas → removidas ou resumidas como análise. | Receita de IaaS de US$ 5,8 bi no trimestre: não conferida; o texto mantém só o crescimento de 93%.",
    "fontes": [
     "https://news.bloomberglaw.com/artificial-intelligence/oracle-cut-21-000-jobs-in-12-months-says-ai-replaced-some-roles",
@@ -83,7 +83,7 @@
   },
   {
    "slug": "meta-lanca-oculos-inteligentes",
-   "hashAntes": "c730ccc89bac9c842b7ba9d9ba7fe77715ea36c4d31ebc45bcf869311037df57",
+   "hashAntes": "04b00dc5d659a64de5704fd986a96f05613a9d8b7edccb5451f52a3580d9ce3b",
    "evidencias": "Parágrafos sobre a Oracle (141 mil funcionários, US$ 1,84 bi em rescisões, US$ 70 bi em data centers) → eram de outra notícia e induziam o leitor a atribuí-los à Meta; removidos. | Dados da IDC (+167% e 69,2% de participação) → sem link para o estudo; removidos. | Investigação da Wired sobre \"NameTag\", reportagem da CNN, analista da Omdia, nomes internos de produtos (Luna, RBM2 Refresh, Mojito VIP), pingente de IA, desempenho do modelo Muse Spark e metas de vendas → não conferidos nesta revisão; removidos. | Conversão para reais (\"cerca de R$ 1.650\") → depende do câmbio do dia; removida. | Snap Specs: data de 16/06/2026 conferida (algumas reportagens citam 15/06, dia da apresentação no evento AWE). | Título: retirado \"— mas a que custo?\". | Não foi localizado o comunicado oficial da Meta (about.fb.com) nos resultados de busca; o texto se apoia em reportagens.",
    "fontes": [
     "https://techcrunch.com/2026/06/23/meta-debuts-new-cheaper-smart-glasses-under-its-own-brand/",
@@ -110,7 +110,7 @@
   },
   {
    "slug": "openai-lanca-jalapeno",
-   "hashAntes": "90a25cffef46f089fc108f2915b9cdf246f45c888970f5aabb0b31f4deb7bac5",
+   "hashAntes": "42b2836990135db9eafed1d69214388a15f23af17d9c0b49fe59870b9516a7c4",
    "evidencias": "Título \"pode reduzir custos do ChatGPT em até 50%\" → os comunicados não trazem percentual; a declaração atribuída ao CEO da Broadcom não tem link; removida do título e do texto. | \"Broadcom teria exigido que a Microsoft comprasse 40% da primeira produção\" → boato sem fonte (\"segundo informações do mercado\"); removido. | Microsoft como principal parceira de implantação, testes com o GPT-5.3-Codex-Spark, entrega do chip a Altman e Brockman, uso de IA no projeto do chip, \"ciclo de ASIC mais rápido já registrado\", previsão de IPO da OpenAI e comparação com o lucro da Anthropic → não conferidos nesta revisão; removidos. | Resumo original vazio; novo resumo com ponto final. | Pendência: verificar se houve anúncio posterior sobre o início efetivo da implantação.",
    "fontes": [
     "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
@@ -134,7 +134,7 @@
   },
   {
    "slug": "ia-mais-poderosa-do-mundo",
-   "hashAntes": "de3687950c357ce01e3dfe1caae9cc73867493033322c008656187cc1c806e38",
+   "hashAntes": "47516d0e97118e42200d83f8ba77cdd01b468c4ac76ce648ad15f0c50146a33c",
    "evidencias": "Desatualização: o texto dizia que o público teria de esperar; incluída a liberação ampla (aprovação noticiada em 7/07 e liberação em 9/07/2026). | \"Centenas de milhões de usuários perderam o acesso de uma só vez\" → sem fonte; removido. | Reunião interna de Altman em 25/06, memorando aos funcionários e pedido de dois órgãos específicos da Casa Branca → não conferidos nesta revisão; removidos. O texto mantém o pedido do governo, conforme a OpenAI. | \"Primeira vez que um governo democrático ocidental interveio\" → afirmação absoluta sem fonte; removida. | Fontes listadas apenas como nomes de sites (Exame, Tecnoblog etc.) → substituídas por links. | Título: retirado \"IA Mais Poderosa do Mundo\".",
    "fontes": [
     "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
@@ -164,7 +164,7 @@
   },
   {
    "slug": "sol-terra-luna",
-   "hashAntes": "3253f5a7ecfca83c2c70df74a2ecd124eed5b4d2dd0c5734f3bd74322b81e76c",
+   "hashAntes": "0cb430407d58e9fda3ec3b1921551d14f93671a4cc771e0853989b008b7a7df8",
    "evidencias": "Preços do lançamento (Sol US$ 5/30, Terra metade, Luna US$ 1/6) → confirmados por reportagens; atualizados com o corte de 30/07/2026. | Desatualização: \"as próximas semanas, quando os modelos forem liberados\" → liberação em 9/07/2026 incluída. | Guardrails \"embutidos no comportamento central\" e \"Terra comparável ao GPT-5.5 pela metade do custo\" → não conferidos; removidos. | Promoção do Sol (US$ 4/20) citada na página oficial até 21/11/2026 → não incluída por estar possivelmente expirada; o texto remete à página oficial. | Pendência: conferir os preços na página oficial no dia da aprovação.",
    "fontes": [
     "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
@@ -192,7 +192,7 @@
   },
   {
    "slug": "usa-china-ia",
-   "hashAntes": "cf02ac0d590a488a1ba6bc43cd29aaf3dd087b4432afceca5fd29eb31ce97fc2",
+   "hashAntes": "cebccd4276e973349465f2ce5d3aaf67553eff2edf1a3232790df9b4821ab820",
    "evidencias": "\"Neste domingo, 29 de junho de 2026\" → 29/06/2026 foi segunda-feira; a referência a dia da semana foi retirada. | Fable 5 a US$ 50 por milhão de tokens, \"pior semana da Oracle desde 2001\", \"78% das empresas brasileiras\", alta de 800% desde a estreia, testes da Semgrep, troca de mensagens entre Tang Jie e Elon Musk, declarações de Saif Khan e Dean Ball, \"roda inteiramente em chips chineses\" e \"um sexto do preço\" → sem fonte identificável ou não conferidos nesta revisão; removidos. | Ressalva: a data exata de publicação do GLM-5.2 não foi confirmada; a Caixin noticiou a alta das ações em 16/06/2026. O texto diz apenas \"junho de 2026\". | Título original com 131 caracteres → encurtado.",
    "fontes": [
     "https://www.scmp.com/tech/tech-trends/article/3357115/zhipu-ais-stock-rockets-after-chinese-firm-makes-glm-52-open-source",
@@ -220,7 +220,7 @@
   },
   {
    "slug": "google-corta-acesso-da-meta-ao-gemini",
-   "hashAntes": "352569b743f332c8783e2cd9c246f2bf2d55285b68f1fc5ad14282895d665491",
+   "hashAntes": "23be2b63eb5aeed8bf5bfe852283652be191fbbf7816da0c82489f74cdd513fc",
    "evidencias": "O texto deixa claro que a informação é do Financial Times e não foi confirmada pelas empresas. | Resolução Gecex nº 852/2026, projeções do ONS (89 MW para 2.157 MW), estudo da PwC (R$ 500 bi), contrato acima de US$ 29 bi, 110 mil GPUs, contrato da Anthropic com a SpaceX, aporte da Berkshire Hathaway, captação de US$ 80 bi da Alphabet, capex de US$ 180–190 bi, receita do Google Cloud, consumo de energia segundo a AIE, REDATA e citação atribuída ao \"portal Gd.Eurisko\" → sem link ou não conferidos nesta revisão; removidos. | Uso do Gemini em áreas específicas (programação, atendimento, publicidade, moderação), data da restrição (março de 2026) e migração para o Muse Spark → detalhes da reportagem original que não puderam ser conferidos diretamente; removidos. | Título: retirado \"A Crise de Infraestrutura que Está Remodelando a Corrida pela IA\". | Ressalva: o texto do Financial Times não pôde ser lido nesta sessão (acesso pago); a descrição segue as reportagens que o repercutiram.",
    "fontes": [
     "https://news.bloomberglaw.com/artificial-intelligence/google-caps-metas-use-of-gemini-ai-financial-times-reports",
@@ -245,7 +245,7 @@
   },
   {
    "slug": "aws-amazon-ia-engenheiros",
-   "hashAntes": "62adb3f73d58218ce4205589a9348d2a0f3574f180659ad450f777da9160f77e",
+   "hashAntes": "45aec071951140e21e482e56110dd6759c5660e231ad98ffa10093f1cdca678e",
    "evidencias": "Título \"Investe US$ 1 Bilhão\" → a AWS fala em compromisso de recursos próprios; trocado por \"destina\". | \"Ontem\" no intertítulo e no resumo → perde sentido com o tempo; substituído pela data. | Demanda por esse perfil \"cresceu 42 vezes\" (LinkedIn), \"88% das organizações\", IDC (US$ 3,4 bi), estudo da Blip (25%), prêmio de parceiro da AWS no Brasil, declaração de Aaron Levie, \"milhares de engenheiros\" e evento em Washington → sem link ou não conferidos nesta revisão; removidos. | Citação atribuída a Francessca Vasquez → não conferida na redação exata; removida. Mantido o cargo, confirmado pela TechCrunch. | Seção sobre o chip Jalapeño → outro assunto, já tratado em matéria própria; substituída por link interno. | Conversão para reais (\"R$ 5,2 bilhões\") → depende do câmbio; removida.",
    "fontes": [
     "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers",
