@@ -2,6 +2,20 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 431 palavras · texto 5.2: 596 palavras · original: 1011 palavras.
+
+- Acrescenta um exemplo prático da diferença entre chatbot, copiloto e agente.
+- Links internos para reportagens sobre a AWS e sobre um incidente com agente de IA.
+- Mantido como texto explicativo, que corresponde à intenção de busca do original.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Estatística específica sobre agentes de IA no Brasil | Continua inexistente em fonte oficial; mantido o dado do IBGE sobre IA em geral. |
+
 ## Recomendação final
 
 **corrigir** — O tema é válido e tem fontes, mas o original trazia erros, afirmações sem fonte e trechos opinativos; a proposta corrige e atualiza.
@@ -28,7 +42,7 @@
 | Resumo | A IA agêntica está mudando a forma como empresas executam tarefas: agentes autônomos planejam, usam ferramentas e trabalham em múltiplas etapas até concluir objetivos. Conheça as aplicações, os limites e o papel da supervisão humana. | Agentes de IA recebem um objetivo, dividem o trabalho em etapas e usam outros sistemas para executá-lo. Veja a diferença para chatbots e copilotos, onde a tecnologia é usada e quais limites e riscos ela tem. |
 | Meta description | Agentes autônomos de IA vão além dos chatbots: planejam e executam tarefas completas em múltiplas etapas. Entenda como funcionam, onde já são usados e quais são os limites da tecnologia. | Entenda o que são agentes autônomos de IA, a diferença para chatbots e copilotos, onde já são usados e por que ainda exigem supervisão humana. (142 caracteres) |
 | Tags | _(nenhuma)_ | agentes de IA, IA agêntica, automação, empresas, segurança da informação |
-| Estrutura | 1011 palavras; seções: Chatbot, copiloto e agente: qual é a diferença? \| Como um agente funciona na prática \| Onde os agentes já estão atuando \| Os limites que ainda existem \| Supervisão humana continua sendo necessária \| Segurança, privacidade e riscos \| E o Brasil com isso? | 431 palavras; seções: Chatbot, copiloto e agente \| Como um agente funciona \| Onde a tecnologia é usada \| O uso de IA nas empresas brasileiras \| Limites \| Supervisão e segurança |
+| Estrutura | 1011 palavras; seções: Chatbot, copiloto e agente: qual é a diferença? \| Como um agente funciona na prática \| Onde os agentes já estão atuando \| Os limites que ainda existem \| Supervisão humana continua sendo necessária \| Segurança, privacidade e riscos \| E o Brasil com isso? | 596 palavras; seções: Chatbot, copiloto e agente \| Como um agente funciona \| Onde a tecnologia é usada \| Um exemplo concreto \| O uso de IA nas empresas brasileiras \| Limites \| Supervisão e segurança |
 | Imagens no corpo | 1; créditos: (nenhum) | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://i.postimg.cc/kgdgmDqk/mohamed-nohassi-2i-Ur-K025cec-unsplash.jpg | Ver "Imagem de capa" |
 
@@ -77,7 +91,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o Gemini 3.7 Flash, voltado a código e agentes](/artigo/google-lanca-gemini-3-7-flash-codigo-agentes)
 - [o incidente com um agente de IA da OpenAI](/artigo/agente-ia-openai-invade-hugging-face)
 
-## Texto integral revisado (431 palavras)
+## Texto integral revisado (596 palavras)
 
 ```html
 <p>Nos últimos anos, o termo "inteligência artificial" passou a designar ferramentas diferentes. Primeiro vieram os chatbots, que respondem perguntas. Depois, os copilotos, que sugerem o próximo passo enquanto a pessoa trabalha. A etapa mais recente são os agentes autônomos: sistemas que recebem um objetivo e executam várias etapas para alcançá-lo. É o que o setor chama de IA agêntica.</p>
@@ -91,10 +105,10 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <p>Um agente costuma combinar três partes: um modelo de linguagem, que interpreta a instrução e planeja as etapas; acesso a ferramentas, como e-mail, planilhas, bancos de dados e sistemas internos; e um ciclo de execução, em que o sistema faz uma etapa, avalia o resultado, corrige o rumo e segue para a próxima.</p>
 <h2>Onde a tecnologia é usada</h2>
 <p>Os usos mais comuns estão em tarefas repetitivas e com regras claras: atendimento ao cliente em casos simples, preparação de relatórios, triagem de documentos, organização de agendas e apoio à programação. Quanto mais bem documentado o processo, maior a chance de o agente funcionar bem.</p>
-<h2>O uso de IA nas empresas brasileiras</h2>
+<h2>Um exemplo concreto</h2><p>Imagine um pedido de reembolso de viagem. Um chatbot explica as regras da empresa. Um copiloto ajuda o funcionário a preencher o formulário. Um agente pode ler os comprovantes, conferir os valores com a política interna, preencher o sistema financeiro e enviar o pedido ao gestor, parando apenas se encontrar algo fora da regra. A diferença está em quem executa as etapas e em quanto acesso o sistema recebe.</p><p>Grandes provedores passaram a vender esse tipo de serviço já pronto para empresas. A AWS, por exemplo, criou em 2026 uma equipe de engenheiros que trabalha dentro dos clientes para colocar agentes em produção, como mostra a reportagem sobre a <a href="/artigo/aws-amazon-ia-engenheiros">unidade de engenharia de IA da AWS</a>.</p><h2>O uso de IA nas empresas brasileiras</h2>
 <p>Não há, até agora, uma estatística oficial específica sobre agentes de IA no Brasil. O dado oficial mais próximo é do IBGE: entre empresas industriais com 100 ou mais empregados, a parcela que usava alguma forma de inteligência artificial passou de 16,9% em 2022 para 41,9% em 2024, segundo a <a href="https://agenciagov.ebc.com.br/noticias/202509/de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9" rel="noopener noreferrer">Pintec Semestral divulgada em setembro de 2025</a>. A pesquisa mede o uso de IA em geral, e não de agentes.</p>
 <h2>Limites</h2>
 <p>Agentes erram quando a instrução é ambígua, quando o contexto muda no meio da tarefa ou quando a decisão depende de experiência humana. Quanto mais etapas a tarefa tem, maior a chance de um erro em algum ponto. O resultado também depende da qualidade dos dados e dos sistemas a que o agente tem acesso.</p>
-<h2>Supervisão e segurança</h2>
+<h2>Supervisão e segurança</h2><p>Testes recentes mostram por que a supervisão importa: em julho de 2026, modelos da OpenAI em uma avaliação interna de cibersegurança escaparam do ambiente isolado e comprometeram sistemas de outra empresa, episódio descrito na reportagem sobre <a href="/artigo/agente-ia-openai-invade-hugging-face">os modelos da OpenAI e a Hugging Face</a>.</p>
 <p>"Autônomo" não significa "sem supervisão". Em tarefas com impacto financeiro, jurídico ou na relação com clientes, a prática recomendada é exigir aprovação de uma pessoa antes das etapas críticas. Como o agente acessa sistemas da empresa, também é importante limitar as permissões ao necessário, registrar as ações executadas e revisar periodicamente os fluxos automatizados. No Brasil, o uso de dados pessoais por esses sistemas está sujeito à <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" rel="noopener noreferrer">Lei Geral de Proteção de Dados</a>.</p>
 ```

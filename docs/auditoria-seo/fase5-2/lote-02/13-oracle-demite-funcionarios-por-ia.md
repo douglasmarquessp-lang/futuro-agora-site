@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 341 palavras · texto 5.2: 390 palavras · original: 2106 palavras.
+
+- Texto da Fase 5.1 já completo e com fontes primárias; acrescentados apenas links internos de contexto.
+
 ## Recomendação final
 
 **corrigir** — O tema é válido e tem fontes, mas o original trazia erros, afirmações sem fonte e trechos opinativos; a proposta corrige e atualiza.
@@ -28,7 +34,7 @@
 | Resumo | _(texto vazio)_ | A Oracle terminou o ano fiscal de 2026 com cerca de 141 mil funcionários, 21 mil a menos que um ano antes. No relatório anual à SEC, a empresa cita a adoção de IA entre os fatores, sem dizer quantos cortes se devem a ela. |
 | Meta description | Gigante de tecnologia admite em documento oficial que a adoção da inteligência artificial substituiu milhares de trabalhadores — e avisa que os cortes podem continuar. O Brasil precisa prestar atenção. | Oracle encerrou o ano fiscal de 2026 com 141 mil funcionários, 21 mil a menos, e citou a adoção de IA entre os fatores no relatório anual à SEC. (144 caracteres) |
 | Tags | _(nenhuma)_ | Oracle, mercado de trabalho, demissões, computação em nuvem, inteligência artificial |
-| Estrutura | 2106 palavras; seções: (sem subtítulos) | 341 palavras; seções: O que o documento diz sobre IA \| Cortes e crescimento ao mesmo tempo \| Análise: o que o caso indica |
+| Estrutura | 2106 palavras; seções: (sem subtítulos) | 390 palavras; seções: O que o documento diz sobre IA \| Cortes e crescimento ao mesmo tempo \| Análise: o que o caso indica |
 | Imagens no corpo | 0; créditos: (nenhum) | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://i.postimg.cc/gjvDj4BM/pexels-media-21954329.jpg | Ver "Imagem de capa" |
 
@@ -81,7 +87,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a nova unidade de engenheiros de IA da AWS](/artigo/aws-amazon-ia-engenheiros)
 - [o consumo de energia dos data centers de IA](/artigo/ia-data-center)
 
-## Texto integral revisado (341 palavras)
+## Texto integral revisado (390 palavras)
 
 ```html
 <p>A Oracle encerrou o ano fiscal de 2026, em 31 de maio, com cerca de 141 mil funcionários, contra 162 mil um ano antes. A redução de 21 mil pessoas, cerca de 13% do quadro, aparece no relatório anual (formulário 10-K) que a empresa entregou à Securities and Exchange Commission (SEC), a comissão de valores mobiliários dos Estados Unidos, segundo a <a href="https://news.bloomberglaw.com/artificial-intelligence/oracle-cut-21-000-jobs-in-12-months-says-ai-replaced-some-roles" rel="noopener noreferrer">Bloomberg Law</a>.</p>
@@ -97,5 +103,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <li>o fluxo de caixa livre do ano foi negativo em US$ 23,7 bilhões, por causa dos investimentos em data centers.</li>
 </ul>
 <h2>Análise: o que o caso indica</h2>
-<p>O caso da Oracle é um dos poucos em que uma grande empresa de tecnologia menciona a IA, em documento oficial, como um dos motivos de redução de pessoal. Ao mesmo tempo, a empresa direciona recursos para infraestrutura de IA, o que pressiona custos em outras áreas. Para trabalhadores, a principal lição é a mesma de outros casos do setor: funções com tarefas repetitivas tendem a ser as primeiras afetadas pela automação.</p>
+<p>O caso da Oracle é um dos poucos em que uma grande empresa de tecnologia menciona a IA, em documento oficial, como um dos motivos de redução de pessoal. Ao mesmo tempo, a empresa direciona recursos para infraestrutura de IA, o que pressiona custos em outras áreas. Para trabalhadores, a principal lição é a mesma de outros casos do setor: funções com tarefas repetitivas tendem a ser as primeiras afetadas pela automação.</p><p>O caso se insere em um ano de cortes amplos no setor, detalhados na reportagem sobre <a href="/artigo/ia-elimina-empregos">demissões em tecnologia em 2026</a>. A pressão por investimentos em data centers, que explica parte do fluxo de caixa negativo, é tema da reportagem sobre <a href="/artigo/ia-data-center">o consumo de energia da IA</a>.</p>
 ```
