@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 212 palavras · texto 5.2: 239 palavras · original: 1345 palavras.
+
+- Texto adequado; acrescentados links internos.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Natureza da imagem de capa (eso2612a) | Pendência de imagem; tratada no inventário de capas. |
+
 ## Recomendação final
 
 **corrigir** — A descoberta está confirmada na Nature e no ESO; faltam links e a ressalva de que a medição exige pelo menos duas órbitas, e o crédito da imagem precisa seguir o padrão do ESO.
@@ -31,7 +43,7 @@
 | Resumo | Astrônomos anunciaram a descoberta da estrela mais rápida já observada na Via Láctea: a S301, que orbita o buraco negro supermassivo no centro da nossa galáxia, Sagitário A*, atingindo velocidades de até 25 mil quilômetros por segundo. | A colaboração GRAVITY+, do ESO, descobriu a S301, estrela que chega a quase 25 mil km/s ao passar perto de Sagitário A*. O estudo saiu na Nature em agosto de 2026 e indica que ela pode permitir medir a rotação do buraco negro. |
 | Meta description | Astrônomos descobriram a S301, estrela mais rápida já vista na Via Láctea, que pode permitir medir pela primeira vez a rotação de Sagitário A*. | A S301, descoberta pelo GRAVITY+ e publicada na Nature em 19/08/2026, chega a quase 25 mil km/s e pode revelar a rotação de Sagitário A*. (137 caracteres) |
 | Tags | _(nenhuma)_ | Sagitário A*, buracos negros, ESO, Via Láctea, astronomia |
-| Estrutura | 1345 palavras; seções: Como os astrônomos encontraram uma estrela tão fraca e distante \| Uma estrela que só existe por ter sobrevivido a uma separação violenta \| Por que a rotação do buraco negro é tão difícil de medir \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 212 palavras; seções: Uma órbita extrema \| Por que ela pode medir o giro \| Paciência |
+| Estrutura | 1345 palavras; seções: Como os astrônomos encontraram uma estrela tão fraca e distante \| Uma estrela que só existe por ter sobrevivido a uma separação violenta \| Por que a rotação do buraco negro é tão difícil de medir \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 239 palavras; seções: Uma órbita extrema \| Por que ela pode medir o giro \| Paciência |
 | Imagens no corpo | 3; créditos: ESO/GRAVITY collaboration / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://cdn.eso.org/images/screen/eso2612a.jpg | Ver "Imagem de capa" |
 
@@ -80,7 +92,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o experimento sobre a radiação Hawking](/artigo/fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz)
 - [o exoplaneta LHS 1140 b](/artigo/cientistas-confirmam-atmosfera-exoplaneta-habitavel)
 
-## Texto integral revisado (212 palavras)
+## Texto integral revisado (239 palavras)
 
 ```html
 <p>Astrônomos da colaboração GRAVITY+, que usa o Interferômetro do Very Large Telescope (VLTI), do Observatório Europeu do Sul (ESO), descobriram a S301, a estrela mais rápida já observada na Via Láctea. O estudo "Discovery of a star sensitive to the spin of Sagittarius A*" foi publicado na Nature em 19 de agosto de 2026, segundo o <a href="https://www.eso.org/public/archives/releases/sciencepapers/eso2612/eso2612a.pdf" rel="noopener noreferrer">ESO</a> e o <a href="https://www.mpg.de/26915272/a-star-with-an-extreme-orbit-s301-feels-the-rotation-of-the-milky-way-s-central-black-hole" rel="noopener noreferrer">Instituto Max Planck</a>.</p>
@@ -89,5 +101,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Por que ela pode medir o giro</h2>
 <p>Um buraco negro em rotação arrasta o espaço-tempo ao seu redor. Uma estrela que passa tão perto sofre efeitos desse arrasto, que alteram sua órbita de forma mensurável. Por isso, a S301 é a primeira candidata a permitir a medição direta da rotação de Sagitário A*.</p>
 <h2>Paciência</h2>
-<p>A medição não é imediata: depende do acompanhamento de pelo menos duas órbitas completas, o que significa cerca de 17 anos de observações.</p>
+<p>A medição não é imediata: depende do acompanhamento de pelo menos duas órbitas completas, o que significa cerca de 17 anos de observações.</p><p>Outras pesquisas recentes sobre buracos negros incluem o <a href="/artigo/telescopio-swift-nasa-captura-buraco-negro-errante">buraco negro errante observado pelo Swift</a> e o experimento de laboratório que mediu a <a href="/artigo/fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz">retroação da radiação Hawking</a>.</p>
 ```

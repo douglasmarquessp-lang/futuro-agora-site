@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 616 palavras · texto 5.2: 634 palavras · original: 664 palavras.
+
+- Texto já completo e didático; acrescentado link interno.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Número do programa de observação (17410) | Continua sem conferência; fora do texto. |
+
 ## Recomendação final
 
 **corrigir** — Artigo recente, correto e didático. Os ajustes são pontuais: a grafia oficial do nome da supernova (SN 2023ono), o crédito completo da imagem e os links para as fontes.
@@ -30,7 +42,7 @@
 | Resumo | Um ponto azul em uma galáxia espiral marca a supernova 2023ONO. O Hubble voltou ao local depois que a explosão perdeu brilho para ajudar os cientistas a medir sua luminosidade com mais precisão. | Um ponto azul em uma galáxia espiral marca a supernova SN 2023ono. O Hubble voltou ao local depois que a explosão perdeu brilho para ajudar os cientistas a medir sua luminosidade com mais precisão. |
 | Meta description | Hubble registrou a supernova 2023ONO. Entenda como explosões desse tipo ajudam astrônomos a medir distâncias e a expansão do Universo. | O Hubble registrou a supernova SN 2023ono. Entenda como explosões desse tipo ajudam astrônomos a medir distâncias e a expansão do Universo. (139 caracteres) |
 | Tags | _(nenhuma)_ | Hubble, supernova, expansão do Universo, NASA, astronomia |
-| Estrutura | 664 palavras; seções: Como uma explosão ajuda a medir distâncias \| Como a poeira pode distorcer a medição \| Por que fotografar de novo depois que a supernova perde brilho? \| O que isso tem a ver com a expansão do Universo? | 616 palavras; seções: Como uma explosão ajuda a medir distâncias \| Como a poeira pode distorcer a medição \| Por que fotografar de novo depois que a supernova perde brilho? \| O que isso tem a ver com a expansão do Universo? |
+| Estrutura | 664 palavras; seções: Como uma explosão ajuda a medir distâncias \| Como a poeira pode distorcer a medição \| Por que fotografar de novo depois que a supernova perde brilho? \| O que isso tem a ver com a expansão do Universo? | 634 palavras; seções: Como uma explosão ajuda a medir distâncias \| Como a poeira pode distorcer a medição \| Por que fotografar de novo depois que a supernova perde brilho? \| O que isso tem a ver com a expansão do Universo? |
 | Imagens no corpo | 0; créditos: (nenhuma imagem no corpo) | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | /media/a08e85ee472a9dd5220b5b044a63cfe46fcbc45b547f9534d4aafb19276be0b0 | Ver "Imagem de capa" |
 
@@ -77,7 +89,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a busca por matéria escura no detector LZ](/artigo/detector-lz-evento-raro-materia-escura)
 - [o buraco negro errante registrado com ajuda do Swift](/artigo/telescopio-swift-nasa-captura-buraco-negro-errante)
 
-## Texto integral revisado (616 palavras)
+## Texto integral revisado (634 palavras)
 
 ```html
 <p>A NASA divulgou em 16 de dezembro de 2026 uma <a href="https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/" rel="noopener noreferrer">imagem do telescópio espacial Hubble</a> em que uma estrela em explosão aparece como um pequeno ponto azul. O ponto fica abaixo do centro luminoso da galáxia espiral ESO 480-G11, vista de perfil. É a supernova SN 2023ono, uma explosão que os astrônomos estudam para melhorar as medições da expansão do Universo.</p>
@@ -96,5 +108,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>O que isso tem a ver com a expansão do Universo?</h2>
 <p>Para medir a expansão cósmica, os astrônomos relacionam duas informações: a distância até as galáxias e a velocidade com que elas parecem se afastar devido à expansão do espaço. A constante de Hubble descreve essa relação no Universo atual.</p>
 <p>Se as distâncias estiverem sistematicamente acima ou abaixo do valor real, a estimativa da taxa de expansão também pode ser afetada. Melhorar a forma como a luz das supernovas é medida ajuda a reduzir uma fonte de incerteza nesse cálculo.</p>
-<p>A imagem da SN 2023ono mostra como essa precisão é construída: antes que uma supernova possa servir de referência para medir o Universo, é preciso distinguir a luz da explosão, a luz da galáxia e os efeitos da poeira. A divulgação também foi repercutida pelo <a href="https://petapixel.com/2026/12/18/hubble-captures-supernova-lighting-up-distant-spiral-galaxy/" rel="noopener noreferrer">PetaPixel</a>.</p>
+<p>A imagem da SN 2023ono mostra como essa precisão é construída: antes que uma supernova possa servir de referência para medir o Universo, é preciso distinguir a luz da explosão, a luz da galáxia e os efeitos da poeira. Outra sonda da NASA que segue contribuindo com dados décadas depois do lançamento é a <a href="/artigo/nasa-voyager-2-big-bang-energia">Voyager 2</a>. A divulgação também foi repercutida pelo <a href="https://petapixel.com/2026/12/18/hubble-captures-supernova-lighting-up-distant-spiral-galaxy/" rel="noopener noreferrer">PetaPixel</a>.</p>
 ```

@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 168 palavras · texto 5.2: 184 palavras · original: 1320 palavras.
+
+- Texto adequado ao porte da notícia; acrescentado link interno.
+
 ## Recomendação final
 
 **corrigir** — Os fatos estão confirmados pela NASA; o crédito atribui as imagens ao JPL e à hospedagem, quando são da NASA/Goddard e da Arizona State University.
@@ -31,7 +37,7 @@
 | Resumo | A sonda Lunar Reconnaissance Orbiter (LRO), da NASA, fotografou uma cratera recém-formada na superfície da Lua, resultado da colisão não planejada de um estágio superior do foguete Falcon 9, da SpaceX, ocorrida em 5 de agosto. A NASA divulgou as imagens em 18 de agosto, detalhando o feito. | O estágio superior do Falcon 9 que lançou a missão Blue Ghost 1, em janeiro de 2025, atingiu a Lua em 5 de agosto de 2026. A sonda LRO, da NASA, fotografou a cratera, com cerca de 18 metros de diâmetro, em 11 e 12 de agosto. |
 | Meta description | A sonda LRO, da NASA, fotografou a cratera de 18 metros formada na Lua após um estágio do foguete Falcon 9 da SpaceX colidir com a superfície em 5 de agosto. | A sonda LRO fotografou em agosto de 2026 a cratera de cerca de 18 m deixada na Lua pelo estágio do Falcon 9 que lançou a Blue Ghost 1. Veja os detalhes. (152 caracteres) |
 | Tags | _(nenhuma)_ | Lua, NASA, LRO, SpaceX, detritos espaciais |
-| Estrutura | 1320 palavras; seções: O desafio de fotografar um ponto específico da Lua \| O que as imagens revelam \| Uma caçada internacional pelo ponto exato de impacto \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 168 palavras; seções: O que as imagens mostram \| A previsão do impacto \| Por que importa |
+| Estrutura | 1320 palavras; seções: O desafio de fotografar um ponto específico da Lua \| O que as imagens revelam \| Uma caçada internacional pelo ponto exato de impacto \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 184 palavras; seções: O que as imagens mostram \| A previsão do impacto \| Por que importa |
 | Imagens no corpo | 3; créditos: NASA/JPL-Caltech / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://assets.science.nasa.gov/content/dam/science/missions/lro/NASA_LRO_Falcon9impact_2026_GIF.gif | Ver "Imagem de capa" |
 
@@ -78,7 +84,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a constelação Amazon Leo](/artigo/amazon-leo-lancamento-comercial-satelites-starlink)
 - [a manobra que prolongou a Voyager 2](/artigo/nasa-voyager-2-big-bang-energia)
 
-## Texto integral revisado (168 palavras)
+## Texto integral revisado (184 palavras)
 
 ```html
 <p>O estágio superior do foguete Falcon 9 que lançou a missão Blue Ghost 1, da Firefly Aerospace, em janeiro de 2025, atingiu a superfície da Lua em 5 de agosto de 2026. A sonda Lunar Reconnaissance Orbiter (LRO), da NASA, fotografou a cratera resultante em 11 e 12 de agosto, segundo a <a href="https://science.nasa.gov/solar-system/moon/nasas-lro-images-falcon-9-crater-on-moon-learns-new-details/" rel="noopener noreferrer">NASA</a>.</p>
@@ -87,5 +93,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>A previsão do impacto</h2>
 <p>O local e o horário do impacto haviam sido previstos com base no rastreamento do estágio, e a previsão foi confirmada com a ajuda da sonda sul-coreana Danuri, que também orbita a Lua.</p>
 <h2>Por que importa</h2>
-<p>Estágios de foguetes abandonados em órbitas altas podem acabar atingindo a Lua. Com o aumento das missões lunares, rastrear esses objetos e estudar os impactos ajuda a entender o problema dos detritos espaciais além da órbita terrestre e a calibrar modelos de formação de crateras.</p>
+<p>Estágios de foguetes abandonados em órbitas altas podem acabar atingindo a Lua. Com o aumento das missões lunares, rastrear esses objetos e estudar os impactos ajuda a entender o problema dos detritos espaciais além da órbita terrestre e a calibrar modelos de formação de crateras.</p><p>Outra imagem recente da NASA que chamou atenção foi a da <a href="/artigo/hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo">supernova registrada pelo Hubble</a>.</p>
 ```

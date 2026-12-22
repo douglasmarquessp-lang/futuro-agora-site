@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 189 palavras · texto 5.2: 209 palavras · original: 1386 palavras.
+
+- Texto adequado; acrescentado link interno.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Detalhes técnicos dos sensores | Continuam atribuídos à MedTech Dive; não conferidos no comunicado da empresa. |
+
 ## Recomendação final
 
 **corrigir** — A autorização está confirmada pela FDA, mas o título "sem intervenção humana" é incorreto: o uso exige supervisão de profissional treinado.
@@ -31,7 +43,7 @@
 | Resumo | A Administração de Alimentos e Medicamentos dos Estados Unidos (FDA) autorizou o Aletta, primeiro dispositivo robótico independente já autorizado no país a extrair sangue do braço de um paciente de forma autônoma. O robô foi desenvolvido pela empresa holandesa de robótica médica Vitestro. | A FDA autorizou em 19 de agosto de 2026 o Aletta, da holandesa Vitestro, primeiro robô que faz coleta de sangue de forma autônoma. O uso é para adultos, em ambiente ambulatorial, sob supervisão de um profissional treinado. |
 | Meta description | A FDA autorizou o Aletta, primeiro robô que realiza uma coleta de sangue completa sem intervenção manual, desenvolvido pela empresa holandesa Vitestro. | A FDA autorizou em 19/08/2026 o Aletta, da Vitestro, robô que coleta sangue de forma autônoma em adultos, sob supervisão de um profissional treinado. (149 caracteres) |
 | Tags | _(nenhuma)_ | FDA, robótica médica, saúde, Vitestro, inovação |
-| Estrutura | 1386 palavras; seções: Como funciona o processo de coleta autônoma \| O que embasou a autorização da FDA \| O caminho da Vitestro até os Estados Unidos \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 189 palavras; seções: As condições de uso \| Como funciona \| Limites |
+| Estrutura | 1386 palavras; seções: Como funciona o processo de coleta autônoma \| O que embasou a autorização da FDA \| O caminho da Vitestro até os Estados Unidos \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 209 palavras; seções: As condições de uso \| Como funciona \| Limites |
 | Imagens no corpo | 3; créditos: divulgação/Vitestro / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -79,7 +91,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [os primeiros raios-X feitos em órbita](/artigo/medicina-espacial-astronautas-realizam-exame-raio-x-orbita)
 - [o sensor tátil para robôs](/artigo/cientistas-criam-material-muda-cor-toque-tato-robos)
 
-## Texto integral revisado (189 palavras)
+## Texto integral revisado (209 palavras)
 
 ```html
 <p>A Food and Drug Administration (FDA), agência que regula medicamentos e dispositivos médicos nos Estados Unidos, autorizou em 19 de agosto de 2026 o Aletta, robô da empresa holandesa Vitestro que faz coleta de sangue de forma autônoma. É o primeiro dispositivo do tipo autorizado no país, segundo o <a href="https://fda.gov/news-events/press-announcements/fda-authorizes-first-its-kind-robotic-blood-draw-device" rel="noopener noreferrer">comunicado da FDA</a>.</p>
@@ -88,5 +100,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Como funciona</h2>
 <p>O robô localiza a veia com sensores de imagem e realiza a punção e a coleta de forma automatizada. A proposta é padronizar o procedimento e reduzir tentativas malsucedidas, de acordo com a <a href="https://medtechdive.com/news/vitestro-secures-fda-nod-for-robotic-blood-draw-device/828358" rel="noopener noreferrer">MedTech Dive</a>.</p>
 <h2>Limites</h2>
-<p>Os dados clínicos completos que embasaram a autorização não foram publicados nas fontes consultadas. A adoção dependerá de custo, aceitação de pacientes e profissionais e desempenho em uso real.</p>
+<p>Os dados clínicos completos que embasaram a autorização não foram publicados nas fontes consultadas. A adoção dependerá de custo, aceitação de pacientes e profissionais e desempenho em uso real.</p><p>Outra novidade de saúde com tecnologia em 2026 foi o <a href="/artigo/implante-duplo-bypass-neural-tetraplegia-northwell">implante que restaurou movimento e sensibilidade em paciente tetraplégico</a>.</p>
 ```

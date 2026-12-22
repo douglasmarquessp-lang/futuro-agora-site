@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 153 palavras · texto 5.2: 169 palavras · original: 1072 palavras.
+
+- Texto adequado; acrescentado link interno.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Lista de plataformas do upgrade gratuito | Mantida a remissão ao comunicado oficial. |
+
 ## Recomendação final
 
 **corrigir** — O anúncio está confirmado; o texto fala de um lançamento futuro que já ocorreu (29/09/2026), não diz com clareza quem recebe o upgrade gratuito e credita a imagem à hospedagem.
@@ -31,7 +43,7 @@
 | Resumo | A CD Projekt Red anunciou, durante a Opening Night Live da Gamescom 2026, que The Witcher 3: Wild Hunt vai ganhar uma versão remasterizada completa em 29 de setembro. O Remastered chega como upgrade gratuito para quem já possui o jogo nas plataformas qualificadas. | Anunciado na Gamescom 2026, The Witcher 3: Wild Hunt Remastered foi lançado em 29 de setembro como atualização gratuita para quem já tem o jogo, com chegada ao Switch 2 e ao Battle.net. Uma expansão paga está prevista para 2027. |
 | Meta description | CD Projekt Red anunciou The Witcher 3: Wild Hunt Remastered, upgrade gratuito para donos do jogo, com lançamento em 29 de setembro e chegada ao Switch 2. | The Witcher 3 Remastered saiu em 29/09/2026 como upgrade gratuito para quem tem o jogo, com versões para Switch 2 e Battle.net. Expansão paga vem em 2027. (154 caracteres) |
 | Tags | _(nenhuma)_ | The Witcher 3, CD Projekt Red, Nintendo Switch 2, remaster, games |
-| Estrutura | 1072 palavras; seções: O que muda no Remastered \| Um upgrade sem custo extra, mesmo para as expansões \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 153 palavras; seções: Quem recebe de graça \| Novas plataformas \| Nova expansão \| Por que importa |
+| Estrutura | 1072 palavras; seções: O que muda no Remastered \| Um upgrade sem custo extra, mesmo para as expansões \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 169 palavras; seções: Quem recebe de graça \| Novas plataformas \| Nova expansão \| Por que importa |
 | Imagens no corpo | 3; créditos: CD Projekt Red / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.unsplash.com/photo-1518005020951-eccb494ad742?q=80&w=800 | Ver "Imagem de capa" |
 
@@ -79,7 +91,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [as críticas aos itens pagos de AC Black Flag Resynced](/artigo/assassins-creed-black-flag-remake)
 - [o The Game Awards 2026](/artigo/gta-6-jogo-do-ano-the-game-awards-2026)
 
-## Texto integral revisado (153 palavras)
+## Texto integral revisado (169 palavras)
 
 ```html
 <p>A CD Projekt Red anunciou na Opening Night Live da Gamescom 2026 The Witcher 3: Wild Hunt Remastered, versão atualizada do jogo de 2015. O lançamento ocorreu em 29 de setembro de 2026, segundo o <a href="https://press.cdprojektred.com/en/news/1845/the-witcher-3-wild-hunt-remastered-for-nintendo-switch-2-featured-on-latest-nintendo-direct" rel="noopener noreferrer">comunicado da empresa</a>, a <a href="https://www.gematsu.com/2026/08/the-witcher-3-wild-hunt-remastered-announced" rel="noopener noreferrer">Gematsu</a> e o <a href="https://engadget.com/2244195/a-remastered-the-witcher-3-will-be-released-september-29" rel="noopener noreferrer">Engadget</a>.</p>
@@ -90,5 +102,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Nova expansão</h2>
 <p>A CD Projekt Red também anunciou Songs of the Past, expansão paga ambientada na região de Letten, prevista para 2027.</p>
 <h2>Por que importa</h2>
-<p>Oferecer a nova versão de graça a quem já comprou o jogo contrasta com a prática comum de vender remasterizações como produtos novos, tema que gerou críticas a outros lançamentos de 2026.</p>
+<p>Oferecer a nova versão de graça a quem já comprou o jogo contrasta com a prática comum de vender remasterizações como produtos novos, tema que gerou críticas a outros lançamentos de 2026.</p><p>Outro grande jogo que chegou ao Switch 2 em 2026 foi <a href="/artigo/elden-ring-tarnished-edition-switch-2-lancamento">Elden Ring Tarnished Edition</a>.</p>
 ```

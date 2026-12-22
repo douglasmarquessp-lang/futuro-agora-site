@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 227 palavras · texto 5.2: 259 palavras · original: 1135 palavras.
+
+- Texto adequado; acrescentados links internos.
+
 ## Recomendação final
 
 **corrigir** — O sistema existe e está documentado; o texto liga o PSP ao incidente da Hugging Face sem fonte e diz que o sistema está "em testes", status desatualizado desde setembro.
@@ -31,7 +37,7 @@
 | Resumo | A OpenAI anunciou um novo sistema chamado Private Safety Processing, criado para detectar uso indevido de seus modelos de IA sem exigir que o conteúdo das interações fique armazenado nem visível para funcionários da empresa, mantendo a política de Retenção Zero de Dados. | A OpenAI apresentou em agosto de 2026 o Private Safety Processing, que permite monitorar uso indevido dos modelos mais avançados mantendo a retenção zero de dados. Desde setembro, o sistema é oferecido em fases aos clientes da API. |
 | Meta description | A OpenAI apresentou o Private Safety Processing, um sistema que detecta uso indevido de IA em várias interações sem armazenar o conteúdo das conversas. | O Private Safety Processing da OpenAI detecta abuso nos modelos mais avançados sem reter dados de clientes. Oferecido em fases na API desde setembro de 2026. (157 caracteres) |
 | Tags | _(nenhuma)_ | OpenAI, privacidade, segurança de IA, API, retenção de dados |
-| Estrutura | 1135 palavras; seções: Por que os sistemas de segurança precisavam mudar \| Como funciona o Private Safety Processing \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 227 palavras; seções: O problema que o sistema resolve \| Uma abordagem diferente da Anthropic \| Situação atual \| Por que importa |
+| Estrutura | 1135 palavras; seções: Por que os sistemas de segurança precisavam mudar \| Como funciona o Private Safety Processing \| Por que isso importa \| Limitações e o que ainda está em aberto \| O que vem a seguir | 259 palavras; seções: O problema que o sistema resolve \| Uma abordagem diferente da Anthropic \| Situação atual \| Por que importa |
 | Imagens no corpo | 3; créditos: OpenAI \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://images.ctfassets.net/kftzwdyauwt9/4bH42IUP1LSYL5WNIs0ya1/ed6b0e324c8f142d964229474d7ee601/codex-seo-private-intelligence-v3-1787157696296.png?w=1600&h=900&fit=fill | Ver "Imagem de capa" |
 
@@ -80,7 +86,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a proposta canadense sobre uso de dados](/artigo/canada-proibir-empresas-usar-dados)
 - [o GPT-Live e o monitoramento de dependência emocional](/artigo/gpt-live-openai-voz-tempo-real-dependencia-emocional)
 
-## Texto integral revisado (227 palavras)
+## Texto integral revisado (259 palavras)
 
 ```html
 <p>A OpenAI apresentou em agosto de 2026 o Private Safety Processing (PSP), sistema que permite detectar uso indevido de seus modelos mais avançados sem armazenar o conteúdo das interações de clientes com retenção zero de dados. O anúncio está no <a href="https://openai.com/index/offering-zero-data-retention-for-frontier-models" rel="noopener noreferrer">blog da empresa</a> e no <a href="https://developers.openai.com/api/docs/guides/private-safety-processing?site_locale=en" rel="noopener noreferrer">guia para desenvolvedores</a>.</p>
@@ -91,5 +97,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Situação atual</h2>
 <p>O sistema começou como prévia com clientes selecionados. Em atualização de 22 de setembro de 2026, a OpenAI informou que passou a oferecê-lo em fases aos clientes da API.</p>
 <h2>Por que importa</h2>
-<p>A tensão entre privacidade dos clientes e capacidade de detectar abusos é um dos principais dilemas da oferta de modelos avançados. A eficácia do PSP depende de avaliações independentes que ainda não foram publicadas.</p>
+<p>A tensão entre privacidade dos clientes e capacidade de detectar abusos é um dos principais dilemas da oferta de modelos avançados. A eficácia do PSP depende de avaliações independentes que ainda não foram publicadas.</p><p>O tema da privacidade em sistemas de IA aparece também na proposta canadense de limitar <a href="/artigo/canada-proibir-empresas-usar-dados">preços definidos com dados pessoais</a> e na reportagem sobre os <a href="/artigo/modelos-ia-openai-anthropic-escapam-testes-seguranca">testes de segurança de modelos avançados</a>.</p>
 ```

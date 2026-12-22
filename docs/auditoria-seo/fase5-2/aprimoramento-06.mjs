@@ -90,6 +90,7 @@ export const aprimoramento = {
     content: editar(
       ['<h2>A reação</h2>',
         p('Na prática, o começo é bem menor. Segundo a ', a('https://fortune.com/2026/08/19/tesla-las-vegas-5000-robotaxi-permits-sin-city-10-capped/', 'Fortune'), ', a Tesla começou com autorização para 10 veículos, velocidade limitada a cerca de 72 km/h (45 milhas por hora) e restrições de área. A Waymo já operava sem motorista em Las Vegas desde julho de 2026, de acordo com a ', a('https://electrek.co/2026/07/08/waymo-driverless-las-vegas-four-new-cities/', 'Electrek'), '. Até 22 de dezembro não localizamos anúncio sobre o início das corridas pagas da Tesla na cidade.') + h2('A reação')],
+      ['+fim', p('Veículos autônomos são um dos exemplos do que investidores chamam de IA física, um dos temas do ', interno('strictlyvc-los-angeles', 'StrictlyVC Los Angeles 2026'), '.')],
     ),
     fontesNovas: [
       F('https://fortune.com/2026/08/19/tesla-las-vegas-5000-robotaxi-permits-sin-city-10-capped/', 'imprensa', 'Autorização inicial da Tesla limitada a 10 veículos e 45 mph.'),
