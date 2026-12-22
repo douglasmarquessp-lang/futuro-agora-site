@@ -2,6 +2,12 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 226 palavras · texto 5.2: 249 palavras · original: 1297 palavras.
+
+- Texto adequado ao porte da notícia; acrescentado link interno.
+
 ## Recomendação final
 
 **corrigir** — O fato é verdadeiro e relevante, mas o texto não nomeia o estudo, a revista e as instituições corretas, cita participação canadense sem fonte e usa capa de origem desconhecida.
@@ -31,7 +37,7 @@
 | Resumo | Após mais de seis décadas de voos espaciais tripulados, astronautas finalmente testaram com sucesso um equipamento de raios-X em órbita durante a missão Fram2 da SpaceX, abrindo caminho para diagnósticos médicos avançados e autônomos em futuras missões de longa duração à Lua e a Marte. | Astronautas da missão privada Fram2, lançada em março de 2025, fizeram as primeiras radiografias diagnósticas de seres humanos em órbita. O estudo, liderado por pesquisadora de Stanford, foi publicado na Radiology e divulgado em julho de 2026. |
 | Meta description | Entenda como astronautas na missão Fram2 da SpaceX realizaram a primeira radiografia de raio-X em órbita, revolucionando a medicina espacial para a Lua e Marte. | Estudo na Radiology descreve os primeiros raios-X de humanos em órbita, feitos na missão Fram2 em 2025. Veja como foi o teste e o que ele permite. (146 caracteres) |
 | Tags | _(nenhuma)_ | medicina espacial, raio-X, Fram2, SpaceX, saúde |
-| Estrutura | 1297 palavras; seções: Seis décadas dependendo só do ultrassom \| Como funcionou o experimento \| Os resultados: boa qualidade, com ressalvas \| Não é só para o corpo humano \| Por que isso importa para o futuro da exploração espacial \| O papel que a inteligência artificial pode ter no futuro | 226 palavras; seções: A missão \| Quem fez o estudo \| Por que importa \| Limites |
+| Estrutura | 1297 palavras; seções: Seis décadas dependendo só do ultrassom \| Como funcionou o experimento \| Os resultados: boa qualidade, com ressalvas \| Não é só para o corpo humano \| Por que isso importa para o futuro da exploração espacial \| O papel que a inteligência artificial pode ter no futuro | 249 palavras; seções: A missão \| Quem fez o estudo \| Por que importa \| Limites |
 | Imagens no corpo | 3; créditos: Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://i.postimg.cc/fbzNn9pt/amo-web-page-photo.jpg | Ver "Imagem de capa" |
 
@@ -79,7 +85,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [o robô de coleta de sangue autorizado pela FDA](/artigo/fda-autoriza-robo-coleta-sangue-aletta-vitestro)
 - [o contrato da SpaceX com a Força Espacial](/artigo/spacex-contrato-bilionario-forca-espacial-eua)
 
-## Texto integral revisado (226 palavras)
+## Texto integral revisado (249 palavras)
 
 ```html
 <p>Astronautas da missão privada Fram2, da SpaceX, fizeram as primeiras radiografias diagnósticas de seres humanos em órbita. O resultado foi publicado na revista Radiology no estudo "SpaceXray" e divulgado em 14 de julho de 2026 pela <a href="https://www.rsna.org/media/press/2026/2663" rel="noopener noreferrer">Sociedade Radiológica da América do Norte (RSNA)</a>.</p>
@@ -90,5 +96,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Por que importa</h2>
 <p>Até então, a principal ferramenta de imagem médica em voos espaciais era o ultrassom. A radiografia permite avaliar fraturas e outros problemas que o ultrassom não mostra bem. Em missões longas à Lua ou a Marte, em que o retorno rápido à Terra é impossível, a capacidade de fazer diagnósticos a bordo pode ser decisiva.</p>
 <h2>Limites</h2>
-<p>O teste envolveu poucas imagens e uma tripulação pequena. Ainda é preciso avaliar a proteção contra radiação, o tamanho e o consumo dos equipamentos e o treinamento necessário para usá-los em missões futuras.</p>
+<p>O teste envolveu poucas imagens e uma tripulação pequena. Ainda é preciso avaliar a proteção contra radiação, o tamanho e o consumo dos equipamentos e o treinamento necessário para usá-los em missões futuras.</p><p>Outro estudo de saúde no espaço e de robótica médica recente é o do <a href="/artigo/fda-autoriza-robo-coleta-sangue-aletta-vitestro">robô de coleta de sangue autorizado pela FDA</a>.</p>
 ```

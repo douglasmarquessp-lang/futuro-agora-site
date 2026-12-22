@@ -2,6 +2,18 @@
 
 > Proposta para aprovação. Nenhum dado foi alterado no banco. Slug, categoria, autor e datas são preservados.
 
+## Aprimoramento da Fase 5.2
+
+Texto 5.1: 218 palavras · texto 5.2: 225 palavras · original: 1158 palavras.
+
+- Substitui a referência "outra reportagem" por link interno.
+
+### Pendências e previsões reconferidas
+
+| Item | Situação em 22/12/2026 |
+|---|---|
+| Distância ao centro da galáxia e temperatura do clarão | Continuam sem conferência no artigo científico; fora do texto. |
+
 ## Recomendação final
 
 **corrigir** — A descoberta está confirmada pela NASA e pelo ZTF; o título é sensacionalista, há números divergentes entre fontes e o crédito da imagem cita a hospedagem.
@@ -31,7 +43,7 @@
 | Resumo | Um clarão de luz ultravioleta, brilhando por meses com a força de 10 bilhões de sóis, acaba de revelar um dos eventos mais raros já registrados pela astronomia: um buraco negro supermassivo "errante", longe do centro de sua galáxia, flagrado destruindo uma estrela que se aproximou demais. | Um evento de disrupção de maré, o TDE 2025abcr, detectado em novembro de 2025, revelou um buraco negro supermassivo fora do centro de sua galáxia destruindo uma estrela. O Swift, da NASA, ajudou a acompanhar o brilho ultravioleta. |
 | Meta description | Entenda a descoberta histórica de um buraco negro supermassivo errante fora do centro de sua galáxia destruindo uma estrela, capturada pelo telescópio Swift. | O TDE 2025abcr, detectado pelo ZTF e acompanhado pelo Swift, mostrou um buraco negro supermassivo fora do centro da galáxia destruindo uma estrela. (147 caracteres) |
 | Tags | _(nenhuma)_ | buracos negros, telescópio Swift, NASA, astronomia, ZTF |
-| Estrutura | 1158 palavras; seções: O que é um evento de disrupção de maré \| Um buraco negro fora do lugar esperado \| Como a descoberta aconteceu \| Um reencontro com um velho conhecido do site \| De onde veio esse buraco negro perdido \| O que vem a seguir | 218 palavras; seções: O que é uma disrupção de maré \| Por que este caso é raro \| A relação com o resgate do Swift |
+| Estrutura | 1158 palavras; seções: O que é um evento de disrupção de maré \| Um buraco negro fora do lugar esperado \| Como a descoberta aconteceu \| Um reencontro com um velho conhecido do site \| De onde veio esse buraco negro perdido \| O que vem a seguir | 225 palavras; seções: O que é uma disrupção de maré \| Por que este caso é raro \| A relação com o resgate do Swift |
 | Imagens no corpo | 3; créditos: NASA / PIA22355 / Postimages \| Unsplash / CC0 \| Unsplash / CC0 | Nenhuma no corpo (a capa é tratada à parte) |
 | Capa | https://i.postimg.cc/m2cWH9nn/PIA22355.jpg | Ver "Imagem de capa" |
 
@@ -79,7 +91,7 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 - [a estrela S301 e o buraco negro da Via Láctea](/artigo/estrela-s301-rotacao-buraco-negro-sagitario-a)
 - [o experimento sobre a radiação Hawking](/artigo/fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz)
 
-## Texto integral revisado (218 palavras)
+## Texto integral revisado (225 palavras)
 
 ```html
 <p>Astrônomos registraram um buraco negro supermassivo fora do centro de sua galáxia destruindo uma estrela que se aproximou demais. O evento, chamado TDE 2025abcr, foi detectado em novembro de 2025 pelo Zwicky Transient Facility (ZTF) e acompanhado pelo telescópio Swift, da NASA, segundo a <a href="https://science.nasa.gov/missions/swift/nasas-swift-sees-wandering-mega-black-hole-shredding-star/" rel="noopener noreferrer">NASA</a> e o <a href="https://www.ztf.caltech.edu/new/ztf-spots-tde2025abcr.html" rel="noopener noreferrer">ZTF</a>. O resultado foi publicado na The Astrophysical Journal Letters em julho de 2026.</p>
@@ -88,5 +100,5 @@ Os campos de imagem não entram no plano: só serão aplicados depois que a orig
 <h2>Por que este caso é raro</h2>
 <p>Buracos negros supermassivos costumam ficar no centro das galáxias. Encontrar um afastado do núcleo sugere que ele pode ter sido deslocado por uma fusão de galáxias ou que pertencia a uma galáxia menor absorvida. A distância exata ao centro varia entre as fontes e deve ser conferida no artigo científico; um estudo relacionado está no <a href="https://arxiv.org/html/2502.17661v2" rel="noopener noreferrer">arXiv</a>.</p>
 <h2>A relação com o resgate do Swift</h2>
-<p>O Swift perdia altitude e teve as observações suspensas em 2026. Uma missão privada lançada em julho para elevar sua órbita foi cancelada em agosto, como mostramos em outra reportagem.</p>
+<p>O Swift perdia altitude e teve as observações suspensas em 2026. Uma missão privada lançada em julho para elevar sua órbita foi cancelada em agosto, como mostra a reportagem sobre a <a href="/artigo/nasa-missao-resgate-telescopio-swift-robo-link">tentativa de resgate do Swift</a>.</p>
 ```
