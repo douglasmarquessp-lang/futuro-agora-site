@@ -20,7 +20,7 @@ Legenda: ✅ atendido na branch (verificado em teste) · ⚠️ depende de aprov
 | ads.txt | ✅ `public/ads.txt` com uma linha `google.com, pub-…, DIRECT, f08c47fec0942fa0`. Conferir no domínio após o deploy |
 | Anúncios fora de painel e institucionais; patrocínio identificado | ✅ `test:admin` e `npm test` |
 | Responsável identificado (Douglas Marques), sem selos ou alegações de parceria com o Google | ✅ |
-| Navegação e experiência | ⚠️ Lighthouse 95–100 em desempenho e 94–96 em acessibilidade. Ajustes sugeridos: contraste e estouro do cabeçalho a 360 px |
+| Navegação e experiência | ✅ Lighthouse 93–100 em desempenho e 92–96 em acessibilidade. Contraste do menu e do botão, títulos e estouro do cabeçalho corrigidos na homologação (320 a 1280 px sem rolagem horizontal). Opcional: contraste dos textos do rodapé |
 
 ## Google News
 

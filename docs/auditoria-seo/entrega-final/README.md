@@ -14,7 +14,7 @@
 | # | Entregável | Onde |
 |---|---|---|
 | 1 | Relatório dos 69 artigos aprimorados | `../fase5-2/consolidado/relatorio-69-artigos.md` e uma proposta por artigo em `../fase5-2/lote-XX/NN-slug.md`. Cada proposta traz o texto 5.2, a tabela "Antes e depois", a lista de aprimoramentos e as pendências reconferidas |
-| 2 | Comparativo antes/depois | Por artigo: original de produção → 5.1 → 5.2, na seção "Aprimoramento da Fase 5.2" de cada proposta. Consolidado: `../fase5-2/consolidado/comparativo-5-1-5-2.md`. Totais: 18.089 → 22.982 palavras (+27%), 109 links internos, 53 fontes novas |
+| 2 | Comparativo antes/depois | Por artigo: original de produção → 5.1 → 5.2, na seção "Aprimoramento da Fase 5.2" de cada proposta. Consolidado: `../fase5-2/consolidado/comparativo-5-1-5-2.md`. Totais: 18.089 → 23.092 palavras (+28%), com o artigo 69 atualizado em 22/12, 109 links internos, 53 fontes novas |
 | 3 | Os 7 planos atualizados | `../fase5-2/lote-01/lote-01.plano.json` … `lote-07.plano.json`. Formato `futuroagora/correcoes@4`, com hashes de produção de 22/12/2026, todos validados pelo mecanismo |
 | 4 | Inventário de imagens e licenças | `../fase5-2/imagens/inventario-imagens-5-2.md` (e `.json`): 64 capas, 5 candidatas localizadas, 59 pendentes por bloqueio de rede, avaliação de hospedagem gratuita |
 | 5 | Pendências factuais remanescentes | `../fase5-2/consolidado/reconferencia-pendencias.md`: as 51 pendências da 5.1 caíram para 41. São 84 itens reconferidos, entre pendências e previsões antigas |
@@ -26,6 +26,7 @@
 | 11 | Backup e reversão | `backup-e-reversao.md` |
 | 12 | Arquivos e commits | `arquivos-e-commits.md` |
 | 13 | Itens que exigem sua intervenção | `intervencoes.md` |
+| 14 | **Homologação: ajustes finais, ambiente proposto, `/media`, newsletter, validação e checklist definitivo em 4 grupos** | `homologacao.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 

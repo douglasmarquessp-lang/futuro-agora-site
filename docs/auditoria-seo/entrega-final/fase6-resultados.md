@@ -24,7 +24,8 @@ O servidor testado foi a build de produção da branch `melhorias/indexacao-seo`
 | `test:corrections` (mecanismo de correções) | `corr_e2e` | 9/9 |
 | `test:dates` | `dates_e2e` | 6/6 |
 | `test:migration` (plano antes/depois das migrações) | `migracao_e2e_*` (cria e apaga) | 5/5 |
-| **`test:rehearsal` (ensaio de implantação, novo)** | `ensaio_e2e_*` (cria e apaga) | **11/11** |
+| **`test:rehearsal` (ensaio de implantação, novo)** | `ensaio_e2e_*` (cria e apaga) | **12/12** (inclui a reversão com artigo editado depois da aplicação) |
+| **`test:migration-script` (homologação)** | `migscript_e2e_*` (cria e apaga) | **4/4** |
 | `seo:categories` / `seo:preview` / `seo:editorial` | `seo_e2e` | 3/3 · 2/2 · 6/6 |
 | `seo:audit` (fixture) | `seo_e2e` | 87 URLs · 1 erro esperado da fixture (`seo-audit-resumo-vazio`, criado de propósito) · 45 avisos |
 | **`seo:audit` (acervo revisado da Fase 5.2)** | ensaio | **356 URLs · 0 erros** · 67 avisos (66 NewsArticle sem `datePublished` e RSS sem `pubDate` = datas desconhecidas preservadas de propósito; 1 título com 112 caracteres) · todos os links internos novos resolvem |
@@ -58,7 +59,7 @@ O resumo numérico está em `docs/auditoria-seo/fase5-2/lh-resumo.json`.
 3. **Responsividade:** a 360 px de largura, o cabeçalho (`.nav-right`, botão Newsletter) ultrapassa a tela e gera rolagem horizontal. **O problema já existe na `main` em produção**, conforme testado com o mesmo banco. A 768 px e 1280 px não há estouro. Todas as páginas testadas têm um único `h1`.
    - **Correção sugerida:** encolher ou ocultar o texto do botão abaixo de 400 px.
 
-Essas três mudanças são de layout e ficam para a sua decisão.
+**Atualização da homologação (22/12/2026):** as três correções foram aplicadas com sua autorização, sem mudar o layout. Os resultados estão em `homologacao.md`, seção 1.
 
 ## 3. Segurança
 
