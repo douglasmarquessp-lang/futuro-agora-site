@@ -2,13 +2,13 @@
   --ink:       #080810;
   --paper:     #f5f3ef;
   --warm:      #faf8f4;
-  --red:       #e8230a;
+  --red:       #d9200a; /* era #e8230a: contraste AA (5,05:1 com texto branco; 4,55:1 sobre o fundo claro) */
   --red-dark:  #c01c08;
   --cyan:      #00d4ff;
   --gold:      #f0b429;
   --violet:    #6c11e8;
   --green:     #00b87a;
-  --muted:     #72728a;
+  --muted:     #69697f; /* era #72728a: contraste AA (5,04:1 sobre --warm; 4,82:1 sobre --paper) */
   --border:    rgba(8,8,16,0.1);
 }
 
@@ -1270,6 +1270,23 @@ footer {
   .footer-top { grid-template-columns: 1fr; }
   .hero-title { font-size: 1.75rem; }
   .feat-title { font-size: 1.7rem; }
+}
+
+/* Cabeçalho em celulares estreitos: sem rolagem horizontal, com o botão Newsletter visível */
+@media (max-width: 480px) {
+  .nav-wrap { padding: 0 12px; gap: 8px; }
+  .logo { gap: 8px; }
+  .logo-name { font-size: 1.3rem; }
+  .nav-right { gap: 6px; }
+  .btn-nl { padding: 7px 10px; letter-spacing: .2px; }
+}
+@media (max-width: 359.98px) {
+  .nav-wrap { padding: 0 10px; gap: 6px; }
+  .logo { gap: 6px; }
+  .logo-mark, .btn-srch { width: 30px; height: 30px; }
+  .logo-name { font-size: 1.12rem; }
+  .nav-right { gap: 5px; }
+  .btn-nl { padding: 6px 8px; font-size: .68rem; letter-spacing: 0; }
 }
 
 .article-thumbnail,

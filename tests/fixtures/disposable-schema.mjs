@@ -44,10 +44,27 @@ export function createDisposableDatabase(baseUrl, name, { schema = 'producao', c
   return url;
 }
 
-/** Aplica os quatro SQL aditivos novos, na ordem, cada um numa transação. */
-export function applyNewMigrations(url, confirmation, files = NEW_MIGRATIONS) {
+/**
+ * Aplica os quatro SQL aditivos com o mesmo script da implantação (scripts/deploy/aplicar-migracoes.sh):
+ * cada arquivo na própria transação (BEGIN/COMMIT do arquivo, sem "psql -1") e ON_ERROR_STOP=1.
+ * Devolve a saída do script; lança erro com a saída de erro se ele falhar.
+ */
+export function applyNewMigrations(url, confirmation) {
   checkDisposableUrl(url, confirmation);
-  for (const file of files) psql(url, ['-1', '-f', join(SQL_DIR, file)]);
+  const result = runMigrationScript(url);
+  if (result.status !== 0) throw new Error(`aplicar-migracoes.sh falhou (${result.status}): ${result.stderr}`);
+  return result;
+}
+
+export const MIGRATION_SCRIPT = join(ROOT, 'scripts/deploy/aplicar-migracoes.sh');
+
+/** Executa o script de implantação sem lançar erro: { status, stdout, stderr }. */
+export function runMigrationScript(url, env = {}) {
+  const result = spawnSync('bash', [MIGRATION_SCRIPT], {
+    encoding: 'utf8',
+    env: { ...process.env, DATABASE_URL: url, MIGRACOES_CONFIRM: 'aplicar-migracoes-aditivas', ...env },
+  });
+  return result;
 }
 
 export function dropDisposableDatabase(baseUrl, name, confirmation) {

@@ -87,6 +87,9 @@ try {
 
   // 3. Os planos reais exigem o estado de produção: aqui o texto é sintético, então todos são recusados.
   const brutos = await Promise.all(LOTES.map((l) => json(`fase5-2/lote-${l}/lote-${l}.plano.json`)));
+  const cobertos = brutos.flatMap((b) => b.entradas.map((e) => e.slug));
+  assert.equal(cobertos.length, 69);
+  assert.deepEqual(new Set(cobertos), new Set(datas.map((d) => d.slug)), 'os 7 planos cobrem exatamente os 69 artigos');
   let conflitos = 0;
   for (const bruto of brutos) {
     const rel = await buildReport(db, validatePlan(bruto));
@@ -94,7 +97,7 @@ try {
     conflitos += rel.totals.conflitos;
   }
   assert.equal(conflitos, 69);
-  ok('os 7 planos reais da Fase 5.2 são válidos e recusados por inteiro (69 conflitos) quando o estado do banco difere do lido em produção');
+  ok('os 7 planos reais da Fase 5.2 cobrem exatamente os 69 artigos, são válidos e recusados por inteiro (69 conflitos) quando o estado do banco difere do lido em produção');
 
   // 4. Migrações aditivas: nenhum hash muda, nenhum dado muda.
   applyNewMigrations(url, confirmation);
@@ -146,6 +149,16 @@ try {
   // Aplicar de novo o mesmo plano é recusado (estado mudou).
   await assert.rejects(applyPlan(db, piloto, relatorios[0].hash, { onBackup: () => {} }));
   ok('reaplicação do mesmo plano recusada');
+
+  // Edição posterior no painel: a reversão é interrompida sem alterar nada e aponta o artigo para revisão manual.
+  const editado = piloto.entries[0];
+  const tituloAplicado = editado.changes.title;
+  await db.article.update({ where: { slug: editado.slug }, data: { title: `${tituloAplicado} (editado no painel)` } });
+  const antesDaTentativa = await hashes(STATE_HASH_SQL);
+  await assert.rejects(rollbackPlan(db, JSON.parse(await readFile(backupPiloto, 'utf8'))), new RegExp(`Revisão manual necessária em: ${editado.slug}`));
+  assert.deepEqual(await hashes(STATE_HASH_SQL), antesDaTentativa);
+  await db.article.update({ where: { slug: editado.slug }, data: { title: tituloAplicado } });
+  ok('reversão com artigo editado depois da aplicação: interrompida sem nenhuma alteração e artigo encaminhado para revisão manual');
 
   await rollbackPlan(db, JSON.parse(await readFile(backupPiloto, 'utf8')));
   const aposReversao = await hashes(STATE_HASH_SQL);

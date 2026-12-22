@@ -341,9 +341,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </div>
               )}
               <div style={{ flex: 1 }}>
-                <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>
+                <p style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>
                   {author.name}
-                </h4>
+                </p>
                 {author.bio && (
                   <p style={{ margin: '6px 0 10px 0', fontSize: '0.82rem', color: 'var(--muted)', lineHeight: '1.5', fontFamily: 'var(--font-lora)', fontStyle: 'italic' }}>
                     {author.bio}
@@ -373,7 +373,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         <div className="col-side" style={{ padding: '20px', background: 'var(--warm)' }}>
           <div className="widget" style={{ padding: '20px', background: 'var(--warm)' }}>
-            <h4 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.2rem', marginBottom: '10px' }}>Dados do Artigo</h4>
+            <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.2rem', marginBottom: '10px' }}>Dados do Artigo</h2>
             <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div>✍️ Autor: {authorName}</div>
               <div>📅 {dateLabel}: {dateText}</div>
