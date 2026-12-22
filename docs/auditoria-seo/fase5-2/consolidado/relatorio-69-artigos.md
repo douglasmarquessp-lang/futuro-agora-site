@@ -1,6 +1,6 @@
 # Fase 5.2 — Relatório dos 69 artigos aprimorados
 
-Palavras: original 86170 · Fase 5.1 18089 · Fase 5.2 22982. Links internos no texto: 109. Fontes acrescentadas: 53.
+Palavras: original 86170 · Fase 5.1 18089 · Fase 5.2 23092. Links internos no texto: 109. Fontes acrescentadas: 56.
 
 Não há meta de palavras: notícias simples continuaram curtas; os acréscimos vêm de desdobramentos verificados, explicações para o leitor e informações úteis recuperadas do original.
 
@@ -76,4 +76,4 @@ Recomendações: manter 0 · corrigir 62 · reescrever 7 · sugerir despublicaç
 | 66 | [Detector LZ registra evento incomum na busca por matéria escura, ainda sem confirmação](../lote-07/66-detector-lz-evento-raro-materia-escura.md) | corrigir | 1343 → 205 → 297 | 1 | 0 | Resolve a pendência da energia do evento e acrescenta contexto (massa mínima da partícula). Link interno. |
 | 67 | [GTA 6 é eleito jogo do ano e conquista oito prêmios no The Game Awards 2026](../lote-07/67-gta-6-jogo-do-ano-the-game-awards-2026.md) | corrigir | 1269 → 324 → 358 | 1 | 2 | Resolve a pendência do valor de vendas e separa dado da empresa de estimativa independente. Link interno para a reportagem de lançamento. |
 | 68 | [Hubble registra supernova que ajuda a medir a expansão do Universo](../lote-07/68-hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo.md) | corrigir | 664 → 616 → 634 | 1 | 0 | Texto já completo e didático; acrescentado link interno. |
-| 69 | [Marco legal da IA: Câmara aprova urgência e pauta votação do PL 2.338/2023](../lote-07/69-brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21.md) | corrigir | 689 → 343 → 420 | 2 | 1 | Inclui o motivo do adiamento e o próximo passo (retorno ao Senado se houver mudança). Links internos para o decreto americano e o processo da ONU. Mantido o aviso: o resultado da sessão de 21/12 deve ser conferido na página oficial antes de qualquer publicação. |
+| 69 | [Marco legal da IA: votação na Câmara fica para fevereiro de 2027](../lote-07/69-brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21.md) | corrigir | 689 → 343 → 530 | 2 | 4 | Atualização com o adiamento oficial para fevereiro de 2027: título, resumo, SEO, texto, fontes e nota. Explica o motivo (falta de acordo), o próximo passo e o que acontece se o texto mudar (volta ao Senado). Removido o aviso provisório "será atualizado". Links internos para o decreto americano e o processo da ONU. |

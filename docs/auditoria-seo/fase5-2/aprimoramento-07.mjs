@@ -1,9 +1,12 @@
 // Fase 5.2 — Lote 07 (artigos 61 a 69): aprimoramento editorial sobre o texto da Fase 5.1.
-import { a, editar, interno, p } from './html.mjs';
+import { a, editar, h2, interno, p } from './html.mjs';
 
 const F = (url, tipo, confirma) => ({ url, tipo, confirma });
 const LBL = 'https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/';
 const T2 = 'https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records';
+const CAMARA = 'https://www.camara.leg.br/noticias/1331837-votacao-do-projeto-da-lei-geral-de-inteligencia-artificial-fica-para-fevereiro-acompanhe';
+const STARTUPS = 'https://startups.com.br/negocios/inteligencia-artificial/camara-adia-votacao-do-pl-da-ia-para-fevereiro/';
+const BDF = 'https://www.brasildefato.com.br/2026/12/21/sob-pressao-de-setores-empresariais-camara-adia-votacao-de-marco-regulatorio-da-inteligencia-artificial-para-2027/';
 const AP = 'https://www.ksl.com/article/51647136/grand-theft-auto-vi-sets-record-with-379b-in-first-day-retail-sales-rockstar-games-reports';
 
 export const aprimoramento = {
@@ -97,14 +100,36 @@ export const aprimoramento = {
   },
 
   'brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21': {
-    content: editar(
-      ['A votação do mérito foi pautada para a segunda-feira, 21 de dezembro, de acordo com a',
-        'A votação do mérito, retirada da pauta de 17 de dezembro sem consenso e com críticas de parlamentares à falta do texto integral do relator, foi remarcada para a segunda-feira, 21 de dezembro, segundo a ' + a('https://convergenciadigital.com.br/governo/sem-consenso-congresso-tenta-votar-pl-de-inteligencia-artificial-na-segunda-21-de-dezembro/', 'Convergência Digital') + ' e a'],
-      ['+fim', p('Se a Câmara alterar o texto aprovado pelo Senado em 2024, o projeto volta para análise dos senadores. No exterior, os EUA seguiram outro caminho, com regras voluntárias, como mostra a reportagem sobre o ', interno('trump-assina-decreto-ia', 'decreto de Trump sobre IA'), '; na ONU, o tema é discutido no ', interno('onu-dialogo-global-governanca-ia-genebra-brasil', 'Diálogo Global sobre Governança da IA'), '.')],
-    ),
-    fontesNovas: [F('https://convergenciadigital.com.br/governo/sem-consenso-congresso-tenta-votar-pl-de-inteligencia-artificial-na-segunda-21-de-dezembro/', 'imprensa especializada', 'Votação retirada da pauta de 17/12 e remarcada para 21/12, sem consenso.')],
-    evidenciasNovas: ['Busca de 22/12/2026 não localizou o resultado da sessão de 21/12.'],
-    rechecagem: [['Resultado da sessão de 21/12/2026', 'Continua sem confirmação em fonte oficial ou na imprensa até 22/12/2026; o texto mantém o aviso de atualização.']],
-    resumo: ['Inclui o motivo do adiamento e o próximo passo (retorno ao Senado se houver mudança).', 'Links internos para o decreto americano e o processo da ONU.', 'Mantido o aviso: o resultado da sessão de 21/12 deve ser conferido na página oficial antes de qualquer publicação.'],
+    title: 'Marco legal da IA: votação na Câmara fica para fevereiro de 2027',
+    seoTitle: 'Marco legal da IA: votação na Câmara fica para fevereiro',
+    excerpt: 'A Câmara adiou para o início de fevereiro de 2027 a votação do PL 2.338/2023, que regulamenta a inteligência artificial no Brasil. A urgência foi aprovada em 16 de dezembro, mas não houve acordo sobre o texto.',
+    metaDescription: 'Câmara adia para fevereiro de 2027 a votação do marco legal da IA (PL 2.338/2023). Urgência aprovada em 16/12; sem acordo, o projeto segue sem votação.',
+    justificativa: 'A sessão de 21/12/2026 já passou: a Agência Câmara informou que a votação ficou para o início de fevereiro de 2027. Título, resumo, texto, SEO, fontes e nota atualizados; o projeto não foi votado nem aprovado pela Câmara. Slug e data de publicação preservados.',
+    nota: 'Atualização em 22 de dezembro de 2026: a votação prevista para 21 de dezembro foi adiada para o início de fevereiro de 2027, segundo a Agência Câmara. Atualizamos o título, o resumo e o texto, e incluímos a aprovação da urgência, o relator e o link para a tramitação oficial.',
+    content: (html) => {
+      const corte = html.indexOf('<h2>O que é o marco legal da IA</h2>');
+      if (corte < 0) throw new Error('Trecho ausente: seção "O que é o marco legal da IA"');
+      return p('A votação do Projeto de Lei 2.338/2023, que cria regras para o desenvolvimento e o uso da inteligência artificial no Brasil, ficou para o início de fevereiro de 2027, informou a ', a(CAMARA, 'Agência Câmara'), '. A votação estava prevista para a segunda-feira, 21 de dezembro de 2026. O projeto não foi votado e, portanto, não foi aprovado pela Câmara.')
+        + p('O adiamento foi anunciado pelo presidente da Câmara, Hugo Motta (Republicanos-PB), depois de reunião com os líderes partidários, porque não houve acordo sobre o texto do relator, o deputado Aguinaldo Ribeiro (PP-PB), segundo o ', a(STARTUPS, 'Startups'), ' e o ', a(BDF, 'Brasil de Fato'), '. O relator deve continuar as negociações com os setores envolvidos; entre os pontos ainda em discussão está a criação de um Conselho Brasileiro de Inteligência Artificial, de acordo com o Startups. O Brasil de Fato relatou pressão de setores empresariais pelo adiamento. A data exata da votação em fevereiro ainda não foi definida.')
+        + h2('Como o projeto chegou até aqui')
+        + p('Em 16 de dezembro de 2026, a Câmara aprovou por 298 votos a 154 o regime de urgência do projeto, que permite levá-lo direto ao plenário, segundo o ', a('https://mobiletime.com.br/noticias/16/12/2026/camara-urgencia-votar-ia', 'Mobile Time'), '. A votação do mérito chegou a ser marcada para 17 de dezembro, foi retirada da pauta sem consenso e remarcada para o dia 21, segundo a ', a('https://convergenciadigital.com.br/governo/sem-consenso-congresso-tenta-votar-pl-de-inteligencia-artificial-na-segunda-21-de-dezembro/', 'Convergência Digital'), ' e a ', a('https://exame.com/brasil/marco-ia-camara-votacao-regras/', 'Exame'), '.')
+        + p('O projeto já foi aprovado pelo Senado em 2024. Se a Câmara alterar o texto, ele volta para análise dos senadores antes de seguir para sanção. A tramitação pode ser acompanhada no ', a('https://www.congressonacional.leg.br/web/atividade/materias/-/materia/157233', 'site do Congresso Nacional'), '.')
+        + html.slice(corte)
+        + p('Enquanto o Brasil discute uma lei geral, os EUA seguiram outro caminho, com regras voluntárias, como mostra a reportagem sobre o ', interno('trump-assina-decreto-ia', 'decreto de Trump sobre IA'), '; na ONU, o tema é discutido no ', interno('onu-dialogo-global-governanca-ia-genebra-brasil', 'Diálogo Global sobre Governança da IA'), '.');
+    },
+    fontesNovas: [
+      F(CAMARA, 'primária (Agência Câmara)', 'Votação prevista para 21/12/2026 adiada para o início de fevereiro de 2027 (fonte indicada pelo responsável editorial).'),
+      F(STARTUPS, 'imprensa especializada', 'Adiamento anunciado por Hugo Motta após reunião de líderes, sem acordo; relator deve ampliar o diálogo; divergência sobre o conselho de IA.'),
+      F(BDF, 'imprensa', 'Adiamento anunciado por Hugo Motta em 21/12/2026; pressão de setores empresariais.'),
+      F('https://convergenciadigital.com.br/governo/sem-consenso-congresso-tenta-votar-pl-de-inteligencia-artificial-na-segunda-21-de-dezembro/', 'imprensa especializada', 'Votação retirada da pauta de 17/12 e remarcada para 21/12, sem consenso.'),
+    ],
+    evidenciasNovas: [
+      'Adiamento para fevereiro de 2027 confirmado pela Agência Câmara (URL informada pelo responsável editorial em 22/12/2026; a página não pôde ser aberta no ambiente de testes por restrição de rede) e por reportagens de 21/12/2026 (Startups, Brasil de Fato).',
+      'O texto não afirma aprovação: o projeto não foi votado.',
+    ],
+    naoVerificadas: ['Data exata da votação em fevereiro de 2027 (não definida nas fontes; o texto diz que ainda não foi definida).'],
+    imagem: { legenda: 'A votação do marco legal da IA na Câmara ficou para fevereiro de 2027.' },
+    rechecagem: [['Resultado da sessão de 21/12/2026', 'Resolvido: votação adiada para o início de fevereiro de 2027 (Agência Câmara, 21/12/2026); o projeto não foi votado.']],
+    resumo: ['Atualização com o adiamento oficial para fevereiro de 2027: título, resumo, SEO, texto, fontes e nota.', 'Explica o motivo (falta de acordo), o próximo passo e o que acontece se o texto mudar (volta ao Senado).', 'Removido o aviso provisório "será atualizado".', 'Links internos para o decreto americano e o processo da ONU.'],
   },
 };

@@ -89,7 +89,7 @@ A Fase 5.1 deixou 51 informações sem verificação registradas nas propostas. 
 | 67 | gta-6-jogo-do-ano-the-game-awards-2026 | US$ 3,79 bilhões em 24 horas | Resolvido: dado do comunicado da Take-Two (20/11/2026); incluída estimativa da Sensor Tower. |
 | 67 | gta-6-jogo-do-ano-the-game-awards-2026 | Vencedor de melhor direção de arte | Continua não conferido. |
 | 68 | hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo | Número do programa de observação (17410) | Continua sem conferência; fora do texto. |
-| 69 | brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21 | Resultado da sessão de 21/12/2026 | Continua sem confirmação em fonte oficial ou na imprensa até 22/12/2026; o texto mantém o aviso de atualização. |
+| 69 | brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21 | Resultado da sessão de 21/12/2026 | Resolvido: votação adiada para o início de fevereiro de 2027 (Agência Câmara, 21/12/2026); o projeto não foi votado. |
 
 ## Pendências factuais remanescentes
 
@@ -135,4 +135,4 @@ A Fase 5.1 deixou 51 informações sem verificação registradas nas propostas. 
 | 66 | detector-lz-evento-raro-materia-escura | Número do preprint da colaboração no arXiv (não localizado). |
 | 67 | gta-6-jogo-do-ano-the-game-awards-2026 | Vencedor da categoria de melhor direção de arte. |
 | 68 | hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo | Número do programa de observação do Hubble (17410) citado no rodapé original. |
-| 69 | brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21 | Resultado da sessão de 21/12/2026 (adiamento para 2027 segundo a Convergência Digital; conferir na página oficial da Câmara). |
+| 69 | brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21 | Data exata da votação em fevereiro de 2027 (não definida nas fontes; o texto diz que ainda não foi definida). |

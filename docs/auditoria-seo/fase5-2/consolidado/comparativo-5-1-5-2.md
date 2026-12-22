@@ -8,7 +8,7 @@
 | 04 | 2305 | 3060 | +33% | 19 | 6 |
 | 05 | 2235 | 2766 | +24% | 16 | 6 |
 | 06 | 1957 | 2393 | +22% | 14 | 6 |
-| 07 | 2415 | 2833 | +17% | 11 | 5 |
-| **Total** | 18089 | 22982 | +27% | 109 | 53 |
+| 07 | 2415 | 2943 | +22% | 11 | 8 |
+| **Total** | 18089 | 23092 | +28% | 109 | 56 |
 
 O texto 5.1 de cada artigo permanece nas propostas da Fase 5.1 (`fase5-1-lote-XX/`); o texto 5.2 e a lista de aprimoramentos estão nas propostas desta fase (`fase5-2/lote-XX/`, seção "Aprimoramento da Fase 5.2"). O texto original de produção aparece na tabela "Antes e depois" de cada proposta.

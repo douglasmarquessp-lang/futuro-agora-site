@@ -12,7 +12,7 @@ Propostas para aprovação do responsável editorial, Douglas Marques. **Nenhum 
 | 66 | `detector-lz-evento-raro-materia-escura` | Detector LZ registra evento incomum na busca por matéria escura, ainda sem confirmação | corrigir | Substituição recomendada | [ver](66-detector-lz-evento-raro-materia-escura.md) |
 | 67 | `gta-6-jogo-do-ano-the-game-awards-2026` | GTA 6 é eleito jogo do ano e conquista oito prêmios no The Game Awards 2026 | corrigir | Substituição recomendada | [ver](67-gta-6-jogo-do-ano-the-game-awards-2026.md) |
 | 68 | `hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo` | Hubble registra supernova que ajuda a medir a expansão do Universo | corrigir | Licença não verificada | [ver](68-hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo.md) |
-| 69 | `brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21` | Marco legal da IA: Câmara aprova urgência e pauta votação do PL 2.338/2023 | corrigir | Licença não verificada | [ver](69-brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21.md) |
+| 69 | `brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21` | Marco legal da IA: votação na Câmara fica para fevereiro de 2027 | corrigir | Licença não verificada | [ver](69-brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21.md) |
 
 ## Como foi feito
 
