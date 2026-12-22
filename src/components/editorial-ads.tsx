@@ -1,4 +1,8 @@
+import { HOMOLOGACAO } from '../lib/homologacao';
+
 export function EditorialAds() {
+  // Homologação: nenhum script de anúncio, para não gerar impressões nem cliques reais.
+  if (HOMOLOGACAO) return null;
   return (
     <script
       async

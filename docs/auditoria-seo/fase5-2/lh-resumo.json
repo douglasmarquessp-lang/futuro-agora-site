@@ -1,0 +1,82 @@
+{
+ "artigo desktop": {
+  "perf": 100,
+  "a11y": 94,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 620.39,
+  "cls": 0.005,
+  "tbt": 0,
+  "fcp": 250.469
+ },
+ "artigo mobile": {
+  "perf": 96,
+  "a11y": 94,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2757.291,
+  "cls": 0.018,
+  "tbt": 120,
+  "fcp": 911.527
+ },
+ "categoria desktop": {
+  "perf": 100,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 581.75,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 210.5
+ },
+ "categoria mobile": {
+  "perf": 96,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2730.037,
+  "cls": 0,
+  "tbt": 81.5,
+  "fcp": 762.854
+ },
+ "home desktop": {
+  "perf": 100,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 597.062,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 212.974
+ },
+ "home mobile": {
+  "perf": 95,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2795.945,
+  "cls": 0,
+  "tbt": 75,
+  "fcp": 772.626
+ },
+ "sobre desktop": {
+  "perf": 100,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 547.023,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 210.041
+ },
+ "sobre mobile": {
+  "perf": 95,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2653.183,
+  "cls": 0,
+  "tbt": 131,
+  "fcp": 761.287
+ }
+}

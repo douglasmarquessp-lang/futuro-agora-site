@@ -1,3 +1,4 @@
+import { ArticleDate } from '../../components/article-date';
 import { loadArticlePage, pageNumber } from '../../lib/article-list';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
@@ -21,7 +22,7 @@ export default async function PesquisaPage({ searchParams }: {
 
   return (
     <div className="page" style={{ marginTop: '40px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
       
@@ -45,9 +46,9 @@ export default async function PesquisaPage({ searchParams }: {
       </form>
 
       {query && (
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '20px' }}>
+        <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '20px' }}>
           Resultados para: <span style={{ color: 'var(--red)' }}>"{query}"</span> ({total})
-        </h3>
+        </h2>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
@@ -60,9 +61,9 @@ export default async function PesquisaPage({ searchParams }: {
                 <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>
                   {art.category}
                 </span>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
+                <h3 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-                  {new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime}
+                  <ArticleDate article={art} /> · {art.readTime}
                 </p>
               </div>
             </Link>

@@ -1,0 +1,264 @@
+{
+ "formato": "futuroagora/correcoes@4",
+ "lote": "fase5-2-lote-04",
+ "entradas": [
+  {
+   "slug": "cientistas-confirmam-atmosfera-exoplaneta-habitavel",
+   "hashAntes": "30899653527ccf29cda407e7c46c7ce606305961a0e3920b00cd3f2d254a4d1b",
+   "evidencias": "\"Confirmam\" e \"pela 1ª vez\" eram incorretos (checagem da Fase 5): os estudos indicam possibilidade, não confirmação. | Descoberta de 2017 confirmada (Nature 544). | Retirada a atribuição a \"astrônomos de Harvard\", sem fonte conferida. | Imagens com crédito \"Unsplash / CC0\" retiradas. | Autoria (Collin Cherubim) e revista (Science, 16/07/2026) do estudo sobre hélio confirmadas. | Dois preprints de agosto de 2026 contestam a detecção.",
+   "fontes": [
+    "https://www.nature.com/articles/nature22055",
+    "https://arxiv.org/html/2406.15136v1",
+    "https://www.eurekalert.org/news-releases/1135989",
+    "https://scientificamerican.com/article/a-super-earth-exoplanets-leaking-helium-could-be-evidence-of-a-complex-atmosphere",
+    "https://arxiv.org/abs/2608.13470",
+    "https://arxiv.org/abs/2608.13473"
+   ],
+   "nota": "Correção: a versão anterior afirmava que cientistas haviam confirmado uma atmosfera no exoplaneta LHS 1140 b. Os estudos indicam essa possibilidade, mas não a confirmam, e o resultado mais recente é contestado. O título e o texto foram corrigidos. Atualização: incluímos a autoria do estudo sobre o hélio e duas análises posteriores, feitas com o telescópio James Webb, que não encontraram o sinal.",
+   "alteracoes": {
+    "title": "Exoplaneta LHS 1140 b pode ter atmosfera, mas a confirmação ainda depende de novos dados",
+    "excerpt": "Observações do telescópio James Webb indicam que o exoplaneta rochoso LHS 1140 b, na zona habitável de sua estrela, pode ter atmosfera. Um estudo de 2026 relatou hélio escapando do planeta, mas o resultado é contestado. Veja o que se sabe.",
+    "content": "<p>O LHS 1140 b é um exoplaneta rochoso, maior que a Terra, que orbita uma anã vermelha a cerca de 48 anos-luz. Ele foi descoberto em 2017 por uma equipe liderada por Jason Dittmann, em estudo publicado na <a href=\"https://www.nature.com/articles/nature22055\" rel=\"noopener noreferrer\">Nature</a>, e está na zona habitável de sua estrela, a faixa em que poderia haver água líquida na superfície.</p>\n<h2>O que os estudos encontraram</h2>\n<p>Observações com o telescópio espacial James Webb, publicadas em 2024, indicaram que o planeta pode ter uma atmosfera rica em nitrogênio ou em dióxido de carbono. Os próprios autores descreveram o resultado como tentativo, segundo o <a href=\"https://arxiv.org/html/2406.15136v1\" rel=\"noopener noreferrer\">artigo no arXiv</a>.</p>\n<p>Em julho de 2026, um estudo liderado por Collin Cherubim e publicado na revista Science relatou a detecção de hélio escapando do planeta durante um trânsito observado em setembro de 2024 com um espectrógrafo do telescópio Magellan Clay, no Chile, o que seria um sinal de atmosfera, de acordo com o <a href=\"https://www.eurekalert.org/news-releases/1135989\" rel=\"noopener noreferrer\">comunicado divulgado no EurekAlert!</a>. A <a href=\"https://scientificamerican.com/article/a-super-earth-exoplanets-leaking-helium-could-be-evidence-of-a-complex-atmosphere\" rel=\"noopener noreferrer\">Scientific American</a> registrou, porém, que o hélio não apareceu em observações feitas em 2025, o que deixa o resultado em discussão.</p><p>Em agosto de 2026, duas análises independentes de quatro trânsitos observados pelo James Webb, divulgadas como preprints e ainda sem revisão por pares, não encontraram o hélio. Uma delas impõe limites rígidos à fuga de hélio (<a href=\"https://arxiv.org/abs/2608.13470\" rel=\"noopener noreferrer\">arXiv 2608.13470</a>); a outra sugere que a detecção feita em solo pode ser espúria, embora não descarte que o sinal apareça só em parte dos trânsitos (<a href=\"https://arxiv.org/abs/2608.13473\" rel=\"noopener noreferrer\">arXiv 2608.13473</a>).</p>\n<h2>Por que é difícil confirmar</h2>\n<p>A atmosfera de um planeta distante é estudada pela luz da estrela que atravessa o ar do planeta durante um trânsito. O sinal é muito pequeno, e a atividade da própria estrela pode imitar ou esconder a assinatura de gases. Por isso, a confirmação exige observações repetidas e análises independentes.</p>\n<h2>Há vida lá?</h2>\n<p>Não há nenhum indício de vida. Mesmo uma atmosfera confirmada só indicaria que o planeta reúne uma das condições necessárias para a habitabilidade.</p>\n<h2>Por que importa</h2>\n<p>Planetas rochosos ao redor de anãs vermelhas são os alvos mais acessíveis para estudar atmosferas fora do Sistema Solar. Saber se eles conseguem manter uma atmosfera, apesar da radiação intensa dessas estrelas, é uma das principais perguntas da astronomia atual.</p><p>Outra pesquisa recente sobre objetos de fora do Sistema Solar é a do <a href=\"/artigo/cometa-interestelar-3i-atlas-descoberta-nasa\">cometa interestelar 3I/ATLAS</a>.</p>",
+    "metaDescription": "O James Webb encontrou indícios de atmosfera no exoplaneta LHS 1140 b, na zona habitável, mas não há confirmação. Veja os estudos e as ressalvas.",
+    "seoTitle": "LHS 1140 b: indícios de atmosfera ainda sem confirmação",
+    "tags": [
+     "exoplanetas",
+     "James Webb",
+     "LHS 1140 b",
+     "astronomia",
+     "zona habitável"
+    ]
+   }
+  },
+  {
+   "slug": "gpt-live-openai-voz-tempo-real-dependencia-emocional",
+   "hashAntes": "beeb66da7a70f07573feebaaff375b8d5a74f3e15e0bd54e9ca07a35f5973da3",
+   "evidencias": "Removido o parágrafo de abertura que tratava do Diálogo Global da ONU (outra pauta). | Data de lançamento (08/07/2026) e números do BrowseComp confirmados no anúncio e no system card. | Estudo OpenAI/MIT Media Lab de março de 2025 confirmado. | Retiradas por falta de fonte conferida: seção sobre o caso \"Sky\" e comparações com concorrentes. | Incluída orientação de apoio (CVV 188), serviço público gratuito.",
+   "fontes": [
+    "https://openai.com/index/introducing-gpt-live",
+    "https://deploymentsafety.openai.com/gpt-live",
+    "https://the-decoder.com/chatgpt-can-now-listen-and-talk-at-the-same-time-making-ai-conversations-seem-more-human/",
+    "https://openai.com/index/affective-use-study/"
+   ],
+   "nota": "Correção: retiramos um parágrafo de abertura que pertencia a outra reportagem, incluímos a data de lançamento do GPT-Live (8 de julho de 2026) e links para o anúncio e para o documento de segurança da OpenAI.",
+   "alteracoes": {
+    "title": "OpenAI lança o GPT-Live, voz em tempo real no ChatGPT, com monitoramento de dependência emocional",
+    "excerpt": "A OpenAI lançou em 8 de julho de 2026 o GPT-Live, modo de voz do ChatGPT que ouve e fala ao mesmo tempo. Junto com o lançamento, a empresa descreveu medidas para identificar sinais de dependência emocional.",
+    "content": "<p>A OpenAI lançou em 8 de julho de 2026 o <a href=\"https://openai.com/index/introducing-gpt-live\" rel=\"noopener noreferrer\">GPT-Live</a>, novo modo de voz do ChatGPT. Diferentemente do modo anterior, ele funciona em duplex completo: ouve e fala ao mesmo tempo, o que permite interromper a resposta e conversar de forma mais natural.</p>\n<h2>O que muda</h2>\n<p>Segundo o <a href=\"https://deploymentsafety.openai.com/gpt-live\" rel=\"noopener noreferrer\">documento de segurança do modelo (system card)</a>, o GPT-Live pode consultar a web durante a conversa. Em um teste de busca de informações, o BrowseComp, ele alcançou 75,2%, contra 0,7% do Modo de Voz Avançado anterior. A conversa por voz deixa de ser uma sequência de turnos, como explica o <a href=\"https://the-decoder.com/chatgpt-can-now-listen-and-talk-at-the-same-time-making-ai-conversations-seem-more-human/\" rel=\"noopener noreferrer\">The Decoder</a>.</p>\n<h2>Dependência emocional</h2>\n<p>Junto com o lançamento, a OpenAI descreveu medidas para monitorar sinais de dependência emocional no uso do modo de voz; os critérios estão no anúncio e no system card. A preocupação tem base em pesquisa da própria empresa: em março de 2025, a OpenAI e o MIT Media Lab publicaram <a href=\"https://openai.com/index/affective-use-study/\" rel=\"noopener noreferrer\">estudos sobre o uso afetivo do ChatGPT</a>, com quase mil participantes, que associaram o uso intenso a mais solidão em parte dos usuários.</p>\n<h2>Por que importa</h2><p>O lançamento ocorreu um dia antes da liberação ampla do <a href=\"/artigo/gpt-5-6-lancamento-publico-aprovacao-governo-eua-chatgpt-work\">GPT-5.6 e do ChatGPT Work</a>.</p>\n<p>Quanto mais natural fica a conversa com uma IA, maior a chance de as pessoas criarem vínculos com ela. As medidas anunciadas são uma resposta a esse risco, mas sua eficácia só poderá ser avaliada com o tempo e com dados independentes.</p>\n<p>Quem sentir que o uso de qualquer tecnologia está prejudicando a saúde emocional pode procurar apoio profissional. No Brasil, o CVV atende gratuitamente pelo telefone 188.</p>",
+    "metaDescription": "Lançado em 8/07/2026, o GPT-Live permite conversar por voz com o ChatGPT em tempo real. Veja como funciona e as medidas contra dependência emocional.",
+    "seoTitle": "GPT-Live: voz em tempo real no ChatGPT e cuidado com dependência",
+    "tags": [
+     "OpenAI",
+     "ChatGPT",
+     "voz",
+     "saúde mental",
+     "inteligência artificial"
+    ]
+   }
+  },
+  {
+   "slug": "china-cria-waico-brasil-membro-fundador-geopolitica-ia",
+   "hashAntes": "1288014561028576931b1cb78c88d21399de2f3e988d5c8850d9bf8af3fc804d",
+   "evidencias": "Data, local, número de países e adesão brasileira confirmados (governo de Xangai, Caixin, The Next Web). | Retirado o número do AI Index (US$ 285,9 bi), não conferido. | Retiradas comparações de capacidade tecnológica entre EUA e China sem fonte. | Crédito \"Postimages\" e imagem do corpo com \"Unsplash / CC0\" retirados. | Teletime (16/07/2026) registra a posição do MCTI; nota do Itamaraty não localizada.",
+   "fontes": [
+    "https://english.shanghai.gov.cn/en-WAICHighlights/20260717/bf06ab51a50a43a58e1d1c63855df461.html",
+    "https://www.caixinglobal.com/2026-07-17/china-launches-shanghai-based-ai-governance-body-with-29-founding-nations-102465524.html",
+    "https://thenextweb.com/news/china-world-ai-cooperation-organization-waico-signed",
+    "https://teletime.com.br/16/07/2026/brasil-assina-fundacao-da-waico-iniciativa-da-china-para-governanca-de-ia/"
+   ],
+   "nota": "Correção: incluímos a data e as fontes oficiais da criação da WAICO, retiramos um dado de investimento que não pôde ser conferido e corrigimos o crédito da imagem, que citava o serviço de hospedagem em vez do autor.",
+   "alteracoes": {
+    "title": "China cria a WAICO, organização de cooperação em IA, com o Brasil entre os 29 fundadores",
+    "excerpt": "Em 16 de julho de 2026, 29 países, entre eles o Brasil, assinaram em Xangai o acordo que cria a Organização Mundial de Cooperação em IA (WAICO). Veja o que se sabe da entidade e por que ela importa na disputa com os EUA.",
+    "content": "<p>Em 16 de julho de 2026, na véspera da Conferência Mundial de Inteligência Artificial (WAIC), 29 países assinaram em Xangai o acordo que cria a Organização Mundial de Cooperação em IA, conhecida pela sigla em inglês WAICO. O Brasil está entre os signatários, segundo o <a href=\"https://english.shanghai.gov.cn/en-WAICHighlights/20260717/bf06ab51a50a43a58e1d1c63855df461.html\" rel=\"noopener noreferrer\">governo de Xangai</a>, a <a href=\"https://www.caixinglobal.com/2026-07-17/china-launches-shanghai-based-ai-governance-body-with-29-founding-nations-102465524.html\" rel=\"noopener noreferrer\">Caixin</a> e o <a href=\"https://thenextweb.com/news/china-world-ai-cooperation-organization-waico-signed\" rel=\"noopener noreferrer\">The Next Web</a>.</p>\n<h2>O que é a WAICO</h2>\n<p>A entidade tem sede em Xangai e se propõe a promover cooperação internacional em inteligência artificial, com foco em desenvolvimento, padrões técnicos e acesso de países em desenvolvimento à tecnologia. A estrutura, o orçamento e as regras de funcionamento ainda dependem de definição pelos membros.</p>\n<h2>A disputa com os Estados Unidos</h2>\n<p>A criação da WAICO ocorre num momento em que Estados Unidos e China disputam influência sobre as regras globais da IA. Os EUA têm apostado em acordos com aliados e em controles de exportação de chips; a China busca atrair países do Sul Global para uma organização própria. Analistas divergem sobre se isso levará a blocos com regras diferentes.</p>\n<h2>O Brasil</h2>\n<p>A participação brasileira como membro fundador coloca o país em uma posição de diálogo com os dois lados, já que o Brasil também participa de fóruns da ONU e de outros grupos multilaterais sobre o tema. O alcance prático da adesão dependerá dos compromissos que forem definidos pela organização.</p><p>Segundo a <a href=\"https://teletime.com.br/16/07/2026/brasil-assina-fundacao-da-waico-iniciativa-da-china-para-governanca-de-ia/\" rel=\"noopener noreferrer\">Teletime</a>, o Ministério da Ciência, Tecnologia e Inovação informou que o Brasil participará da organização em temas como governança da IA e cooperação tecnológica. Não localizamos nota do Itamaraty com o texto integral da posição brasileira.</p><p>No processo da ONU, o país participa do <a href=\"/artigo/onu-dialogo-global-governanca-ia-genebra-brasil\">Diálogo Global sobre Governança da IA</a>. A disputa entre EUA e China por modelos e regras é tema também da reportagem sobre o <a href=\"/artigo/usa-china-ia\">GLM-5.2 e as restrições americanas</a>.</p>",
+    "metaDescription": "Em 16/07/2026, 29 países, entre eles o Brasil, criaram em Xangai a WAICO, organização de cooperação em IA liderada pela China. Entenda o que muda.",
+    "seoTitle": "China cria a WAICO com o Brasil entre os 29 países fundadores",
+    "tags": [
+     "China",
+     "WAICO",
+     "governança da IA",
+     "Brasil",
+     "geopolítica"
+    ]
+   }
+  },
+  {
+   "slug": "medicina-espacial-astronautas-realizam-exame-raio-x-orbita",
+   "hashAntes": "ac2d426708b6e164948f81c4369c1e6a8a3756fa2e198ca2cf0d22c2c984d80b",
+   "evidencias": "Estudo, revista, data de divulgação e liderança confirmados (RSNA). | Missão Fram2 lançada em 31/03/2025 (checagem da Fase 5). | Instituições corrigidas: Stanford, UC San Diego, MIT e Mayo Clinic; retirada a menção a pesquisadores canadenses. | Retirada a seção sobre o papel futuro da IA, sem fonte. | Capa do Postimages e imagens com \"Unsplash / CC0\" retiradas da proposta.",
+   "fontes": [
+    "https://www.rsna.org/media/press/2026/2663",
+    "https://www.scientificamerican.com/article/see-the-first-x-rays-of-humans-taken-in-space/"
+   ],
+   "nota": "Correção: incluímos o nome do estudo, a revista e as instituições participantes e retiramos a menção a pesquisadores canadenses, que não consta das fontes. Também informamos que as radiografias foram feitas na missão Fram2, em 2025.",
+   "alteracoes": {
+    "title": "Primeiros raios-X de pessoas em órbita são publicados em estudo na Radiology",
+    "excerpt": "Astronautas da missão privada Fram2, lançada em março de 2025, fizeram as primeiras radiografias diagnósticas de seres humanos em órbita. O estudo, liderado por pesquisadora de Stanford, foi publicado na Radiology e divulgado em julho de 2026.",
+    "content": "<p>Astronautas da missão privada Fram2, da SpaceX, fizeram as primeiras radiografias diagnósticas de seres humanos em órbita. O resultado foi publicado na revista Radiology no estudo \"SpaceXray\" e divulgado em 14 de julho de 2026 pela <a href=\"https://www.rsna.org/media/press/2026/2663\" rel=\"noopener noreferrer\">Sociedade Radiológica da América do Norte (RSNA)</a>.</p>\n<h2>A missão</h2>\n<p>A Fram2 foi lançada em 31 de março de 2025 e foi a primeira missão tripulada a sobrevoar os polos da Terra. Durante o voo, a tripulação usou um aparelho portátil de raios-X para obter imagens de partes do corpo dos próprios astronautas. As imagens podem ser vistas na <a href=\"https://www.scientificamerican.com/article/see-the-first-x-rays-of-humans-taken-in-space/\" rel=\"noopener noreferrer\">Scientific American</a>.</p>\n<h2>Quem fez o estudo</h2>\n<p>A pesquisa foi liderada por Sheyna Gifford, da Universidade Stanford, com participação de pesquisadores da Universidade da Califórnia em San Diego, do MIT e da Mayo Clinic, segundo o comunicado da RSNA.</p>\n<h2>Por que importa</h2>\n<p>Até então, a principal ferramenta de imagem médica em voos espaciais era o ultrassom. A radiografia permite avaliar fraturas e outros problemas que o ultrassom não mostra bem. Em missões longas à Lua ou a Marte, em que o retorno rápido à Terra é impossível, a capacidade de fazer diagnósticos a bordo pode ser decisiva.</p>\n<h2>Limites</h2>\n<p>O teste envolveu poucas imagens e uma tripulação pequena. Ainda é preciso avaliar a proteção contra radiação, o tamanho e o consumo dos equipamentos e o treinamento necessário para usá-los em missões futuras.</p><p>Outro estudo de saúde no espaço e de robótica médica recente é o do <a href=\"/artigo/fda-autoriza-robo-coleta-sangue-aletta-vitestro\">robô de coleta de sangue autorizado pela FDA</a>.</p>",
+    "metaDescription": "Estudo na Radiology descreve os primeiros raios-X de humanos em órbita, feitos na missão Fram2 em 2025. Veja como foi o teste e o que ele permite.",
+    "seoTitle": "Primeiros raios-X de humanos no espaço: o estudo da missão Fram2",
+    "tags": [
+     "medicina espacial",
+     "raio-X",
+     "Fram2",
+     "SpaceX",
+     "saúde"
+    ]
+   }
+  },
+  {
+   "slug": "android-12-novas-armas-golpes-roubo-celular-pix",
+   "hashAntes": "b0b553d509a97e6990c3d917c77db5cab1aff36d38480d3a78c6ebbe1157b81c",
+   "evidencias": "Proteções e piloto no Brasil confirmados nos posts do Google (maio de 2026). | Título sem \"12 armas\"; retirada a menção a \"Pix falso\", que o Google não fez. | Recurso das três horas atribuído à Help Net Security e marcado como não confirmado em fonte oficial. | Retiradas seções com detalhes técnicos não conferidos nesta revisão (criptografia pós-quântica, selo de autenticidade, isolamento por hardware, tempos de espera de senha); o texto remete à lista oficial. | URL da capa com \"&amp;\" e imagens com \"Unsplash / CC0\" a corrigir. | Data da versão estável do Android 17 conferida.",
+   "fontes": [
+    "https://blog.google/security/whats-new-in-android-security-privacy-2026/",
+    "https://blog.google/intl/pt-br/produtos/android-chrome-play/novas-protecoes-contra-roubo-e-fraude-comecando-pelo-brasil/",
+    "https://www.bleepingcomputer.com/news/security/android-17-to-expand-banking-scam-call-and-privacy-protections/",
+    "https://www.helpnetsecurity.com/2026/05/13/google-android-security-2026/",
+    "https://www.gsmarena.com/android_17_stable_update_is_rolling_out_to_pixel_phones-news-73308.php"
+   ],
+   "nota": "Correção: o título e o texto foram revistos com base nos anúncios oficiais do Google. Retiramos a contagem de \"12 recursos\" e a menção a proteção específica contra \"Pix falso\", que não constam dos anúncios, e incluímos links para as fontes.",
+   "alteracoes": {
+    "title": "Android 17 amplia proteções contra golpes e roubo de celular, com piloto no Brasil",
+    "excerpt": "O Google anunciou novas proteções do Android 17 contra golpes por telefone e roubo de aparelhos, com testes começando pelo Brasil. Entre elas está a verificação de ligações de bancos parceiros. Veja o que foi anunciado oficialmente.",
+    "content": "<p>O Google anunciou em maio de 2026 um pacote de proteções de segurança e privacidade para o Android 17, com foco em golpes por telefone e roubo de celulares. Parte dos recursos começa a ser testada no Brasil, segundo o <a href=\"https://blog.google/security/whats-new-in-android-security-privacy-2026/\" rel=\"noopener noreferrer\">blog de segurança do Google</a> e o <a href=\"https://blog.google/intl/pt-br/produtos/android-chrome-play/novas-protecoes-contra-roubo-e-fraude-comecando-pelo-brasil/\" rel=\"noopener noreferrer\">blog do Google Brasil</a>.</p>\n<p>A versão estável do Android 17 começou a chegar aos celulares Pixel 6 e posteriores em 16 de junho de 2026, segundo o <a href=\"https://www.gsmarena.com/android_17_stable_update_is_rolling_out_to_pixel_phones-news-73308.php\" rel=\"noopener noreferrer\">GSMArena</a>; aparelhos de outras marcas recebem a atualização conforme o calendário de cada fabricante.</p><h2>Ligações de bancos verificadas</h2>\n<p>Um dos recursos integra o sistema a aplicativos de bancos parceiros para ajudar a identificar chamadas falsas feitas em nome do banco. Entre os bancos citados no anúncio brasileiro estão Itaú e Nubank. O alvo é a \"falsa central\", golpe em que criminosos se passam pelo banco para obter senhas ou induzir transferências. Os detalhes de funcionamento variam conforme o banco e o aparelho e estão descritos nos posts do Google.</p>\n<h2>Proteções contra roubo</h2>\n<p>O pacote também amplia as proteções contra roubo de aparelhos e de dados e reforça controles de privacidade, como o acesso de aplicativos à localização e aos contatos, de acordo com o Google e com o <a href=\"https://www.bleepingcomputer.com/news/security/android-17-to-expand-banking-scam-call-and-privacy-protections/\" rel=\"noopener noreferrer\">BleepingComputer</a>. A lista completa e a disponibilidade de cada recurso estão nos anúncios oficiais.</p>\n<h2>Códigos de verificação</h2>\n<p>Segundo a <a href=\"https://www.helpnetsecurity.com/2026/05/13/google-android-security-2026/\" rel=\"noopener noreferrer\">Help Net Security</a>, o sistema também passa a ocultar códigos de verificação de uso único por até três horas em determinadas situações, para dificultar que golpistas os capturem. Esse detalhe não foi localizado nos posts oficiais do Google.</p>\n<h2>O que fazer agora</h2>\n<p>Os recursos chegam de forma gradual e dependem do modelo do aparelho e da versão do sistema. Independentemente disso, valem as regras básicas: bancos não pedem senhas nem códigos por telefone, e, em caso de dúvida, o cliente deve desligar e ligar para o número oficial do banco.</p><p>Recursos de segurança dos celulares Samsung, como o Bloqueador automático e a Pasta Segura, estão explicados em <a href=\"/artigo/5-funcoes-samsung\">5 funções pouco conhecidas do Samsung Galaxy</a>.</p>",
+    "metaDescription": "Android 17 traz proteções contra golpes e roubo de celular, com piloto no Brasil e verificação de chamadas de bancos. Veja o que o Google anunciou.",
+    "seoTitle": "Android 17: novas proteções contra golpes e roubo de celular",
+    "tags": [
+     "Android 17",
+     "Google",
+     "segurança",
+     "golpes",
+     "roubo de celular"
+    ]
+   }
+  },
+  {
+   "slug": "cometa-interestelar-3i-atlas-descoberta-nasa",
+   "hashAntes": "b8ce813a339220ff9f701d7c6a32597d8f893da9a1639353cc4a5f14142db54e",
+   "evidencias": "Descoberta e classificação confirmadas pela NASA. | Estudo na Nature com título, DOI e data confirmados. | Dica de observação (julho de 2026) retirada por estar vencida. | Retiradas citações e detalhes de velocidade e trajetória não conferidos nesta revisão. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://science.nasa.gov/solar-system/comets/3i-atlas/",
+    "https://www.natureasia.com/en/info/press-releases/detail/9366",
+    "https://www.scimex.org/newsfeed/interstellar-visitor-brings-chemical-clues-about-planet-formation-around-distant-stars"
+   ],
+   "nota": "Atualização: incluímos o link para o estudo publicado na Nature em 22 de junho de 2026 e para a página da NASA sobre o cometa. Retiramos uma orientação de observação que valia apenas para julho de 2026 e corrigimos créditos de imagens.",
+   "alteracoes": {
+    "title": "Cometa interestelar 3I/ATLAS: o que se sabe sobre o terceiro visitante de fora do Sistema Solar",
+    "excerpt": "Descoberto em 1º de julho de 2025, o 3I/ATLAS é o terceiro objeto interestelar já identificado. Um estudo publicado na Nature em junho de 2026 indica, pela composição isotópica, que ele se formou em uma região fria e distante de outro sistema.",
+    "content": "<p>O cometa 3I/ATLAS foi descoberto em 1º de julho de 2025 pelo telescópio do sistema ATLAS no Chile, rede de alerta financiada pela NASA. É o terceiro objeto vindo de fora do Sistema Solar já identificado, depois de 1I/ʻOumuamua (2017) e 2I/Borisov (2019), segundo a <a href=\"https://science.nasa.gov/solar-system/comets/3i-atlas/\" rel=\"noopener noreferrer\">página da NASA sobre o cometa</a>.</p>\n<h2>Como se sabe que veio de fora</h2>\n<p>A órbita do 3I/ATLAS é hiperbólica: o cometa passa pelo Sistema Solar uma única vez, rápido demais para ficar preso à gravidade do Sol. Isso indica que ele se formou ao redor de outra estrela e viajou pelo espaço interestelar.</p>\n<h2>O que diz o estudo na Nature</h2>\n<p>Em 22 de junho de 2026, a Nature publicou o estudo \"Isotopic evidence for a cold and distant origin of 3I/ATLAS\" (DOI 10.1038/s41586-026-10771-6), liderado por Martin Cordiner, do Centro Goddard da NASA. A análise de isótopos sugere que o cometa se formou em uma região fria e afastada de sua estrela de origem, segundo o <a href=\"https://www.natureasia.com/en/info/press-releases/detail/9366\" rel=\"noopener noreferrer\">comunicado da Nature</a> e o <a href=\"https://www.scimex.org/newsfeed/interstellar-visitor-brings-chemical-clues-about-planet-formation-around-distant-stars\" rel=\"noopener noreferrer\">Scimex</a>.</p>\n<h2>Vida alienígena?</h2>\n<p>Não há evidência de que o 3I/ATLAS seja algo além de um cometa natural. As observações mostram gás e poeira típicos de cometas, ainda que com proporções diferentes das dos cometas do Sistema Solar.</p>\n<h2>Por que importa</h2>\n<p>Objetos interestelares são amostras de outros sistemas planetários que passam ao alcance dos telescópios. Comparar sua composição com a dos cometas locais ajuda a entender se os sistemas planetários se formam de maneira parecida em toda a galáxia. A orientação de observação publicada na versão anterior deste texto valia para julho de 2026 e foi retirada.</p><p>Outra pesquisa recente sobre mundos distantes é a do <a href=\"/artigo/cientistas-confirmam-atmosfera-exoplaneta-habitavel\">exoplaneta LHS 1140 b</a>.</p>",
+    "metaDescription": "O cometa 3I/ATLAS, descoberto em julho de 2025, é o terceiro objeto interestelar conhecido. Estudo na Nature indica origem fria e distante.",
+    "seoTitle": "3I/ATLAS: o que se sabe sobre o cometa interestelar",
+    "tags": [
+     "3I/ATLAS",
+     "cometas",
+     "astronomia",
+     "NASA",
+     "objetos interestelares"
+    ]
+   }
+  },
+  {
+   "slug": "xbox-demissoes-3200-cortes-ocultos-estudios-vendidos",
+   "hashAntes": "0d0173e65e021537fb8556007b071a423ca17020b8a5d1c402edce585a803030",
+   "evidencias": "Números, data e destino dos estúdios confirmados (Axios, PC Gamer, Variety). | Superlativo substituído pela formulação da Microsoft (\"maior reestruturação da história do Xbox\"). | Retirados: economia de US$ 450 milhões e \"cortes ocultos\" em parceiros, sem fonte. | Resumo preenchido (estava vazio). | O slug contém \"cortes-ocultos\" e é preservado por regra; o título e o texto não usam mais a expressão. | Situação da Arkane Lyon conferida; desfecho não localizado até 22/12/2026.",
+   "fontes": [
+    "https://axios.com/2026/07/06/microsoft-xbox-job-cuts-gaming-ai",
+    "https://www.pcgamer.com/gaming-industry/xbox-is-laying-off-3-200-people-and-dumping-4-studios/",
+    "https://au.variety.com/2026/more/news/xbox-layoffs-3200-4-studios-sold-38314/",
+    "https://www.kitguru.net/gaming/matthew-wilson/arkane-lyon-gets-an-extra-month-to-find-a-buyer-or-partner/",
+    "https://insider-gaming.com/arkane-lyon-has-been-given-an-extra-month-to-find-a-buyer/"
+   ],
+   "nota": "Correção: retiramos a afirmação de que os cortes seriam os maiores da história da indústria e um dado de economia atribuído a documentos vazados, sem fonte. O texto passou a nomear os estúdios afetados e a citar as fontes do anúncio de 6 de julho de 2026. Atualização: incluímos o andamento do caso da Arkane Lyon.",
+   "alteracoes": {
+    "title": "Xbox anuncia 3.200 cortes e se desfaz de quatro estúdios em reestruturação",
+    "excerpt": "Em 6 de julho de 2026, a Microsoft anunciou a maior reestruturação da história do Xbox: 3.200 cortes ao longo do ano fiscal, venda dos estúdios Ninja Theory e Undead Labs e independência de Double Fine e Compulsion Games.",
+    "content": "<p>A Microsoft anunciou em 6 de julho de 2026 a maior reestruturação da história do Xbox. Segundo o <a href=\"https://axios.com/2026/07/06/microsoft-xbox-job-cuts-gaming-ai\" rel=\"noopener noreferrer\">Axios</a>, a CEO da divisão, Asha Sharma, informou 1.600 cortes no dia do anúncio e um total de 3.200 ao longo do ano fiscal de 2027.</p>\n<h2>O destino dos estúdios</h2>\n<p>A reestruturação inclui a saída de quatro estúdios do grupo, de acordo com a <a href=\"https://www.pcgamer.com/gaming-industry/xbox-is-laying-off-3-200-people-and-dumping-4-studios/\" rel=\"noopener noreferrer\">PC Gamer</a> e a <a href=\"https://au.variety.com/2026/more/news/xbox-layoffs-3200-4-studios-sold-38314/\" rel=\"noopener noreferrer\">Variety</a>:</p>\n<ul>\n<li><strong>Ninja Theory</strong> e <strong>Undead Labs</strong> foram vendidos;</li>\n<li><strong>Double Fine</strong> e <strong>Compulsion Games</strong> passaram a ser independentes;</li>\n<li>a situação da <strong>Arkane</strong> estava em consulta no momento do anúncio.</li>\n</ul>\n<p>Em outubro, a Microsoft confirmou que pretendia fechar a Arkane Lyon, na França, com 217 empregos em risco, e deu prazo até 13 de dezembro de 2026 para encontrar comprador ou parceiro, segundo a <a href=\"https://www.kitguru.net/gaming/matthew-wilson/arkane-lyon-gets-an-extra-month-to-find-a-buyer-or-partner/\" rel=\"noopener noreferrer\">KitGuru</a> e o <a href=\"https://insider-gaming.com/arkane-lyon-has-been-given-an-extra-month-to-find-a-buyer/\" rel=\"noopener noreferrer\">Insider Gaming</a>. Até 22 de dezembro não localizamos anúncio sobre o desfecho.</p><h2>O contexto</h2>\n<p>Os cortes seguem uma série de demissões na indústria de jogos desde 2023, ligadas ao aumento dos custos de produção e à desaceleração de vendas após a pandemia. A cobertura do Axios relaciona a reestruturação a uma mudança de prioridades da divisão que inclui a inteligência artificial.</p>\n<h2>O que não foi confirmado</h2>\n<p>A versão anterior deste texto citava uma economia anual de US$ 450 milhões com base em \"relatórios internos vazados\" e demissões adicionais em estúdios parceiros. Essas informações não foram confirmadas em fontes verificáveis e foram retiradas.</p><p>Cortes em empresas de tecnologia em 2026 estão reunidos em <a href=\"/artigo/ia-elimina-empregos\">demissões em tecnologia</a>.</p>",
+    "metaDescription": "Em 6/07/2026, o Xbox anunciou 3.200 cortes no ano fiscal, vendeu Ninja Theory e Undead Labs e tornou Double Fine e Compulsion independentes.",
+    "seoTitle": "Xbox anuncia 3.200 cortes e se desfaz de quatro estúdios",
+    "tags": [
+     "Xbox",
+     "Microsoft",
+     "demissões",
+     "estúdios",
+     "games"
+    ]
+   }
+  },
+  {
+   "slug": "corrida-alucinante-7-novos-modelos-ia-uma-semana",
+   "hashAntes": "63e57aea750453ba0617e88fd75a89108f75e78a6fa4a1e14f456b0da74d5d19",
+   "evidencias": "Kimi K3: data corrigida para 16/07/2026; 2,8 trilhões de parâmetros confirmados. | Gemini 3.6 Flash confirmado indiretamente pelo anúncio do 3.7 Flash (checagem da Fase 5, lote 06). | Não localizados: levantamento da Digital Applied, Qwen3.8-Max-Preview, lançamento da Black Forest Labs na semana citada e testes da Cursor. | Título sem \"alucinante\" e \"crise de confiança\". | Imagens com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html",
+    "https://fortune.com/2026/07/16/moonshots-kimi-k3-pushes-chinese-ai-into-fable-level-territory/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
+   ],
+   "nota": "Correção: a versão anterior citava sete lançamentos de modelos de IA em uma semana e um levantamento que não puderam ser confirmados. O texto foi reescrito com os lançamentos verificados entre junho e agosto de 2026, e a data do Kimi K3 foi corrigida para 16 de julho de 2026.",
+   "alteracoes": {
+    "title": "A corrida dos modelos de IA em 2026: os lançamentos de junho a agosto",
+    "excerpt": "GPT-5.6, GLM-5.2, Kimi K3 e Gemini 3.7 Flash: em cerca de sete semanas, empresas dos EUA e da China lançaram ou liberaram modelos de IA. Veja o que foi confirmado e por que o ritmo dificulta avaliações.",
+    "content": "<p>Empresas de inteligência artificial passaram a lançar novos modelos em intervalos de semanas. Entre o fim de junho e meados de agosto de 2026, o ritmo ficou especialmente visível, com lançamentos nos Estados Unidos e na China e, ao mesmo tempo, interferência inédita do governo americano no calendário de alguns deles.</p><h2>Os lançamentos confirmados</h2><ul><li><strong>26 de junho — GPT-5.6:</strong> a OpenAI anunciou a família Sol, Terra e Luna, inicialmente restrita a parceiros a pedido do governo dos EUA. Detalhes em <a href=\"/artigo/sol-terra-luna\">GPT-5.6 Sol, Terra e Luna</a>.</li><li><strong>Fim de junho — GLM-5.2:</strong> a chinesa Zhipu AI publicou um modelo de pesos abertos, com licença que permite uso comercial. Veja <a href=\"/artigo/usa-china-ia\">Zhipu lança o GLM-5.2 aberto</a>.</li><li><strong>1º de julho — Fable 5 e Mythos 5:</strong> a Anthropic começou a restabelecer o acesso aos dois modelos, suspensos desde 12 de junho por uma diretiva do governo americano. Veja <a href=\"/artigo/anthropic-restabelece-fable-5-mythos-5\">Anthropic restabelece o Fable 5</a>.</li><li><strong>8 e 9 de julho — GPT-Live e liberação do GPT-5.6:</strong> a OpenAI lançou um modo de voz em tempo real e, no dia seguinte, liberou o GPT-5.6 ao público. Veja <a href=\"/artigo/gpt-live-openai-voz-tempo-real-dependencia-emocional\">GPT-Live</a> e <a href=\"/artigo/gpt-5-6-lancamento-publico-aprovacao-governo-eua-chatgpt-work\">GPT-5.6 chega ao público</a>.</li><li><strong>16 de julho — Kimi K3:</strong> a chinesa Moonshot AI lançou um modelo com 2,8 trilhões de parâmetros, segundo o <a href=\"https://english.beijing.gov.cn/latest/news/202607/t20260718_4769700.html\" rel=\"noopener noreferrer\">governo de Pequim</a> e a <a href=\"https://fortune.com/2026/07/16/moonshots-kimi-k3-pushes-chinese-ai-into-fable-level-territory/\" rel=\"noopener noreferrer\">Fortune</a>, que o comparou aos modelos mais avançados de empresas americanas.</li><li><strong>Julho e 13 de agosto — Gemini 3.6 Flash e 3.7 Flash:</strong> o Google lançou o Gemini 3.6 Flash em julho e, três semanas depois, o substituiu pelo 3.7 Flash, conforme o <a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/\" rel=\"noopener noreferrer\">blog oficial do Google</a>. Veja <a href=\"/artigo/google-lanca-gemini-3-7-flash-codigo-agentes\">Gemini 3.7 Flash</a>.</li></ul><h2>O que o ritmo revela</h2><p>Três tendências aparecem nesse período. Primeiro, a disputa entre EUA e China deixou de ser só por chips e passou a incluir a forma de distribuição: empresas chinesas têm publicado modelos de pesos abertos, enquanto as americanas oferecem acesso por assinatura e API. Segundo, o governo dos EUA passou a influenciar o calendário de lançamentos, com base no <a href=\"/artigo/trump-assina-decreto-ia\">decreto de junho de 2026</a>. Terceiro, versões intermediárias, como os modelos \"Flash\" do Google, passaram a ser trocadas em questão de semanas.</p><h2>O problema da avaliação</h2><p>Quando novos modelos chegam a cada poucas semanas, empresas e desenvolvedores têm pouco tempo para testá-los antes de decidir se mudam de ferramenta. Avaliações independentes, que levam tempo, ficam defasadas rapidamente, e os números divulgados pelas próprias empresas ganham peso. Testes de segurança também correm atrás do calendário, como mostra a reportagem sobre <a href=\"/artigo/modelos-ia-openai-anthropic-escapam-testes-seguranca\">modelos que escapam de avaliações</a>.</p><p>Para quem usa esses modelos no trabalho, a recomendação prática é não migrar a cada lançamento: vale testar o novo modelo nas próprias tarefas, comparar custo e qualidade e manter um plano para o caso de o acesso ser restringido, como ocorreu com o GPT-5.6 e o Fable 5.</p><h2>Nota sobre esta versão</h2><p>A versão anterior deste texto falava em sete lançamentos em uma única semana, com base em um levantamento de uma consultoria que não pôde ser localizado. Essa informação foi retirada, e o texto passou a reunir apenas lançamentos confirmados.</p>",
+    "metaDescription": "GPT-5.6, GLM-5.2, Kimi K3 e Gemini 3.7 Flash: veja, com datas e fontes, os modelos de IA lançados entre junho e agosto de 2026 e os limites das avaliações.",
+    "seoTitle": "Corrida dos modelos de IA: lançamentos de junho a agosto de 2026",
+    "tags": [
+     "modelos de IA",
+     "GPT-5.6",
+     "Kimi K3",
+     "Gemini",
+     "GLM-5.2",
+     "inteligência artificial"
+    ]
+   }
+  },
+  {
+   "slug": "brasil-libera-140-bilhoes-reindustrializacao-nib-ia",
+   "hashAntes": "878e87a4b91a3e5bfc5fe566cd14bb1cd95d7c40187616bad56d6d4e3c79e475",
+   "evidencias": "Valor, data, divisão e prazo confirmados pela Agência Gov. | Título não afirma mais que a IA virou prioridade, o que não consta das fontes oficiais. | Retirados por falta de fonte: 85 mil bicicletas elétricas, 187 milhões de toneladas de CO2, portal para investidores e detalhes da estratégia até 2034. | Imagens com crédito \"Unsplash / CC0\" retiradas.",
+   "fontes": [
+    "https://agenciagov.ebc.com.br/noticias/202606/governo-do-brasil-anuncia-reforco-de-r-140-bilhoes-para-a-nova-industria-brasil",
+    "https://agenciagov.ebc.com.br/noticias/202606/nova-industria-brasil-ganha-mais-r-140-bilhoes-para-investimento-ate-dezembro-de-2026"
+   ],
+   "nota": "Correção: incluímos a data do anúncio (22 de junho de 2026) e a divisão dos recursos entre BNDES e Finep, com links para a Agência Gov. Retiramos números sem fonte e ajustamos o título, que destacava uma prioridade à inteligência artificial não citada nas fontes oficiais.",
+   "alteracoes": {
+    "title": "Governo anuncia mais R$ 140 bilhões para a Nova Indústria Brasil até dezembro de 2026",
+    "excerpt": "Em 22 de junho de 2026, o governo federal anunciou R$ 140 bilhões adicionais para a Nova Indústria Brasil, sendo R$ 102,5 bilhões do BNDES e R$ 37,5 bilhões da Finep, para contratação até dezembro. O programa passa de R$ 750 bilhões desde 2023.",
+    "content": "<p>O governo federal anunciou em 22 de junho de 2026, no Rio de Janeiro, durante a comemoração dos 74 anos do BNDES, um reforço de R$ 140 bilhões para a Nova Indústria Brasil (NIB), a política industrial lançada em 2024. Do total, R$ 102,5 bilhões vêm do BNDES e R$ 37,5 bilhões da Finep, para contratação até dezembro de 2026, segundo a <a href=\"https://agenciagov.ebc.com.br/noticias/202606/governo-do-brasil-anuncia-reforco-de-r-140-bilhoes-para-a-nova-industria-brasil\" rel=\"noopener noreferrer\">Agência Gov</a>.</p>\n<h2>O tamanho do programa</h2>\n<p>Com o reforço, os recursos mobilizados pela NIB desde 2023 passam de R$ 750 bilhões, de acordo com a <a href=\"https://agenciagov.ebc.com.br/noticias/202606/nova-industria-brasil-ganha-mais-r-140-bilhoes-para-investimento-ate-dezembro-de-2026\" rel=\"noopener noreferrer\">Agência Gov</a>. O dinheiro é oferecido principalmente na forma de financiamento, e não de doação: as empresas precisam apresentar projetos e cumprir as condições dos bancos públicos.</p>\n<h2>As áreas da política industrial</h2>\n<p>A NIB organiza os investimentos em missões, como cadeias agroindustriais, saúde, infraestrutura e mobilidade, transformação digital, bioeconomia e transição energética, e defesa. Projetos de tecnologia, inclusive de inteligência artificial, podem buscar recursos dentro dessas missões, mas as fontes oficiais consultadas não apontam a IA como prioridade específica do reforço anunciado.</p>\n<h2>O que observar</h2>\n<p>O efeito do programa depende da execução: quanto dos recursos anunciados será efetivamente contratado e se os projetos aumentarão a produtividade da indústria. Os balanços do BNDES e da Finep permitem acompanhar esses números.</p><p>O governo aposta em outra frente para atrair investimentos em tecnologia: o Redata, regime tributário para data centers sancionado em setembro, detalhado em <a href=\"/artigo/brasil-polo-mundial-data-centers-ia-investimentos-energia\">data centers de IA no Brasil</a>. Sobre o diagnóstico da ciência brasileira, veja o <a href=\"/artigo/academia-brasileira-ciencias-roteiro-investimentos-atraso-tecnologico\">roteiro da Academia Brasileira de Ciências</a>.</p>",
+    "metaDescription": "Em 22/06/2026, o governo anunciou mais R$ 140 bi para a Nova Indústria Brasil: R$ 102,5 bi do BNDES e R$ 37,5 bi da Finep, até dezembro de 2026.",
+    "seoTitle": "Nova Indústria Brasil ganha mais R$ 140 bilhões do BNDES e da Finep",
+    "tags": [
+     "Nova Indústria Brasil",
+     "BNDES",
+     "Finep",
+     "política industrial",
+     "inovação"
+    ]
+   }
+  },
+  {
+   "slug": "telescopio-swift-nasa-captura-buraco-negro-errante",
+   "hashAntes": "f83ef406df7f4ee9425ea99add7eec12223298c85023698b192dc2c087f4b9d6",
+   "evidencias": "Evento, detecção e publicação confirmados (NASA, ZTF). | Título sem \"Alerta cósmico\". | Retirados números divergentes (distância ao centro, temperatura de 30 mil °C, brilho de \"10 bilhões de sóis\") até a conferência no artigo. | Crédito da imagem deve ser NASA/JPL-Caltech, sem a hospedagem.",
+   "fontes": [
+    "https://science.nasa.gov/missions/swift/nasas-swift-sees-wandering-mega-black-hole-shredding-star/",
+    "https://www.ztf.caltech.edu/new/ztf-spots-tde2025abcr.html",
+    "https://arxiv.org/html/2502.17661v2"
+   ],
+   "nota": "Correção: ajustamos o título, incluímos links para a NASA e para o ZTF e retiramos números que divergem entre as fontes. O crédito da imagem foi corrigido para NASA/JPL-Caltech, sem citar o serviço de hospedagem.",
+   "alteracoes": {
+    "title": "Telescópio Swift ajuda a registrar buraco negro errante destruindo uma estrela fora do centro da galáxia",
+    "excerpt": "Um evento de disrupção de maré, o TDE 2025abcr, detectado em novembro de 2025, revelou um buraco negro supermassivo fora do centro de sua galáxia destruindo uma estrela. O Swift, da NASA, ajudou a acompanhar o brilho ultravioleta.",
+    "content": "<p>Astrônomos registraram um buraco negro supermassivo fora do centro de sua galáxia destruindo uma estrela que se aproximou demais. O evento, chamado TDE 2025abcr, foi detectado em novembro de 2025 pelo Zwicky Transient Facility (ZTF) e acompanhado pelo telescópio Swift, da NASA, segundo a <a href=\"https://science.nasa.gov/missions/swift/nasas-swift-sees-wandering-mega-black-hole-shredding-star/\" rel=\"noopener noreferrer\">NASA</a> e o <a href=\"https://www.ztf.caltech.edu/new/ztf-spots-tde2025abcr.html\" rel=\"noopener noreferrer\">ZTF</a>. O resultado foi publicado na The Astrophysical Journal Letters em julho de 2026.</p>\n<h2>O que é uma disrupção de maré</h2>\n<p>Quando uma estrela passa muito perto de um buraco negro, a diferença de gravidade entre seus lados a estica e a despedaça. Parte do material cai no buraco negro e emite um clarão que pode durar meses, especialmente em luz ultravioleta e raios X, faixas que o Swift observa.</p>\n<h2>Por que este caso é raro</h2>\n<p>Buracos negros supermassivos costumam ficar no centro das galáxias. Encontrar um afastado do núcleo sugere que ele pode ter sido deslocado por uma fusão de galáxias ou que pertencia a uma galáxia menor absorvida. A distância exata ao centro varia entre as fontes e deve ser conferida no artigo científico; um estudo relacionado está no <a href=\"https://arxiv.org/html/2502.17661v2\" rel=\"noopener noreferrer\">arXiv</a>.</p>\n<h2>A relação com o resgate do Swift</h2>\n<p>O Swift perdia altitude e teve as observações suspensas em 2026. Uma missão privada lançada em julho para elevar sua órbita foi cancelada em agosto, como mostra a reportagem sobre a <a href=\"/artigo/nasa-missao-resgate-telescopio-swift-robo-link\">tentativa de resgate do Swift</a>.</p>",
+    "metaDescription": "O TDE 2025abcr, detectado pelo ZTF e acompanhado pelo Swift, mostrou um buraco negro supermassivo fora do centro da galáxia destruindo uma estrela.",
+    "seoTitle": "Swift ajuda a registrar buraco negro errante destruindo estrela",
+    "tags": [
+     "buracos negros",
+     "telescópio Swift",
+     "NASA",
+     "astronomia",
+     "ZTF"
+    ]
+   }
+  }
+ ]
+}

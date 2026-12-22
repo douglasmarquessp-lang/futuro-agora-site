@@ -5,6 +5,8 @@ datasource db {
 
 generator client {
   provider = "prisma-client-js"
+  // native: máquina do build (Vercel, testes locais). rhel-openssl-3.0.x: funções da Netlify (AWS Lambda, Amazon Linux 2023).
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 model Article {
@@ -30,6 +32,10 @@ model Article {
   editorialEdit   ArticleEditorialEdit?
   cms             ArticleCms?
   redirectSlugs   ArticleSlugRedirect[]
+  dateAudits      ArticleDateAudit[]
+  editorialReview ArticleEditorialReview?
+  correctionAudits ArticleCorrectionAudit[]
+  correctionNotes  ArticleCorrectionNote[]
 
   @@index([published, createdAt(sort: Desc), id])
 }
@@ -38,6 +44,24 @@ model ArticleEditorialEdit {
   articleId String   @id
   editedAt   DateTime
   article    Article  @relation(fields: [articleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+// Correções manuais de datas editoriais, com evidência obrigatória (prisma/sql/20261222_article_date_audit.sql).
+model ArticleDateAudit {
+  id            BigInt    @id @default(autoincrement())
+  articleId     String?
+  articleSlug   String
+  field         String
+  previousValue DateTime?
+  newValue      DateTime?
+  evidence      String
+  source        String
+  recordedAt    DateTime  @default(now())
+  // Excluir o artigo preserva a trilha (SET NULL); a retenção mínima é de 5 anos (ver SQL).
+  article       Article?  @relation(fields: [articleId], references: [id], onDelete: SetNull, onUpdate: Restrict)
+
+  @@index([articleId, recordedAt(sort: Desc)])
+  @@index([recordedAt])
 }
 
 model ArticlePublication {
@@ -87,4 +111,53 @@ model ArticleMedia {
   size      Int
   createdAt DateTime @default(now())
   @@index([createdAt])
+}
+
+// Fase 5: fontes, evidências, direitos da imagem, patrocínio e checklist editorial.
+// Tabela criada por prisma/sql/20261223_article_editorial_review.sql (não aplicada em produção).
+model ArticleEditorialReview {
+  articleId        String   @id
+  sources          String[] @default([])
+  evidenceNotes    String?
+  imageAuthor      String?
+  imageLicense     String?
+  imageSourceUrl   String?
+  imageAiGenerated Boolean  @default(false)
+  sponsored        Boolean  @default(false)
+  sponsorName      String?
+  checklist        String[] @default([])
+  updatedAt        DateTime @updatedAt
+  article          Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+}
+
+// Trilha somente inserção das correções aplicadas por script (prisma/sql/20261224_article_correction_audit.sql).
+model ArticleCorrectionAudit {
+  id           BigInt   @id @default(autoincrement())
+  articleId    String?
+  articleSlug  String
+  batch        String
+  planHash     String
+  fields       String[]
+  previousHash String
+  newHash      String
+  note         String?
+  source       String
+  recordedAt   DateTime @default(now())
+  article      Article? @relation(fields: [articleId], references: [id], onDelete: SetNull, onUpdate: Restrict)
+
+  @@index([articleId, recordedAt(sort: Desc)])
+  @@index([planHash])
+}
+
+// Notas públicas de correção editorial (prisma/sql/20261225_article_correction_note.sql).
+model ArticleCorrectionNote {
+  id          BigInt   @id @default(autoincrement())
+  articleId   String
+  note        String
+  correctedAt DateTime @default(now())
+  origin      String
+  planHash    String?
+  article     Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@index([articleId, correctedAt])
 }

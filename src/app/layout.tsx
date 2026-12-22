@@ -2,19 +2,28 @@ import './globals.css';
 import { Bebas_Neue, Plus_Jakarta_Sans, Lora } from 'next/font/google';
 import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
-import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
+import { INDEXABLE_ROBOTS, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
+import { CATEGORIES, categoryPath } from '../lib/categories';
+import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
+import { HOMOLOGACAO, HOMOLOGACAO_AVISO } from '../lib/homologacao';
 
+// As reservas ajustadas que o next/font gera usam só local("Arial") e local("Times New Roman"), ausentes no
+// Android e no Linux. Lá o texto aparecia na fonte padrão, com outra largura, e a página pulava quando a fonte
+// carregava (CLS 0,47 no artigo piloto). As faces "Reserva" (globals.css) repetem as mesmas métricas sobre
+// fontes equivalentes de cada sistema.
 const bebasNeue = Bebas_Neue({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-bebas',
   display: 'swap',
+  fallback: ['Bebas Neue Reserva'],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-jakarta',
   display: 'swap',
+  fallback: ['Plus Jakarta Sans Reserva'],
 });
 
 const lora = Lora({
@@ -22,6 +31,7 @@ const lora = Lora({
   style: ['normal', 'italic'],
   variable: '--font-lora',
   display: 'swap',
+  fallback: ['Lora Reserva', 'Lora Reserva Android'],
 });
 
 export const metadata = {
@@ -29,6 +39,7 @@ export const metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   alternates: { types: RSS_ALTERNATE },
+  robots: INDEXABLE_ROBOTS,
 };
 
 export default async function RootLayout({
@@ -38,25 +49,22 @@ export default async function RootLayout({
 }) {
   const tickerArticles = await loadTickerArticles().catch(() => []);
 
-  const tickerItems = tickerArticles.length > 0 
-    ? tickerArticles.map(a => a.title)
-    : [
-        "Google I/O 2026 — IA por voz chega ao Gmail e Docs",
-        "Microsoft lança 3 modelos próprios de IA contra OpenAI",
-        "Brasil anuncia plano de R$ 23 bilhões em Inteligência Artificial"
-      ];
+  // Somente manchetes reais do banco. Sem matérias (ou com o banco indisponível), o letreiro fica vazio.
+  const tickerItems = tickerArticles.map(a => a.title);
 
   const newsletterUrl = "https://preview.mailerlite.io/forms/2490045/192095157590426882/share";
 
   // GERAÇÃO DE DATA AUTOMÁTICA EM TEMPO REAL
   const currentDate = new Date();
-  const formattedMonth = currentDate.toLocaleDateString('pt-BR', { month: 'long' });
+  const formattedMonth = currentDate.toLocaleDateString('pt-BR', { month: 'long', timeZone: EDITORIAL_TIME_ZONE });
   const capitalizedMonth = formattedMonth.charAt(0).toUpperCase() + formattedMonth.slice(1);
-  const dynamicDateStr = `📅 ${capitalizedMonth} de ${currentDate.getFullYear()}`;
+  const currentYear = currentDate.toLocaleDateString('pt-BR', { year: 'numeric', timeZone: EDITORIAL_TIME_ZONE });
+  const dynamicDateStr = `📅 ${capitalizedMonth} de ${currentYear}`;
 
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>
       <body style={{ fontFamily: 'var(--font-jakarta)' }}>
+        {HOMOLOGACAO && <div className="homolog-banner" role="note">{HOMOLOGACAO_AVISO}</div>}
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
         <div className="topbar">
@@ -89,20 +97,17 @@ export default async function RootLayout({
             </div>
             
             <ul className="nav-links">
-              <li><Link href="/">Início</Link></li>
-              <li><Link href="/?cat=Inteligência Artificial">🤖 Inteligência Artificial</Link></li>
-              <li><Link href="/?cat=Tecnologia">💻 Tecnologia</Link></li>
-              <li><Link href="/?cat=Ciência">🌌 Ciência e Espaço</Link></li>
-              <li><Link href="/?cat=Inovação">💡 Inovação</Link></li>
-              <li><Link href="/?cat=Games">🎮 Games</Link></li>
-              <li><Link href="/?cat=Brasil">🇧🇷 Brasil</Link></li>
+              <li><Link prefetch={false} href="/">Início</Link></li>
+              {CATEGORIES.map((category) => (
+                <li key={category.slug}><Link prefetch={false} href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+              ))}
             </ul>
 
             <div className="nav-right">
               <a href="/pesquisa" aria-label="Pesquisar" className="btn-srch" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
                 🔍
               </a>
-              <a href={newsletterUrl} target="_blank" className="btn-nl" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+              <a href={HOMOLOGACAO ? '#newsletter-desativada' : newsletterUrl} target={HOMOLOGACAO ? undefined : '_blank'} title={HOMOLOGACAO ? 'Newsletter desativada na homologação' : undefined} className="btn-nl" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 Newsletter
               </a>
             </div>
@@ -112,13 +117,10 @@ export default async function RootLayout({
         {/* BARRA DESLIZANTE DO CELULAR */}
         <div className="cat-strip">
           <div className="cat-inner">
-            <Link href="/" className="cat-pill fire">🔥 Em Alta</Link>
-            <Link href="/?cat=Inteligência Artificial" className="cat-pill">🤖 Inteligência Artificial</Link>
-            <Link href="/?cat=Tecnologia" className="cat-pill">💻 Tecnologia</Link>
-            <Link href="/?cat=Ciência" className="cat-pill">🌌 Ciência e Espaço</Link>
-            <Link href="/?cat=Inovação" className="cat-pill">💡 Inovação</Link>
-            <Link href="/?cat=Games" className="cat-pill">🎮 Games</Link>
-            <Link href="/?cat=Brasil" className="cat-pill">🇧🇷 Brasil</Link>
+            <Link prefetch={false} href="/" className="cat-pill fire">🔥 Em Alta</Link>
+            {CATEGORIES.map((category) => (
+              <Link prefetch={false} key={category.slug} href={categoryPath(category.slug)} className="cat-pill">{category.emoji} {category.name}</Link>
+            ))}
           </div>
         </div>
 
@@ -146,12 +148,9 @@ export default async function RootLayout({
             <div className="fc">
               <div className="f-col-ttl">Categorias</div>
               <ul className="f-links">
-                <li><Link href="/?cat=Inteligência Artificial">🤖 Inteligência Artificial</Link></li>
-                <li><Link href="/?cat=Tecnologia">💻 Tecnologia</Link></li>
-                <li><Link href="/?cat=Ciência">🌌 Ciência e Espaço</Link></li>
-                <li><Link href="/?cat=Inovação">💡 Inovação</Link></li>
-                <li><Link href="/?cat=Games">🎮 Games</Link></li>
-                <li><Link href="/?cat=Brasil">🇧🇷 Brasil</Link></li>
+                {CATEGORIES.map((category) => (
+                  <li key={category.slug}><Link prefetch={false} href={categoryPath(category.slug)}>{category.emoji} {category.name}</Link></li>
+                ))}
               </ul>
             </div>
 
@@ -162,6 +161,8 @@ export default async function RootLayout({
                 <li><a href="/contato">Contato</a></li>
                 <li><a href={newsletterUrl} target="_blank">Newsletter</a></li>
                 <li><a href="/anuncie-aqui">Anuncie aqui</a></li>
+                <li><a href="/politica-editorial">Política Editorial</a></li>
+                <li><a href="/politica-de-correcoes">Política de Correções</a></li>
               </ul>
             </div>
             <div className="fc">
@@ -179,7 +180,6 @@ export default async function RootLayout({
             <div className="f-badges">
               <div className="fbadge">SSL</div>
               <div className="fbadge">LGPD</div>
-              <div className="fbadge">GOOGLE NEWS</div>
             </div>
           </div>
         </footer>

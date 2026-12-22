@@ -1,0 +1,253 @@
+[
+ {
+  "slug": "iceberg-manhattan-geleira-petermann-groenlandia",
+  "afirmacoes": [
+   {
+    "afirmacao": "Sentinel-1 registra o desprendimento de um iceberg do tamanho de Manhattan da Geleira Petermann; deterioração visível na véspera; monitoramento desde 2019",
+    "status": "confirmada",
+    "evidencia": "Imagens da ESA: ruptura em 04/08/2026 (cerca de 76 km²), deterioração visível em 03/08.",
+    "fontes": [
+     "https://www.esa.int/ESA_Multimedia/Images/2026/08/Petermann_Glacier_calves_huge_iceberg",
+     "https://www.esa.int/ESA_Multimedia/Images/2026/08/Sentinel-1_interferometry_highlights_fractures_of_Petermann_ice_tongue"
+    ]
+   },
+   {
+    "afirmacao": "'Maior perda desde 2012' e 'evento mais significativo no Ártico desde 2020'",
+    "status": "nao-verificavel",
+    "evidencia": "A comparação com 2012 aparece na Ocean News; a Universidade de Ottawa fala em maior evento no Ártico desde 2020. Atribuir cada comparação à sua fonte, e não à ESA, sem confirmação.",
+    "fontes": [
+     "https://oceannews.com/news/science-technology/sentinel-1-tracks-largest-petermann-glacier-calving-event-since-2012/",
+     "https://www.uottawa.ca/research-innovation/news-all/greenland-glacier-break-creates-new-ice-island"
+    ]
+   },
+   {
+    "afirmacao": "Título: 'geleira no Ártico'",
+    "status": "confirmada",
+    "evidencia": "Noroeste da Groenlândia. O crédito ESA/Copernicus está correto (modelo de boa prática).",
+    "fontes": []
+   }
+  ],
+  "correcao": "Datar a ruptura (04/08/2026) e informar a área; atribuir as comparações às fontes corretas; linkar as imagens da ESA."
+ },
+ {
+  "slug": "witcher-3-remastered-gratuito-switch-2-battlenet",
+  "afirmacoes": [
+   {
+    "afirmacao": "Witcher 3 Remastered gratuito para quem já tem o jogo, chegando a Switch 2 e Battle.net (parceria com a Blizzard) em 29 de setembro; expansão paga Songs of the Past, ambientada em Letten, prevista para 2027",
+    "status": "confirmada",
+    "evidencia": "Comunicado da CD Projekt Red e cobertura do anúncio.",
+    "fontes": [
+     "https://press.cdprojektred.com/en/news/1845/the-witcher-3-wild-hunt-remastered-for-nintendo-switch-2-featured-on-latest-nintendo-direct",
+     "https://www.gematsu.com/2026/08/the-witcher-3-wild-hunt-remastered-announced",
+     "https://engadget.com/2244195/a-remastered-the-witcher-3-will-be-released-september-29"
+    ]
+   },
+   {
+    "afirmacao": "Lançamento futuro em 29/09",
+    "status": "desatualizada",
+    "evidencia": "A data já passou; atualizar para o pretérito.",
+    "fontes": []
+   },
+   {
+    "afirmacao": "Crédito 'CD Projekt Red / Postimages'",
+    "status": "incorreta",
+    "evidencia": "Retirar a hospedagem e usar o press kit oficial.",
+    "fontes": []
+   }
+  ],
+  "correcao": "Linkar o comunicado oficial; esclarecer quem recebe o upgrade gratuito; atualizar o tempo verbal; corrigir o crédito."
+ },
+ {
+  "slug": "amazon-leo-lancamento-comercial-satelites-starlink",
+  "afirmacoes": [
+   {
+    "afirmacao": "Amazon Leo, nome adotado em novembro de 2025 para o Project Kuiper, mira o serviço comercial contra o Starlink",
+    "status": "confirmada",
+    "evidencia": "Rebatização reportada pela Aviation Week; serviço comercial previsto para 'mais tarde em 2026' após cerca de 396 satélites em julho.",
+    "fontes": [
+     "https://aviationweek.com/space/satellites/amazon-rebrands-project-kuiper-amazon-leo",
+     "https://www.euronews.com/next/2026/07/03/amazon-set-to-launch-leo-its-rival-to-spacexs-starlink-internet-later-this-year"
+    ]
+   },
+   {
+    "afirmacao": "A FCC exige metade da constelação em órbita (prazo apertado)",
+    "status": "desatualizada",
+    "evidencia": "A FCC dispensou o prazo intermediário de 30/07/2026 (mantido o final de 2029), retirando a prioridade de espectro até março de 2028.",
+    "fontes": [
+     "https://www.fierce-network.com/broadband/fcc-waives-amazon-leos-july-2026-satellite-launch-deadline",
+     "https://www.geekwire.com/2026/fcc-gives-amazon-leo-more-leeway-on-its-satellite-deployment-schedule/"
+    ]
+   },
+   {
+    "afirmacao": "Starlink com mais de 10 mil satélites ativos, segundo a CNBC",
+    "status": "nao-verificavel",
+    "evidencia": "A reportagem da CNBC não foi localizada; a cobertura consultada cita números menores, de outra data.",
+    "fontes": []
+   },
+   {
+    "afirmacao": "Legenda: 'Atlas V preparado para lançar os satélites do Amazon Leo' com crédito 'divulgação/Amazon / Postimages'",
+    "status": "nao-verificavel",
+    "evidencia": "Origem da foto não comprovada.",
+    "fontes": []
+   }
+  ],
+  "correcao": "Atualizar a situação regulatória (dispensa da FCC); linkar a reportagem da CNBC ou retirar o número do Starlink; confirmar a situação comercial atual; comprovar a imagem."
+ },
+ {
+  "slug": "estrela-s301-rotacao-buraco-negro-sagitario-a",
+  "afirmacoes": [
+   {
+    "afirmacao": "GRAVITY+ (VLTI/ESO) descobre a S301, publicada na Nature, primeira candidata a medir diretamente a rotação de Sgr A*",
+    "status": "confirmada",
+    "evidencia": "'Discovery of a star sensitive to the spin of Sagittarius A*', Nature (19/08/2026): órbita de 8,7 anos, cerca de 1,7 bilhão de km no ponto mais próximo, quase 25 mil km/s.",
+    "fontes": [
+     "https://www.eso.org/public/archives/releases/sciencepapers/eso2612/eso2612a.pdf",
+     "https://www.mpg.de/26915272/a-star-with-an-extreme-orbit-s301-feels-the-rotation-of-the-milky-way-s-central-black-hole",
+     "https://observatoiredeparis.psl.eu/the-fastest-star-in-the-milky.html"
+    ]
+   },
+   {
+    "afirmacao": "Mais de 8% da velocidade da luz; cerca de 12 vezes a distância Terra–Sol",
+    "status": "confirmada",
+    "evidencia": "25 mil km/s equivalem a cerca de 8,3% de c; 1,7 bilhão de km equivalem a cerca de 11,4 UA, próximo à órbita de Saturno.",
+    "fontes": [
+     "https://observatoiredeparis.psl.eu/the-fastest-star-in-the-milky.html"
+    ]
+   },
+   {
+    "afirmacao": "Legenda 'imagem real de infravermelho do VLT' com crédito 'ESO/GRAVITY collaboration / Postimages'",
+    "status": "incorreta",
+    "evidencia": "Imagens do ESO são CC BY 4.0 e exigem crédito 'ESO/GRAVITY Collaboration', sem hospedagem; confirmar se é imagem real ou ilustração.",
+    "fontes": [
+     "https://www.eso.org/public/copyright/"
+    ]
+   }
+  ],
+  "correcao": "Linkar o artigo na Nature e o comunicado do MPE; mencionar que a medição depende de pelo menos duas órbitas completas; corrigir o crédito no padrão CC BY 4.0 do ESO."
+ },
+ {
+  "slug": "implante-duplo-bypass-neural-tetraplegia-northwell",
+  "afirmacoes": [
+   {
+    "afirmacao": "Duplo bypass neural do Feinstein Institutes: Keith Thomas (acidente de mergulho em 2020) volta a se alimentar e beber; capa da Nature Medicine em 16 de julho; ganhos duradouros",
+    "status": "confirmada",
+    "evidencia": "Publicação de 16/07/2026; implante em 2023 com cinco matrizes de eletrodos; os ganhos persistiram com o sistema desligado.",
+    "fontes": [
+     "https://thenextweb.com/news/feinstein-double-neural-bypass-bci-paralysis-nature-medicine",
+     "https://lasvegassun.com/news/2026/jul/16/feinstein-institutes-technology-that-restores-move/",
+     "https://spectrum.ieee.org/brain-computer-interface-2671662991"
+    ]
+   },
+   {
+    "afirmacao": "Generalização implícita ('paciente com tetraplegia')",
+    "status": "confirmada",
+    "evidencia": "Estudo com um único participante; ensaios ampliados planejados.",
+    "fontes": []
+   },
+   {
+    "afirmacao": "Matéria cadastrada em 05/09 sem indicar que o estudo é de julho",
+    "status": "desatualizada",
+    "evidencia": "Informar a data do estudo.",
+    "fontes": []
+   }
+  ],
+  "correcao": "Linkar o artigo na Nature Medicine e o comunicado do Feinstein; registrar que há um único participante; corrigir o crédito da imagem."
+ },
+ {
+  "slug": "detector-lz-evento-raro-materia-escura",
+  "afirmacoes": [
+   {
+    "afirmacao": "LZ apresenta evento incomum em 1º de setembro de 2026 na conferência TeVPA, em Tendo (Japão); não é confirmação de matéria escura",
+    "status": "confirmada",
+    "evidencia": "Comunicado do Berkeley Lab de 01/09/2026: cerca de 2,6 sigma, abaixo do limiar de 5 sigma; 220 dias de dados.",
+    "fontes": [
+     "https://newscenter.lbl.gov/2026/09/01/lz-sees-surprising-result-in-search-for-dark-matter/",
+     "https://www.physics.ox.ac.uk/news/intriguing-result-dark-matter-search"
+    ]
+   },
+   {
+    "afirmacao": "Preprint publicado no arXiv em 2 de setembro",
+    "status": "nao-verificavel",
+    "evidencia": "O número do preprint não foi localizado; incluir quando confirmado.",
+    "fontes": []
+   },
+   {
+    "afirmacao": "Matéria escura é cerca de 85% da massa do universo",
+    "status": "confirmada",
+    "evidencia": "A NASA estima cerca de 85% da massa total do universo (quase 30% da massa-energia).",
+    "fontes": [
+     "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-dark-matter/"
+    ]
+   }
+  ],
+  "correcao": "Linkar o comunicado do Berkeley Lab; incluir a significância de 2,6 sigma; incluir o número do arXiv; corrigir o crédito da imagem."
+ },
+ {
+  "slug": "gta-6-jogo-do-ano-the-game-awards-2026",
+  "afirmacoes": [
+   {
+    "afirmacao": "GTA 6 eleito Jogo do Ano no The Game Awards 2026, na quinta-feira (10/12), em Los Angeles, com 8 prêmios em 9 indicações",
+    "status": "confirmada",
+    "evidencia": "Lista completa de vencedores; só perdeu Direção de Arte.",
+    "fontes": [
+     "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners/",
+     "https://www.kuow.org/npr-news/2026-12-10/the-game-awards-all-2026-winners-and-nominees"
+    ]
+   },
+   {
+    "afirmacao": "Lançamento comercial 'bilionário'",
+    "status": "nao-verificavel",
+    "evidencia": "Conferir no comunicado de resultados da Take-Two.",
+    "fontes": []
+   }
+  ],
+  "correcao": "Linkar a lista oficial de vencedores; dar fonte para os números de vendas; interligar com o artigo de lançamento do GTA 6."
+ },
+ {
+  "slug": "hubble-registra-supernova-que-ajuda-a-medir-a-expansao-do-universo",
+  "afirmacoes": [
+   {
+    "afirmacao": "NASA divulga em 16/12/2026 imagem do Hubble da supernova Ia 2023ono em ESO 480-G11, com nova visita após o apagamento para subtrair a luz da galáxia",
+    "status": "confirmada",
+    "evidencia": "Página da NASA; crédito: NASA, ESA, STScI, R. Foley (UCSC); processamento: A. Pagan (STScI).",
+    "fontes": [
+     "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+     "https://petapixel.com/2026/12/18/hubble-captures-supernova-lighting-up-distant-spiral-galaxy/"
+    ]
+   },
+   {
+    "afirmacao": "Grafia do nome",
+    "status": "incorreta",
+    "evidencia": "A designação oficial é 'SN 2023ono' (minúsculas), não '2023ONO'.",
+    "fontes": [
+     "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/"
+    ]
+   }
+  ],
+  "correcao": "Corrigir para 'SN 2023ono'; usar o crédito completo da NASA/ESA; linkar a página da NASA."
+ },
+ {
+  "slug": "brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21",
+  "afirmacoes": [
+   {
+    "afirmacao": "PL 2.338/2023 na pauta da Câmara na segunda-feira (21/12/2026)",
+    "status": "confirmada",
+    "evidencia": "Urgência aprovada em 16/12/2026 (298 a 154); pauta de 21/12 noticiada; relator Aguinaldo Ribeiro.",
+    "fontes": [
+     "https://mobiletime.com.br/noticias/16/12/2026/camara-urgencia-votar-ia",
+     "https://exame.com/brasil/marco-ia-camara-votacao-regras/",
+     "https://www.congressonacional.leg.br/web/atividade/materias/-/materia/157233"
+    ]
+   },
+   {
+    "afirmacao": "Desfecho da sessão de 21/12",
+    "status": "desatualizada",
+    "evidencia": "A Convergência Digital informa adiamento da votação para 2027; outras matérias do mesmo dia ainda falam em votação. Confirmar na página de tramitação da Câmara antes de atualizar.",
+    "fontes": [
+     "https://convergenciadigital.com.br/governo/camara-adia-votacao-do-pl-de-ia-para-2027-relator-insiste-na-criacao-de-conselho-de-ia-e-esvazia-a-anpd/"
+    ]
+   }
+  ],
+  "correcao": "Após confirmar na Câmara, publicar atualização datada (ex.: 'Atualização em 21/12/2026: votação adiada para 2027') sem alterar o slug; incluir o resultado da urgência e linkar a tramitação oficial."
+ }
+]

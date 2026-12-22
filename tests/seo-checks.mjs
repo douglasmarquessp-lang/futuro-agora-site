@@ -78,3 +78,124 @@ export async function checkArticleFeeds({ page, request, origin, path, oldPath, 
     assert.match(response.headers()['x-robots-tag'], /noindex/);
   }
 }
+
+// Categorias permanentes, redirects das URLs antigas e respostas 404.
+export async function checkCategoryPages({ page, request, origin, path, categorySlug, emptySlug }) {
+  const categoryUrl = `${site}/categoria/${categorySlug}`;
+  const redirect = async (route) => {
+    const response = await request.get(origin + route, { maxRedirects: 0 });
+    return { status: response.status(), location: response.headers().location };
+  };
+
+  for (const [route, target] of [
+    ['/?cat=Ci%C3%AAncia', `/categoria/${categorySlug}`],
+    ['/?cat=%F0%9F%8C%8CCi%C3%AAncia%20e%20Espa%C3%A7o%20', `/categoria/${categorySlug}`],
+    ['/?cat=ci%C3%AAncia%20e%20espa%C3%A7o&page=2', `/categoria/${categorySlug}?page=2`],
+    [`/categoria/${categorySlug.toUpperCase()}`, `/categoria/${categorySlug}`],
+    [`/categoria/${categorySlug.toUpperCase()}?page=2`, `/categoria/${categorySlug}?page=2`],
+  ]) {
+    const { status, location } = await redirect(route);
+    assert.equal(status, 308, route);
+    assert.equal(new URL(location, origin).pathname + new URL(location, origin).search, target, route);
+  }
+
+  // Parâmetro vazio não chega às rotas dinâmicas (o Next não casa valor vazio nos rewrites): a página em cache
+  // responde normalmente, com canonical na URL limpa, sem conteúdo duplicado indexável.
+  // ?page=1 também responde 200 com canonical limpo: um redirect para a URL sem query entraria em laço na
+  // Netlify, que reanexa a query original a todo redirect sem query própria.
+  for (const [route, canonical] of [['/?cat=', '/'], ['/?cat=%20', '/'], ['/?page=1', '/'], ['/?page=abc', '/'],
+    [`/categoria/${categorySlug}?page=`, `/categoria/${categorySlug}`], [`/categoria/${categorySlug}?page=1`, `/categoria/${categorySlug}`],
+    ['/noticias?page=', '/noticias'], ['/noticias?page=1', '/noticias']]) {
+    const response = await page.goto(origin + route);
+    assert.equal(response.status(), 200, route);
+    assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname, canonical, route);
+  }
+
+  for (const route of ['/?cat=IA', '/?cat=Categoria%20Inexistente', '/categoria/inexistente',
+    `/categoria/${categorySlug}?page=abc`, `/categoria/${categorySlug}?page=2`, `/categoria/${categorySlug}?page=0`,
+    '/noticias?page=abc', '/noticias?page=0', '/noticias?page=01']) {
+    assert.equal((await request.get(origin + route, { maxRedirects: 0 })).status(), 404, route);
+  }
+
+  const response = await page.goto(`${origin}/categoria/${categorySlug}`);
+  assert.equal(response.status(), 200);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), categoryUrl);
+  assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+  assert.match(await page.title(), /últimas notícias/);
+  assert.ok(await page.locator('meta[name=description]').getAttribute('content'));
+  const robots = await page.locator('meta[name=robots]').getAttribute('content');
+  assert.doesNotMatch(robots, /noindex|nofollow/);
+  assert.match(robots, /max-image-preview:large/);
+  assert.ok(await page.locator(`a[href="${path}"]`).count() > 0, 'categoria lista a matéria');
+  const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  assert.equal(structured.find((data) => data['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, categoryUrl);
+  assert.equal(structured.find((data) => data['@type'] === 'CollectionPage').url, categoryUrl);
+
+  // Categoria vazia: noindex e fora do sitemap. Num acervo real (homologação), a categoria pode ter artigos:
+  // aí ela precisa ser indexável e constar do sitemap.
+  const empty = await page.goto(`${origin}/categoria/${emptySlug}`);
+  assert.equal(empty.status(), 200);
+  const emptyHasArticles = await page.locator('a[href^="/artigo/"]').count() > 0;
+  const emptyRobots = await page.locator('meta[name=robots]').getAttribute('content');
+  if (emptyHasArticles) assert.doesNotMatch(emptyRobots, /noindex/);
+  else assert.match(emptyRobots, /noindex/);
+
+  const sitemap = await (await request.get(origin + '/sitemap.xml')).text();
+  assert.ok(sitemap.includes(`<loc>${categoryUrl}</loc>`));
+  assert.equal(sitemap.includes(`/categoria/${emptySlug}<`), emptyHasArticles);
+  assert.ok(!sitemap.includes('?cat='));
+
+  await page.goto(origin + path);
+  const article = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  assert.equal(article.find((data) => data['@type'] === 'BreadcrumbList').itemListElement[1].item, categoryUrl);
+  assert.equal(await page.locator('nav a[href^="/?cat="], footer a[href^="/?cat="]').count(), 0);
+  assert.ok(await page.locator(`nav a[href="/categoria/${categorySlug}"]`).count() > 0);
+}
+
+const saoPaulo = (value, withTime) => {
+  const date = new Date(value);
+  const day = date.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  if (!withTime) return day;
+  return `${day} às ${date.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}`;
+};
+
+// Datas editoriais iguais na página, JSON-LD, Open Graph, sitemap, News Sitemap e RSS.
+// publishedAt/editedAt nulos = data desconhecida: nenhum desses lugares pode inventar uma.
+export async function checkEditorialDates({ page, request, origin, path, createdAt, publishedAt, editedAt }) {
+  const url = site + path;
+  const response = await page.goto(origin + path);
+  assert.equal(response.status(), 200, path);
+  const structured = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((body) => JSON.parse(body));
+  const article = structured.find((data) => data['@type'] === 'NewsArticle');
+  const meta = async (property) => {
+    const node = page.locator(`meta[property="${property}"]`);
+    return await node.count() ? node.getAttribute('content') : undefined;
+  };
+  const iso = (value) => value ? new Date(value).toISOString() : undefined;
+  assert.equal(article.datePublished, iso(publishedAt), 'JSON-LD datePublished');
+  assert.equal(article.dateModified, iso(editedAt), 'JSON-LD dateModified');
+  assert.equal(await meta('article:published_time'), iso(publishedAt), 'og published_time');
+  assert.equal(await meta('article:modified_time'), iso(editedAt), 'og modified_time');
+
+  const byline = await page.locator('h1 ~ div time').first().textContent();
+  assert.equal(byline, publishedAt ? `Publicado em ${saoPaulo(publishedAt, true)}` : `Cadastrado em ${saoPaulo(createdAt, false)}`);
+  const updated = page.getByText('🔄 Atualizado em:', { exact: false });
+  if (editedAt) assert.ok((await updated.textContent()).includes(saoPaulo(editedAt, true)));
+  else assert.equal(await updated.count(), 0);
+
+  const [sitemap, news, rss] = await Promise.all(['/sitemap.xml', '/news-sitemap.xml', '/rss.xml']
+    .map(async (route) => (await request.get(origin + route)).text()));
+  const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const entry = (body, tag) => new RegExp(`<${tag}>(?:(?!</${tag}>)[\\s\\S])*?${escaped}<(?:(?!</${tag}>)[\\s\\S])*</${tag}>`).exec(body)?.[0];
+  const sitemapEntry = entry(sitemap, 'url');
+  assert.ok(sitemapEntry, 'artigo publicado no sitemap');
+  assert.equal(/<lastmod>([^<]+)<\/lastmod>/.exec(sitemapEntry)?.[1], iso(editedAt ?? publishedAt), 'sitemap lastmod');
+  const newsEntry = entry(news, 'url');
+  const recent = publishedAt && Date.now() - new Date(publishedAt).getTime() <= 48 * 60 * 60 * 1000;
+  if (recent) assert.equal(/<news:publication_date>([^<]+)</.exec(newsEntry ?? '')?.[1], iso(publishedAt), 'news publication_date');
+  else assert.equal(newsEntry, undefined, 'fora do News Sitemap');
+  const item = entry(rss, 'item');
+  assert.ok(item, 'artigo no RSS');
+  const pubDate = /<pubDate>([^<]+)<\/pubDate>/.exec(item)?.[1];
+  assert.equal(pubDate, publishedAt ? new Date(publishedAt).toUTCString() : undefined, 'RSS pubDate');
+}

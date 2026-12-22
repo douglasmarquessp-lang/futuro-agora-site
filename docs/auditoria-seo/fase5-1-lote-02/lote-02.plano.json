@@ -1,0 +1,274 @@
+{
+ "formato": "futuroagora/correcoes@4",
+ "lote": "fase5-1-lote-02",
+ "entradas": [
+  {
+   "slug": "revolucao-agentes-autonomo",
+   "hashAntes": "f48d0b361534c1464802997f00cf0a3024281154b620b653979ca51f92759bd2",
+   "evidencias": "Texto reclassificado como explicativo: o original não citava empresas, números nem eventos. | Título original (\"Transformando as Empresas Brasileiras Agora\") não tinha fonte; incluído o único dado oficial localizado (IBGE, Pintec Semestral), com a ressalva de que mede o uso de IA em geral. | Removida do corpo do texto a imagem com crédito \"Unsplash / CC0\" (a licença Unsplash não é CC0). | Uma pesquisa privada sobre agentes no Brasil (citada em reportagem de agosto de 2026) não foi usada porque o autor da pesquisa não pôde ser confirmado. | Removida a frase final de chamada ao site.",
+   "fontes": [
+    "https://agenciagov.ebc.com.br/noticias/202509/de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9",
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ],
+   "nota": "Atualização: o texto foi revisado como artigo explicativo e passou a citar dados oficiais do IBGE sobre o uso de inteligência artificial pela indústria. Também corrigimos o crédito de uma imagem, que indicava licença CC0 para uma foto do Unsplash.",
+   "alteracoes": {
+    "title": "IA agêntica: o que são agentes autônomos, como funcionam e quais cuidados exigem",
+    "excerpt": "Agentes de IA recebem um objetivo, dividem o trabalho em etapas e usam outros sistemas para executá-lo. Veja a diferença para chatbots e copilotos, onde a tecnologia é usada e quais limites e riscos ela tem.",
+    "content": "<p>Nos últimos anos, o termo \"inteligência artificial\" passou a designar ferramentas diferentes. Primeiro vieram os chatbots, que respondem perguntas. Depois, os copilotos, que sugerem o próximo passo enquanto a pessoa trabalha. A etapa mais recente são os agentes autônomos: sistemas que recebem um objetivo e executam várias etapas para alcançá-lo. É o que o setor chama de IA agêntica.</p>\n<h2>Chatbot, copiloto e agente</h2>\n<ul>\n<li><strong>Chatbot:</strong> responde ao que foi perguntado e para.</li>\n<li><strong>Copiloto:</strong> acompanha o trabalho do usuário e sugere ações, mas quem executa é a pessoa.</li>\n<li><strong>Agente:</strong> recebe uma meta, como \"organize as reuniões da próxima semana\", consulta sistemas, toma decisões intermediárias e só volta ao usuário quando precisa de aprovação ou terminou.</li>\n</ul>\n<h2>Como um agente funciona</h2>\n<p>Um agente costuma combinar três partes: um modelo de linguagem, que interpreta a instrução e planeja as etapas; acesso a ferramentas, como e-mail, planilhas, bancos de dados e sistemas internos; e um ciclo de execução, em que o sistema faz uma etapa, avalia o resultado, corrige o rumo e segue para a próxima.</p>\n<h2>Onde a tecnologia é usada</h2>\n<p>Os usos mais comuns estão em tarefas repetitivas e com regras claras: atendimento ao cliente em casos simples, preparação de relatórios, triagem de documentos, organização de agendas e apoio à programação. Quanto mais bem documentado o processo, maior a chance de o agente funcionar bem.</p>\n<h2>O uso de IA nas empresas brasileiras</h2>\n<p>Não há, até agora, uma estatística oficial específica sobre agentes de IA no Brasil. O dado oficial mais próximo é do IBGE: entre empresas industriais com 100 ou mais empregados, a parcela que usava alguma forma de inteligência artificial passou de 16,9% em 2022 para 41,9% em 2024, segundo a <a href=\"https://agenciagov.ebc.com.br/noticias/202509/de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9\" rel=\"noopener noreferrer\">Pintec Semestral divulgada em setembro de 2025</a>. A pesquisa mede o uso de IA em geral, e não de agentes.</p>\n<h2>Limites</h2>\n<p>Agentes erram quando a instrução é ambígua, quando o contexto muda no meio da tarefa ou quando a decisão depende de experiência humana. Quanto mais etapas a tarefa tem, maior a chance de um erro em algum ponto. O resultado também depende da qualidade dos dados e dos sistemas a que o agente tem acesso.</p>\n<h2>Supervisão e segurança</h2>\n<p>\"Autônomo\" não significa \"sem supervisão\". Em tarefas com impacto financeiro, jurídico ou na relação com clientes, a prática recomendada é exigir aprovação de uma pessoa antes das etapas críticas. Como o agente acessa sistemas da empresa, também é importante limitar as permissões ao necessário, registrar as ações executadas e revisar periodicamente os fluxos automatizados. No Brasil, o uso de dados pessoais por esses sistemas está sujeito à <a href=\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm\" rel=\"noopener noreferrer\">Lei Geral de Proteção de Dados</a>.</p>",
+    "metaDescription": "Entenda o que são agentes autônomos de IA, a diferença para chatbots e copilotos, onde já são usados e por que ainda exigem supervisão humana.",
+    "seoTitle": "IA agêntica: o que são agentes autônomos e como funcionam",
+    "tags": [
+     "agentes de IA",
+     "IA agêntica",
+     "automação",
+     "empresas",
+     "segurança da informação"
+    ]
+   }
+  },
+  {
+   "slug": "ia-elimina-empregos",
+   "hashAntes": "d9aee5e49b482dfff5a17d187bd5124d5543cff64367d2e99db491f94f3cd37b",
+   "evidencias": "\"Fable 5 saiu da janela gratuita na segunda-feira, 23 de junho\" → incorreta: 23/06/2026 foi terça-feira e o modelo estava suspenso desde 12/06; substituída pelos fatos documentados. | \"Mais de 152 mil demissões\" e \"podem ultrapassar 320 mil até dezembro\" → desatualizadas; substituídas pelo número do TrueUp de meados de novembro, com data. | \"IA aparece como justificativa em mais de 60% dos anúncios\", Challenger \"três meses consecutivos\", Workmonitor (60%), Goldman Sachs, \"7,1 milhões de vagas\", \"67% das empresas\", \"US$ 650 bi\", \"US$ 300 bi\", Morgan Stanley (US$ 570 bi) e Gemini 3.5 Pro com 2 milhões de tokens → sem fonte identificável no texto; removidos. | Cortes na Amazon (16 mil) e na Meta (8 mil), valor de mercado e alta das ações da SpaceX, receita, participação de mercado e margens da Cursor → não conferidos nesta revisão; removidos. | Pendência: conferir o número do TrueUp na data de aprovação (a página é atualizada continuamente) e ajustar a data no texto, se necessário. | Retirados trechos opinativos sem fonte (\"certeza brutal\", \"tsunami\", \"velocidade da luz\"). | União de SpaceX e xAI: as reportagens sobre o caso xAI (lote 01) já se referem à empresa como SpaceXAI.",
+   "fontes": [
+    "https://www.trueup.io/layoffs?year=2026",
+    "https://techcrunch.com/2026/06/16/spacex-to-acquire-cursor-for-60b-in-stock-days-after-blockbuster-ipo/",
+    "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security",
+    "https://techcrunch.com/2026/06/30/trump-drops-restrictions-on-anthropics-mythos-and-fable-models/",
+    "https://unctad.org/news/ai-market-projected-hit-48-trillion-2033-emerging-dominant-frontier-technology",
+    "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial"
+   ],
+   "nota": "Correção: a versão anterior afirmava que o Claude Fable 5 havia saído de uma \"janela gratuita\" em 23 de junho de 2026. Na verdade, o modelo estava suspenso desde 12 de junho por uma diretiva do governo dos EUA, e o acesso foi restabelecido em 1º de julho. Atualizamos os números de demissões com data e fonte e retiramos estatísticas sem fonte identificável.",
+   "alteracoes": {
+    "title": "Demissões em tecnologia e a compra da Cursor pela SpaceX: o que os números de 2026 mostram",
+    "excerpt": "O setor de tecnologia somava cerca de 207 mil demissões em 2026 em meados de novembro, segundo o TrueUp. No mesmo ano, a SpaceX anunciou a compra da Cursor por US$ 60 bilhões em ações.",
+    "content": "<p>O ano de 2026 combinou cortes de pessoal em empresas de tecnologia com aquisições bilionárias ligadas à inteligência artificial. Os números abaixo têm data e fonte, porque os rastreadores de demissões são atualizados continuamente.</p>\n<h2>Quantas demissões</h2>\n<p>O rastreador <a href=\"https://www.trueup.io/layoffs?year=2026\" rel=\"noopener noreferrer\">TrueUp</a> registrava cerca de 207 mil demissões em empresas de tecnologia em 2026 em meados de novembro. A contagem reúne anúncios públicos e não informa quantos cortes se devem diretamente à IA. Um dos maiores casos foi o da Oracle, que reduziu o quadro em cerca de 21 mil pessoas no ano fiscal encerrado em maio e citou a adoção de IA entre os fatores, em relatório à SEC.</p>\n<h2>A compra da Cursor</h2>\n<p>Em 16 de junho de 2026, a SpaceX anunciou a compra da Cursor, editor de código com IA desenvolvido pela Anysphere, por US$ 60 bilhões em ações, poucos dias depois de abrir capital, segundo a <a href=\"https://techcrunch.com/2026/06/16/spacex-to-acquire-cursor-for-60b-in-stock-days-after-blockbuster-ipo/\" rel=\"noopener noreferrer\">TechCrunch</a>. A SpaceX, que se uniu à xAI de Elon Musk, busca reforçar sua atuação em ferramentas de programação com IA.</p>\n<h2>O caso do Fable 5</h2>\n<p>A versão anterior deste texto afirmava que o modelo Claude Fable 5, da Anthropic, havia deixado uma \"janela gratuita\" em 23 de junho. A informação não se sustenta: em 12 de junho, uma diretiva de controle de exportação do Departamento de Comércio dos EUA levou a Anthropic a suspender o acesso ao Fable 5 e ao Mythos 5 (<a href=\"https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security\" rel=\"noopener noreferrer\">Axios</a>). As restrições foram retiradas em 30 de junho, e o acesso começou a ser restabelecido em 1º de julho (<a href=\"https://techcrunch.com/2026/06/30/trump-drops-restrictions-on-anthropics-mythos-and-fable-models/\" rel=\"noopener noreferrer\">TechCrunch</a>).</p>\n<h2>As projeções para o mercado de IA</h2>\n<p>A Conferência das Nações Unidas sobre Comércio e Desenvolvimento (UNCTAD) projeta que o mercado global de IA chegue a US$ 4,8 trilhões até 2033, no <a href=\"https://unctad.org/news/ai-market-projected-hit-48-trillion-2033-emerging-dominant-frontier-technology\" rel=\"noopener noreferrer\">Technology and Innovation Report 2025</a>.</p>\n<h2>E no Brasil</h2>\n<p>O <a href=\"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial\" rel=\"noopener noreferrer\">Plano Brasileiro de Inteligência Artificial</a> prevê R$ 23 bilhões entre 2024 e 2028, com ações de formação e requalificação profissional. Ainda não há estatística oficial sobre demissões causadas por IA no país.</p>",
+    "metaDescription": "Demissões em tecnologia passaram de 200 mil em 2026, segundo o TrueUp. Veja os números, a compra da Cursor pela SpaceX e o que dizem as projeções.",
+    "seoTitle": "Demissões em tecnologia em 2026 e a compra da Cursor pela SpaceX",
+    "tags": [
+     "mercado de trabalho",
+     "demissões",
+     "SpaceX",
+     "Cursor",
+     "inteligência artificial"
+    ]
+   }
+  },
+  {
+   "slug": "oracle-demite-funcionarios-por-ia",
+   "hashAntes": "920113fa899ec9516f08c853e3048c70ec1c3505825d1351f8aa99495290b9cc",
+   "evidencias": "Título \"demite 21 mil por IA\" e descrição \"admite que a IA substituiu milhares\" → o 10-K lista a IA entre vários fatores e não quantifica; título e descrição reescritos. | Citação do 10-K: as reportagens trazem pequenas diferenças de redação (\"adoption and deployment\"); o texto parafraseia em vez de citar entre aspas. | Layoffs.fyi (119.800 em 196 empresas) e \"97 mil cortes em maio\" → contagens parciais de junho, sem data; removidas. | Contrato de US$ 300 bilhões com a OpenAI e \"mais da metade da carteira\" → não conferidos nesta revisão; removidos. | Fórum Econômico Mundial (92 milhões de empregos), lista de \"profissões em risco\" e recomendações de carreira genéricas → removidas ou resumidas como análise. | Receita de IaaS de US$ 5,8 bi no trimestre: não conferida; o texto mantém só o crescimento de 93%.",
+   "fontes": [
+    "https://news.bloomberglaw.com/artificial-intelligence/oracle-cut-21-000-jobs-in-12-months-says-ai-replaced-some-roles",
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001341439&type=10-K",
+    "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/oracle-lays-off-21-000-employees-in-just-12-months-due-to-ai-adoption-and-costly-ai-infrastructure-ambitions-says-layoffs-will-continue-as-internal-ai-deployment-grows",
+    "https://thenextweb.com/news/oracle-workforce-shrinks-13-percent-ai-buildout"
+   ],
+   "nota": "Correção: o título e a descrição anteriores afirmavam que a Oracle demitiu 21 mil pessoas \"por IA\" e que a empresa \"admitiu\" a substituição por IA. O relatório anual cita a adoção de IA entre vários fatores e não informa quantos cortes se devem a ela. Também retiramos números sem fonte e passamos a citar o relatório à SEC e o comunicado de resultados.",
+   "alteracoes": {
+    "title": "Oracle reduz quadro em 21 mil e cita adoção de IA entre os fatores",
+    "excerpt": "A Oracle terminou o ano fiscal de 2026 com cerca de 141 mil funcionários, 21 mil a menos que um ano antes. No relatório anual à SEC, a empresa cita a adoção de IA entre os fatores, sem dizer quantos cortes se devem a ela.",
+    "content": "<p>A Oracle encerrou o ano fiscal de 2026, em 31 de maio, com cerca de 141 mil funcionários, contra 162 mil um ano antes. A redução de 21 mil pessoas, cerca de 13% do quadro, aparece no relatório anual (formulário 10-K) que a empresa entregou à Securities and Exchange Commission (SEC), a comissão de valores mobiliários dos Estados Unidos, segundo a <a href=\"https://news.bloomberglaw.com/artificial-intelligence/oracle-cut-21-000-jobs-in-12-months-says-ai-replaced-some-roles\" rel=\"noopener noreferrer\">Bloomberg Law</a>.</p>\n<h2>O que o documento diz sobre IA</h2>\n<p>No relatório, a Oracle afirma que a adoção e a implantação de tecnologias de IA em suas operações resultaram, e podem continuar resultando, em reduções da força de trabalho. O documento, porém, lista a IA ao lado de outros fatores, como mudanças de gestão e de produtos, desempenho, estratégia e aquisições, e não informa quantos dos 21 mil cortes se devem à tecnologia (<a href=\"https://www.tomshardware.com/tech-industry/artificial-intelligence/oracle-lays-off-21-000-employees-in-just-12-months-due-to-ai-adoption-and-costly-ai-infrastructure-ambitions-says-layoffs-will-continue-as-internal-ai-deployment-grows\" rel=\"noopener noreferrer\">Tom's Hardware</a>). O relatório pode ser consultado na <a href=\"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001341439&type=10-K\" rel=\"noopener noreferrer\">base de documentos da SEC</a>.</p>\n<p>Os custos de reestruturação, que incluem indenizações, somaram cerca de US$ 1,84 bilhão no ano fiscal, contra US$ 374 milhões no ano anterior.</p>\n<h2>Cortes e crescimento ao mesmo tempo</h2>\n<p>A redução de pessoal ocorreu em um ano de forte expansão da área de nuvem. Segundo o <a href=\"https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx\" rel=\"noopener noreferrer\">comunicado de resultados de 10 de junho de 2026</a>:</p>\n<ul>\n<li>a receita de nuvem chegou a US$ 34 bilhões no ano fiscal, alta de 39%;</li>\n<li>a receita de infraestrutura em nuvem (IaaS) cresceu 93% no quarto trimestre;</li>\n<li>a carteira de contratos a cumprir somava US$ 638 bilhões;</li>\n<li>o fluxo de caixa livre do ano foi negativo em US$ 23,7 bilhões, por causa dos investimentos em data centers.</li>\n</ul>\n<h2>Análise: o que o caso indica</h2>\n<p>O caso da Oracle é um dos poucos em que uma grande empresa de tecnologia menciona a IA, em documento oficial, como um dos motivos de redução de pessoal. Ao mesmo tempo, a empresa direciona recursos para infraestrutura de IA, o que pressiona custos em outras áreas. Para trabalhadores, a principal lição é a mesma de outros casos do setor: funções com tarefas repetitivas tendem a ser as primeiras afetadas pela automação.</p>",
+    "metaDescription": "Oracle encerrou o ano fiscal de 2026 com 141 mil funcionários, 21 mil a menos, e citou a adoção de IA entre os fatores no relatório anual à SEC.",
+    "seoTitle": "Oracle reduz quadro em 21 mil e cita IA entre os motivos",
+    "tags": [
+     "Oracle",
+     "mercado de trabalho",
+     "demissões",
+     "computação em nuvem",
+     "inteligência artificial"
+    ]
+   }
+  },
+  {
+   "slug": "meta-lanca-oculos-inteligentes",
+   "hashAntes": "04b00dc5d659a64de5704fd986a96f05613a9d8b7edccb5451f52a3580d9ce3b",
+   "evidencias": "Parágrafos sobre a Oracle (141 mil funcionários, US$ 1,84 bi em rescisões, US$ 70 bi em data centers) → eram de outra notícia e induziam o leitor a atribuí-los à Meta; removidos. | Dados da IDC (+167% e 69,2% de participação) → sem link para o estudo; removidos. | Investigação da Wired sobre \"NameTag\", reportagem da CNN, analista da Omdia, nomes internos de produtos (Luna, RBM2 Refresh, Mojito VIP), pingente de IA, desempenho do modelo Muse Spark e metas de vendas → não conferidos nesta revisão; removidos. | Conversão para reais (\"cerca de R$ 1.650\") → depende do câmbio do dia; removida. | Snap Specs: data de 16/06/2026 conferida (algumas reportagens citam 15/06, dia da apresentação no evento AWE). | Título: retirado \"— mas a que custo?\". | Não foi localizado o comunicado oficial da Meta (about.fb.com) nos resultados de busca; o texto se apoia em reportagens.",
+   "fontes": [
+    "https://techcrunch.com/2026/06/23/meta-debuts-new-cheaper-smart-glasses-under-its-own-brand/",
+    "https://thenextweb.com/news/meta-glasses-299-own-brand-smart-glasses-essilorluxottica",
+    "https://www.notebookcheck.net/Meta-Glasses-launch-for-299-with-12-MP-camera-3K-video-and-live-translation.1327349.0.html",
+    "https://techcrunch.com/2026/06/16/snap-finally-debuts-its-long-awaited-ar-glasses-specs-and-oof-they-arent-cheap/",
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ],
+   "nota": "Correção: a versão anterior trazia parágrafos com números da Oracle (quadro de funcionários, rescisões e investimentos), que podiam ser atribuídos à Meta. Esses trechos foram retirados, assim como dados de mercado sem fonte identificável.",
+   "alteracoes": {
+    "title": "Meta lança óculos inteligentes com marca própria a partir de US$ 299",
+    "excerpt": "Os Meta Glasses, anunciados em 23 de junho de 2026, são os primeiros óculos da empresa sem as marcas Ray-Ban ou Oakley. Não têm tela, trazem câmera de 12 MP e custam a partir de US$ 299.",
+    "content": "<p>A Meta anunciou em 23 de junho de 2026 os Meta Glasses, primeira linha de óculos inteligentes vendida com a marca da própria empresa, sem os nomes Ray-Ban ou Oakley. Os óculos custam a partir de US$ 299 nos Estados Unidos, segundo a <a href=\"https://techcrunch.com/2026/06/23/meta-debuts-new-cheaper-smart-glasses-under-its-own-brand/\" rel=\"noopener noreferrer\">TechCrunch</a>.</p>\n<h2>O que os óculos fazem</h2>\n<ul>\n<li><strong>Sem tela:</strong> as lentes não exibem informações; a interação é por voz e áudio.</li>\n<li><strong>Câmera de 12 MP:</strong> tira fotos e grava vídeos, com o mesmo sensor da segunda geração dos Ray-Ban Meta, segundo o <a href=\"https://www.notebookcheck.net/Meta-Glasses-launch-for-299-with-12-MP-camera-3K-video-and-live-translation.1327349.0.html\" rel=\"noopener noreferrer\">Notebookcheck</a>.</li>\n<li><strong>Assistente de IA:</strong> responde perguntas sobre o que o usuário vê e faz tradução em tempo real.</li>\n<li><strong>Fabricação:</strong> a EssilorLuxottica, dona da Ray-Ban e da Oakley, fabrica os óculos; o design é da Meta (<a href=\"https://thenextweb.com/news/meta-glasses-299-own-brand-smart-glasses-essilorluxottica\" rel=\"noopener noreferrer\">The Next Web</a>).</li>\n</ul>\n<p>Segundo as reportagens, o preço inicial é US$ 80 menor que o do modelo mais barato da segunda geração dos Ray-Ban Meta. Há também uma edição especial de US$ 399.</p>\n<h2>A concorrência</h2>\n<p>Uma semana antes, em 16 de junho, a Snap lançou os Specs, óculos de realidade aumentada com tela, por US$ 2.195, com entregas previstas para o segundo semestre nos EUA, no Reino Unido e na França (<a href=\"https://techcrunch.com/2026/06/16/snap-finally-debuts-its-long-awaited-ar-glasses-specs-and-oof-they-arent-cheap/\" rel=\"noopener noreferrer\">TechCrunch</a>). Os dois lançamentos mostram estratégias diferentes: a Meta aposta em um produto simples e mais barato; a Snap, em um aparelho com tela e preço alto.</p>\n<h2>E no Brasil</h2>\n<p>As reportagens sobre o lançamento não mencionam venda no Brasil. Óculos com câmera também levantam questões de privacidade para quem é filmado: no país, o uso de imagens de pessoas identificáveis está sujeito à <a href=\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm\" rel=\"noopener noreferrer\">Lei Geral de Proteção de Dados</a>.</p>",
+    "metaDescription": "Meta lançou em 23 de junho de 2026 os Meta Glasses, óculos com IA sem tela, câmera de 12 MP e preço a partir de US$ 299. Veja o que mudou.",
+    "seoTitle": "Meta lança óculos inteligentes com marca própria por US$ 299",
+    "tags": [
+     "Meta",
+     "óculos inteligentes",
+     "wearables",
+     "realidade aumentada",
+     "privacidade"
+    ]
+   }
+  },
+  {
+   "slug": "openai-lanca-jalapeno",
+   "hashAntes": "42b2836990135db9eafed1d69214388a15f23af17d9c0b49fe59870b9516a7c4",
+   "evidencias": "Título \"pode reduzir custos do ChatGPT em até 50%\" → os comunicados não trazem percentual; a declaração atribuída ao CEO da Broadcom não tem link; removida do título e do texto. | \"Broadcom teria exigido que a Microsoft comprasse 40% da primeira produção\" → boato sem fonte (\"segundo informações do mercado\"); removido. | Microsoft como principal parceira de implantação, testes com o GPT-5.3-Codex-Spark, entrega do chip a Altman e Brockman, uso de IA no projeto do chip, \"ciclo de ASIC mais rápido já registrado\", previsão de IPO da OpenAI e comparação com o lucro da Anthropic → não conferidos nesta revisão; removidos. | Resumo original vazio; novo resumo com ponto final. | Pendência: verificar se houve anúncio posterior sobre o início efetivo da implantação.",
+   "fontes": [
+    "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+    "https://www.nasdaq.com/press-release/openai-and-broadcom-unveil-llm-optimized-intelligence-processor-2026-06-24"
+   ],
+   "nota": "Correção: o título anterior afirmava que o chip poderia reduzir os custos do ChatGPT em até 50%, número que não consta dos comunicados oficiais. Também retiramos uma informação de mercado sem fonte sobre a Microsoft e passamos a citar os anúncios da OpenAI e da Broadcom.",
+   "alteracoes": {
+    "title": "OpenAI e Broadcom apresentam o Jalapeño, primeiro chip próprio da OpenAI",
+    "excerpt": "Anunciado em 24 de junho de 2026, o Jalapeño é um chip para inferência, a etapa em que os modelos geram respostas. Foi desenvolvido em nove meses com a Broadcom e deve começar a ser instalado até o fim de 2026.",
+    "content": "<p>A OpenAI e a Broadcom anunciaram em 24 de junho de 2026 o Jalapeño, primeiro chip desenvolvido sob medida para a OpenAI. Segundo o <a href=\"https://openai.com/index/openai-broadcom-jalapeno-inference-chip/\" rel=\"noopener noreferrer\">anúncio da OpenAI</a> e o <a href=\"https://www.nasdaq.com/press-release/openai-and-broadcom-unveil-llm-optimized-intelligence-processor-2026-06-24\" rel=\"noopener noreferrer\">comunicado da Broadcom</a>, o processador foi desenvolvido em nove meses e é voltado à inferência de grandes modelos de linguagem.</p>\n<h2>O que é inferência</h2>\n<p>Inferência é a etapa em que um modelo já treinado gera respostas, como quando alguém faz uma pergunta ao ChatGPT. É diferente do treinamento, em que o modelo aprende a partir de grandes volumes de dados. Como acontece a cada uso, a inferência pesa muito nos custos de operação dos serviços de IA.</p>\n<h2>O que as empresas informaram</h2>\n<ul>\n<li>O Jalapeño é um chip de aplicação específica (ASIC), projetado para os padrões de uso dos produtos da OpenAI.</li>\n<li>As empresas falam em desempenho por watt \"significativamente melhor\", sem divulgar um percentual.</li>\n<li>A implantação inicial em data centers está prevista até o fim de 2026.</li>\n</ul>\n<h2>Por que isso importa</h2>\n<p>A OpenAI depende de GPUs de terceiros, principalmente da Nvidia, para rodar seus modelos. Com um chip próprio, segue o caminho de Google, Amazon e Microsoft, que já desenvolvem processadores próprios para IA. O Jalapeño não substitui as GPUs no treinamento de modelos, que continua exigindo hardware de uso mais geral.</p>\n<h2>Análise: efeito para quem usa a API</h2>\n<p>Chips mais eficientes podem reduzir o custo de operação dos modelos, mas a OpenAI não anunciou mudança de preços ligada ao Jalapeño. Qualquer efeito para empresas e desenvolvedores, no Brasil ou fora dele, dependerá de quando e em que escala o chip entrar em operação.</p>",
+    "metaDescription": "OpenAI e Broadcom apresentaram em 24 de junho de 2026 o Jalapeño, chip próprio para inferência de modelos de IA, com implantação prevista até o fim do ano.",
+    "seoTitle": "Jalapeño: OpenAI e Broadcom apresentam chip próprio de IA",
+    "tags": [
+     "OpenAI",
+     "Broadcom",
+     "chips",
+     "semicondutores",
+     "data centers"
+    ]
+   }
+  },
+  {
+   "slug": "ia-mais-poderosa-do-mundo",
+   "hashAntes": "47516d0e97118e42200d83f8ba77cdd01b468c4ac76ce648ad15f0c50146a33c",
+   "evidencias": "Desatualização: o texto dizia que o público teria de esperar; incluída a liberação ampla (aprovação noticiada em 7/07 e liberação em 9/07/2026). | \"Centenas de milhões de usuários perderam o acesso de uma só vez\" → sem fonte; removido. | Reunião interna de Altman em 25/06, memorando aos funcionários e pedido de dois órgãos específicos da Casa Branca → não conferidos nesta revisão; removidos. O texto mantém o pedido do governo, conforme a OpenAI. | \"Primeira vez que um governo democrático ocidental interveio\" → afirmação absoluta sem fonte; removida. | Fontes listadas apenas como nomes de sites (Exame, Tecnoblog etc.) → substituídas por links. | Título: retirado \"IA Mais Poderosa do Mundo\".",
+   "fontes": [
+    "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
+    "https://www.axios.com/2026/06/26/openai-gpt-sol-terra-luna-trump",
+    "https://thenextweb.com/news/openai-gpt-5-6-broad-rollout-us-approval",
+    "https://axios.com/2026/07/08/openai-gpt-trump-ban-lifted",
+    "https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9",
+    "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security",
+    "https://techcrunch.com/2026/06/30/trump-drops-restrictions-on-anthropics-mythos-and-fable-models/",
+    "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/"
+   ],
+   "nota": "Atualização: incluímos a aprovação do governo dos EUA e a liberação do GPT-5.6 ao público em 9 de julho de 2026. Correção: retiramos a afirmação, sem fonte, de que \"centenas de milhões de usuários\" perderam o acesso a modelos da Anthropic, além de detalhes de bastidores que não puderam ser confirmados.",
+   "alteracoes": {
+    "title": "GPT-5.6: governo dos EUA pediu lançamento restrito, e liberação ampla saiu em julho",
+    "excerpt": "Em 26 de junho de 2026, a OpenAI limitou o GPT-5.6 a cerca de 20 parceiros a pedido do governo dos EUA. Depois de testes federais, o modelo foi liberado ao público em 9 de julho.",
+    "content": "<p>Em 26 de junho de 2026, a OpenAI anunciou a família de modelos GPT-5.6, mas restringiu o acesso a cerca de 20 parceiros, a pedido do governo dos Estados Unidos. Segundo a <a href=\"https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/\" rel=\"noopener noreferrer\">TechCrunch</a> e a <a href=\"https://www.axios.com/2026/06/26/openai-gpt-sol-terra-luna-trump\" rel=\"noopener noreferrer\">Axios</a>, a empresa aceitou o pedido, mas afirmou que esse tipo de restrição não deveria se tornar a regra.</p>\n<h2>Por que o lançamento foi restrito</h2>\n<p>O governo dos EUA queria avaliar as capacidades de segurança cibernética do modelo antes da liberação ampla. A OpenAI informou que compartilhou essas capacidades com autoridades federais e que a restrição era um passo de curto prazo.</p>\n<h2>O que aconteceu depois</h2>\n<ul>\n<li><strong>Testes:</strong> o Centro de Padrões e Inovação em IA (CAISI), ligado ao Departamento de Comércio, conduziu a avaliação, segundo o <a href=\"https://thenextweb.com/news/openai-gpt-5-6-broad-rollout-us-approval\" rel=\"noopener noreferrer\">The Next Web</a>.</li>\n<li><strong>Aprovação:</strong> em 7 de julho, a Axios noticiou que o Departamento de Comércio havia aprovado o lançamento amplo (<a href=\"https://axios.com/2026/07/08/openai-gpt-trump-ban-lifted\" rel=\"noopener noreferrer\">Axios</a>).</li>\n<li><strong>Liberação:</strong> o GPT-5.6 chegou ao público do ChatGPT em 9 de julho de 2026 (<a href=\"https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9\" rel=\"noopener noreferrer\">Engadget</a>).</li>\n</ul>\n<h2>O caso da Anthropic</h2>\n<p>Antes do GPT-5.6, em 12 de junho, uma diretiva de controle de exportação do Departamento de Comércio levou a Anthropic a suspender o acesso aos modelos Fable 5 e Mythos 5 (<a href=\"https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security\" rel=\"noopener noreferrer\">Axios</a>). As restrições foram retiradas em 30 de junho (<a href=\"https://techcrunch.com/2026/06/30/trump-drops-restrictions-on-anthropics-mythos-and-fable-models/\" rel=\"noopener noreferrer\">TechCrunch</a>). Os dois casos ocorreram depois da ordem executiva de 2 de junho que criou um sistema voluntário de avaliação prévia de modelos de fronteira.</p>\n<h2>Análise: o que muda para outros países</h2>\n<p>Os episódios mostram que o governo dos EUA passou a interferir no calendário de lançamento de modelos de IA desenvolvidos no país. Para empresas e desenvolvedores de outros países, inclusive do Brasil, isso acrescenta um fator de incerteza: o acesso a um modelo pode depender de decisões tomadas fora do controle da empresa que o oferece.</p>",
+    "metaDescription": "A OpenAI restringiu o GPT-5.6 a parceiros a pedido do governo dos EUA em junho de 2026. Após testes federais, o modelo chegou ao público em 9 de julho.",
+    "seoTitle": "GPT-5.6: lançamento restrito a pedido dos EUA e liberação em julho",
+    "tags": [
+     "OpenAI",
+     "GPT-5.6",
+     "regulação de IA",
+     "Estados Unidos",
+     "segurança cibernética"
+    ]
+   }
+  },
+  {
+   "slug": "sol-terra-luna",
+   "hashAntes": "0cb430407d58e9fda3ec3b1921551d14f93671a4cc771e0853989b008b7a7df8",
+   "evidencias": "Preços do lançamento (Sol US$ 5/30, Terra metade, Luna US$ 1/6) → confirmados por reportagens; atualizados com o corte de 30/07/2026. | Desatualização: \"as próximas semanas, quando os modelos forem liberados\" → liberação em 9/07/2026 incluída. | Guardrails \"embutidos no comportamento central\" e \"Terra comparável ao GPT-5.5 pela metade do custo\" → não conferidos; removidos. | Promoção do Sol (US$ 4/20) citada na página oficial até 21/11/2026 → não incluída por estar possivelmente expirada; o texto remete à página oficial. | Pendência: conferir os preços na página oficial no dia da aprovação.",
+   "fontes": [
+    "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
+    "https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9",
+    "https://axios.com/2026/07/30/openai-cuts-prices-gpt-terra-luna5",
+    "https://thenewstack.io/gpt-5-6-api-price-cuts/",
+    "https://developers.openai.com/api/docs/models/GPT-5.6",
+    "https://thenextweb.com/news/openai-gpt-5-6-broad-rollout-us-approval"
+   ],
+   "nota": "Atualização: incluímos a liberação dos modelos ao público em 9 de julho de 2026 e os novos preços do Terra e do Luna, reduzidos em 30 de julho. Retiramos afirmações técnicas que não puderam ser confirmadas.",
+   "alteracoes": {
+    "title": "GPT-5.6 Sol, Terra e Luna: o que muda em cada modelo da OpenAI",
+    "excerpt": "A família GPT-5.6, anunciada em 26 de junho de 2026, tem três modelos com faixas de capacidade e preço diferentes. Depois da liberação ao público em julho, a OpenAI reduziu os preços do Terra e do Luna.",
+    "content": "<p>A OpenAI anunciou em 26 de junho de 2026 a família GPT-5.6, com três modelos: Sol, Terra e Luna. No lançamento, o acesso ficou restrito a parceiros, a pedido do governo dos EUA (<a href=\"https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/\" rel=\"noopener noreferrer\">TechCrunch</a>). A liberação ao público veio em 9 de julho (<a href=\"https://engadget.com/2210308/openai-rolls-out-gpt5-6-july-9\" rel=\"noopener noreferrer\">Engadget</a>).</p>\n<h2>Para que serve cada modelo</h2>\n<ul>\n<li><strong>Sol:</strong> o modelo mais capaz da família, voltado a tarefas técnicas complexas, como programação e segurança cibernética.</li>\n<li><strong>Terra:</strong> intermediário, para uso cotidiano com custo menor.</li>\n<li><strong>Luna:</strong> o mais rápido e barato, para aplicações de grande volume.</li>\n</ul>\n<h2>Preços da API</h2>\n<p>Valores em dólares por milhão de tokens (entrada / saída):</p>\n<ul>\n<li><strong>No lançamento:</strong> Sol US$ 5 / US$ 30; Terra US$ 2,50 / US$ 15; Luna US$ 1 / US$ 6.</li>\n<li><strong>Após o corte de 30 de julho:</strong> Terra US$ 2 / US$ 12 (cerca de 20% menos) e Luna US$ 0,20 / US$ 1,20 (cerca de 80% menos); o preço padrão do Sol não mudou (<a href=\"https://axios.com/2026/07/30/openai-cuts-prices-gpt-terra-luna5\" rel=\"noopener noreferrer\">Axios</a>, <a href=\"https://thenewstack.io/gpt-5-6-api-price-cuts/\" rel=\"noopener noreferrer\">The New Stack</a>).</li>\n</ul>\n<p>Os preços podem mudar e há descontos para cache e processamento em lote. Antes de contratar, confira a <a href=\"https://developers.openai.com/api/docs/models/GPT-5.6\" rel=\"noopener noreferrer\">página oficial do modelo</a>.</p>\n<h2>Por que o acesso foi restrito</h2>\n<p>O governo dos EUA pediu tempo para avaliar as capacidades de segurança cibernética do Sol antes da liberação ampla. A OpenAI aceitou, mas declarou que esse tipo de restrição não deveria virar regra. A avaliação foi feita pelo Centro de Padrões e Inovação em IA (CAISI), do Departamento de Comércio (<a href=\"https://thenextweb.com/news/openai-gpt-5-6-broad-rollout-us-approval\" rel=\"noopener noreferrer\">The Next Web</a>).</p>",
+    "metaDescription": "Conheça os modelos GPT-5.6 Sol, Terra e Luna, da OpenAI: para que serve cada um, preços da API no lançamento e após o corte de julho de 2026.",
+    "seoTitle": "GPT-5.6 Sol, Terra e Luna: diferenças e preços da API",
+    "tags": [
+     "OpenAI",
+     "GPT-5.6",
+     "modelos de linguagem",
+     "API",
+     "preços"
+    ]
+   }
+  },
+  {
+   "slug": "usa-china-ia",
+   "hashAntes": "cebccd4276e973349465f2ce5d3aaf67553eff2edf1a3232790df9b4821ab820",
+   "evidencias": "\"Neste domingo, 29 de junho de 2026\" → 29/06/2026 foi segunda-feira; a referência a dia da semana foi retirada. | Fable 5 a US$ 50 por milhão de tokens, \"pior semana da Oracle desde 2001\", \"78% das empresas brasileiras\", alta de 800% desde a estreia, testes da Semgrep, troca de mensagens entre Tang Jie e Elon Musk, declarações de Saif Khan e Dean Ball, \"roda inteiramente em chips chineses\" e \"um sexto do preço\" → sem fonte identificável ou não conferidos nesta revisão; removidos. | Ressalva: a data exata de publicação do GLM-5.2 não foi confirmada; a Caixin noticiou a alta das ações em 16/06/2026. O texto diz apenas \"junho de 2026\". | Título original com 131 caracteres → encurtado.",
+   "fontes": [
+    "https://www.scmp.com/tech/tech-trends/article/3357115/zhipu-ais-stock-rockets-after-chinese-firm-makes-glm-52-open-source",
+    "https://www.caixinglobal.com/2026-06-16/new-model-sends-zhipu-ais-stock-soaring-102454763.html",
+    "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
+    "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security",
+    "https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/",
+    "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial"
+   ],
+   "nota": "Correção: a versão anterior chamava 29 de junho de 2026 de domingo; a data caiu em uma segunda-feira. Também retiramos números e declarações sem fonte identificável e incluímos a liberação do GPT-5.6 e o fim das restrições aos modelos da Anthropic.",
+   "alteracoes": {
+    "title": "Zhipu lança o GLM-5.2 aberto enquanto EUA restringem modelos de fronteira",
+    "excerpt": "Em junho de 2026, a chinesa Zhipu publicou o GLM-5.2 com licença aberta, enquanto o governo dos EUA restringia o lançamento de modelos da OpenAI e da Anthropic. Veja o que aconteceu e o que mudou depois.",
+    "content": "<p>Em junho de 2026, dois movimentos opostos marcaram a disputa entre Estados Unidos e China na inteligência artificial. Nos EUA, o governo passou a interferir no lançamento de modelos de fronteira. Na China, a Zhipu AI publicou o GLM-5.2, um modelo de pesos abertos que qualquer pessoa pode baixar e usar.</p>\n<h2>O GLM-5.2</h2>\n<ul>\n<li>Cerca de 753 bilhões de parâmetros e janela de contexto de 1 milhão de tokens.</li>\n<li>Licença MIT, que permite uso comercial.</li>\n<li>As ações da Zhipu, listadas em Hong Kong, fecharam com alta de 32,8% no dia seguinte ao lançamento, segundo o <a href=\"https://www.scmp.com/tech/tech-trends/article/3357115/zhipu-ais-stock-rockets-after-chinese-firm-makes-glm-52-open-source\" rel=\"noopener noreferrer\">South China Morning Post</a> e a <a href=\"https://www.caixinglobal.com/2026-06-16/new-model-sends-zhipu-ais-stock-soaring-102454763.html\" rel=\"noopener noreferrer\">Caixin</a>.</li>\n</ul>\n<h2>As restrições nos EUA</h2>\n<ul>\n<li><strong>2 de junho:</strong> uma <a href=\"https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/\" rel=\"noopener noreferrer\">ordem executiva</a> criou um sistema voluntário de avaliação prévia de modelos de fronteira.</li>\n<li><strong>12 de junho:</strong> uma diretiva de controle de exportação levou a Anthropic a suspender o Fable 5 e o Mythos 5 (<a href=\"https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security\" rel=\"noopener noreferrer\">Axios</a>); as restrições caíram em 30 de junho.</li>\n<li><strong>26 de junho:</strong> a OpenAI limitou o GPT-5.6 a parceiros, a pedido do governo (<a href=\"https://techcrunch.com/2026/06/26/openai-limits-gpt-5-6-rollout-after-government-request-says-restrictions-shouldnt-be-the-norm/\" rel=\"noopener noreferrer\">TechCrunch</a>); a liberação ampla veio em 9 de julho.</li>\n</ul>\n<h2>Análise: modelos abertos e dependência tecnológica</h2>\n<p>Modelos abertos como o GLM-5.2 podem ser instalados em servidores próprios, sem depender de uma API estrangeira que pode ser suspensa. Por outro lado, empresas que os adotam precisam avaliar questões de segurança, de privacidade e de conformidade com a legislação, incluindo a origem do modelo. Para o Brasil, o episódio reforça o debate sobre capacidade própria em IA, tema do <a href=\"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial\" rel=\"noopener noreferrer\">Plano Brasileiro de Inteligência Artificial</a>.</p>",
+    "metaDescription": "A Zhipu lançou o GLM-5.2, modelo aberto de 753 bilhões de parâmetros, em junho de 2026, quando os EUA restringiam modelos da OpenAI e da Anthropic.",
+    "seoTitle": "GLM-5.2: Zhipu lança modelo aberto enquanto EUA restringem IA",
+    "tags": [
+     "China",
+     "Zhipu",
+     "GLM-5.2",
+     "código aberto",
+     "regulação de IA"
+    ]
+   }
+  },
+  {
+   "slug": "google-corta-acesso-da-meta-ao-gemini",
+   "hashAntes": "23be2b63eb5aeed8bf5bfe852283652be191fbbf7816da0c82489f74cdd513fc",
+   "evidencias": "O texto deixa claro que a informação é do Financial Times e não foi confirmada pelas empresas. | Resolução Gecex nº 852/2026, projeções do ONS (89 MW para 2.157 MW), estudo da PwC (R$ 500 bi), contrato acima de US$ 29 bi, 110 mil GPUs, contrato da Anthropic com a SpaceX, aporte da Berkshire Hathaway, captação de US$ 80 bi da Alphabet, capex de US$ 180–190 bi, receita do Google Cloud, consumo de energia segundo a AIE, REDATA e citação atribuída ao \"portal Gd.Eurisko\" → sem link ou não conferidos nesta revisão; removidos. | Uso do Gemini em áreas específicas (programação, atendimento, publicidade, moderação), data da restrição (março de 2026) e migração para o Muse Spark → detalhes da reportagem original que não puderam ser conferidos diretamente; removidos. | Título: retirado \"A Crise de Infraestrutura que Está Remodelando a Corrida pela IA\". | Ressalva: o texto do Financial Times não pôde ser lido nesta sessão (acesso pago); a descrição segue as reportagens que o repercutiram.",
+   "fontes": [
+    "https://news.bloomberglaw.com/artificial-intelligence/google-caps-metas-use-of-gemini-ai-financial-times-reports",
+    "https://www.datacenterdynamics.com/en/news/google-limits-metas-ai-use-due-to-capacity-constraints-report/",
+    "https://thenextweb.com/news/google-caps-meta-gemini-compute-shortage"
+   ],
+   "nota": "Correção: a versão anterior apresentava como certa uma informação do Financial Times que não foi confirmada pelas empresas e trazia números sem fonte identificável sobre investimentos, energia e data centers. O texto agora atribui a informação ao jornal e cita apenas dados com fonte.",
+   "alteracoes": {
+    "title": "Google limitou uso do Gemini pela Meta por falta de capacidade, diz Financial Times",
+    "excerpt": "Segundo o Financial Times, o Google limitou o uso dos modelos Gemini pela Meta por falta de capacidade computacional. As empresas não comentaram oficialmente. O caso mostra a escassez de infraestrutura para IA.",
+    "content": "<p>O Google limitou o uso de seus modelos Gemini pela Meta por falta de capacidade computacional, segundo reportagem do Financial Times publicada no fim de junho de 2026 e repercutida pela <a href=\"https://news.bloomberglaw.com/artificial-intelligence/google-caps-metas-use-of-gemini-ai-financial-times-reports\" rel=\"noopener noreferrer\">Bloomberg Law</a> e pela <a href=\"https://www.datacenterdynamics.com/en/news/google-limits-metas-ai-use-due-to-capacity-constraints-report/\" rel=\"noopener noreferrer\">DatacenterDynamics</a>. Google e Meta não divulgaram comunicado sobre o assunto.</p>\n<h2>O que foi relatado</h2>\n<p>De acordo com a reportagem, a Meta, que desenvolve seus próprios modelos, também usava o Gemini em aplicações internas. A demanda da empresa teria crescido além do que o Google podia atender, e o uso foi limitado. As informações vêm de fontes ouvidas pelo jornal e não foram confirmadas publicamente pelas empresas.</p>\n<h2>A falta de capacidade</h2>\n<p>O caso ocorre em um momento de escassez de chips e de data centers para IA. O próprio Google passou a alugar capacidade de computação de terceiros: segundo o <a href=\"https://thenextweb.com/news/google-caps-meta-gemini-compute-shortage\" rel=\"noopener noreferrer\">The Next Web</a>, a empresa paga US$ 920 milhões por mês à SpaceX por acesso a GPUs.</p>\n<h2>Análise: o gargalo é a infraestrutura</h2>\n<p>A disputa por IA passou a depender não só da qualidade dos modelos, mas também de chips, energia e data centers. Mesmo grandes empresas podem ter de racionar o acesso a modelos quando a demanda cresce mais rápido do que a infraestrutura. Para o Brasil, que tem matriz elétrica com grande participação de fontes renováveis, o tema se liga ao debate sobre atração de data centers.</p>",
+    "metaDescription": "O Google limitou o uso do Gemini pela Meta por falta de capacidade de computação, segundo o Financial Times. Entenda o caso e a escassez de infraestrutura.",
+    "seoTitle": "Google limitou uso do Gemini pela Meta, segundo o Financial Times",
+    "tags": [
+     "Google",
+     "Meta",
+     "Gemini",
+     "data centers",
+     "infraestrutura"
+    ]
+   }
+  },
+  {
+   "slug": "aws-amazon-ia-engenheiros",
+   "hashAntes": "45aec071951140e21e482e56110dd6759c5660e231ad98ffa10093f1cdca678e",
+   "evidencias": "Título \"Investe US$ 1 Bilhão\" → a AWS fala em compromisso de recursos próprios; trocado por \"destina\". | \"Ontem\" no intertítulo e no resumo → perde sentido com o tempo; substituído pela data. | Demanda por esse perfil \"cresceu 42 vezes\" (LinkedIn), \"88% das organizações\", IDC (US$ 3,4 bi), estudo da Blip (25%), prêmio de parceiro da AWS no Brasil, declaração de Aaron Levie, \"milhares de engenheiros\" e evento em Washington → sem link ou não conferidos nesta revisão; removidos. | Citação atribuída a Francessca Vasquez → não conferida na redação exata; removida. Mantido o cargo, confirmado pela TechCrunch. | Seção sobre o chip Jalapeño → outro assunto, já tratado em matéria própria; substituída por link interno. | Conversão para reais (\"R$ 5,2 bilhões\") → depende do câmbio; removida.",
+   "fontes": [
+    "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers",
+    "https://techcrunch.com/2026/06/30/amazon-launches-new-1-billion-fde-org-following-openai-and-anthropic",
+    "https://www.constellationr.com/insights/news/aws-launches-forward-deployed-engineering-unit-1-billion-investment",
+    "https://thenewstack.io/aws-forward-deployed-engineering/",
+    "https://thenextweb.com/news/aws-1bn-forward-deployed-engineers-enterprise-ai/"
+   ],
+   "nota": "Correção: o título anterior dizia que a AWS \"investe\" US$ 1 bilhão. Segundo a empresa, o valor corresponde a recursos próprios destinados à nova unidade, e não a um investimento externo. Também substituímos referências a \"ontem\" pela data do anúncio e retiramos estatísticas sem fonte identificável.",
+   "alteracoes": {
+    "title": "AWS cria unidade de engenheiros de IA e destina US$ 1 bilhão em recursos próprios",
+    "excerpt": "Em 30 de junho de 2026, a AWS criou uma unidade de Forward Deployed Engineering, que envia equipes de engenheiros às empresas clientes para implantar sistemas de IA. O US$ 1 bilhão são recursos internos, não investimento externo.",
+    "content": "<p>A Amazon Web Services (AWS) anunciou em 30 de junho de 2026 a criação de uma unidade de Forward Deployed Engineering (FDE), formada por engenheiros que trabalham dentro das empresas clientes para construir e implantar sistemas de IA. A empresa diz que destinará US$ 1 bilhão à iniciativa, segundo o <a href=\"https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers\" rel=\"noopener noreferrer\">anúncio da Amazon</a>.</p>\n<h2>O que é o US$ 1 bilhão</h2>\n<p>O valor corresponde a recursos internos da Amazon, como pessoas e ferramentas, e não a um investimento em outra empresa ou fundo, segundo a <a href=\"https://techcrunch.com/2026/06/30/amazon-launches-new-1-billion-fde-org-following-openai-and-anthropic\" rel=\"noopener noreferrer\">TechCrunch</a>. A AWS não detalhou como o valor será distribuído (<a href=\"https://thenewstack.io/aws-forward-deployed-engineering/\" rel=\"noopener noreferrer\">The New Stack</a>).</p>\n<h2>Como funciona</h2>\n<ul>\n<li>Equipes de engenheiros da AWS trabalham com as equipes do cliente para colocar sistemas de IA em produção, incluindo agentes.</li>\n<li>A empresa usa uma metodologia chamada \"AI 45\", com projetos de cerca de 45 dias, prazo que pode variar conforme o caso, segundo a <a href=\"https://www.constellationr.com/insights/news/aws-launches-forward-deployed-engineering-unit-1-billion-investment\" rel=\"noopener noreferrer\">Constellation Research</a>.</li>\n<li>A cobrança é baseada em resultados definidos, e não em horas trabalhadas.</li>\n<li>A unidade é liderada por Francessca Vasquez, vice-presidente de engenharia e serviços de IA de fronteira da AWS.</li>\n</ul>\n<p>Entre os clientes que já trabalham com essas equipes, a AWS cita o Allen Institute, a Cox Automotive, a NBA, a Ricoh, a Southwest Airlines e a NFL.</p>\n<h2>A concorrência</h2>\n<p>O modelo de engenheiros enviados aos clientes foi popularizado pela Palantir e passou a ser adotado por empresas de IA. A Anthropic e a OpenAI criaram operações semelhantes em 2026, em parceria com investidores, segundo a TechCrunch.</p>\n<h2>Análise: o que observar</h2>\n<p>A AWS afirma que o modelo reduz o prazo de implantação de meses para dias, mas não explicou como chegou a essa estimativa. Para empresas clientes, vale avaliar a dependência de um único fornecedor de nuvem e as regras de acesso de engenheiros externos a dados internos. A AWS não informou planos específicos para o Brasil.</p>",
+    "metaDescription": "AWS criou em 30 de junho de 2026 uma unidade que envia engenheiros às empresas para implantar IA, com US$ 1 bilhão em recursos próprios. Veja como funciona.",
+    "seoTitle": "AWS cria unidade de engenheiros de IA com US$ 1 bilhão",
+    "tags": [
+     "AWS",
+     "Amazon",
+     "agentes de IA",
+     "computação em nuvem",
+     "mercado de trabalho"
+    ]
+   }
+  }
+ ]
+}

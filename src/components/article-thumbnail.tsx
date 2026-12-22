@@ -1,4 +1,8 @@
+import { imagemNaPagina } from '../lib/site-seo';
+import { MiniaturaAdaptavel } from './imagem-adaptavel';
+
 export function ArticleThumbnail({ imageUrl, emoji }: { imageUrl?: string | null; emoji: string }) {
-  if (!imageUrl) return <div className="art-thumb th2" aria-hidden="true">{emoji}</div>;
-  return <img className="art-thumb article-thumbnail" src={imageUrl} alt="" width={86} height={64} loading="lazy" decoding="async" />;
+  const src = imagemNaPagina(imageUrl);
+  if (!src) return <div className="art-thumb th2" aria-hidden="true">{emoji}</div>;
+  return <MiniaturaAdaptavel src={src} />;
 }

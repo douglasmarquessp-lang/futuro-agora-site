@@ -62,7 +62,12 @@ export async function loginAdmin(password: FormDataEntryValue | null) {
   if (!config || typeof password !== 'string' || password.length === 0 || password.length > 1024) return false;
 
   const requestHeaders = await headers();
-  const forwarded = process.env.VERCEL === '1' ? requestHeaders.get('x-vercel-forwarded-for')?.trim() : null;
+  // Só cabeçalhos que a própria plataforma sobrescreve; qualquer outro poderia ser forjado pelo cliente.
+  const forwarded = process.env.VERCEL === '1'
+    ? requestHeaders.get('x-vercel-forwarded-for')?.trim()
+    : process.env.FUTURO_AGORA_PLATAFORMA === 'netlify'
+      ? requestHeaders.get('x-nf-client-connection-ip')?.trim()
+      : null;
   const source = forwarded && isIP(forwarded) ? forwarded : 'shared';
   const key = createHmac('sha256', config.secret).update('login\0').update(source).digest('hex');
 

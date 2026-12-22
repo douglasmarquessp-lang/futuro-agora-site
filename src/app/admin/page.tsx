@@ -1,5 +1,6 @@
 import { db } from '../../lib/db';
 import { revalidatePath, updateTag } from 'next/cache';
+import { revalidarPaginasPublicas } from '../../lib/revalidar-publico';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getAdminSession, loginAdmin, logoutAdmin, requireAdminSession } from '../../lib/admin-auth';
@@ -8,12 +9,20 @@ import { ARTICLE_LIST_TAG } from '../../lib/article-list';
 import { CmsEditor } from '../../components/cms-editor';
 import { CoverFields, SeoFields } from '../../components/cms-fields';
 import { CmsDelete } from '../../components/cms-delete';
+import { CmsSaveForm } from '../../components/cms-save-form';
 import { ArticlePagination } from '../../components/article-pagination';
 import { ARTICLE_PAGE_SIZE, pageNumber } from '../../lib/article-list';
 import { getArticleCms } from '../../lib/article-cms';
 import { slugFromTitle } from '../../lib/article-slug';
 import { cmsHtml } from '../../lib/cms-content';
+import { CATEGORIES, categoryForName, categoryValue, CATEGORY_VALUES } from '../../lib/categories';
 import { Prisma } from '@prisma/client';
+import { readEditorialDateForm } from '../../lib/editorial-date-form';
+import { EDITORIAL_DATE_MESSAGES, formatEditorialDateTime, toEditorialInputValue } from '../../lib/editorial-dates';
+import { draftFromForm, publicationBlock, readAcknowledgedWarnings, readCorrectionNote, readEditorialReviewForm, reviewIsEmpty } from '../../lib/editorial-checklist';
+import { correctionNotesAvailable, getCorrectionNotes } from '../../lib/correction-notes';
+import { editorialReviewAvailable, getEditorialReview } from '../../lib/editorial-review';
+import { EditorialReviewFields } from '../../components/editorial-review-fields';
 
 // Configuração de metadados para noindex/nofollow na rota admin
 export const metadata = {
@@ -38,11 +47,8 @@ async function logoutAction() {
 
 function refreshArticles() {
   updateTag(ARTICLE_LIST_TAG);
-  revalidatePath('/');
   revalidatePath('/admin');
-  revalidatePath('/noticias');
-  revalidatePath('/sitemap.xml');
-  revalidatePath('/artigo/[slug]', 'page');
+  revalidarPaginasPublicas();
 }
 
 async function saveArticleAction(formData: FormData) {
@@ -52,14 +58,16 @@ async function saveArticleAction(formData: FormData) {
   if (id === null) redirect('/admin?erro=campos');
 
   const editQuery = id ? `&id=${encodeURIComponent(id)}` : '';
-  const current = id ? await db.article.findUnique({ where: { id }, select: { slug: true, content: true } }) : null;
+  const current = id ? await db.article.findUnique({
+    where: { id }, select: { slug: true, content: true, category: true, published: true, createdAt: true, publication: { select: { publishedAt: true } } },
+  }) : null;
   if (id && !current) redirect('/admin?erro=ausente');
   const slug = formData.getAll('slug');
   const title = formData.get('title');
   if (slug.length === 1 && typeof slug[0] === 'string' && !slug[0].trim() && typeof title === 'string') {
     formData.set('slug', current?.slug ?? slugFromTitle(title));
   }
-  const data = readArticleForm(formData, current?.slug);
+  const data = readArticleForm(formData, current?.slug, current?.category);
   if (!data) redirect(`/admin?erro=campos${editQuery}`);
 
   const extra = Object.fromEntries(['seoTitle', 'imageAlt', 'credit', 'caption', 'tags'].map((field) => {
@@ -70,7 +78,30 @@ async function saveArticleAction(formData: FormData) {
   const tags = [...new Set(extra.tags.split(',').map((tag) => tag.trim().toLocaleLowerCase('pt-BR')).filter(Boolean))];
   if (tags.length > 12 || tags.some((tag) => tag.length > 50)) redirect(`/admin?erro=campos${editQuery}`);
   const cms = { seoTitle: extra.seoTitle || null, imageAlt: extra.imageAlt || null, credit: extra.credit || null, caption: extra.caption || null, tags };
+  const review = readEditorialReviewForm(formData);
+  if (!review) redirect(`/admin?erro=revisao${editQuery}`);
+  // Nota pública de correção: só para matéria existente, com 10 a 2000 caracteres e com a tabela disponível.
+  const correctionNote = readCorrectionNote(formData.get('correctionNote'));
+  if (correctionNote === false || (correctionNote && !current)) redirect(`/admin?erro=nota${editQuery}`);
+  if (correctionNote && !(await correctionNotesAvailable())) redirect(`/admin?erro=nota-indisponivel${editQuery}`);
   if (formData.get('saveDraft') === 'on') data.published = false;
+
+  // Revisão editorial: sem a tabela (migração 20261223 não aplicada), uma revisão preenchida
+  // não é aceita, para não publicar algo diferente do que o editor declarou.
+  const reviewAvailable = await editorialReviewAvailable();
+  if (!reviewAvailable && !reviewIsEmpty(review)) redirect(`/admin?erro=revisao-indisponivel${editQuery}`);
+  // As mesmas regras do navegador, recalculadas sobre o formulário enviado.
+  const block = publicationBlock({
+    draft: draftFromForm(formData, current ? (current.publication?.publishedAt ?? current.createdAt) : undefined),
+    publishing: data.published,
+    acknowledged: readAcknowledgedWarnings(formData.get('acknowledgedWarnings')),
+    reviewAvailable,
+  });
+  if (block) redirect(`/admin?erro=${block}${editQuery}`);
+  // Despublicar ou trocar o slug de matéria no ar exige a confirmação do formulário.
+  if (current?.published && (!data.published || data.slug !== current.slug) && formData.get('confirmRelevant') !== 'on') {
+    redirect(`/admin?erro=confirmacao${editQuery}`);
+  }
   if (data.content !== current?.content) {
     data.content = (await cmsHtml(data.content, 'legacy')).replace(/>\s*\n\s*</g, '><');
     if (!data.content.trim() || data.content.length > 250_000) redirect(`/admin?erro=campos${editQuery}`);
@@ -85,6 +116,19 @@ async function saveArticleAction(formData: FormData) {
       const article = id ? await tx.article.update({ where: { id }, data }) : await tx.article.create({ data });
       if (previous && previous.slug !== article.slug && (previous.published || previous.publication?.publishedAt)) {
         await tx.articleSlugRedirect.create({ data: { slug: previous.slug, articleId: article.id } });
+      }
+      // Revisão gravada na mesma transação: se falhar, o artigo também não é salvo nem publicado.
+      if (reviewAvailable) {
+        const existingReview = await tx.articleEditorialReview.findUnique({ where: { articleId: article.id }, select: { articleId: true } });
+        if (existingReview || !reviewIsEmpty(review)) {
+          await tx.articleEditorialReview.upsert({ where: { articleId: article.id }, create: { articleId: article.id, ...review }, update: review });
+        }
+      }
+      // Nota de correção na mesma transação; a data da nota é também a data real de atualização.
+      if (correctionNote) {
+        const correctedAt = new Date();
+        await tx.articleCorrectionNote.create({ data: { articleId: article.id, note: correctionNote, origin: 'painel', correctedAt } });
+        await tx.articleEditorialEdit.upsert({ where: { articleId: article.id }, create: { articleId: article.id, editedAt: correctedAt }, update: { editedAt: correctedAt } });
       }
       const old = await tx.articleCms.findUnique({ where: { articleId: article.id } });
       const changed = old ? Object.entries(cms).some(([key, value]) => JSON.stringify(old[key]) !== JSON.stringify(value))
@@ -107,11 +151,74 @@ async function saveArticleAction(formData: FormData) {
       if (error.code === 'P2021') redirect(`/admin?erro=configuracao${editQuery}`);
       if (error.code === 'P2025') redirect('/admin?erro=ausente');
     }
+    // Falha do banco durante a transação (por exemplo, ao gravar a revisão): nada foi salvo.
+    if (error instanceof Prisma.PrismaClientUnknownRequestError) {
+      console.error('Falha ao salvar artigo e revisão editorial', error);
+      redirect(`/admin?erro=falha${editQuery}`);
+    }
     throw error;
   }
 
   refreshArticles();
   redirect('/admin?sucesso=salvo');
+}
+
+// Registro ou correção de datas editoriais comprovadas. Não altera a linha do artigo
+// (updatedAt, conteúdo, visualizações): grava ArticlePublication/ArticleEditorialEdit e a auditoria.
+async function saveEditorialDatesAction(formData: FormData) {
+  'use server';
+  await requireAdminSession();
+  const id = articleId(formData);
+  if (!id) redirect('/admin?erro=campos');
+  const editQuery = `&id=${encodeURIComponent(id)}`;
+
+  try {
+    const result = await db.$transaction(async (tx) => {
+      const article = await tx.article.findUnique({
+        where: { id },
+        select: { slug: true, createdAt: true, published: true, publication: { select: { publishedAt: true } }, editorialEdit: { select: { editedAt: true } } },
+      });
+      if (!article) return { ok: false as const, error: 'ausente' };
+      const form = readEditorialDateForm(formData, {
+        createdAt: article.createdAt,
+        published: article.published,
+        publishedAt: article.publication?.publishedAt ?? null,
+        editedAt: article.editorialEdit?.editedAt ?? null,
+      });
+      if (!form.ok) return form;
+      for (const change of form.changes) {
+        if (change.field === 'publishedAt') {
+          await tx.articlePublication.upsert({
+            where: { articleId: id }, create: { articleId: id, publishedAt: change.newValue }, update: { publishedAt: change.newValue },
+          });
+        } else if (change.newValue) {
+          await tx.articleEditorialEdit.upsert({
+            where: { articleId: id }, create: { articleId: id, editedAt: change.newValue }, update: { editedAt: change.newValue },
+          });
+        } else {
+          await tx.articleEditorialEdit.deleteMany({ where: { articleId: id } });
+        }
+        await tx.articleDateAudit.create({ data: { articleId: id, articleSlug: article.slug, ...change, evidence: form.evidence, source: 'painel' } });
+      }
+      return form;
+    }, { isolationLevel: 'Serializable' });
+    if ('error' in result) {
+      if (result.error === 'ausente') redirect('/admin?erro=ausente');
+      const rule = 'rule' in result && typeof result.rule === 'number' ? `&regra=${result.rule}` : '';
+      redirect(`/admin?erro=datas-${result.error}${rule}${editQuery}`);
+    }
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === 'P2034') redirect(`/admin?erro=concorrencia${editQuery}`);
+      if (error.code === 'P2021') redirect(`/admin?erro=datas-configuracao${editQuery}`);
+    }
+    throw error;
+  }
+
+  refreshArticles();
+  revalidatePath('/rss.xml');
+  revalidatePath('/news-sitemap.xml');
+  redirect(`/admin?sucesso=datas${editQuery}`);
 }
 
 async function deleteArticleAction(formData: FormData) {
@@ -132,13 +239,28 @@ const articleErrors = new Map([
   ['campos', 'Revise os campos do artigo. O slug deve conter apenas caracteres válidos para a URL e a capa deve usar uma URL HTTP(S) ou um caminho do site.'],
   ['slug', 'Já existe um artigo com esse slug.'],
   ['ausente', 'O artigo selecionado não está mais disponível.'],
+  ['confirmacao', 'Confirme a alteração: despublicar ou trocar o slug de uma matéria publicada exige confirmação.'],
+  ['datas-confirmacao', 'Marque a confirmação para registrar as datas editoriais.'],
+  ['datas-evidencia', 'Descreva a evidência da data (de 10 a 2.000 caracteres), por exemplo o link da campanha ou do registro original.'],
+  ['datas-formato', 'Use data e hora válidas no horário de São Paulo.'],
+  ['datas-sem-alteracao', 'Nenhuma data editorial foi alterada.'],
+  ['datas-rascunho', 'Rascunhos nunca publicados não recebem data de publicação. Publique a matéria primeiro.'],
+  ['datas-regra', 'As datas editoriais informadas são inconsistentes.'],
+  ['revisao', 'Revise os campos da revisão editorial: fontes e origem da imagem devem ser URLs HTTP(S) (uma por linha, até 30) e conteúdo patrocinado exige o nome do patrocinador.'],
+  ['nota', 'A nota de correção deve ter de 10 a 2000 caracteres e só pode ser registrada em artigo já existente. Nada foi salvo.'],
+  ['nota-indisponivel', 'Notas de correção exigem o SQL 20261225_article_correction_note.sql neste banco. Nada foi salvo.'],
+  ['falha', 'Não foi possível salvar o artigo e a revisão editorial. Nada foi alterado; tente novamente.'],
+  ['revisao-indisponivel', 'A revisão editorial e a identificação de conteúdo patrocinado exigem o SQL 20261223_article_editorial_review.sql neste banco. Nada foi salvo.'],
+  ['patrocinio', 'Publicação bloqueada: conteúdo pago precisa estar marcado como “Conteúdo patrocinado”, com o nome do patrocinador. Nada foi salvo.'],
+  ['pendencias', 'Publicação não confirmada: há pendências do checklist editorial que não foram confirmadas. Nada foi salvo; revise e confirme antes de publicar.'],
+  ['datas-configuracao', 'O banco deste ambiente precisa receber o SQL de auditoria de datas (20261222_article_date_audit.sql).'],
 ]);
 
 export default async function AdminPage({ searchParams }: {
-  searchParams: Promise<{ id?: string | string[]; erro?: string | string[]; q?: string; categoria?: string; status?: string; page?: string; sucesso?: string }>;
+  searchParams: Promise<{ id?: string | string[]; erro?: string | string[]; regra?: string; q?: string; categoria?: string; status?: string; page?: string; sucesso?: string }>;
 }) {
   const isAuthorized = await getAdminSession();
-  const { id, erro, q, categoria, status, page: requestedPage, sucesso } = await searchParams;
+  const { id, erro, regra, q, categoria, status, page: requestedPage, sucesso } = await searchParams;
   if (!isAuthorized) {
     return (
       <div className="page" style={{ marginTop: '50px', maxWidth: '450px', margin: '100px auto', background: '#fff', padding: '40px', border: '2.5px solid var(--ink)', borderRadius: '6px' }}>
@@ -185,10 +307,14 @@ export default async function AdminPage({ searchParams }: {
   if (editId) {
     editArticle = await db.article.findUnique({
       where: { id: editId },
+      include: { publication: { select: { publishedAt: true } }, editorialEdit: { select: { editedAt: true } } },
     });
   }
 
   const cms = editArticle ? await getArticleCms(editArticle.id) : null;
+  // Consulta com id vazio no artigo novo: não encontra linha, mas revela se a tabela de revisão já existe.
+  const editorialReview = await getEditorialReview(editArticle?.id ?? '');
+  const correctionNotes = editArticle ? await getCorrectionNotes(editArticle.id) : null;
 
   return (
     <div className="page" style={{ marginTop: '30px' }}>
@@ -214,9 +340,11 @@ export default async function AdminPage({ searchParams }: {
             typeof erro === 'string' && articleErrors.has(erro) && <p role="alert">{articleErrors.get(erro)}</p>
           }
           {sucesso === 'salvo' && <p role="status">Artigo salvo.</p>}
+          {erro === 'datas-regra' && typeof regra === 'string' && EDITORIAL_DATE_MESSAGES[Number(regra)] && <p role="alert">{EDITORIAL_DATE_MESSAGES[Number(regra)]}</p>}
           {sucesso === 'excluido' && <p role="status">Artigo excluído.</p>}
-          {editArticle && <p>Última alteração registrada: {editArticle.updatedAt.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</p>}
-          <form key={editArticle?.id ?? 'novo'} action={saveArticleAction}>
+          {sucesso === 'datas' && <p role="status">Datas editoriais registradas.</p>}
+          {editArticle && <p>Registro técnico da última gravação (inclui alterações não editoriais): {formatEditorialDateTime(editArticle.updatedAt)}</p>}
+          <CmsSaveForm key={editArticle?.id ?? 'novo'} action={saveArticleAction} published={!!editArticle?.published} slug={editArticle?.slug} referenceDate={(editArticle?.publication?.publishedAt ?? editArticle?.createdAt)?.toISOString()}>
             <input type="hidden" name="id" value={editArticle?.id || ''} />
             <SeoFields initial={{ title: editArticle?.title, slug: editArticle?.slug, seoTitle: cms?.seoTitle, description: editArticle?.metaDescription }} />
 
@@ -229,7 +357,20 @@ export default async function AdminPage({ searchParams }: {
 
             <div className="form-group">
               <label htmlFor="article-category">Categoria</label>
-              <input id="article-category" type="text" name="category" className="form-input" placeholder="ex: Inteligência Artificial" defaultValue={editArticle?.category || ''} required />
+              <select id="article-category" name="category" className="form-input" defaultValue={editArticle?.category ?? ''} required aria-describedby="article-category-help">
+                <option value="" disabled>Selecione a categoria</option>
+                {editArticle && !CATEGORY_VALUES.includes(editArticle.category) && (
+                  <option value={editArticle.category}>
+                    {`Manter a grafia atual: “${editArticle.category.trim()}”`}{categoryForName(editArticle.category) ? ` (exibida em ${categoryForName(editArticle.category).name})` : ' (fora das categorias permanentes)'}
+                  </option>
+                )}
+                {CATEGORIES.map((category) => (
+                  <option key={category.slug} value={categoryValue(category)}>{category.emoji} {category.name}</option>
+                ))}
+              </select>
+              <p id="article-category-help" style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '4px' }}>
+                Matérias antigas mantêm a grafia gravada até que outra categoria seja escolhida.
+              </p>
             </div>
 
             <div className="form-group">
@@ -255,6 +396,25 @@ export default async function AdminPage({ searchParams }: {
               <input id="article-tags" className="form-input" name="tags" defaultValue={cms?.tags.join(', ')} maxLength={500} />
             </div>
             <CmsEditor initial={editArticle?.content ?? ''} />
+            <EditorialReviewFields available={editorialReview.available} initial={editorialReview.review} />
+            {editArticle && correctionNotes && (
+              <fieldset className="form-group correction-notes" disabled={!correctionNotes.available} style={{ border: '2px solid var(--border)', padding: '15px', borderRadius: '4px' }}>
+                <legend style={{ fontWeight: 800 }}>Nota de correção pública</legend>
+                {!correctionNotes.available && (
+                  <p role="note" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
+                    Indisponível neste ambiente até a aplicação do SQL 20261225_article_correction_note.sql. O artigo pode ser salvo normalmente.
+                  </p>
+                )}
+                {correctionNotes.notes.length > 0 && (
+                  <ul style={{ fontSize: '0.8rem' }}>
+                    {correctionNotes.notes.map((item) => <li key={String(item.id)}>{formatEditorialDateTime(item.correctedAt)}: {item.note}</li>)}
+                  </ul>
+                )}
+                <label htmlFor="correction-note">Nova nota (exibida ao fim do artigo, com a data de hoje)</label>
+                <textarea id="correction-note" name="correctionNote" className="form-input" rows={2} maxLength={2000}
+                  placeholder="Ex.: Correção: a versão anterior informava 530 cv; o modelo tem 510 cv." />
+              </fieldset>
+            )}
             <div className="form-group" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
               <label className="form-checkbox">
                 <input type="checkbox" name="published" defaultChecked={editArticle ? !!editArticle.published : true} /> Publicar Artigo Oficialmente (Se desmarcar, vira Rascunho)
@@ -279,7 +439,39 @@ export default async function AdminPage({ searchParams }: {
                 </Link>
               )}
             </div>
-          </form>
+          </CmsSaveForm>
+          {editArticle && (
+            <section aria-labelledby="editorial-dates-title" style={{ marginTop: '40px', borderTop: '2px solid var(--border)', paddingTop: '20px' }}>
+              <h2 id="editorial-dates-title" style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.5rem', marginBottom: '10px' }}>Datas editoriais</h2>
+              <dl style={{ fontSize: '0.85rem', marginBottom: '15px' }}>
+                <dt>Cadastro no sistema</dt><dd>{formatEditorialDateTime(editArticle.createdAt)}</dd>
+                <dt>Publicação</dt><dd>{editArticle.publication?.publishedAt ? formatEditorialDateTime(editArticle.publication.publishedAt) : 'Não confirmada'}</dd>
+                <dt>Atualização editorial</dt><dd>{editArticle.editorialEdit?.editedAt ? formatEditorialDateTime(editArticle.editorialEdit.editedAt) : 'Nenhuma registrada'}</dd>
+              </dl>
+              <p style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '15px' }}>
+                Registre somente datas comprovadas, no horário de São Paulo. A data de cadastro não equivale à publicação.
+                Visualizações e compartilhamentos não alteram estas datas. Cada correção fica registrada com a evidência informada.
+              </p>
+              <form key={`datas-${editArticle.id}`} action={saveEditorialDatesAction}>
+                <input type="hidden" name="id" value={editArticle.id} />
+                <div className="form-group">
+                  <label htmlFor="editorial-publishedAt">Data de publicação (horário de São Paulo)</label>
+                  <input id="editorial-publishedAt" type="datetime-local" name="publishedAt" className="form-input" defaultValue={toEditorialInputValue(editArticle.publication?.publishedAt)} />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="editorial-editedAt">Data da atualização editorial (horário de São Paulo)</label>
+                  <input id="editorial-editedAt" type="datetime-local" name="editedAt" className="form-input" defaultValue={toEditorialInputValue(editArticle.editorialEdit?.editedAt)} />
+                </div>
+                <label className="form-checkbox"><input type="checkbox" name="removeEditedAt" /> Remover a data de atualização editorial</label>
+                <div className="form-group">
+                  <label htmlFor="editorial-evidence">Evidência da data</label>
+                  <textarea id="editorial-evidence" name="evidence" className="form-input" minLength={10} maxLength={2000} required rows={3} placeholder="ex: campanha da newsletter enviada em…, publicação original em…, registro do Search Console…" />
+                </div>
+                <label className="form-checkbox"><input type="checkbox" name="confirmDates" required /> Confirmo que as datas informadas são comprovadas pela evidência acima</label>
+                <button type="submit" className="admin-btn" style={{ marginTop: '15px' }}>Registrar datas editoriais</button>
+              </form>
+            </section>
+          )}
         </div>
 
         {/* Listagem com exibição de Visualizações (Views) e Status de Rascunho */}

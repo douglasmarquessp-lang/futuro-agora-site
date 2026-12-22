@@ -1,0 +1,102 @@
+{
+ "artigo-desktop": {
+  "url": "/artigo/gta-6-data-lancamento-preco-tudo-que-se-sabe",
+  "perf": 100,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 614,
+  "cls": "0.005",
+  "fails": "color-contrast"
+ },
+ "artigo-mobile": {
+  "url": "/artigo/gta-6-data-lancamento-preco-tudo-que-se-sabe",
+  "perf": 93,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2868,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "categoria-desktop": {
+  "url": "/categoria/ciencia-e-espaco",
+  "perf": 100,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 609,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "categoria-mobile": {
+  "url": "/categoria/ciencia-e-espaco",
+  "perf": 95,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2819,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "home-desktop": {
+  "url": "/",
+  "perf": 100,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 636,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "home-mobile": {
+  "url": "/",
+  "perf": 94,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2839,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "marco-desktop": {
+  "url": "/artigo/brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21",
+  "perf": 100,
+  "a11y": 92,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 643,
+  "cls": "0.005",
+  "fails": "color-contrast,target-size"
+ },
+ "marco-mobile": {
+  "url": "/artigo/brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21",
+  "perf": 94,
+  "a11y": 96,
+  "bp": 96,
+  "seo": 100,
+  "lcp": 2885,
+  "cls": "0.018",
+  "fails": "color-contrast"
+ },
+ "sobre-desktop": {
+  "url": "/sobre-nos",
+  "perf": 100,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 574,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ },
+ "sobre-mobile": {
+  "url": "/sobre-nos",
+  "perf": 95,
+  "a11y": 96,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2637,
+  "cls": "0.000",
+  "fails": "color-contrast"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "origem": "https://futuroagora-tech-homologacao.netlify.app",
+ "visitantes": 3,
+ "inicio": 1797946165936,
+ "fim": 1797946271089,
+ "total": {
+  "navegacoes": 24,
+  "requisicoes": 309,
+  "documentos": 24,
+  "rsc": 0,
+  "api": 6,
+  "estaticos": 264,
+  "outros": 15,
+  "cacheHit": 258,
+  "desafios": 0
+ }
+}
+  24   21 hit  estaticos /_next/static/media/110cbef534704ef8-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/636a5ac981f94f8b-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/6c25f6e897d845a3-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/5c0c2bcbaa4149ca-s.p.woff2
+  24   21 hit  estaticos /_next/static/css/457041871b332b16.css
+  24   21 hit  estaticos /_next/static/chunks/webpack-fb785da1746b61be.js
+  24   21 hit  estaticos /_next/static/chunks/500-4af1453abe7ff604.js
+  24   21 hit  estaticos /_next/static/chunks/main-app-f1b627225c6974d1.js
+  24   21 hit  estaticos /_next/static/chunks/4bd1b696-1cc0061d8db089f3.js
+  24   21 hit  estaticos /_next/static/chunks/794-c647668d41fcf005.js
+  12   12 hit  outros /media/baefe65880d7c1dded159de2664fb80276a94949cf311e4a381e38398f60ebad
+   6    6 hit  documentos /
+   6    3 hit  estaticos /_next/static/chunks/app/page-6ad9d71ad785eea5.js
+   6    3 hit  estaticos /_next/static/chunks/app/categoria/%5Bslug%5D/page-6ad9d71ad785eea5.js
+   6    3 hit  estaticos /_next/static/chunks/app/artigo/%5Bslug%5D/page-9fc95efd895be1df.js
+   6    0 hit  api /api/visualizacao
+   3    3 hit  documentos /categoria/inteligencia-artificial
+   3    3 hit  documentos /artigo/bmw-m4-alto-desempenho
+   3    3 hit  documentos /categoria/tecnologia
+   3    3 hit  documentos /artigo/brasil-pode-votar-marco-legal-da-inteligencia-artificial-nesta-segunda-feira-21
+   3    3 hit  documentos /noticias
+   3    0 hit  estaticos /_next/static/chunks/app/noticias/page-6ad9d71ad785eea5.js
+   3    3 hit  outros /media/a08e85ee472a9dd5220b5b044a63cfe46fcbc45b547f9534d4aafb19276be0b0
+   3    3 hit  documentos /sobre-nos
+   3    0 hit  estaticos /_next/static/chunks/app/sobre-nos/page-6ad9d71ad785eea5.js

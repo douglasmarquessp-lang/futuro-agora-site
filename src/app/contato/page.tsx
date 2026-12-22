@@ -22,7 +22,7 @@ export default function ContatoPage() {
 
   return (
     <div className="page" style={{ marginTop: '40px', maxWidth: '800px', background: '#fff', padding: '30px', border: '2.5px solid var(--ink)', borderRadius: '6px', marginBottom: '40px' }}>
-      <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
+      <Link prefetch={false} href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
         ← Voltar para a Home
       </Link>
 
@@ -30,7 +30,7 @@ export default function ContatoPage() {
         Contato
       </h1>
       <p style={{ lineHeight: '1.6', fontSize: '1rem', color: 'var(--muted)', marginBottom: '30px' }}>
-        Tem alguma dúvida, sugestão de pauta, proposta comercial ou apenas quer mandar um alô? Fale conosco pelo e-mail oficial ou WhatsApp.
+        Dúvidas, sugestões de pauta, pedidos de correção e propostas de publicidade podem ser enviados pelo e-mail oficial ou pelo WhatsApp. As mensagens são lidas pelo responsável editorial, Douglas Marques.
       </p>
 
       <div className="two-col" style={{ border: 'none', gridTemplateColumns: '1fr 300px', gap: '30px', marginBottom: '0' }}>
@@ -39,10 +39,10 @@ export default function ContatoPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
             <div className="form-group" style={{ marginBottom: '0' }}>
-              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Nome Completo</label>
+              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }} htmlFor="contato-nome">Nome Completo</label>
               <input
                 type="text"
-                name="name"
+                id="contato-nome" name="name"
                 className="form-input"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -51,10 +51,10 @@ export default function ContatoPage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '0' }}>
-              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>E-mail para Contato</label>
+              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }} htmlFor="contato-email">E-mail para Contato</label>
               <input
                 type="email"
-                name="email"
+                id="contato-email" name="email"
                 className="form-input"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -63,10 +63,10 @@ export default function ContatoPage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '0' }}>
-              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Assunto</label>
+              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }} htmlFor="contato-assunto">Assunto</label>
               <input
                 type="text"
-                name="subject"
+                id="contato-assunto" name="subject"
                 className="form-input"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -75,9 +75,9 @@ export default function ContatoPage() {
             </div>
 
             <div className="form-group" style={{ marginBottom: '0' }}>
-              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }}>Mensagem</label>
+              <label style={{ fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '5px', display: 'block' }} htmlFor="contato-mensagem">Mensagem</label>
               <textarea
-                name="message"
+                id="contato-mensagem" name="message"
                 className="form-input"
                 rows={6}
                 value={formData.message}
@@ -98,7 +98,7 @@ export default function ContatoPage() {
         {/* Informações Laterais */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ background: 'var(--warm)', padding: '20px', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Canais Diretos</h3>
+            <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Canais Diretos</h2>
             <p style={{ fontSize: '0.85rem', lineHeight: '1.6', color: 'var(--ink)' }}>
               Se preferir, envie um e-mail diretamente para:
             </p>
@@ -106,19 +106,19 @@ export default function ContatoPage() {
               📧 {OFFICIAL_EMAIL}
             </p>
             
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'var(--green)', color: '#fff', padding: '8px 14px', borderRadius: '4px', textDecoration: 'none', fontSize: '0.8rem', fontWeight: 'bold', marginTop: '10px', border: '1.5px solid var(--ink)' }}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#008659' /* verde da marca escurecido: contraste AA com texto branco */, color: '#fff', padding: '8px 14px', borderRadius: '4px', textDecoration: 'none', fontSize: '0.8rem', fontWeight: 'bold', marginTop: '10px', border: '1.5px solid var(--ink)' }}>
               💬 Chamar no WhatsApp
             </a>
             
             <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '12px' }}>
-              💡 Respondemos em até 24 horas úteis.
+              Pedidos de correção seguem a <a href="/politica-de-correcoes">Política de Correções</a>.
             </p>
           </div>
 
           <div style={{ background: 'var(--gold)', padding: '20px', border: '2px solid var(--ink)', borderRadius: '4px' }}>
-            <h3 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Imprensa e Publi</h3>
+            <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', marginBottom: '10px' }}>Publicidade e patrocínio</h2>
             <p style={{ fontSize: '0.85rem', lineHeight: '1.6', color: 'var(--ink)' }}>
-              Para propostas de publicidade, patrocínio ou parcerias comerciais, indique <strong>[PARCERIA]</strong> no assunto do e-mail.
+              Para propostas de publicidade ou conteúdo patrocinado, indique <strong>[PARCERIA]</strong> no assunto do e-mail. As condições estão em <a href="/anuncie-aqui">Anuncie aqui</a>.
             </p>
           </div>
         </div>

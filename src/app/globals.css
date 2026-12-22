@@ -2,13 +2,13 @@
   --ink:       #080810;
   --paper:     #f5f3ef;
   --warm:      #faf8f4;
-  --red:       #e8230a;
+  --red:       #d9200a; /* era #e8230a: contraste AA (5,05:1 com texto branco; 4,55:1 sobre o fundo claro) */
   --red-dark:  #c01c08;
   --cyan:      #00d4ff;
   --gold:      #f0b429;
   --violet:    #6c11e8;
   --green:     #00b87a;
-  --muted:     #72728a;
+  --muted:     #69697f; /* era #72728a: contraste AA (5,04:1 sobre --warm; 4,82:1 sobre --paper) */
   --border:    rgba(8,8,16,0.1);
 }
 
@@ -412,7 +412,7 @@ nav {
   gap: 10px;
   margin-top: 14px;
   font-size: .68rem;
-  color: rgba(245,243,239,.35);
+  color: rgba(245,243,239,.5); /* contraste AA (4,9:1 sobre a tinta) */
   font-weight: 600;
 }
 
@@ -486,6 +486,7 @@ nav {
 }
 
 .read-badge {
+  color: #636379; /* contraste AA sobre o fundo do selo */
   background: rgba(8,8,16,.06);
   padding: 2px 8px;
   border-radius: 100px;
@@ -668,7 +669,7 @@ nav {
 
 .t-views {
   font-size: .65rem;
-  color: rgba(245,243,239,.28);
+  color: rgba(245,243,239,.5); /* contraste AA */
   margin-top: auto;
 }
 
@@ -997,7 +998,7 @@ nav {
 }
 
 .nl-in::placeholder {
-  color: rgba(245,243,239,.3);
+  color: rgba(245,243,239,.5); /* contraste AA */
 }
 
 .nl-in:focus {
@@ -1083,7 +1084,7 @@ footer {
 .f-desc {
   font-size: .83rem;
   line-height: 1.7;
-  color: rgba(245,243,239,.38);
+  color: rgba(245,243,239,.5); /* contraste AA */
   font-weight: 300;
   margin-bottom: 18px;
 }
@@ -1116,7 +1117,7 @@ footer {
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(245,243,239,.28);
+  color: rgba(245,243,239,.5); /* contraste AA */
   margin-bottom: 16px;
 }
 
@@ -1144,7 +1145,7 @@ footer {
   justify-content: space-between;
   padding: 16px 28px;
   font-size: .68rem;
-  color: rgba(245,243,239,.2);
+  color: rgba(245,243,239,.5); /* contraste AA, também nos selos */
   font-weight: 600;
   letter-spacing: .4px;
 }
@@ -1272,6 +1273,23 @@ footer {
   .feat-title { font-size: 1.7rem; }
 }
 
+/* Cabeçalho em celulares estreitos: sem rolagem horizontal, com o botão Newsletter visível */
+@media (max-width: 480px) {
+  .nav-wrap { padding: 0 12px; gap: 8px; }
+  .logo { gap: 8px; }
+  .logo-name { font-size: 1.3rem; }
+  .nav-right { gap: 6px; }
+  .btn-nl { padding: 7px 10px; letter-spacing: .2px; }
+}
+@media (max-width: 359.98px) {
+  .nav-wrap { padding: 0 10px; gap: 6px; }
+  .logo { gap: 6px; }
+  .logo-mark, .btn-srch { width: 30px; height: 30px; }
+  .logo-name { font-size: 1.12rem; }
+  .nav-right { gap: 5px; }
+  .btn-nl { padding: 6px 8px; font-size: .68rem; letter-spacing: 0; }
+}
+
 .article-thumbnail,
 .hero-cover {
   object-fit: cover;
@@ -1283,6 +1301,20 @@ footer {
   position: absolute;
   inset: 0;
 }
+
+/* Enquadramento do destaque (moldura 16:9 fixa, sem salto de layout ao trocar):
+   - vertical: imagem inteira sobre um fundo desfocado da própria imagem (sem cortar o rosto);
+   - quadrada: preenche a moldura com o corte puxado para o terço superior;
+   - horizontal ou ainda desconhecida: preenche a moldura, centralizada, como antes. */
+.capa-moldura { position: absolute; inset: 0; overflow: hidden; }
+.capa-fundo { display: none; position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(18px) brightness(.55); transform: translateZ(0); }
+.capa-moldura[data-forma="vertical"] .capa-fundo { display: block; }
+.capa-moldura[data-forma="vertical"] .hero-cover { object-fit: contain; }
+.capa-moldura[data-forma="quadrada"] .hero-cover { object-position: 50% 30%; }
+
+/* Miniaturas das listas: retratos e quadradas cortados pelo terço superior. */
+.article-thumbnail[data-forma="vertical"] { object-position: 50% 20%; }
+.article-thumbnail[data-forma="quadrada"] { object-position: 50% 30%; }
 
 .article-pagination {
   display: flex;
@@ -1301,7 +1333,31 @@ footer {
 .cms-admin form > div { flex-wrap: wrap; }
 @media (max-width: 760px) { .cms-admin { display: flex; flex-direction: column; } }
 .cms-article-cover { margin-block: 20px; }
-.cms-article-cover img { display: block; width: 100%; height: auto; }
+/* Capa da matéria: imagem sempre inteira, na proporção original, com altura limitada para retratos.
+   Com dimensões conhecidas (capas do painel) a moldura já nasce na proporção real: sem salto de layout.
+   Sem dimensões (capas externas) reserva 16:9 e a imagem é contida nesse espaço até o fim. */
+.capa-materia { --altura-max: min(80vh, 760px); margin-inline: auto; }
+.capa-materia[data-dimensoes="sim"] { aspect-ratio: var(--razao); width: min(100%, calc(var(--altura-max) * var(--razao))); }
+.capa-materia[data-dimensoes="sim"] img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.capa-materia[data-dimensoes="nao"] img { display: block; width: 100%; height: auto; max-height: var(--altura-max); object-fit: contain; aspect-ratio: auto 16 / 9; }
 .cms-article-cover figcaption { color: var(--muted); font-size: .8rem; }
 .cms-article-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 12px; }
 .cms-article-tags a { color: var(--red-dark); }
+
+/* Lista de fontes do artigo: alvos de toque com pelo menos 24 px de altura */
+.article-sources li { margin: 8px 0; }
+.article-sources li a { padding: 4px 0; }
+
+/* Aviso exibido só no ambiente de homologação (preview) */
+.homolog-banner { background: #fff4c2; color: #3d3000; text-align: center; font-size: .78rem; font-weight: 600; padding: 6px 12px; border-bottom: 1px solid #e6d27a; }
+
+/* Números decorativos da home: desenhados pelo CSS, fora da leitura por tecnologias assistivas */
+.side-num::before, .t-num::before { content: attr(data-num); }
+
+/* Reservas das fontes da marca, com as métricas calculadas pelo next/font (capsize). Arimo, Liberation e
+   Roboto têm a largura média da Arial; Tinos e Liberation Serif, a da Times New Roman. A Noto Serif
+   (Android) tem métricas próprias. Só aparecem até as fontes da marca carregarem. */
+@font-face { font-family: 'Bebas Neue Reserva'; src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('LiberationSans'), local('Roboto'), local('Roboto-Regular'); ascent-override: 117.32%; descent-override: 39.11%; line-gap-override: 0%; size-adjust: 76.72%; }
+@font-face { font-family: 'Plus Jakarta Sans Reserva'; src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('LiberationSans'), local('Roboto'), local('Roboto-Regular'); ascent-override: 98.88%; descent-override: 21.15%; line-gap-override: 0%; size-adjust: 104.98%; }
+@font-face { font-family: 'Lora Reserva'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Tinos'), local('Liberation Serif'), local('LiberationSerif'); ascent-override: 87.33%; descent-override: 23.78%; line-gap-override: 0%; size-adjust: 115.2%; }
+@font-face { font-family: 'Lora Reserva Android'; src: local('Noto Serif'), local('NotoSerif'), local('NotoSerif-Regular'); ascent-override: 103.39%; descent-override: 28.16%; line-gap-override: 0%; size-adjust: 97.3%; }

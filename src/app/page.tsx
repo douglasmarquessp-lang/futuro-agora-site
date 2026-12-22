@@ -1,12 +1,19 @@
+import { ArticleDate } from '../components/article-date';
 import { EditorialAds } from '../components/editorial-ads';
-import { loadArticlePage, loadHomeArticles, pageNumber } from '../lib/article-list';
-import { ArticlePagination } from '../components/article-pagination';
+import { HOMOLOGACAO } from '../lib/homologacao';
+import { loadHomeArticles } from '../lib/article-list';
+import { semBancoNoBuild } from '../lib/build-sem-banco';
 import { ArticleThumbnail } from '../components/article-thumbnail';
+import { CapaDestaque } from '../components/imagem-adaptavel';
+import { dimensoesDaCapa } from '../lib/capa-dimensoes';
+import { formaDe } from '../lib/imagem-forma';
 import Link from 'next/link';
-import { ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
+import { imagemNaPagina, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
 
-export const dynamic = 'force-dynamic';
+// Home em cache (ISR), invalidada pelo painel ao salvar; o tempo é só uma rede de segurança.
+// URLs antigas com ?cat= ou ?page= são reescritas no next.config.mjs para /inicio-legado.
+export const revalidate = 3600;
 
 export const metadata = websiteMetadata('/', SITE_TITLE, SITE_DESCRIPTION);
 
@@ -16,7 +23,8 @@ const orgJsonLd = {
   '@id': ORGANIZATION_ID,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: SITE_LOGO,
+  logo: { '@type': 'ImageObject', url: SITE_LOGO, width: SITE_LOGO_SIZE, height: SITE_LOGO_SIZE },
+  description: SITE_DESCRIPTION,
   sameAs: [
     'https://x.com/DouglasMarkes1',
     'https://www.facebook.com/share/1HBmFNkcdU/',
@@ -34,20 +42,14 @@ const websiteJsonLd = {
   publisher: { '@id': ORGANIZATION_ID },
 };
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ cat?: string | string[]; page?: string | string[] }> }) {
-  const { cat, page: requestedPage } = await searchParams;
-  const selectedCategory = typeof cat === 'string' ? cat : undefined;
-  const page = pageNumber(requestedPage);
-  const categoryPage = selectedCategory
-    ? await loadArticlePage({ category: { contains: selectedCategory, mode: 'insensitive' } }, page)
-    : null;
-  const { featured, recent, trending: trendingArticles } = selectedCategory
-    ? { featured: undefined, recent: [], trending: [] }
-    : await loadHomeArticles();
-  const hasArticles = categoryPage ? categoryPage.articles.length > 0 : Boolean(featured) || recent.length > 0;
+export default async function HomePage() {
+  const { featured, recent, trending: trendingArticles } = await semBancoNoBuild(loadHomeArticles);
+  const hasArticles = Boolean(featured) || recent.length > 0;
   const otherArticles = recent.filter((article) => article.id !== featured?.id);
   const sideArticles = otherArticles.slice(0, 3);
   const remainingArticles = otherArticles.slice(3, 9);
+  const capaDestaque = imagemNaPagina(featured?.imageUrl);
+  const dimensoesDestaque = capaDestaque ? await dimensoesDaCapa(featured?.imageUrl) : null;
 
   return (
     <div className="page">
@@ -60,37 +62,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
       />
-      {selectedCategory ? (
-        /* VISUALIZAÇÃO DE FILTRO POR CATEGORIA */
-        <div style={{ marginTop: '30px', marginBottom: '40px' }}>
-          <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--red)', textDecoration: 'none' }}>
-            ← Ver todos os destaques (Home)
-          </Link>
-          <h1 style={{ fontFamily: 'var(--font-bebas)', fontSize: '2.5rem', marginTop: '15px', marginBottom: '25px' }}>
-            Explorando: <span style={{ color: 'var(--red)' }}>{selectedCategory}</span> ({categoryPage.total})
-          </h1>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            {categoryPage.articles.length > 0 ? (
-              categoryPage.articles.map((art) => (
-                <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="art-row" style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '4px' }}>
-                  <ArticleThumbnail imageUrl={art.imageUrl} emoji={art.emoji} />
-                  <div className="art-info">
-                    <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h4>
-                    <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views}</p>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <p style={{ fontStyle: 'italic', color: 'var(--muted)' }}>Nenhum artigo publicado nesta categoria no momento.</p>
-            )}
-          </div>
-          <ArticlePagination path="/" page={page} total={categoryPage.total} filters={{ cat: selectedCategory }} />
-        </div>
-      ) : (
-        /* VISUALIZAÇÃO PADRÃO DA HOMEPAGE COMPLETA (SEM FILTROS) */
-        <>
+      <>
           <div className="sec-head">
             <div className="sec-line"></div>
             <div style={{ fontSize: '.66rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
@@ -102,9 +74,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div className="hero-grid">
             {featured ? (
               <Link href={`/artigo/${encodeURIComponent(featured.slug)}`} prefetch={false} className="hero-main">
-                {featured.imageUrl ? (
+                {capaDestaque ? (
                   <div className="hero-img">
-                    <img className="hero-cover" src={featured.imageUrl} alt="" fetchPriority="high" />
+                    <CapaDestaque src={capaDestaque} formaInicial={dimensoesDestaque ? formaDe(dimensoesDestaque.width, dimensoesDestaque.height) : undefined} />
                     <div className="hero-tag"><span className="live-pulse"></span>Destaque</div>
                   </div>
                 ) : (
@@ -119,7 +91,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   <h1 className="hero-title" style={{ fontFamily: 'var(--font-bebas)' }}>{featured.title}</h1>
                   <p className="hero-excerpt" style={{ fontFamily: 'var(--font-lora)' }}>{featured.excerpt}</p>
                   <div className="hero-meta">
-                    <span>{new Date(featured.createdAt).toLocaleDateString('pt-BR')}</span>
+                    <span><ArticleDate article={featured} /></span>
                     <div className="dot"></div>
                     <span>{featured.readTime}</span>
                     <div className="dot"></div>
@@ -136,11 +108,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <div className="hero-side">
               {sideArticles.map((art, index) => (
                 <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="side-item">
-                  <div className="side-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${index + 2}`}</div>
+                  <div className="side-num" aria-hidden="true" data-num={`0${index + 2}`} style={{ fontFamily: 'var(--font-bebas)' }} />
                   <div className="side-cat">{art.category}</div>
                   <div className="side-title">{art.title}</div>
                   <div className="side-meta">
-                    <span>{new Date(art.createdAt).toLocaleDateString('pt-BR')}</span>
+                    <span><ArticleDate article={art} /></span>
                     <span className="read-badge">{art.readTime}</span>
                   </div>
                 </Link>
@@ -161,7 +133,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <div className="trending-row">
                   {trendingArticles.map((art, idx) => (
                     <Link key={art.id} href={`/artigo/${encodeURIComponent(art.slug)}`} prefetch={false} className="t-card">
-                      <div className="t-num" style={{ fontFamily: 'var(--font-bebas)' }}>{`0${idx + 1}`}</div>
+                      <div className="t-num" aria-hidden="true" data-num={`0${idx + 1}`} style={{ fontFamily: 'var(--font-bebas)' }} />
                       <div className="t-cat">{art.category}</div>
                       <div className="t-title">{art.title}</div>
                       <div className="t-views">👁 {art.views} visualizações</div>
@@ -175,7 +147,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div className="sec-head">
             <div className="sec-title" style={{ fontFamily: 'var(--font-bebas)' }}>ÚLTIMAS NOTÍCIAS</div>
             <div className="sec-line"></div>
-            <Link href="/noticias" className="sec-more" style={{ textDecoration: 'none' }}>Ver todas →</Link>
+            <Link prefetch={false} href="/noticias" className="sec-more" style={{ textDecoration: 'none' }}>Ver todas →</Link>
           </div>
 
           <div className="two-col">
@@ -189,7 +161,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     <div className="art-info">
                       <div className="art-cat">{art.category}</div>
                       <div className="art-title">{art.title}</div>
-                      <div className="art-meta">{new Date(art.createdAt).toLocaleDateString('pt-BR')} · {art.readTime} · 👁 {art.views}</div>
+                      <div className="art-meta"><ArticleDate article={art} /> · {art.readTime} · 👁 {art.views}</div>
                     </div>
                   </Link>
                 ))
@@ -205,9 +177,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <div className="wid-nl">
                   <h3>📬 NEWSLETTER</h3>
                   <p>Receba as principais notícias de IA e tecnologia todo dia. Grátis.</p>
-                  <form action="https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe" method="POST" target="_blank" rel="noopener">
-                    <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" aria-label="E-mail para a newsletter" aria-describedby="newsletter-privacy" required />
-                    <button type="submit" className="nl-btn">Quero receber ⚡</button>
+                  {/* Homologação: o formulário aparece, mas não envia nada ao MailerLite. */}
+                  <form id="newsletter-desativada" action={HOMOLOGACAO ? undefined : 'https://assets.mailerlite.com/jsonp/d/2490045/forms/192095157590426882/subscribe'} method="POST" target="_blank" rel="noopener">
+                    <fieldset disabled={HOMOLOGACAO} style={{ border: 0, padding: 0, margin: 0 }}>
+                      <input type="email" name="fields[email]" className="nl-in" placeholder="Seu melhor e-mail" aria-label="E-mail para a newsletter" aria-describedby="newsletter-privacy" required />
+                      <button type="submit" className="nl-btn">{HOMOLOGACAO ? 'Desativado na homologação' : 'Quero receber ⚡'}</button>
+                    </fieldset>
                   </form>
                   <p id="newsletter-privacy" className="newsletter-privacy">
                     O cadastro é feito pelo MailerLite. Você pode cancelar pelos e-mails. <a href="/politica-de-privacidade">Política de Privacidade</a>
@@ -216,8 +191,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </div>
             </div>
           </div>
-        </>
-      )}
+      </>
     </div>
   );
 }

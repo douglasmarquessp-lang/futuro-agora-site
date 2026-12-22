@@ -7,8 +7,27 @@
     "build": "prisma generate && next build --webpack",
     "start": "next start",
     "postinstall": "prisma generate",
-    "test": "node tests/security.test.mjs",
-    "test:admin": "node tests/admin.e2e.mjs"
+    "test": "node --test tests/security.test.mjs tests/categories.test.mjs tests/seo-audit.test.mjs tests/editorial-dates.test.mjs tests/db-errors.test.mjs tests/editorial-dates-classify.test.mjs tests/next-config.test.mjs tests/article-summary.test.mjs tests/editorial-report.test.mjs tests/html-entities.test.mjs tests/editorial-factcheck.test.mjs tests/image-inventory.test.mjs tests/editorial-checklist.test.mjs tests/ads.test.mjs tests/visualizacao-revalidacao.test.mjs tests/capas-imagens.test.mjs",
+    "test:admin": "node tests/admin.e2e.mjs",
+    "test:admin-legacy": "node tests/admin-legacy-db.e2e.mjs",
+    "seo:audit": "node tests/seo-audit.mjs",
+    "seo:seed": "node tests/fixtures/seo-seed.mjs",
+    "seo:categories": "node tests/seo-categories.e2e.mjs",
+    "test:dates": "node tests/editorial-dates-recover.e2e.mjs",
+    "test:corrections": "node tests/editorial-corrections.e2e.mjs",
+    "test:migration": "node tests/editorial-migration.e2e.mjs",
+    "test:rehearsal": "node tests/deploy-rehearsal.e2e.mjs",
+    "test:migration-script": "node tests/deploy-migrations.e2e.mjs",
+    "test:homologacao": "node tests/homologacao-painel.e2e.mjs",
+    "test:cache": "node tests/correcoes-cache.e2e.mjs",
+    "test:capas": "node tests/capas-imagens.e2e.mjs",
+    "editorial:apply": "node scripts/editorial-corrections/apply.mjs",
+    "dates:classify": "node scripts/editorial-dates/classify.mjs",
+    "dates:recover": "node scripts/editorial-dates/recover.mjs",
+    "seo:preview": "node tests/preview-noindex.e2e.mjs",
+    "seo:editorial": "node tests/seo-editorial.e2e.mjs",
+    "editorial:report": "node scripts/editorial-audit/report.mjs",
+    "editorial:fase5": "node scripts/editorial-audit/fase5-report.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",
@@ -33,7 +52,7 @@
     "typescript": "^5.3.3"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": "24.x"
   },
   "overrides": {
     "source-map-js": "^1.3.0"

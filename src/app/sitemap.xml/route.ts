@@ -2,6 +2,8 @@ import { articleTableMissing } from '../../lib/article-publication';
 import { editorialDate } from '../../lib/article-editorial';
 import { db } from '../../lib/db';
 import { sitemapResponse } from '../../lib/sitemap-xml';
+import { categoryPath } from '../../lib/categories';
+import { indexableCategories } from '../../lib/category-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,5 +41,5 @@ export function GET() {
       }
       return db.article.findMany({ where, orderBy, select: { slug: true } });
     }
-  });
+  }, async () => (await indexableCategories()).map(({ slug }) => categoryPath(slug)));
 }

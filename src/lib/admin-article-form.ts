@@ -1,3 +1,5 @@
+import { CATEGORY_VALUES } from './categories.ts';
+
 function field(form: FormData, name: string, max: number, required = false, trim = true) {
   const values = form.getAll(name);
   if (values.length === 0) return required ? null : '';
@@ -29,12 +31,18 @@ function validCover(url: string) {
   }
 }
 
-export function readArticleForm(form: FormData, existingSlug?: string) {
+// Novas matérias usam uma categoria padronizada. Uma matéria existente pode manter a grafia
+// gravada, byte a byte, para não alterar o registro nem a data de edição editorial.
+export function validCategory(value: string, existingCategory?: string) {
+  return CATEGORY_VALUES.includes(value) || (existingCategory !== undefined && value === existingCategory);
+}
+
+export function readArticleForm(form: FormData, existingSlug?: string, existingCategory?: string) {
   const title = field(form, 'title', 500, true);
   const slug = field(form, 'slug', 240, true);
   const excerpt = field(form, 'excerpt', 5000, true);
   const content = field(form, 'content', 250_000, true, false);
-  const category = field(form, 'category', 120, true);
+  const category = field(form, 'category', 120, true, false);
   const emoji = field(form, 'emoji', 64, true);
   const imageUrl = field(form, 'imageUrl', 2048);
   const authorName = field(form, 'authorName', 200);
@@ -50,6 +58,7 @@ export function readArticleForm(form: FormData, existingSlug?: string) {
 
   if (slug !== existingSlug && (!/^[\p{L}\p{N}\p{M}._~-]+$/u.test(slug) || slug === '.' || slug === '..')) return null;
   if (!validCover(imageUrl)) return null;
+  if (!validCategory(category, existingCategory)) return null;
 
   return {
     title, slug, excerpt, content, category, emoji, readTime, published, isFeatured, isTrending,

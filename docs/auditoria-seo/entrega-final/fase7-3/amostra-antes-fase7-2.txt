@@ -1,0 +1,42 @@
+{
+ "origem": "https://futuroagora-tech-homologacao.netlify.app",
+ "visitantes": 3,
+ "inicio": 1797944824160,
+ "fim": 1797944958211,
+ "total": {
+  "navegacoes": 24,
+  "requisicoes": 613,
+  "documentos": 24,
+  "rsc": 310,
+  "api": 0,
+  "estaticos": 264,
+  "outros": 15,
+  "cacheHit": 235,
+  "desafios": 0
+ }
+}
+  73    0 hit  rsc /pesquisa
+  42    0 hit  rsc /categoria/ciencia-e-espaco
+  39    0 hit  rsc /categoria/inteligencia-artificial
+  39    0 hit  rsc /categoria/tecnologia
+  36    0 hit  rsc /
+  33    0 hit  rsc /categoria/inovacao
+  24   21 hit  estaticos /_next/static/media/110cbef534704ef8-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/636a5ac981f94f8b-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/5c0c2bcbaa4149ca-s.p.woff2
+  24   21 hit  estaticos /_next/static/media/6c25f6e897d845a3-s.p.woff2
+  24   21 hit  estaticos /_next/static/chunks/main-app-f1b627225c6974d1.js
+  24   21 hit  estaticos /_next/static/chunks/4bd1b696-1cc0061d8db089f3.js
+  24   21 hit  estaticos /_next/static/chunks/794-c647668d41fcf005.js
+  24   21 hit  estaticos /_next/static/css/59deafea20848943.css
+  24   21 hit  estaticos /_next/static/chunks/webpack-9ee811e26c7a187e.js
+  24   21 hit  estaticos /_next/static/chunks/500-4af1453abe7ff604.js
+  24    0 hit  rsc /categoria/games
+  24    0 hit  rsc /categoria/brasil
+  12   11 hit  outros /media/baefe65880d7c1dded159de2664fb80276a94949cf311e4a381e38398f60ebad
+   6    0 hit  documentos /
+   6    3 hit  estaticos /_next/static/chunks/app/page-47147d10b6e3d6b0.js
+   6    3 hit  estaticos /_next/static/chunks/app/categoria/%5Bslug%5D/page-47147d10b6e3d6b0.js
+   6    3 hit  estaticos /_next/static/chunks/app/artigo/%5Bslug%5D/page-47147d10b6e3d6b0.js
+   3    0 hit  documentos /categoria/inteligencia-artificial
+   3    0 hit  documentos /artigo/bmw-m4-alto-desempenho

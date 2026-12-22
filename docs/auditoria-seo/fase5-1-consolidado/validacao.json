@@ -1,0 +1,135 @@
+{
+ "geradoEm": "execução local, sem banco de dados",
+ "verificacoes": [
+  {
+   "nome": "Os 7 planos existem",
+   "ok": true,
+   "detalhe": "7 planos"
+  },
+  {
+   "nome": "Plano do lote 01 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 01: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 02 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 02: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 03 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 03: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 04 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 04: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 05 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 05: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 06 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "10 entradas"
+  },
+  {
+   "nome": "Lote 06: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Plano do lote 07 válido (futuroagora/correcoes@4)",
+   "ok": true,
+   "detalhe": "9 entradas"
+  },
+  {
+   "nome": "Lote 07: hashAntes iguais ao retrato estado@4 de produção",
+   "ok": true,
+   "detalhe": "todos iguais"
+  },
+  {
+   "nome": "Nenhum slug duplicado entre os planos",
+   "ok": true,
+   "detalhe": "69 slugs únicos"
+  },
+  {
+   "nome": "Cobertura dos 69 artigos de produção",
+   "ok": true,
+   "detalhe": "69 de 69"
+  },
+  {
+   "nome": "Propostas consolidadas = 69, na ordem de produção",
+   "ok": true,
+   "detalhe": "69 propostas"
+  },
+  {
+   "nome": "Toda proposta tem recomendação válida",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Toda capa tem uma das 6 classes",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Nenhum texto ou crédito proposto atribui CC0",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Meta descriptions propostas com até 160 caracteres",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Títulos SEO propostos com até 70 caracteres",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Toda proposta tem ao menos uma fonte",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Nenhum texto ou nota com marcador a preencher",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "nome": "Nenhum plano altera slug, categoria, autor ou datas",
+   "ok": true,
+   "detalhe": "somente title, excerpt, content, metaDescription, seoTitle e tags"
+  }
+ ]
+}
