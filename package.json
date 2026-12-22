@@ -16,6 +16,7 @@
     "test:dates": "node tests/editorial-dates-recover.e2e.mjs",
     "test:corrections": "node tests/editorial-corrections.e2e.mjs",
     "test:migration": "node tests/editorial-migration.e2e.mjs",
+    "test:rehearsal": "node tests/deploy-rehearsal.e2e.mjs",
     "editorial:apply": "node scripts/editorial-corrections/apply.mjs",
     "dates:classify": "node scripts/editorial-dates/classify.mjs",
     "dates:recover": "node scripts/editorial-dates/recover.mjs",
