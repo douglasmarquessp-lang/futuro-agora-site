@@ -69,7 +69,7 @@ export const artigos1 = [
     recomendacao: 'corrigir',
     justificativa: 'A reportagem sobre o lançamento está correta no essencial, mas o horário estava errado e o desfecho mudou: o resgate foi cancelado em agosto e o LINK reentrou na atmosfera em setembro. A proposta mantém o relato do lançamento e acrescenta a atualização.',
     diagnostico: [
-      'Horário do lançamento convertido errado: 4h36 é horário de Brasília para um lançamento às 4h36 EDT (correto: 5h36 em Brasília).',
+      'Horário do lançamento errado: o texto dava 4h36 como horário de Brasília, mas o lançamento foi às 4h36 no horário de Nova York (EDT), ou seja, 5h36 em Brasília.',
       'Texto trata o resgate como em andamento; a missão foi cancelada em 19/08/2026.',
       'Projeções sem fonte (reforço ao Hubble "já em 2028", custo futuro de "poucos milhões de dólares", menção à capacidade chinesa) e rodapé de fontes sem links.',
       'Três imagens no corpo, com créditos de NASA e Northrop Grumman, servidas sem verificação de termos.',
