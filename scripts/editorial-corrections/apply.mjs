@@ -15,6 +15,10 @@
 // editorial (ArticleEditorialReview.sources e evidenceNotes) e a nota pública de correção (ArticleCorrectionNote).
 // Nunca altera identificador, slug, categoria, autor, datas de publicação, visualizações ou status de publicação.
 // Bancos fora do loopback exigem também EDITORIAL_CORRECTIONS_TARGET=producao-autorizada.
+// Cache: as páginas públicas ficam em cache (ISR). Depois de aplicar ou reverter, o script chama
+// POST <REVALIDACAO_URL>/api/revalidar, assinado com REVALIDACAO_SEGREDO (o mesmo valor cadastrado no site).
+// No endereço de homologação, REVALIDACAO_ACESSO (usuario:senha) passa pelo login de acesso.
+// Só revalidar (por exemplo, depois de uma falha de rede): node scripts/editorial-corrections/apply.mjs --revalidar
 // Gravar exige os SQL 20261212 (data de atualização), 20261223 (revisão), 20261224 (auditoria) e 20261225 (notas).
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -23,6 +27,7 @@ import { PrismaClient } from '@prisma/client';
 import { sanitizeArticleHtml } from '../../src/lib/article-html.ts';
 import sanitizeHtml from 'sanitize-html';
 import { databaseIdentity } from '../editorial-dates/recover.mjs';
+import { cabecalhosAssinados, SEGREDO_MINIMO } from '../../src/lib/revalidacao-assinatura.ts';
 
 export const CONFIRMATION = 'aplicar-correcoes-aprovadas';
 export const REMOTE_CONFIRMATION = 'producao-autorizada';
@@ -557,11 +562,45 @@ export async function writeBackupFile(path, backup) {
   verifyBackup(JSON.parse(await readFile(path, 'utf8')));
 }
 
+// Invalida o cache público do site depois de gravar. Não desfaz nada se falhar: o banco já está correto e basta
+// repetir com --revalidar. Sem REVALIDACAO_URL, avisa que as páginas só se atualizam pelo tempo de revalidação.
+export async function revalidarSite(env = process.env, fetcher = fetch) {
+  const url = env.REVALIDACAO_URL;
+  if (!url) {
+    console.warn('Aviso: REVALIDACAO_URL não definida; o cache do site não foi invalidado. Listagens se atualizam em até 1 h e artigos em até 24 h, ou rode --revalidar.');
+    return 'nao-configurado';
+  }
+  const segredo = env.REVALIDACAO_SEGREDO ?? '';
+  if (segredo.length < SEGREDO_MINIMO) throw new Error(`REVALIDACAO_SEGREDO ausente ou com menos de ${SEGREDO_MINIMO} caracteres.`);
+  const corpo = JSON.stringify({ origem: 'correcoes-editoriais' });
+  const headers = { 'Content-Type': 'application/json', ...cabecalhosAssinados(segredo, corpo) };
+  if (env.REVALIDACAO_ACESSO) headers.Authorization = `Basic ${Buffer.from(env.REVALIDACAO_ACESSO).toString('base64')}`;
+  const destino = new URL('/api/revalidar', url);
+  const response = await fetcher(destino, { method: 'POST', headers, body: corpo, redirect: 'manual' });
+  if (response.status !== 200) throw new Error(`Revalidação recusada por ${destino.host}: HTTP ${response.status}.`);
+  console.log(`Cache do site invalidado em ${destino.host}.`);
+  return 'revalidado';
+}
+
+async function revalidarDepoisDeGravar() {
+  try {
+    await revalidarSite();
+  } catch (error) {
+    console.error(`As alterações foram gravadas, mas o cache NÃO foi invalidado: ${error.message} Repita com --revalidar.`);
+    process.exitCode = 3;
+  }
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     plan: { type: 'string' }, report: { type: 'string' }, apply: { type: 'boolean' }, 'plan-hash': { type: 'string' },
     backup: { type: 'string' }, rollback: { type: 'string' }, excluir: { type: 'string' }, 'aceitar-revisao-manual': { type: 'boolean' },
+    revalidar: { type: 'boolean' },
   } });
+  if (values.revalidar) {
+    if ((await revalidarSite()) !== 'revalidado') process.exitCode = 3;
+    return;
+  }
   const excluir = values.excluir ? values.excluir.split(',').map((slug) => slug.trim()).filter(Boolean) : [];
   const client = new PrismaClient();
   try {
@@ -569,6 +608,7 @@ async function main() {
       requireConfirmation(process.env);
       const results = await rollbackPlan(client, JSON.parse(await readFile(values.rollback, 'utf8')), { aceitarRevisaoManual: Boolean(values['aceitar-revisao-manual']) });
       console.log(JSON.stringify(results, null, 2));
+      await revalidarDepoisDeGravar();
       return;
     }
     if (!values.plan) throw new Error('Informe --plan <arquivo.json>.');
@@ -588,6 +628,7 @@ async function main() {
     if (!values['plan-hash'] || !values.backup) throw new Error('Aplicação exige --plan-hash (do dry-run) e --backup <arquivo novo>.');
     const { report } = await applyPlan(client, plan, values['plan-hash'], { excluir, onBackup: (backup) => writeBackupFile(values.backup, backup) });
     console.log(`Aplicado: ${report.totals.aplicar} artigo(s). Backup: ${values.backup}`);
+    await revalidarDepoisDeGravar();
   } finally {
     await client.$disconnect();
   }

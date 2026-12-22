@@ -24,3 +24,6 @@ Thumbs.db
 
 # Netlify
 .netlify/
+
+# Credenciais geradas localmente para cadastro manual (nunca versionar)
+.credenciais-locais/

@@ -7,8 +7,14 @@
 // Contra um deploy publicado (Netlify), sem subir servidor local: defina também
 //   HOMOLOGACAO_ORIGEM=https://... HOMOLOGACAO_ACESSO=usuario:senha (login HTTP Basic da Edge Function)
 // e use em ADMIN_E2E_PASSWORD a senha do painel configurada no deploy.
+// A etapa de correção editorial usa o script real (aplicar e reverter) e a revalidação remota assinada:
+//   REVALIDACAO_SEGREDO=... (o mesmo valor configurado no deploy; no modo local é passado ao servidor).
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
 import { randomUUID, randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
@@ -16,6 +22,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { PrismaClient } from '@prisma/client';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { loadStates, PLAN_FORMAT, stateHash } from '../scripts/editorial-corrections/apply.mjs';
 
 assert.equal(process.env.HOMOLOGACAO_CONFIRM, 'banco-de-homologacao', 'Defina HOMOLOGACAO_CONFIRM=banco-de-homologacao.');
 const endpoint = process.env.HOMOLOGACAO_ENDPOINT;
@@ -28,6 +35,8 @@ const acesso = process.env.HOMOLOGACAO_ACESSO ?? '';
 const httpCredentials = remoto ? { username: acesso.split(':', 1)[0], password: acesso.slice(acesso.indexOf(':') + 1) } : undefined;
 if (remoto) assert.match(remoto, /^https:\/\/[a-z0-9-]+(?:--[a-z0-9-]+)?\.netlify\.app$/, 'HOMOLOGACAO_ORIGEM deve ser um endereço *.netlify.app.');
 if (remoto) assert.ok(acesso.includes(':'), 'Defina HOMOLOGACAO_ACESSO=usuario:senha.');
+const revalidacaoSegredo = process.env.REVALIDACAO_SEGREDO ?? '';
+assert.ok(revalidacaoSegredo.length >= 32, 'Defina REVALIDACAO_SEGREDO (o mesmo do deploy).');
 const shots = process.argv[2];
 
 const db = new PrismaClient();
@@ -44,7 +53,7 @@ if (!remoto) {
 }
 const origin = remoto ?? `http://localhost:${port}`;
 const next = remoto ? null : spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
-  env: { ...process.env, ADMIN_PASSWORD: adminPassword, ADMIN_SESSION_SECRET: sessionSecret, FUTURO_AGORA_HOMOLOGACAO: '1', NEXT_TELEMETRY_DISABLED: '1' },
+  env: { ...process.env, ADMIN_PASSWORD: adminPassword, ADMIN_SESSION_SECRET: sessionSecret, FUTURO_AGORA_HOMOLOGACAO: '1', NEXT_TELEMETRY_DISABLED: '1', REVALIDACAO_SEGREDO: revalidacaoSegredo },
   stdio: ['ignore', 'ignore', 'inherit'],
 });
 const closed = next ? once(next, 'close') : Promise.resolve();
@@ -64,6 +73,19 @@ async function buscar(url) {
   const texto = await r.text();
   return { status: () => r.status, headers: () => Object.fromEntries(r.headers), texto };
 }
+// Sem seguir redirecionamentos, para conferir as regras de paginação.
+async function semSeguir(url) {
+  if (remoto) await delay(500);
+  const r = await fetch(url, { redirect: 'manual', headers: remoto ? { authorization: `Basic ${Buffer.from(acesso).toString('base64')}` } : {} });
+  const texto = r.status === 200 ? await r.text() : '';
+  return { status: r.status, location: r.headers.get('location'), canonical: texto.match(/<link rel="canonical" href="([^"]+)"/)?.[1] };
+}
+const exec = promisify(execFile);
+// Script de correções real, gravando neste banco e chamando a revalidação remota do deploy.
+const correcoes = (args) => exec(process.execPath, ['scripts/editorial-corrections/apply.mjs', ...args], { env: {
+  ...process.env, EDITORIAL_CORRECTIONS_CONFIRM: 'aplicar-correcoes-aprovadas', REVALIDACAO_URL: origin,
+  REVALIDACAO_SEGREDO: revalidacaoSegredo, ...(remoto ? { REVALIDACAO_ACESSO: acesso } : {}),
+} });
 // Leitura servida do cache: x-nextjs-cache (servidor local) ou cache-status (CDN da Netlify).
 const doCache = (res) => /hit/i.test(res.headers()['x-nextjs-cache'] ?? '') || /hit/i.test(res.headers()['cache-status'] ?? '');
 const origemCache = (res) => res.headers()['cache-status'] ?? res.headers()['x-nextjs-cache'] ?? '(sem indicação)';
@@ -154,6 +176,23 @@ try {
     assert.equal(segunda.status(), 200, rota);
     console.log(`   ${rota}: ${origemCache(segunda)}`);
   }
+  // Regras de paginação e parâmetros antigos.
+  for (const [rota, status, alvo] of [
+    ['/categoria/inteligencia-artificial?page=1', 200, '/categoria/inteligencia-artificial'],
+    ['/categoria/inteligencia-artificial?page=abc', 404],
+    ['/noticias?page=1', 200, '/noticias'],
+    ['/noticias?page=2', 200, '/noticias?page=2'],
+    ['/noticias?page=999', 404],
+    ['/?page=1', 200, '/'],
+    ['/?page=2', 308, '/noticias?page=2'],
+    ['/?cat=Inexistente', 404],
+  ]) {
+    const r = await semSeguir(origin + rota);
+    assert.equal(r.status, status, rota);
+    if (status === 200) assert.equal(new URL(r.canonical).pathname + new URL(r.canonical).search, alvo, `canonical de ${rota}`);
+    if (status === 308) assert.equal(new URL(r.location, origin).pathname + new URL(r.location, origin).search, alvo, `destino de ${rota}`);
+  }
+  console.log('OK paginação: page=1 com canonical limpo, página 2 de notícias, 404 para página inválida, 308 para URL antiga');
   // Áreas privadas nunca em cache público.
   for (const rota of ['/admin']) {
     const res = await buscar(origin + rota);
@@ -239,6 +278,38 @@ try {
   await ir(publico, `${origin}/artigo/${slug}`);
   await publico.locator('section.article-corrections').getByRole('heading', { name: 'Correções e atualizações' }).waitFor();
   console.log('OK nota pública de correção pelo painel');
+
+  // Correção editorial pelo script (sem passar pelo painel): aplicar e reverter propagam para o cache.
+  const corrigido = `Título corrigido pelo script ${suffix}`;
+  const pasta = await mkdtemp(join(tmpdir(), 'homologacao-correcao-'));
+  try {
+    for (const rota of [`/artigo/${slug}`, ...listas]) await buscar(origin + rota); // aquece o cache
+    const hashAntes = stateHash((await loadStates(db, { slug })).states.get(slug).state);
+    const plano = join(pasta, 'plano.json');
+    await writeFile(plano, JSON.stringify({ formato: PLAN_FORMAT, lote: '99', entradas: [{
+      slug, hashAntes, evidencias: 'Teste de homologação do cache.', fontes: ['https://example.com/fonte-de-teste'], alteracoes: { title: corrigido },
+    }] }));
+    const hashPlano = (await correcoes(['--plan', plano])).stdout.match(/Hash do plano: ([0-9a-f]{64})/)?.[1];
+    assert.ok(hashPlano, 'dry-run do lote de teste');
+    const backup = join(pasta, 'backup.json');
+    assert.match((await correcoes(['--plan', plano, '--apply', '--plan-hash', hashPlano, '--backup', backup])).stdout, /Cache do site invalidado/);
+    for (const rota of [`/artigo/${slug}`, ...listas]) {
+      const { texto } = await buscar(origin + rota);
+      assert.ok(texto.includes(corrigido) && !texto.includes(title), `${rota} mostra o título corrigido pelo script`);
+    }
+    assert.match((await correcoes(['--rollback', backup])).stdout, /Cache do site invalidado/);
+    for (const rota of [`/artigo/${slug}`, ...listas]) {
+      const { texto } = await buscar(origin + rota);
+      assert.ok(texto.includes(title) && !texto.includes(corrigido), `${rota} voltou ao título original`);
+    }
+    console.log('OK correção aplicada e revertida pelo script, propagada ao artigo e às listagens em cache');
+  } finally {
+    await rm(pasta, { recursive: true, force: true });
+  }
+  const semAssinatura = await fetch(`${origin}/api/revalidar`, { method: 'POST', body: '{}',
+    headers: remoto ? { authorization: `Basic ${Buffer.from(acesso).toString('base64')}` } : {} });
+  assert.equal(semAssinatura.status, 401, 'revalidação sem assinatura recusada');
+  console.log('OK /api/revalidar recusa pedido sem assinatura');
 
   // Despublicação: o artigo sai do ar e das listagens imediatamente, mesmo estando em cache.
   await ir(page, origin + '/admin');

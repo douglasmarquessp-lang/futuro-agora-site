@@ -1,5 +1,6 @@
 import { db } from '../../lib/db';
 import { revalidatePath, updateTag } from 'next/cache';
+import { revalidarPaginasPublicas } from '../../lib/revalidar-publico';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getAdminSession, loginAdmin, logoutAdmin, requireAdminSession } from '../../lib/admin-auth';
@@ -46,12 +47,8 @@ async function logoutAction() {
 
 function refreshArticles() {
   updateTag(ARTICLE_LIST_TAG);
-  revalidatePath('/');
   revalidatePath('/admin');
-  revalidatePath('/noticias');
-  revalidatePath('/sitemap.xml');
-  revalidatePath('/categoria/[slug]', 'page');
-  revalidatePath('/artigo/[slug]', 'page');
+  revalidarPaginasPublicas();
 }
 
 async function saveArticleAction(formData: FormData) {

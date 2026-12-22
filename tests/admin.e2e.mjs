@@ -428,7 +428,15 @@ try {
     page: publicPage, request: context.request, origin, path: articlePath(renamedFallback),
     createdAt: after.createdAt, publishedAt: after.publication.publishedAt, editedAt,
   });
-  // Visualizações não alteram datas editoriais nem updatedAt.
+  // Visualizações não alteram datas editoriais nem updatedAt. O mesmo visitante não conta duas vezes a mesma
+  // matéria em 30 min (aba e servidor), então a visita vem de um visitante novo (outra aba, outro navegador).
+  const visitante = await browser.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36 visitante-e2e' });
+  await visitante.route('**/*', (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const visita = await visitante.newPage();
+  const contada = visita.waitForResponse((r) => r.url().endsWith('/api/visualizacao'));
+  await visita.goto(`${origin}${articlePath(renamedFallback)}`);
+  assert.equal((await contada).status(), 200, 'visitante novo conta a visualização');
+  await visitante.close();
   const viewed = await db.article.findUnique({ where: { id: before.id }, include: { publication: true, editorialEdit: true } });
   assert.ok(viewed.views > after.views, 'a visita contou uma visualização');
   assert.equal(viewed.updatedAt.toISOString(), after.updatedAt.toISOString());

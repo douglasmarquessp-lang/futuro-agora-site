@@ -47,6 +47,7 @@
    - visibilidade do projeto: pública. O acesso pelo `*.netlify.app` continua protegido pela Edge Function.
 7. **Variáveis** (secretas, contexto **Production**, escopos Builds, Functions e Runtime):
    - `DATABASE_URL`, `ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET`: as mesmas da Vercel, copiadas de painel para painel;
+   - `REVALIDACAO_SEGREDO`: valor novo e aleatório (pelo menos 32 caracteres), só da produção. Permite que o script de correções editoriais invalide o cache do site depois de aplicar ou reverter um lote (`POST /api/revalidar`, assinado e válido por 5 minutos). Sem ela, a rota responde 404;
    - `HOMOLOGACAO_ACESSO`: um login temporário para testar pelo `*.netlify.app`;
    - **não** criar `FUTURO_AGORA_HOMOLOGACAO`.
 8. **Domínios no projeto:**
@@ -84,6 +85,20 @@
 - Só depois da observação:
   - remover o domínio do projeto da Vercel e, se quiser, apagar o projeto;
   - religar ou não o build automático da Vercel (A.2) é indiferente depois disso.
+
+### Aplicação dos lotes editoriais depois da migração
+
+Com as páginas em cache, o script precisa avisar o site depois de gravar:
+
+```
+EDITORIAL_CORRECTIONS_CONFIRM=aplicar-correcoes-aprovadas EDITORIAL_CORRECTIONS_TARGET=producao-autorizada \
+REVALIDACAO_URL=https://www.futuroagora.tech REVALIDACAO_SEGREDO=<o mesmo da Netlify> \
+node scripts/editorial-corrections/apply.mjs --plan lote-01.plano.json --apply --plan-hash <hash> --backup backup-lote-01.json
+```
+
+- Se a revalidação falhar, o banco já está gravado; o script sai com código 3 e basta repetir com `--revalidar`.
+- A reversão (`--rollback`) também revalida.
+- RSS e sitemaps não ficam em cache e refletem a mudança na hora.
 
 ## 4. Rollback
 
