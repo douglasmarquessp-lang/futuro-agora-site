@@ -2,9 +2,22 @@
 // temporários) recebe X-Robots-Tag: noindex. Loopback fica liberado para os testes locais.
 export const INDEXABLE_HOSTS = '(?:(?:www\\.)?futuroagora\\.tech|localhost|127\\.0\\.0\\.1)';
 
+const OFFICIAL_URL = /^https:\/\/(?:www\.)?futuroagora\.tech\/?$/;
+const NETLIFY_BUILD = process.env.NETLIFY === 'true';
+
+// Modo homologação decidido no build e fixado no código: Preview da Vercel, variável explícita ou
+// build na Netlify cujo endereço principal (URL) não é o domínio oficial, mesmo no contexto Production.
+export const HOMOLOGACAO_BUILD = process.env.VERCEL_ENV === 'preview'
+  || process.env.FUTURO_AGORA_HOMOLOGACAO === '1'
+  || (NETLIFY_BUILD && !OFFICIAL_URL.test(process.env.URL ?? ''));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  env: {
+    FUTURO_AGORA_HOMOLOGACAO: HOMOLOGACAO_BUILD ? '1' : '0',
+    FUTURO_AGORA_PLATAFORMA: NETLIFY_BUILD ? 'netlify' : process.env.VERCEL === '1' ? 'vercel' : 'local',
+  },
   async headers() {
     return [{
       source: '/:path*',
@@ -28,7 +41,11 @@ const nextConfig = {
       source: '/:path*',
       missing: [{ type: 'host', value: INDEXABLE_HOSTS }],
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-    }];
+    }, ...(HOMOLOGACAO_BUILD ? [{
+      // Homologação: noindex em qualquer host, inclusive se um domínio for ligado por engano.
+      source: '/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    }] : [])];
   },
 };
 

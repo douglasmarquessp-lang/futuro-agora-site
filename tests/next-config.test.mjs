@@ -38,3 +38,54 @@ test('modo homologação: noindex nas páginas e desligado fora do preview', asy
   assert.deepEqual(prevR, { index: false, follow: false });
   assert.equal(JSON.parse(ler({ FUTURO_AGORA_HOMOLOGACAO: '1' }).stdout)[0], true);
 });
+
+test('modo homologação fixado no build: Netlify fora do domínio oficial liga, domínio oficial não', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const ler = (env) => JSON.parse(spawnSync(process.execPath, ['--input-type=module', '-e',
+    "const c = await import('./next.config.mjs'); const h = await c.default.headers(); console.log(JSON.stringify({ env: c.default.env, regras: h.length, ultima: h.at(-1) }))"],
+  { encoding: 'utf8', env: { PATH: process.env.PATH, ...env } }).stdout);
+  const netlifyHomolog = ler({ NETLIFY: 'true', CONTEXT: 'production', URL: 'https://futuroagora-tech-homologacao.netlify.app' });
+  assert.equal(netlifyHomolog.env.FUTURO_AGORA_HOMOLOGACAO, '1');
+  assert.equal(netlifyHomolog.env.FUTURO_AGORA_PLATAFORMA, 'netlify');
+  assert.deepEqual(netlifyHomolog.ultima, { source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
+  for (const url of ['https://www.futuroagora.tech', 'https://futuroagora.tech/']) {
+    const oficial = ler({ NETLIFY: 'true', CONTEXT: 'production', URL: url });
+    assert.equal(oficial.env.FUTURO_AGORA_HOMOLOGACAO, '0', url);
+    assert.equal(oficial.regras, netlifyHomolog.regras - 1, url);
+  }
+  assert.equal(ler({ NETLIFY: 'true', URL: 'https://www.futuroagora.tech.exemplo.com' }).env.FUTURO_AGORA_HOMOLOGACAO, '1');
+  const vercelProd = ler({ VERCEL: '1', VERCEL_ENV: 'production' });
+  assert.equal(vercelProd.env.FUTURO_AGORA_HOMOLOGACAO, '0');
+  assert.equal(vercelProd.env.FUTURO_AGORA_PLATAFORMA, 'vercel');
+  assert.equal(ler({ VERCEL: '1', VERCEL_ENV: 'preview' }).env.FUTURO_AGORA_HOMOLOGACAO, '1');
+});
+
+test('Edge Function da Netlify: login Basic fora do domínio oficial, falha fechada e noindex', async () => {
+  const { default: acesso } = await import('../netlify/edge-functions/acesso-homologacao.js');
+  const credencial = 'homologacao:senha-sintetica-de-teste-123';
+  let valor = credencial;
+  globalThis.Netlify = { env: { get: () => valor } };
+  const contexto = { next: async () => new Response('ok', { status: 200 }) };
+  const pedir = (url, auth) => acesso(new Request(url, { headers: auth ? { authorization: auth } : {} }), contexto);
+  const basic = (c) => `Basic ${btoa(c)}`;
+  try {
+    const oficial = await pedir('https://www.futuroagora.tech/');
+    assert.equal(oficial.status, 200);
+    assert.equal(oficial.headers.get('x-robots-tag'), null);
+    const semLogin = await pedir('https://futuroagora-tech-homologacao.netlify.app/');
+    assert.equal(semLogin.status, 401);
+    assert.match(semLogin.headers.get('www-authenticate'), /^Basic /);
+    assert.match(semLogin.headers.get('x-robots-tag'), /noindex/);
+    assert.equal((await pedir('https://futuroagora-tech-homologacao.netlify.app/', basic('homologacao:errada'))).status, 401);
+    assert.equal((await pedir('https://x--futuroagora-tech-homologacao.netlify.app/media/a', 'Bearer abc')).status, 401);
+    const certo = await pedir('https://futuroagora-tech-homologacao.netlify.app/admin', basic(credencial));
+    assert.equal(certo.status, 200);
+    assert.equal(certo.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+    valor = undefined;
+    assert.equal((await pedir('https://futuroagora-tech-homologacao.netlify.app/', basic(credencial))).status, 503);
+    valor = 'curta:1';
+    assert.equal((await pedir('https://futuroagora-tech-homologacao.netlify.app/', basic('curta:1'))).status, 503);
+  } finally {
+    delete globalThis.Netlify;
+  }
+});

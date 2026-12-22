@@ -1,0 +1,17 @@
+# Configuração da Netlify. A Vercel ignora este arquivo e a pasta netlify/.
+# Nenhum segredo aqui: DATABASE_URL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET e HOMOLOGACAO_ACESSO
+# ficam no gerenciador de variáveis da Netlify.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Proteção de acesso: exige login HTTP Basic em qualquer host que não seja o domínio oficial
+# e acrescenta noindex. Roda antes do cache e das funções do Next.js.
+[[edge_functions]]
+  path = "/*"
+  function = "acesso-homologacao"
