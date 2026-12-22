@@ -37,6 +37,7 @@
 | 22 | **Checklist manual da homologação no celular** | `fase7-4/checklist-manual-celular.md` |
 | 23 | **Fase 7.5: capas verticais no destaque e imagem que não carregava na matéria** | `fase7-5/README.md` |
 | 24 | **Fase 8: diagnóstico de prontidão (8.1) e plano da migração definitiva (8.2 a 8.9)** | `fase8/README.md` |
+| 25 | **Fase 8.2: backup do banco de produção, restauração testada e procedimentos de recuperação** | `fase8/backup-e-recuperacao.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 
