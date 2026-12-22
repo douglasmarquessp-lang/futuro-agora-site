@@ -2,7 +2,8 @@
 
 > **Fase 8.1 concluída: somente leitura (22/12/2026).** Nenhum recurso foi criado, nenhum deploy foi feito e nada foi gravado no banco de produção, na Vercel, no DNS ou na `main`.
 > **Fase 8.2 concluída (22/12/2026, 17:40 UTC):** branch de backup no Neon e `pg_dump` 17 verificado, com a restauração testada e 17 de 17 tabelas idênticas. Ver `backup-e-recuperacao.md`.
-> As etapas 8.3 a 8.9 estão **preparadas e não executadas**. Cada uma depende da sua autorização expressa (seção 4).
+> **Fase 8.3 concluída (22/12/2026):** projeto `futuroagora-tech` criado na Netlify, protegido, sem Git e sem deploy. Ver `preparacao-netlify.md`.
+> As etapas 8.4 a 8.9 estão **preparadas e não executadas**. Cada uma depende da sua autorização expressa (seção 4).
 > Este documento substitui `fase7-3/plano-migracao-definitiva.md`.
 
 ## 1. Diagnóstico de prontidão (Fase 8.1)
