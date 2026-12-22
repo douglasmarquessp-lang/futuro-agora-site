@@ -1,5 +1,7 @@
 # Plano definitivo de migração do FuturoAgora.tech para a Netlify (NÃO executado)
 
+> **Substituído por `../fase8/README.md`** (Fase 8.1, 22/12/2026), que corrige pontos deste plano: o banco pertence a uma organização Neon gerenciada pela Vercel (o projeto da Vercel não deve ser apagado), as variáveis da Vercel não podem ser copiadas e o backup exige `pg_dump` 17.
+
 > Este documento substitui `fase7-2/transferencia-dominio-e-rollback.md`. Nada dele foi executado na Fase 7.3. Cada etapa depende da sua autorização expressa.
 > Na Fase 7.3 **não** foram alterados: a `main`, o domínio, o DNS na Hostinger, o projeto da Vercel, o banco de produção, o FuturoAgora.com.br, o AdSense e o MailerLite.
 
