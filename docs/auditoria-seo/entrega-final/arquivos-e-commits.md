@@ -12,7 +12,7 @@
 | `110f75f` | Lote 06 |
 | `ae2c311` | Lote 07, relatórios consolidados e reconferência das pendências |
 | `256c23c` | Inventário de imagens com candidatas, pendências e hospedagem |
-| (este commit) | Ensaio de implantação (`test:rehearsal`), resultados da Fase 6 e entrega final |
+| `42540f8` | Ensaio de implantação (`test:rehearsal`), resultados da Fase 6 e entrega final |
 
 Commits anteriores relevantes:
 
