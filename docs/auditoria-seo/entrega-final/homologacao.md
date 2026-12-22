@@ -1,5 +1,7 @@
 # Homologação — ajustes finais e preparação do ambiente (22/12/2026)
 
+> **Atualização (Fase 7.1):** o Node foi fixado em `24.x`, o contraste restante foi corrigido, e o branch `homologacao-fase7` foi criado e testado. Ver `fase7-1/README.md`, que substitui as seções 5 e 9 deste documento quanto ao ambiente e ao checklist.
+
 > **Nada foi alterado em produção.** No banco real foram feitos apenas SELECTs. Não houve merge, deploy, migração no Neon de produção, mudança em artigo ou imagem real, nem mudança em DNS, AdSense ou MailerLite. Nenhum recurso externo foi criado: a seção 5 é uma proposta que aguarda sua autorização.
 
 ## 1. Acessibilidade e responsividade

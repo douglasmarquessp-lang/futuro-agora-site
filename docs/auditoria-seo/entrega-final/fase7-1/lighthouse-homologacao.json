@@ -1,0 +1,142 @@
+{
+ "artigo69-desktop": {
+  "perf": 99,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 627,
+  "cls": 0.005,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "artigo69-mobile": {
+  "perf": 88,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 2915,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "categoria-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 597,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "categoria-mobile": {
+  "perf": 95,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 2836,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "contato-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 585,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "contato-mobile": {
+  "perf": 94,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 2696,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "home-desktop": {
+  "perf": 99,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 874,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "home-mobile": {
+  "perf": 83,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 4135,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "pesquisa-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 66,
+  "lcp": 584,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "pesquisa-mobile": {
+  "perf": 95,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 66,
+  "lcp": 2818,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "piloto-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 597,
+  "cls": 0.005,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "piloto-mobile": {
+  "perf": 92,
+  "a11y": 100,
+  "bp": 96,
+  "seo": 69,
+  "lcp": 2829,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "sobre-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 547,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ },
+ "sobre-mobile": {
+  "perf": 92,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "lcp": 2736,
+  "cls": 0,
+  "a11yFails": "",
+  "seoFails": "is-crawlable"
+ }
+}

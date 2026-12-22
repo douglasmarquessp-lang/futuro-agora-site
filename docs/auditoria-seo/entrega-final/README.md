@@ -27,6 +27,8 @@
 | 12 | Arquivos e commits | `arquivos-e-commits.md` |
 | 13 | Itens que exigem sua intervenção | `intervencoes.md` |
 | 14 | **Homologação: ajustes finais, ambiente proposto, `/media`, newsletter, validação e checklist definitivo em 4 grupos** | `homologacao.md` |
+| 15 | **Fase 7.1: homologação real isolada (branch Neon, testes reais, preview, hospedagem)** | `fase7-1/README.md` |
+| 16 | **Procedimento definitivo da implantação (Fase 7.2, não executado)** | `fase7-1/procedimento-implantacao.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 

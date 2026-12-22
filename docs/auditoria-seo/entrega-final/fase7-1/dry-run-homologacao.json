@@ -1,0 +1,93 @@
+{
+ "lote-01": {
+  "hash": "ab01a898831531594092dbdf95247e4b6950c8b82aa9ce142b02e3cd91bec288",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-02": {
+  "hash": "e1aeb94f4a0c2b68e12e145804c134d126ca5f092c369791ae1db58be339ed72",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-03": {
+  "hash": "9e50ee7fa89171e2150ef7f30dd4a0d524f401f6579455781555835520a571dc",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-04": {
+  "hash": "49df4a2313ebf404f960c660a532437de4e6312cb9b6668140c458e714ed8bae",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-05": {
+  "hash": "956ddd8518dc3390af9a9204d77b53786c70a36f884a8536a07e4e0759fd2be0",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-06": {
+  "hash": "68bc7886c87d87561c1c78ab90a3f3d416fa960e1fcb49d0dd024812c93c141a",
+  "totais": {
+   "entradas": 10,
+   "aplicar": 10,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ },
+ "lote-07": {
+  "hash": "2c5de08b96e83f8355f9a864a100f6fa469b1d522d90564153b6520c73d8f6f6",
+  "totais": {
+   "entradas": 9,
+   "aplicar": 9,
+   "conflitos": 0,
+   "excluidos": 0
+  },
+  "banco": {
+   "database": "neondb",
+   "timeline": "fd72afeeff6df113cc682c0725c39f22"
+  }
+ }
+}
