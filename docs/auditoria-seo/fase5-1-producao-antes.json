@@ -1,0 +1,27 @@
+{
+  "aviso": "Retrato de produção obtido somente com SELECT em 22/12/2026, para o comparativo antes/depois. Os artigos 21 a 69 têm o original completo em fase5-1-lote-XX/originais.json.",
+  "colunas": ["n", "slug", "title", "categoria", "metaLen", "excerptLen", "palavras", "imagensNoCorpo", "creditosCC0", "creditosPostimages"],
+  "artigos": [
+    [1, "bmw-m4-alto-desempenho", "BMW M4, ID. Polo GTI e a Nova Era do Carro de Alto Desempenho no Brasil: Entre Combustão e Eletrificação", "💻Tecnologia", 0, 132, 885, 0, 0, 0],
+    [2, "5-funcoes-samsung", "5 funções escondidas do seu Samsung que você provavelmente não conhece", "💻Tecnologia", 477, 110, 845, 0, 0, 0],
+    [3, "o-esportivo-alemao", "Bovensiepen 05 GT: O Esportivo Alemão Discreto que Esconde um Desempenho Impressionante", "💻Tecnologia", 563, 87, 839, 0, 0, 0],
+    [4, "doj-defende-turbinas-a-gas", "DOJ defende turbinas a gás não autorizadas da xAI de Elon Musk como questão de 'segurança nacional e energética'", "💻Tecnologia", 453, 112, 964, 0, 0, 0],
+    [5, "strictlyvc-los-angeles", "StrictlyVC Los Angeles 2025: Defesa, Inteligência Artificial e Captação de Recursos Dominam o Maior Evento de Tech da Costa Oeste", "💡Inovação", 353, 129, 1012, 0, 0, 0],
+    [6, "canada-proibir-empresas-usar-dados", "Canadá quer proibir empresas de usar seus dados para cobrar preços mais altos: entenda o que está em jogo", "💡Inovação", 232, 219, 927, 0, 0, 0],
+    [7, "anthropic-lanca-programa", "Anthropic Lança Programa de US$ 150 Milhões para Levar IA às ONGs — e o Brasil Precisa Prestar Atenção", "💻 Tecnologia", 370, 66, 1355, 0, 0, 0],
+    [8, "ia-data-center", "A IA Que Apaga as Luzes: Como a Corrida por Inteligência Artificial Está Criando uma Crise Global de Energia", "🤖Inteligência Artificial", 190, 83, 1851, 0, 0, 0],
+    [9, "trump-assina-decreto-ia", "Trump Finalmente Assina Decreto Executivo sobre Inteligência Artificial: O Que Muda para o Mundo e para o Brasil", "🤖Inteligência Artificial", 287, 71, 840, 0, 0, 0],
+    [10, "ia-armas-biologicas", "OpenAI e Anthropic assinam carta para impedir que IA seja usada no desenvolvimento de armas biológicas", "🤖Inteligência Artificial", 499, 0, 1028, 0, 0, 0],
+    [11, "revolucao-agentes-autonomo", "IA Agêntica em 2026: A Revolução dos Agentes Autônomos Que Está Transformando as Empresas Brasileiras Agora", "🇧🇷Brasil", 186, 233, 1011, 1, 1, 0],
+    [12, "ia-elimina-empregos", "Inteligência artificial e o mercado de trabalho: demissões e aquisições marcam o setor de tecnologia em 2026", "💻Tecnologia", 121, 0, 1900, 0, 0, 0],
+    [13, "oracle-demite-funcionarios-por-ia", "Oracle demite 21 mil funcionários em meio à reestruturação focada em IA", "💡Inovação", 201, 0, 2106, 0, 0, 0],
+    [14, "meta-lanca-oculos-inteligentes", "Meta lança óculos inteligentes por US$ 299 e a IA já está no seu rosto — mas a que custo?", "💻Tecnologia", 407, 30, 1763, 0, 0, 0],
+    [15, "openai-lanca-jalapeno", "OpenAI lança Jalapeño: o primeiro chip próprio de IA que pode reduzir custos do ChatGPT em até 50%", "🤖Inteligência Artificial", 234, 0, 1703, 0, 0, 0],
+    [16, "ia-mais-poderosa-do-mundo", "GPT-5.6: O Dia em que o Governo dos EUA Decidiu Quem Pode Usar a IA Mais Poderosa do Mundo", "🤖Inteligência Artificial", 182, 26, 1984, 0, 0, 0],
+    [17, "sol-terra-luna", "GPT-5.6 Sol, Terra e Luna: conheça a nova família de modelos da OpenAI e por que o acesso foi restrito", "🤖Inteligência Artificial", 218, 210, 965, 0, 0, 0],
+    [18, "usa-china-ia", "GPT-5.6 sob controle de Washington: como a regulação americana de IA abre espaço para a China avançar na corrida tecnológica global", "🤖Inteligência Artificial", 292, 69, 1884, 0, 0, 0],
+    [19, "google-corta-acesso-da-meta-ao-gemini", "Google Corta Acesso da Meta ao Gemini: A Crise de Infraestrutura que Está Remodelando a Corrida pela IA em 2026", "🤖Inteligência Artificial", 177, 37, 2132, 0, 0, 0],
+    [20, "aws-amazon-ia-engenheiros", "AWS Investe US$ 1 Bilhão para Colocar Engenheiros de IA Dentro das Empresas: O Que Muda Para o Brasil?", "🤖Inteligência Artificial", 293, 73, 2205, 0, 0, 0]
+  ],
+  "linksExternosNoCorpo": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,4,4,5,6,4,0,6,0,5,5,5,4,5,5,6,5,5,5,0,2,3]
+}
