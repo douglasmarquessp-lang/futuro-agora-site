@@ -49,4 +49,26 @@ Commits anteriores relevantes:
 
 - `docs/auditoria-seo/entrega-final/` reúne este índice e os relatórios da entrega final.
 
-Nenhum arquivo de código do site, layout, painel, autenticação, AdSense, MailerLite, sitemaps ou RSS foi alterado nesta etapa.
+Na Fase 5.2 e na Fase 6, nenhum arquivo de código do site, layout, painel, autenticação, AdSense, MailerLite, sitemaps ou RSS foi alterado.
+
+## Homologação (22/12/2026)
+
+| Commit | Descrição |
+|---|---|
+| `38c0e43` | Artigo 69 atualizado com o adiamento da votação do PL 2.338/2023 para fevereiro de 2027 (lote 07 regenerado e validado) |
+| `a477ae4` | Contraste AA, hierarquia de títulos no artigo, cabeçalho sem rolagem horizontal em 320–390 px e script de migrações testado |
+| `2a7956d` | Cache de `/media` na CDN, documentação de migrações e reversão, proposta de ambiente e checklist definitivo |
+
+Arquivos alterados ou criados na homologação:
+
+- **Layout, com autorização:**
+  - `src/app/globals.css`: dois tons e as regras de cabeçalho para telas estreitas;
+  - `src/app/artigo/[slug]/page.tsx`: títulos do quadro de autoria e da lateral.
+- `src/app/media/[id]/route.ts`: cabeçalho `CDN-Cache-Control`.
+- **Migrações:**
+  - `scripts/deploy/aplicar-migracoes.sh`;
+  - `tests/deploy-migrations.e2e.mjs` (`npm run test:migration-script`);
+  - `tests/fixtures/disposable-schema.mjs`, que passou a usar o script;
+  - `tests/deploy-rehearsal.e2e.mjs`, com a reversão em conflito e a cobertura dos 69 slugs.
+- `docs/auditoria-seo/fase5-2/aprimoramento-07.mjs` e os arquivos gerados do lote 07 e do consolidado.
+- `docs/auditoria-seo/entrega-final/homologacao.md`, `lh-homologacao.json` e as atualizações dos demais documentos da entrega.
