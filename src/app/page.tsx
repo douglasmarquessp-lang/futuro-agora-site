@@ -4,8 +4,11 @@ import { HOMOLOGACAO } from '../lib/homologacao';
 import { loadHomeArticles } from '../lib/article-list';
 import { semBancoNoBuild } from '../lib/build-sem-banco';
 import { ArticleThumbnail } from '../components/article-thumbnail';
+import { CapaDestaque } from '../components/imagem-adaptavel';
+import { dimensoesDaCapa } from '../lib/capa-dimensoes';
+import { formaDe } from '../lib/imagem-forma';
 import Link from 'next/link';
-import { normalizeImageUrl, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
+import { imagemNaPagina, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
 
 // Home em cache (ISR), invalidada pelo painel ao salvar; o tempo é só uma rede de segurança.
@@ -45,6 +48,8 @@ export default async function HomePage() {
   const otherArticles = recent.filter((article) => article.id !== featured?.id);
   const sideArticles = otherArticles.slice(0, 3);
   const remainingArticles = otherArticles.slice(3, 9);
+  const capaDestaque = imagemNaPagina(featured?.imageUrl);
+  const dimensoesDestaque = capaDestaque ? await dimensoesDaCapa(featured?.imageUrl) : null;
 
   return (
     <div className="page">
@@ -69,9 +74,9 @@ export default async function HomePage() {
           <div className="hero-grid">
             {featured ? (
               <Link href={`/artigo/${encodeURIComponent(featured.slug)}`} prefetch={false} className="hero-main">
-                {featured.imageUrl ? (
+                {capaDestaque ? (
                   <div className="hero-img">
-                    <img className="hero-cover" src={normalizeImageUrl(featured.imageUrl)} alt="" fetchPriority="high" />
+                    <CapaDestaque src={capaDestaque} formaInicial={dimensoesDestaque ? formaDe(dimensoesDestaque.width, dimensoesDestaque.height) : undefined} />
                     <div className="hero-tag"><span className="live-pulse"></span>Destaque</div>
                   </div>
                 ) : (

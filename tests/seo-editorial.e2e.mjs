@@ -102,7 +102,9 @@ const repeated = await get('/artigo/seo-audit-capa-no-texto');
 assert.equal(repeated.page.images.filter(({ src }) => src.startsWith('/apple-touch-icon.png')).length, 1);
 assert.doesNotMatch(repeated.body, /cms-article-cover/);
 const coverOnly = await get('/artigo/seo-audit-capa-amp');
-assert.match(coverOnly.body, /<figure class="cms-article-cover"><img src="https:\/\/www\.futuroagora\.tech\/android-chrome-512x512\.png\?q=80&amp;w=800" alt="Matéria sintética com capa gravada/);
+// Na página, a imagem do próprio site é relativa (cada ambiente lê do próprio banco); &amp; gravado vira & na URL.
+assert.match(coverOnly.body, /<figure class="cms-article-cover"><div class="capa-materia" data-dimensoes="nao"><img src="\/android-chrome-512x512\.png\?q=80&amp;w=800" alt="Matéria sintética com capa gravada/);
+assert.match(coverOnly.body, /<meta property="og:image" content="https:\/\/www\.futuroagora\.tech\/android-chrome-512x512\.png\?q=80&amp;w=800"\/>/);
 console.log(`OK imagem declarada = imagem exibida em ${withCover} matérias com capa; sem capa duplicada`);
 
 // Transparência: sem selo do Google News e sem manchetes de reserva fictícias.

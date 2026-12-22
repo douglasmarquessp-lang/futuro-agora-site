@@ -36,6 +36,16 @@ export function socialImage(value?: string | null) {
   }
 }
 
+// Endereço da imagem para exibir na própria página. Imagens do site ficam relativas (/media/...), para que cada
+// ambiente (produção, homologação, previews) mostre a imagem do próprio banco. Externas seguem absolutas.
+// Open Graph, Twitter, JSON-LD e RSS continuam com socialImage (absoluta no domínio oficial).
+export function imagemNaPagina(value?: string | null) {
+  const absoluta = socialImage(value);
+  if (!absoluta) return undefined;
+  const url = new URL(absoluta);
+  return url.origin === new URL(SITE_URL).origin ? `${url.pathname}${url.search}` : absoluta;
+}
+
 // A capa declarada no JSON-LD, Open Graph e RSS precisa estar visível na página.
 // Muitas matérias antigas repetem a capa dentro do texto; nesse caso ela não é exibida de novo.
 export function imageAppearsInContent(imageUrl?: string | null, content?: string | null) {

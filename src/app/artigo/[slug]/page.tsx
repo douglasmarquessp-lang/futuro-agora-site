@@ -8,7 +8,8 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { cache } from 'react';
-import { articleUrl, imageAppearsInContent, INDEXABLE_ROBOTS, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_URL, socialImage } from '../../../lib/site-seo';
+import { articleUrl, imageAppearsInContent, INDEXABLE_ROBOTS, ORGANIZATION_ID, RSS_ALTERNATE, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_URL, imagemNaPagina, socialImage } from '../../../lib/site-seo';
+import { dimensoesDaCapa } from '../../../lib/capa-dimensoes';
 import { articleDescription } from '../../../lib/article-summary';
 import { authorJsonLd, authorProfile } from '../../../lib/authors';
 import { sanitizeArticleHtml } from '../../../lib/article-html';
@@ -101,7 +102,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const description = articleDescription(article);
   const url = articleUrl(article.slug);
   const cover = socialImage(article.imageUrl);
-  const images = [{ url: cover || SITE_LOGO, alt: cover ? cms?.imageAlt || article.title : SITE_NAME }];
+  // Mesma imagem da página, com as dimensões reais quando é uma capa enviada pelo painel.
+  const dims = cover ? await dimensoesDaCapa(article.imageUrl) : null;
+  const images = [{ url: cover || SITE_LOGO, alt: cover ? cms?.imageAlt || article.title : SITE_NAME, ...(dims ?? {}) }];
 
   return {
     title,
@@ -163,6 +166,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const canonicalUrl = articleUrl(article.slug);
   const description = articleDescription(article);
   const cover = socialImage(article.imageUrl);
+  // Na página a capa do próprio site é relativa (cada ambiente lê do próprio banco); nos metadados, absoluta.
+  const capaPagina = imagemNaPagina(article.imageUrl);
+  const dimsCapa = cover ? await dimensoesDaCapa(article.imageUrl) : null;
   // Categorias fora da lista permanente (acervo antigo) apontam para a listagem geral.
   const category = categoryForName(article.category);
   const categoryHref = category ? categoryPath(category.slug) : '/noticias';
@@ -179,6 +185,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     ...(description ? { description } : {}),
     ...(cover ? { image: [{
       '@type': 'ImageObject', url: cover,
+      ...(dimsCapa ? { width: dimsCapa.width, height: dimsCapa.height } : {}),
       ...(cms?.caption ? { caption: cms.caption } : {}),
       ...(cms?.credit ? { creditText: cms.credit } : {}),
     }] } : {}),
@@ -290,8 +297,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {article.excerpt}
           </p>}
 
-          {displayCover && <figure className="cms-article-cover">
-            <img src={cover} alt={cms?.imageAlt || article.title} decoding="async" fetchPriority="high" />
+          {displayCover && capaPagina && <figure className="cms-article-cover">
+            {/* Com dimensões conhecidas, a moldura já nasce na proporção real (sem salto de layout) e a imagem aparece
+                inteira, limitada em altura; sem elas (capa externa), moldura 16:9 até carregar e imagem inteira, contida. */}
+            <div className="capa-materia" data-dimensoes={dimsCapa ? 'sim' : 'nao'}
+              style={dimsCapa ? ({ '--razao': dimsCapa.width / dimsCapa.height } as React.CSSProperties) : undefined}>
+              <img src={capaPagina} alt={cms?.imageAlt || article.title} decoding="async" fetchPriority="high"
+                {...(dimsCapa ? { width: dimsCapa.width, height: dimsCapa.height } : {})} />
+            </div>
             {coverCaption && <figcaption>{coverCaption}</figcaption>}
           </figure>}
           {Boolean(cms?.tags.length) && <p className="cms-article-tags">{cms.tags.map((tag) => (

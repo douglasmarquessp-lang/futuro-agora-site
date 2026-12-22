@@ -35,6 +35,7 @@
 | 20 | **Plano definitivo de migração e rollback (não executado)** | `fase7-3/plano-migracao-definitiva.md` |
 | 21 | **Fase 7.4: contador protegido, revalidação editorial, deploy final da homologação e prontidão** | `fase7-4/README.md` |
 | 22 | **Checklist manual da homologação no celular** | `fase7-4/checklist-manual-celular.md` |
+| 23 | **Fase 7.5: capas verticais no destaque e imagem que não carregava na matéria** | `fase7-5/README.md` |
 
 ## Decisões editoriais aplicadas nas propostas
 

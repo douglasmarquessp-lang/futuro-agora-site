@@ -1302,6 +1302,20 @@ footer {
   inset: 0;
 }
 
+/* Enquadramento do destaque (moldura 16:9 fixa, sem salto de layout ao trocar):
+   - vertical: imagem inteira sobre um fundo desfocado da própria imagem (sem cortar o rosto);
+   - quadrada: preenche a moldura com o corte puxado para o terço superior;
+   - horizontal ou ainda desconhecida: preenche a moldura, centralizada, como antes. */
+.capa-moldura { position: absolute; inset: 0; overflow: hidden; }
+.capa-fundo { display: none; position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(18px) brightness(.55); transform: translateZ(0); }
+.capa-moldura[data-forma="vertical"] .capa-fundo { display: block; }
+.capa-moldura[data-forma="vertical"] .hero-cover { object-fit: contain; }
+.capa-moldura[data-forma="quadrada"] .hero-cover { object-position: 50% 30%; }
+
+/* Miniaturas das listas: retratos e quadradas cortados pelo terço superior. */
+.article-thumbnail[data-forma="vertical"] { object-position: 50% 20%; }
+.article-thumbnail[data-forma="quadrada"] { object-position: 50% 30%; }
+
 .article-pagination {
   display: flex;
   gap: 24px;
@@ -1319,7 +1333,13 @@ footer {
 .cms-admin form > div { flex-wrap: wrap; }
 @media (max-width: 760px) { .cms-admin { display: flex; flex-direction: column; } }
 .cms-article-cover { margin-block: 20px; }
-.cms-article-cover img { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; } /* reserva o espaço até a imagem chegar; depois vale a proporção real */
+/* Capa da matéria: imagem sempre inteira, na proporção original, com altura limitada para retratos.
+   Com dimensões conhecidas (capas do painel) a moldura já nasce na proporção real: sem salto de layout.
+   Sem dimensões (capas externas) reserva 16:9 e a imagem é contida nesse espaço até o fim. */
+.capa-materia { --altura-max: min(80vh, 760px); margin-inline: auto; }
+.capa-materia[data-dimensoes="sim"] { aspect-ratio: var(--razao); width: min(100%, calc(var(--altura-max) * var(--razao))); }
+.capa-materia[data-dimensoes="sim"] img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.capa-materia[data-dimensoes="nao"] img { display: block; width: 100%; height: auto; max-height: var(--altura-max); object-fit: contain; aspect-ratio: auto 16 / 9; }
 .cms-article-cover figcaption { color: var(--muted); font-size: .8rem; }
 .cms-article-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 12px; }
 .cms-article-tags a { color: var(--red-dark); }

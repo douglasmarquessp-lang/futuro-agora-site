@@ -45,7 +45,9 @@ async function conferir(titulo, outro, quando) {
   for (const caminho of PAGINAS) {
     const { status, texto } = await obter(caminho);
     assert.equal(status, 200, `${caminho} ${quando}`);
-    assert.ok(texto.includes(titulo), `${caminho} mostra "${titulo}" ${quando}`);
+    // O título precisa estar num título de matéria (h1/h2/h3), não só no letreiro de últimas notícias do topo.
+    const emTitulo = (t) => new RegExp(`<h[123][^>]*>${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h[123]>`).test(texto);
+    assert.ok(emTitulo(titulo), `${caminho} mostra "${titulo}" na listagem ${quando}`);
     assert.ok(!texto.includes(outro), `${caminho} não mostra mais "${outro}" ${quando}`);
   }
   const rss = (await obter('/rss.xml')).texto;
@@ -69,7 +71,7 @@ try {
   // 2. Artigo publicado e páginas aquecidas no cache.
   artigo = await db.article.create({ data: {
     slug, title: T0, excerpt: 'Resumo do teste de cache.', content: '<p>Texto do teste de cache das correções.</p>',
-    category: '🤖IA', emoji: '🤖', published: true, authorName: 'Douglas Marques',
+    category: '🤖Inteligência Artificial', emoji: '🤖', published: true, authorName: 'Douglas Marques',
   } });
   assert.equal(await revalidar(), 200);
   await conferir(T0, T1, 'depois da publicação');
