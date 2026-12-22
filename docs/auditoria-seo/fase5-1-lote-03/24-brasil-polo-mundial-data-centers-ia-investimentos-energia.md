@@ -20,7 +20,7 @@
 | Slug (preservado) | `brasil-polo-mundial-data-centers-ia-investimentos-energia` |
 | URL | /artigo/brasil-polo-mundial-data-centers-ia-investimentos-energia |
 | Categoria (sem alteração) | 🇧🇷Brasil |
-| Datas editoriais | Sem alteração: a data de publicação continua desconhecida e nada é inventado. A data de cadastro não é usada como data de publicação. |
+| Datas editoriais | Sem alteração: a situação da data de publicação em produção (registrada ou desconhecida) é preservada e nada é inventado. A data de cadastro não é usada como data de publicação. |
 
 ## Comparativo: original × revisado
 

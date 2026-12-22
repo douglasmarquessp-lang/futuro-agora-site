@@ -99,7 +99,7 @@ export function gerarLote({ dir, lote, primeiro, artigos, originais, contexto })
       `| Slug (preservado) | \`${art.slug}\` |`,
       `| URL | /artigo/${art.slug} |`,
       `| Categoria (sem alteração) | ${o.categoria} |`,
-      '| Datas editoriais | Sem alteração: a data de publicação continua desconhecida e nada é inventado. A data de cadastro não é usada como data de publicação. |',
+      '| Datas editoriais | Sem alteração: a situação da data de publicação em produção (registrada ou desconhecida) é preservada e nada é inventado. A data de cadastro não é usada como data de publicação. |',
       '',
       '## Comparativo: original × revisado',
       '',

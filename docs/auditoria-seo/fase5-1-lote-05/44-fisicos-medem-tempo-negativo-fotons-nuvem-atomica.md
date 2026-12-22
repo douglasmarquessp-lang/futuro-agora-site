@@ -20,7 +20,7 @@
 | Slug (preservado) | `fisicos-medem-tempo-negativo-fotons-nuvem-atomica` |
 | URL | /artigo/fisicos-medem-tempo-negativo-fotons-nuvem-atomica |
 | Categoria (sem alteração) | 🌌Ciência e Espaço |
-| Datas editoriais | Sem alteração: a data de publicação continua desconhecida e nada é inventado. A data de cadastro não é usada como data de publicação. |
+| Datas editoriais | Sem alteração: a situação da data de publicação em produção (registrada ou desconhecida) é preservada e nada é inventado. A data de cadastro não é usada como data de publicação. |
 
 ## Comparativo: original × revisado
 

@@ -8,7 +8,7 @@
 
 ## Diagnóstico editorial
 
-- Horário do lançamento convertido errado: 4h36 é horário de Brasília para um lançamento às 4h36 EDT (correto: 5h36 em Brasília).
+- Horário do lançamento errado: o texto dava 4h36 como horário de Brasília, mas o lançamento foi às 4h36 no horário de Nova York (EDT), ou seja, 5h36 em Brasília.
 - Texto trata o resgate como em andamento; a missão foi cancelada em 19/08/2026.
 - Projeções sem fonte (reforço ao Hubble "já em 2028", custo futuro de "poucos milhões de dólares", menção à capacidade chinesa) e rodapé de fontes sem links.
 - Três imagens no corpo, com créditos de NASA e Northrop Grumman, servidas sem verificação de termos.
@@ -20,7 +20,7 @@
 | Slug (preservado) | `nasa-missao-resgate-telescopio-swift-robo-link` |
 | URL | /artigo/nasa-missao-resgate-telescopio-swift-robo-link |
 | Categoria (sem alteração) | 🌌Ciência e Espaço |
-| Datas editoriais | Sem alteração: a data de publicação continua desconhecida e nada é inventado. A data de cadastro não é usada como data de publicação. |
+| Datas editoriais | Sem alteração: a situação da data de publicação em produção (registrada ou desconhecida) é preservada e nada é inventado. A data de cadastro não é usada como data de publicação. |
 
 ## Comparativo: original × revisado
 

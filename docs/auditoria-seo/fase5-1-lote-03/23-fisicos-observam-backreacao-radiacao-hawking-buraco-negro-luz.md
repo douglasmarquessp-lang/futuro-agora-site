@@ -20,7 +20,7 @@
 | Slug (preservado) | `fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz` |
 | URL | /artigo/fisicos-observam-backreacao-radiacao-hawking-buraco-negro-luz |
 | Categoria (sem alteração) | 🌌Ciência e Espaço |
-| Datas editoriais | Sem alteração: a data de publicação continua desconhecida e nada é inventado. A data de cadastro não é usada como data de publicação. |
+| Datas editoriais | Sem alteração: a situação da data de publicação em produção (registrada ou desconhecida) é preservada e nada é inventado. A data de cadastro não é usada como data de publicação. |
 
 ## Comparativo: original × revisado
 
