@@ -423,7 +423,7 @@ export default async function AdminPage({ searchParams }: {
                 <input type="checkbox" name="isFeatured" defaultChecked={!!editArticle?.isFeatured} /> Artigo em Destaque (Principal)
               </label>
               <label className="form-checkbox">
-                <input type="checkbox" name="isTrending" defaultChecked={!!editArticle?.isTrending} /> Incluir em Trending
+                <input type="checkbox" name="isTrending" defaultChecked={!!editArticle?.isTrending} /> Priorizar no Trending em caso de empate de visualizações
               </label>
             </div>
 
