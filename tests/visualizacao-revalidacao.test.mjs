@@ -74,3 +74,10 @@ test('script de correções: chama /api/revalidar assinado, com login de acesso 
   await assert.rejects(revalidarSite({ REVALIDACAO_URL: 'https://x', REVALIDACAO_SEGREDO: 'curto' }, ok), /REVALIDACAO_SEGREDO/);
   assert.equal(await revalidarSite({}, ok), 'nao-configurado');
 });
+
+
+test('trending: maiores visualizações primeiro, destaque manual só desempata e apenas cinco artigos publicados', async () => {
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync(new URL('../src/lib/article-list.ts', import.meta.url), 'utf8');
+  assert.match(source, /where: published, orderBy: \[\{ views: 'desc' \}, \{ isTrending: 'desc' \}, \.\.\.recentOrder\], take: 5/);
+});
