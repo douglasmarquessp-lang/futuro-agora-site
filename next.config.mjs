@@ -13,12 +13,28 @@ export const HOMOLOGACAO_BUILD = process.env.VERCEL_ENV === 'preview'
   || process.env.FUTURO_AGORA_HOMOLOGACAO === '1'
   || (NETLIFY_BUILD && (process.env.CONTEXT !== 'production' || !OFFICIAL_URL.test(process.env.URL ?? '')));
 
+// Endereços citados em links de matérias antigas que nunca existiram ou mudaram: destino conferido, mesmo assunto.
+// "era-pos-smartphone-oculos-ia" fica de fora de propósito: nenhuma matéria publicada trata do mesmo tema.
+export const ARTIGOS_REDIRECIONADOS = {
+  'meta-lanca-oculos-inteligentes-com-ia-e-camera': 'meta-lanca-oculos-inteligentes',
+  'era-gpt-5-6-chatgpt-work-openai': 'gpt-5-6-lancamento-publico-aprovacao-governo-eua-chatgpt-work',
+  'resgate-no-espaco-robo-inedito-da-nasa-tenta-salvar-telescopio': 'nasa-missao-resgate-telescopio-swift-robo-link',
+  'assassins-creed-black-flag-remake-polêmica-microtransacoes': 'assassins-creed-black-flag-remake',
+  'gta-6-data-de-lancamento-confirmada-preco-de-us-80-e-tudo-o-que-se-sabe-sobre-o-jogo-mais-esperado-da-decada': 'gta-6-data-lancamento-preco-tudo-que-se-sabe',
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   env: {
     FUTURO_AGORA_HOMOLOGACAO: HOMOLOGACAO_BUILD ? '1' : '0',
     FUTURO_AGORA_PLATAFORMA: NETLIFY_BUILD ? 'netlify' : process.env.VERCEL === '1' ? 'vercel' : 'local',
+  },
+  // Permanentes (308). O navegador envia acentos codificados, por isso o encodeURIComponent.
+  async redirects() {
+    return Object.entries(ARTIGOS_REDIRECIONADOS).map(([antigo, atual]) => ({
+      source: `/artigo/${encodeURIComponent(antigo)}`, destination: `/artigo/${atual}`, permanent: true,
+    }));
   },
   // Páginas públicas em cache (ISR) não leem a query. As variações com parâmetro vão para rotas
   // dinâmicas próprias, com as mesmas regras de antes (redirects 308 e 404 para valores inválidos).

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import nextConfig, { INDEXABLE_HOSTS } from '../next.config.mjs';
+import nextConfig, { ARTIGOS_REDIRECIONADOS, INDEXABLE_HOSTS } from '../next.config.mjs';
 
 // Mesma semântica do Next: host sem porta, expressão ancorada.
 const matches = (host) => new RegExp(`^${INDEXABLE_HOSTS}$`).test(host.split(':', 1)[0].toLowerCase());
@@ -23,6 +23,15 @@ test('a regra de preview é a última e nenhuma regra posterior redefine X-Robot
   for (const rule of robotsRules.filter((rule) => rule.headers.some(({ value }) => !/nofollow/.test(value)))) {
     assert.deepEqual(rule.has, [{ type: 'host', value: INDEXABLE_HOSTS }], rule.source);
   }
+});
+
+test('links antigos de matérias: permanentes, sem laços e sem o endereço ainda sem destino', async () => {
+  const rules = await nextConfig.redirects();
+  assert.equal(rules.length, 5);
+  assert.ok(rules.every(({ permanent }) => permanent === true));
+  const destinos = Object.values(ARTIGOS_REDIRECIONADOS);
+  for (const antigo of Object.keys(ARTIGOS_REDIRECIONADOS)) assert.ok(!destinos.includes(antigo), antigo);
+  assert.ok(!('era-pos-smartphone-oculos-ia' in ARTIGOS_REDIRECIONADOS));
 });
 
 test('modo homologação: noindex nas páginas e desligado fora do preview', async () => {
