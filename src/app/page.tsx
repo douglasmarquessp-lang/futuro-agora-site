@@ -7,6 +7,7 @@ import { ArticleThumbnail } from '../components/article-thumbnail';
 import { CapaDestaque } from '../components/imagem-adaptavel';
 import { dimensoesDaCapa } from '../lib/capa-dimensoes';
 import { formaDe } from '../lib/imagem-forma';
+import { formatViews } from '../lib/contagem';
 import Link from 'next/link';
 import { imagemNaPagina, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_LOGO, SITE_LOGO_SIZE, SITE_NAME, SITE_TITLE, SITE_URL, websiteMetadata } from '../lib/site-seo';
 import { serializeJsonLd } from '../lib/json-ld';
@@ -95,7 +96,7 @@ export default async function HomePage() {
                     <div className="dot"></div>
                     <span>{featured.readTime}</span>
                     <div className="dot"></div>
-                    <span>👁 {featured.views} views</span>
+                    <span>👁 {formatViews(featured.views)}</span>
                   </div>
                 </div>
               </Link>
@@ -136,7 +137,7 @@ export default async function HomePage() {
                       <div className="t-num" aria-hidden="true" data-num={`0${idx + 1}`} style={{ fontFamily: 'var(--font-bebas)' }} />
                       <div className="t-cat">{art.category}</div>
                       <div className="t-title">{art.title}</div>
-                      <div className="t-views">👁 {art.views} visualizações</div>
+                      <div className="t-views">👁 {formatViews(art.views)}</div>
                     </Link>
                   ))}
                 </div>

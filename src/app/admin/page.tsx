@@ -1,3 +1,4 @@
+import { formatShares, formatViews } from '../../lib/contagem';
 import { db } from '../../lib/db';
 import { revalidatePath, updateTag } from 'next/cache';
 import { revalidarPaginasPublicas } from '../../lib/revalidar-publico';
@@ -504,7 +505,7 @@ export default async function AdminPage({ searchParams }: {
                 
                 {/* Exibição das Visualizações em tempo real */}
                 <p style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 600, marginBottom: '8px' }}>
-                  👁️ {art.views} visualizações · 📤 {art.shares} compartilhamentos
+                  👁️ {formatViews(art.views)} · 📤 {formatShares(art.shares)}
                 </p>
                 
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>

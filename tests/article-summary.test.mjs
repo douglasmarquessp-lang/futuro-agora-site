@@ -42,3 +42,9 @@ test('capa repetida no texto é detectada com URL relativa, absoluta ou com &amp
   assert.equal(imageAppearsInContent(null, '<img src="/x">'), false);
   assert.equal(imageAppearsInContent('/x', ''), false);
 });
+
+test('contagens usam singular só para 1', async () => {
+  const { formatShares, formatViews } = await import('../src/lib/contagem.ts');
+  assert.deepEqual([0, 1, 2, 281].map(formatViews), ['0 visualizações', '1 visualização', '2 visualizações', '281 visualizações']);
+  assert.deepEqual([1, 2].map(formatShares), ['1 compartilhamento', '2 compartilhamentos']);
+});

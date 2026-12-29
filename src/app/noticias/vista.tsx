@@ -4,6 +4,7 @@ import { ARTICLE_PAGE_SIZE, loadArticlePage, pageHref, pageParam } from '../../l
 import { ArticlePagination } from '../../components/article-pagination';
 import { ArticleThumbnail } from '../../components/article-thumbnail';
 import { notFound } from 'next/navigation';
+import { formatViews } from '../../lib/contagem';
 import Link from 'next/link';
 import { websiteMetadata } from '../../lib/site-seo';
 import { semBancoNoBuild } from '../../lib/build-sem-banco';
@@ -53,7 +54,7 @@ export async function NewsView({ requestedPage: value }: { requestedPage?: strin
               <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: 'var(--red)' }}>{art.category}</span>
               <h2 style={{ fontSize: '0.95rem', fontWeight: 800, margin: '2px 0' }}>{art.title}</h2>
               <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
-                <ArticleDate article={art} /> · {art.readTime} · 👁 {art.views} views
+                <ArticleDate article={art} /> · {art.readTime} · 👁 {formatViews(art.views)}
               </p>
             </div>
           </Link>
