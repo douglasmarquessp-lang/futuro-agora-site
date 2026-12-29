@@ -84,7 +84,7 @@ export default async function RootLayout({
               ))}
             </div>
           </div>
-          <span className="topbar-right">🔴 AO VIVO</span>
+          <span className="topbar-right">Últimas notícias</span>
         </div>
 
         {/* NAV */}
