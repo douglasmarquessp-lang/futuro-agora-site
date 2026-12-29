@@ -151,7 +151,7 @@ export default async function HomePage() {
             <Link prefetch={false} href="/noticias" className="sec-more" style={{ textDecoration: 'none' }}>Ver todas →</Link>
           </div>
 
-          <div className="two-col">
+          <div className="two-col home-news">
             <div className="col-main">
               <div className="col-head">Notícias Recentes <em>•</em></div>
               {remainingArticles.length > 0 ? (

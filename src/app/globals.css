@@ -1258,6 +1258,20 @@ main:focus { outline: none; }
   .cat-strip { display: block; }
 }
 
+/* Home no computador: notícias em duas colunas e newsletter em faixa logo abaixo.
+   Na coluna lateral ela ocupava 233 px de 632 px e o resto ficava vazio. */
+@media (min-width: 901px) {
+  .home-news { grid-template-columns: 1fr; }
+  .home-news .col-main { display: grid; grid-template-columns: 1fr 1fr; align-content: start; border-right: none; border-bottom: 2.5px solid var(--ink); }
+  .home-news .col-main > :not(.art-row) { grid-column: 1 / -1; }
+  .home-news .art-row:nth-child(even):not(:last-child) { border-right: 1px solid var(--border); }
+  .home-news .art-row:nth-child(even):nth-last-child(2) { border-bottom: none; }
+  .home-news .wid-nl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: center; padding: 24px 28px; }
+  .home-news .wid-nl > p { margin-bottom: 0; }
+  .home-news .wid-nl form { grid-column: 2; grid-row: 1 / span 2; }
+  .home-news .wid-nl .newsletter-privacy { grid-column: 1 / -1; }
+}
+
 /* RESPONSIVE DESIGN */
 @media(max-width:900px) {
   .topbar { display: none; }
