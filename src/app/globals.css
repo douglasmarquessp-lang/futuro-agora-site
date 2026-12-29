@@ -1240,8 +1240,8 @@ footer {
 main { scroll-margin-top: 110px; }
 main:focus { outline: none; }
 
-/* O letreiro para enquanto o ponteiro estiver sobre ele */
-.topbar-scroll:hover .ticker-wrap { animation-play-state: paused; }
+/* O letreiro para enquanto o ponteiro ou o foco do teclado estiver sobre ele */
+.topbar-scroll:hover .ticker-wrap, .topbar-scroll:focus .ticker-wrap { animation-play-state: paused; }
 
 /* Preferência do sistema por menos movimento: letreiro parado, sem a cópia, com rolagem manual */
 @media (prefers-reduced-motion: reduce) {

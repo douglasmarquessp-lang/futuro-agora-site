@@ -68,9 +68,9 @@ export default async function RootLayout({
         {HOMOLOGACAO && <div className="homolog-banner" role="note">{HOMOLOGACAO_AVISO}</div>}
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
-        <div className="topbar">
+        <div className="topbar" role="region" aria-label="Últimas notícias">
           <span className="topbar-date">{dynamicDateStr}</span>
-          <div className="topbar-scroll">
+          <div className="topbar-scroll" role="group" aria-label="Manchetes recentes" tabIndex={0}>
             <div className="ticker-wrap">
               {tickerItems.map((text, idx) => (
                 <span key={idx}>
@@ -116,7 +116,7 @@ export default async function RootLayout({
         </nav>
 
         {/* BARRA DESLIZANTE DO CELULAR */}
-        <div className="cat-strip">
+        <div className="cat-strip" role="navigation" aria-label="Categorias">
           <div className="cat-inner">
             <Link prefetch={false} href="/" className="cat-pill fire">🔥 Em Alta</Link>
             {CATEGORIES.map((category) => (
