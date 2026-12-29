@@ -4,6 +4,8 @@ O painel usa a senha de `ADMIN_PASSWORD` e uma chave de assinatura independente 
 
 A sessão tem validade de duas horas e é revogada no banco ao sair do painel. O limite de login aceita até 10 tentativas por origem e 120 no total, em janelas de 15 minutos. Na Vercel a origem vem do IP informado pela plataforma. Em outros ambientes, ou quando o IP fornecido é inválido, a aplicação usa um limite compartilhado. Toda tentativa válida em formato consome a cota antes da verificação da senha.
 
+Depois de um login correto, o cookie `futuro_admin_dispositivo` reconhece o aparelho por 180 dias. Ele usa HttpOnly, Secure e SameSite=Strict, vale só em `/admin` e guarda apenas um identificador aleatório, a validade e uma assinatura HMAC. Não abre o painel: a senha continua obrigatória. O aparelho reconhecido usa uma cota própria de 10 tentativas em 15 minutos, fora das cotas por origem e total, para que um ataque não bloqueie o dono. Trocar a senha ou a chave de assinatura deixa de reconhecer todos os aparelhos.
+
 ## Preparação da implantação
 
 1. Use Node.js 22.18 ou superior. Confirme a versão selecionada nas configurações do projeto na Vercel.

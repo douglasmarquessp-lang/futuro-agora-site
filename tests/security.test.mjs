@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { articleId, readArticleForm } from '../src/lib/admin-article-form.ts';
-import { matchesPassword, SESSION_SECONDS, sessionToken, verifySessionToken } from '../src/lib/admin-token.ts';
+import { DEVICE_SECONDS, matchesPassword, SESSION_SECONDS, sessionToken, verifySessionToken } from '../src/lib/admin-token.ts';
 import { sanitizeArticleHtml } from '../src/lib/article-html.ts';
 import { serializeJsonLd } from '../src/lib/json-ld.ts';
 
@@ -19,6 +19,16 @@ test('valida assinatura e expiração da sessão', () => {
   assert.equal(verifySessionToken('senha-antiga', key, now), null);
   assert.equal(matchesPassword('senha com acento á', 'senha com acento á'), true);
   assert.equal(matchesPassword('senha com acento a', 'senha com acento á'), false);
+});
+
+test('o cookie do aparelho não vale como sessão, expira e depende da chave', () => {
+  const [now, id] = [1_800_000_000_000, '123e4567-e89b-42d3-a456-426614174000'];
+  const expires = now + DEVICE_SECONDS * 1000;
+  const token = sessionToken(id, expires, 'chave-aparelho');
+  assert.deepEqual(verifySessionToken(token, 'chave-aparelho', now, DEVICE_SECONDS), { id, expires });
+  assert.equal(verifySessionToken(token, 'chave-aparelho', now), null);
+  assert.equal(verifySessionToken(token, 'chave-sessao', now, DEVICE_SECONDS), null);
+  assert.equal(verifySessionToken(token, 'chave-aparelho', expires, DEVICE_SECONDS), null);
 });
 
 test('preserva a marcação editorial e remove HTML e URLs ativos', () => {

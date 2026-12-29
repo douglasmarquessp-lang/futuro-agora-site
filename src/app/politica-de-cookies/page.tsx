@@ -27,7 +27,7 @@ export default function PoliticaCookiesPage() {
         </p>
         <h2 style={{ fontSize: '1.2rem' }}>Cookies e serviços do portal</h2>
         <ul style={{ paddingLeft: '20px', marginBottom: '15px' }}>
-          <li><strong>Sessão administrativa:</strong> o painel usa um cookie para manter a sessão de pessoas autorizadas.</li>
+          <li><strong>Sessão administrativa:</strong> o painel usa um cookie para manter a sessão de pessoas autorizadas e outro, por até 180 dias, para reconhecer o aparelho que já entrou. Leitores não recebem esses cookies.</li>
           <li><strong>Publicidade:</strong> a página inicial, as listagens, as categorias e os artigos carregam o Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites, e para medir os anúncios. As páginas institucionais e o painel não carregam anúncios.</li>
           <li><strong>Serviços externos:</strong> ao abrir o formulário hospedado da newsletter, um link externo ou um conteúdo incorporado, o serviço correspondente pode usar suas próprias tecnologias de armazenamento.</li>
         </ul>

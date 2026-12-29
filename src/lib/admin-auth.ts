@@ -4,9 +4,11 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Prisma } from '@prisma/client';
 import { db } from './db';
-import { matchesPassword, SESSION_SECONDS, sessionToken, verifySessionToken } from './admin-token';
+import { DEVICE_SECONDS, matchesPassword, SESSION_SECONDS, sessionToken, verifySessionToken } from './admin-token';
 
 const sessionCookie = 'futuro_admin_session';
+// Aparelho que já entrou com a senha correta. Não dá acesso ao painel: só separa a cota de tentativas.
+const deviceCookie = 'futuro_admin_dispositivo';
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
@@ -19,7 +21,9 @@ function adminConfig() {
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!password || !secret || Buffer.byteLength(secret) < 32 || secret === password) return null;
   const signingKey = createHmac('sha256', secret).update('session\0').update(password).digest('hex');
-  return { password, secret, signingKey };
+  // Também derivada da senha: trocar a senha deixa de reconhecer todos os aparelhos.
+  const deviceKey = createHmac('sha256', secret).update('dispositivo\0').update(password).digest('hex');
+  return { password, secret, signingKey, deviceKey };
 }
 
 export async function getAdminSession() {
@@ -71,7 +75,17 @@ export async function loginAdmin(password: FormDataEntryValue | null) {
   const source = forwarded && isIP(forwarded) ? forwarded : 'shared';
   const key = createHmac('sha256', config.secret).update('login\0').update(source).digest('hex');
 
+  // Um aparelho reconhecido tem cota própria e não usa a do endereço nem a global: quem tenta senhas em massa
+  // esgota só as cotas comuns e não consegue bloquear o dono. Sem o cookie, as duas cotas continuam valendo.
+  const cookieStore = await cookies();
+  const deviceToken = cookieStore.get(deviceCookie)?.value;
+  const device = deviceToken ? verifySessionToken(deviceToken, config.deviceKey, Date.now(), DEVICE_SECONDS) : null;
+
   const allowed = await db.$transaction(async (transaction) => {
+    if (device) {
+      const own = createHmac('sha256', config.secret).update('login-dispositivo\0').update(device.id).digest('hex');
+      return consumeAttempt(transaction, own, 10);
+    }
     if (!(await consumeAttempt(transaction, key, 10))) return false;
     return consumeAttempt(transaction, 'global', 120);
   });
@@ -86,10 +100,15 @@ export async function loginAdmin(password: FormDataEntryValue | null) {
     db.adminSession.create({ data: { id, expiresAt: new Date(expires) } }),
   ]);
 
-  const cookieStore = await cookies();
   cookieStore.set(sessionCookie, sessionToken(id, expires, config.signingKey), {
     ...cookieOptions,
     maxAge: SESSION_SECONDS,
+  });
+  const deviceExpires = Date.now() + DEVICE_SECONDS * 1000;
+  cookieStore.set(deviceCookie, sessionToken(device?.id ?? randomUUID(), deviceExpires, config.deviceKey), {
+    ...cookieOptions,
+    path: '/admin',
+    maxAge: DEVICE_SECONDS,
   });
   cookieStore.delete('admin_session');
   return true;

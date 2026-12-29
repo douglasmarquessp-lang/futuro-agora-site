@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { createServer } from 'node:net';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -475,6 +475,20 @@ try {
   await stalePage.getByRole('button', { name: /Publicar Artigo/ }).click();
   await stalePage.getByRole('heading', { name: /Restrito/ }).waitFor();
   assert.equal(await db.article.findUnique({ where: { slug: unauthorizedSlug } }), null);
+  const trustedDevice = (await context.cookies(origin + '/admin')).find((cookie) => cookie.name === 'futuro_admin_dispositivo');
+  assert.ok(trustedDevice, 'o login correto reconhece o aparelho');
+  assert.equal(trustedDevice.httpOnly, true);
+  assert.equal(trustedDevice.secure, true);
+  assert.equal(trustedDevice.sameSite, 'Strict');
+  assert.equal(trustedDevice.path, '/admin');
+  const deviceDays = (trustedDevice.expires * 1000 - Date.now()) / 86_400_000;
+  assert.ok(deviceDays > 179 && deviceDays <= 180, 'validade de 180 dias');
+  // Só um identificador aleatório, a validade e a assinatura: nem a senha, nem a chave, nem formas derivadas diretas.
+  assert.match(trustedDevice.value, /^[0-9a-f-]{36}\.\d{13}\.[0-9a-f]{64}$/);
+  for (const value of [adminPassword, sessionSecret]) {
+    for (const form of [value, ...['hex', 'base64', 'base64url'].map((encoding) => Buffer.from(value).toString(encoding)),
+      createHash('sha256').update(value).digest('hex')]) assert.ok(!trustedDevice.value.includes(form));
+  }
   await context.clearCookies();
   console.log('OK despublicação, exclusão, revogação e bloqueio de alterações sem sessão');
 
@@ -485,6 +499,44 @@ try {
   assert.ok(!(await context.cookies()).some((cookie) => cookie.name === 'futuro_admin_session'));
   assert.equal((await db.adminLoginAttempt.findUnique({ where: { key: 'global' } })).attempts, 10);
   console.log('OK cota persistente bloqueia login depois de dez tentativas');
+
+  // Ataque distribuído: a cota global também está esgotada. Só o aparelho reconhecido continua entrando.
+  await db.adminLoginAttempt.update({ where: { key: 'global' }, data: { attempts: 120 } });
+  const [deviceId, deviceExpiry, deviceSignature] = trustedDevice.value.split('.');
+  const sign = (payload, key) => `${payload}.${createHmac('sha256', key).update(payload).digest('hex')}`;
+  const forged = {
+    'assinatura alterada': trustedDevice.value.replace(/.$/, (last) => (last === '0' ? '1' : '0')),
+    'outro identificador': `${randomUUID()}.${deviceExpiry}.${deviceSignature}`,
+    'validade alterada': `${deviceId}.${Number(deviceExpiry) - 1}.${deviceSignature}`,
+    'assinado com a senha': sign(`${deviceId}.${deviceExpiry}`, adminPassword),
+    'cookie de sessão no lugar': session.value,
+  };
+  for (const [kind, value] of Object.entries(forged)) {
+    await context.addCookies([{ ...trustedDevice, value }]);
+    await pressLogin(adminPassword);
+    await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+    assert.ok(!(await context.cookies()).some((cookie) => cookie.name === 'futuro_admin_session'), `cookie falsificado aceito: ${kind}`);
+  }
+  // O cookie do aparelho, sozinho, também não abre o painel como se fosse a sessão.
+  await context.addCookies([{ ...session, value: trustedDevice.value }]);
+  await admin.goto(origin + '/admin');
+  await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  await context.clearCookies({ name: 'futuro_admin_session' });
+  await context.addCookies([trustedDevice]);
+  await admin.goto(origin + '/admin');
+  await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  for (let attempt = 0; attempt < 2; attempt++) await pressLogin('senha-sintetica-incorreta');
+  assert.ok(!(await context.cookies()).some((cookie) => cookie.name === 'futuro_admin_session'), 'o aparelho não dispensa a senha');
+  await pressLogin(adminPassword);
+  await admin.getByRole('button', { name: /Sair/ }).waitFor();
+  assert.equal((await db.adminLoginAttempt.findUnique({ where: { key: 'global' } })).attempts, 120);
+  await admin.getByRole('button', { name: /Sair/ }).click();
+  await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  for (let attempt = 0; attempt < 7; attempt++) await pressLogin('senha-sintetica-incorreta');
+  await pressLogin(adminPassword);
+  await admin.getByRole('heading', { name: /Restrito/ }).waitFor();
+  assert.ok(!(await context.cookies()).some((cookie) => cookie.name === 'futuro_admin_session'), 'a cota do próprio aparelho também tem limite');
+  console.log('OK aparelho reconhecido entra durante o ataque, com senha obrigatória e cota própria');
 } finally {
   try {
     await browser?.close();
