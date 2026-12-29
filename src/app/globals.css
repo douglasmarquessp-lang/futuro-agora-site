@@ -4,6 +4,7 @@
   --warm:      #faf8f4;
   --red:       #d9200a; /* era #e8230a: contraste AA (5,05:1 com texto branco; 4,55:1 sobre o fundo claro) */
   --red-dark:  #c01c08;
+  --red-claro: #ff4a35; /* vermelho para texto sobre --ink: contraste 5,97:1 (--red daria 3,95:1) */
   --cyan:      #00d4ff;
   --gold:      #f0b429;
   --violet:    #6c11e8;
@@ -88,7 +89,7 @@ a {
 .topbar-right {
   white-space: nowrap;
   flex-shrink: 0;
-  color: var(--red);
+  color: var(--red-claro);
 }
 
 /* NAV */
@@ -155,7 +156,7 @@ nav {
 
 .nav-links a {
   display: block;
-  padding: 5px 12px;
+  padding: 5px 8px;
   font-size: .76rem;
   font-weight: 700;
   letter-spacing: .4px;
@@ -1077,7 +1078,7 @@ footer {
 }
 
 .f-logo em {
-  color: var(--red);
+  color: var(--red-claro);
   font-style: normal;
 }
 
@@ -1136,7 +1137,7 @@ footer {
 }
 
 .f-links a:hover {
-  color: var(--red);
+  color: var(--red-claro);
 }
 
 .footer-bot {
@@ -1220,6 +1221,41 @@ footer {
 
 .admin-btn:hover {
   opacity: 0.9;
+}
+
+/* Atalho de teclado: fora da tela até receber foco */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 400;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+main { scroll-margin-top: 110px; }
+main:focus { outline: none; }
+
+/* O letreiro para enquanto o ponteiro estiver sobre ele */
+.topbar-scroll:hover .ticker-wrap { animation-play-state: paused; }
+
+/* Preferência do sistema por menos movimento: letreiro parado, sem a cópia, com rolagem manual */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-wrap, .live-pulse { animation: none; }
+  .ticker-copia { display: none; }
+  .topbar-scroll { overflow-x: auto; scrollbar-width: none; }
+}
+
+/* Entre 901 e 1279 px o menu completo não cabe ao lado do logo: usa a barra de categorias */
+@media (max-width: 1279px) {
+  .nav-wrap { display: flex; justify-content: space-between; }
+  .nav-links { display: none; }
+  .cat-strip { display: block; }
 }
 
 /* RESPONSIVE DESIGN */

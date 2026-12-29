@@ -64,6 +64,7 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>
       <body style={{ fontFamily: 'var(--font-jakarta)' }}>
+        <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
         {HOMOLOGACAO && <div className="homolog-banner" role="note">{HOMOLOGACAO_AVISO}</div>}
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
@@ -73,12 +74,12 @@ export default async function RootLayout({
             <div className="ticker-wrap">
               {tickerItems.map((text, idx) => (
                 <span key={idx}>
-                  <span style={{ color: 'var(--red)', marginRight: '8px' }}>•</span>{text}
+                  <span aria-hidden="true" style={{ color: 'var(--red-claro)', marginRight: '8px' }}>•</span>{text}
                 </span>
               ))}
               {tickerItems.map((text, idx) => (
-                <span key={`rep-${idx}`} aria-hidden="true">
-                  <span style={{ color: 'var(--red)', marginRight: '8px' }}>•</span>{text}
+                <span key={`rep-${idx}`} className="ticker-copia" aria-hidden="true">
+                  <span aria-hidden="true" style={{ color: 'var(--red-claro)', marginRight: '8px' }}>•</span>{text}
                 </span>
               ))}
             </div>
@@ -87,14 +88,14 @@ export default async function RootLayout({
         </div>
 
         {/* NAV */}
-        <nav>
+        <nav aria-label="Principal">
           <div className="nav-wrap">
-            <div className="logo">
-              <div className="logo-mark">⚡</div>
-              <div className="logo-name" style={{ fontFamily: 'var(--font-bebas)' }}>
+            <Link prefetch={false} href="/" className="logo" aria-label="FuturoAgora.tech, página inicial">
+              <span className="logo-mark" aria-hidden="true">⚡</span>
+              <span className="logo-name" style={{ fontFamily: 'var(--font-bebas)' }}>
                 Futuro<em>Agora</em>.tech
-              </div>
-            </div>
+              </span>
+            </Link>
             
             <ul className="nav-links">
               <li><Link prefetch={false} href="/">Início</Link></li>
@@ -124,7 +125,9 @@ export default async function RootLayout({
           </div>
         </div>
 
-        {children}
+        <main id="conteudo" tabIndex={-1}>
+          {children}
+        </main>
 
         {/* FOOTER */}
         <footer>
@@ -137,11 +140,11 @@ export default async function RootLayout({
                 IA, Tecnologia e Ciência explicados de forma simples para o povo brasileiro. O futuro está acontecendo agora — fique por dentro.
               </p>
               <div className="f-soc">
-                <a href="https://x.com/DouglasMarkes1" target="_blank" className="soc-btn">𝕏</a>
-                <a href="https://www.facebook.com/share/1HBmFNkcdU/" target="_blank" className="soc-btn">f</a>
-                <a href="https://www.instagram.com/futuroagora.tech" target="_blank" className="soc-btn">📸</a>
-                <a href="https://youtube.com/@cienciatecnologia8897" target="_blank" className="soc-btn">▶</a>
-                <a href="https://wa.me/5511933320948" target="_blank" className="soc-btn">💬</a>
+                <a href="https://x.com/DouglasMarkes1" target="_blank" rel="noopener noreferrer" className="soc-btn" aria-label="X (Twitter) de Douglas Marques (abre em nova aba)"><span aria-hidden="true">𝕏</span></a>
+                <a href="https://www.facebook.com/share/1HBmFNkcdU/" target="_blank" rel="noopener noreferrer" className="soc-btn" aria-label="Facebook (abre em nova aba)"><span aria-hidden="true">f</span></a>
+                <a href="https://www.instagram.com/futuroagora.tech" target="_blank" rel="noopener noreferrer" className="soc-btn" aria-label="Instagram (abre em nova aba)"><span aria-hidden="true">📸</span></a>
+                <a href="https://youtube.com/@cienciatecnologia8897" target="_blank" rel="noopener noreferrer" className="soc-btn" aria-label="YouTube (abre em nova aba)"><span aria-hidden="true">▶</span></a>
+                <a href="https://wa.me/5511933320948" target="_blank" rel="noopener noreferrer" className="soc-btn" aria-label="WhatsApp (abre em nova aba)"><span aria-hidden="true">💬</span></a>
               </div>
             </div>
             
