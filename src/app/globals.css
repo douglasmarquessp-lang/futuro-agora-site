@@ -650,7 +650,7 @@ nav {
 .t-num {
   font-size: 3rem;
   line-height: 1;
-  color: rgba(245,243,239,.05);
+  color: rgba(245,243,239,.6); /* visível sobre --ink; com .05 os números sumiam */
 }
 
 .t-cat {
