@@ -15,6 +15,13 @@ export function formatEditorialDate(value: DateInput) {
   return toDate(value).toLocaleDateString('pt-BR', { timeZone: EDITORIAL_TIME_ZONE });
 }
 
+// Ex.: "terça-feira, 29 de dezembro de 2026".
+export function formatEditorialLongDate(value: DateInput) {
+  return toDate(value).toLocaleDateString('pt-BR', {
+    timeZone: EDITORIAL_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  });
+}
+
 export function formatEditorialDateTime(value: DateInput) {
   const date = toDate(value);
   const time = date.toLocaleTimeString('pt-BR', { timeZone: EDITORIAL_TIME_ZONE, hour: '2-digit', minute: '2-digit' });

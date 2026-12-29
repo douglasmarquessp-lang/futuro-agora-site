@@ -112,3 +112,10 @@ test('publicação já gravada e não alterada não bloqueia a correção da atu
   data.set('publishedAt', '2026-12-09T08:00');
   assert.equal(readEditorialDateForm(data, current, now).error, 'regra');
 });
+
+test('data do topo: dia completo no horário de Brasília, inclusive na virada do dia e do ano', async () => {
+  const { formatEditorialLongDate } = await import('../src/lib/editorial-dates.ts');
+  assert.equal(formatEditorialLongDate('2026-12-29T15:00:00Z'), 'terça-feira, 29 de dezembro de 2026');
+  assert.equal(formatEditorialLongDate('2027-01-01T02:59:59Z'), 'quinta-feira, 31 de dezembro de 2026');
+  assert.equal(formatEditorialLongDate('2027-01-01T03:00:00Z'), 'sexta-feira, 1 de janeiro de 2027');
+});

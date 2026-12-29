@@ -4,7 +4,8 @@ import { loadTickerArticles } from '../lib/article-list';
 import Link from 'next/link';
 import { INDEXABLE_ROBOTS, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site-seo';
 import { CATEGORIES, categoryPath } from '../lib/categories';
-import { EDITORIAL_TIME_ZONE } from '../lib/editorial-dates';
+import { formatEditorialLongDate } from '../lib/editorial-dates';
+import { TopbarDate } from '../components/topbar-date';
 import { HOMOLOGACAO, HOMOLOGACAO_AVISO } from '../lib/homologacao';
 
 // As reservas ajustadas que o next/font gera usam só local("Arial") e local("Times New Roman"), ausentes no
@@ -54,13 +55,6 @@ export default async function RootLayout({
 
   const newsletterUrl = "https://preview.mailerlite.io/forms/2490045/192095157590426882/share";
 
-  // GERAÇÃO DE DATA AUTOMÁTICA EM TEMPO REAL
-  const currentDate = new Date();
-  const formattedMonth = currentDate.toLocaleDateString('pt-BR', { month: 'long', timeZone: EDITORIAL_TIME_ZONE });
-  const capitalizedMonth = formattedMonth.charAt(0).toUpperCase() + formattedMonth.slice(1);
-  const currentYear = currentDate.toLocaleDateString('pt-BR', { year: 'numeric', timeZone: EDITORIAL_TIME_ZONE });
-  const dynamicDateStr = `📅 ${capitalizedMonth} de ${currentYear}`;
-
   return (
     <html lang="pt-BR" className={`${bebasNeue.variable} ${plusJakartaSans.variable} ${lora.variable}`}>
       <body style={{ fontFamily: 'var(--font-jakarta)' }}>
@@ -69,7 +63,7 @@ export default async function RootLayout({
         
         {/* LETREIRO DINÂMICO COM DATA AUTOMÁTICA */}
         <div className="topbar" role="region" aria-label="Últimas notícias">
-          <span className="topbar-date">{dynamicDateStr}</span>
+          <TopbarDate initial={formatEditorialLongDate(new Date())} />
           <div className="topbar-scroll" role="group" aria-label="Manchetes recentes" tabIndex={0}>
             <div className="ticker-wrap">
               {tickerItems.map((text, idx) => (
