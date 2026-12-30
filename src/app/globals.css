@@ -831,7 +831,22 @@ nav {
   box-sizing: border-box;
 }
 
-/* Tables and code blocks handling */
+/* Parágrafos, listas e tabelas escritos no painel. Legendas de matérias antigas têm margem própria (style), que prevalece. */
+.article-content p,
+.article-content ul,
+.article-content ol,
+.article-content table { margin-bottom: 1.2em; }
+.article-content ul,
+.article-content ol { padding-left: 1.6em; }
+.article-content li { margin-bottom: 0.4em; }
+.article-content li > p:last-child,
+.article-content td > p:last-child,
+.article-content th > p:last-child,
+.article-content blockquote > p:last-child,
+.article-content li > ul,
+.article-content li > ol { margin-bottom: 0; }
+
+/* A tabela é a própria área de rolagem: em telas estreitas ela rola para o lado e a página não. */
 .article-content table {
   width: 100%;
   max-width: 100%;
@@ -839,7 +854,19 @@ nav {
   overflow-x: auto;
   display: block;
 }
+.article-content th,
+.article-content td {
+  min-width: 8.5em;
+  padding: 0.6em 0.9em;
+  border: 1px solid rgba(8, 8, 16, 0.22);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.article-content th { background: var(--warm); font-weight: 700; }
 
+/* Code blocks handling */
 .article-content pre,
 .article-content code {
   max-width: 100%;

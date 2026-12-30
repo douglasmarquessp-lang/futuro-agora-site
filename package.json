@@ -21,6 +21,8 @@
     "test:homologacao": "node tests/homologacao-painel.e2e.mjs",
     "test:cache": "node tests/correcoes-cache.e2e.mjs",
     "test:capas": "node tests/capas-imagens.e2e.mjs",
+    "test:corpo": "node --test tests/corpo-materia.e2e.mjs",
+    "test:redirecionamento": "node tests/redirecionamento-rascunho.e2e.mjs",
     "editorial:apply": "node scripts/editorial-corrections/apply.mjs",
     "dates:classify": "node scripts/editorial-dates/classify.mjs",
     "dates:recover": "node scripts/editorial-dates/recover.mjs",
