@@ -55,13 +55,13 @@ export const loadHomeArticles = unstable_cache(async () => {
       }),
     ])),
     db.article.findMany({
-      where: published, orderBy: [{ isTrending: 'desc' }, { views: 'desc' }, ...recentOrder], take: 5,
+      where: published, orderBy: [{ views: 'desc' }, { isTrending: 'desc' }, ...recentOrder], take: 5,
       select: { id: true, slug: true, title: true, category: true, views: true },
     }),
   ]);
 
   return { featured: highlight ?? recent[0], recent, trending };
-}, ['homepage-articles-v2'], { tags: [ARTICLE_LIST_TAG], revalidate: 3600 });
+}, ['homepage-articles-v3'], { tags: [ARTICLE_LIST_TAG], revalidate: 3600 });
 
 export const loadTickerArticles = unstable_cache(() => db.article.findMany({
   where: published, take: 5, orderBy: recentOrder, select: { title: true },
